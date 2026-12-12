@@ -69,15 +69,15 @@ $$W=a+b+z+\frac1{ab}+\frac1{abz}.$$
 
 Benjamin Gammage, **Local mirror symmetry via SYZ**, [arXiv:2105.12863v2](https://arxiv.org/html/2105.12863v2), 2024-07-22; *Bull. London Math. Soc.* **56** (2024), no. 10, 3181–3195, DOI [10.1112/blms.13126](https://doi.org/10.1112/blms.13126)。
 
-Theorem 1.2 は \(X_{m,n}\leftrightarrow X_{n,m}\) の wrapped HMS、Theorem 1.6 は skeleton、Proposition 4.1 は blowup/delete realization。compact \(V\)、theta-sum \(W\)、四成分境界の functor を指定した relative HMS は主張していない。
+Theorem 1.2 は $X_{m,n}\leftrightarrow X_{n,m}$ の wrapped HMS、Theorem 1.6 は skeleton、Proposition 4.1 は blowup/delete realization。compact $V$、theta-sum $W$、四成分境界の functor を指定した relative HMS は主張していない。
 
-同著者, **Corrigendum to ‘Local mirror symmetry via SYZ’**, *Bull. London Math. Soc.* **58** (2026), no. 8, e70463; first online 2026-07-24, DOI [10.1112/blms.70463](https://doi.org/10.1112/blms.70463), [PDF](https://londmathsoc.onlinelibrary.wiley.com/doi/pdf/10.1112/blms.70463)。全文を確認。\(\varphi_1=\sum_i(|z_0|^2-|z_i|^2)^2\) の perturbation を Kähler potential とした点を訂正し、標準 \(\varphi_0=\sum_i|z_i|^2\) と \(\varphi_2=\sum_j(\log|u_j|+\ell)^2\) で証明を修正する。Theorem 1.6 の旧証明に影響するが、主定理の撤回ではない。原論文と訂正を併記する。
+同著者, **Corrigendum to ‘Local mirror symmetry via SYZ’**, *Bull. London Math. Soc.* **58** (2026), no. 8, e70463; first online 2026-07-24, DOI [10.1112/blms.70463](https://doi.org/10.1112/blms.70463), [PDF](https://londmathsoc.onlinelibrary.wiley.com/doi/pdf/10.1112/blms.70463)。全文を確認。$\varphi_1=\sum_i(|z_0|^2-|z_i|^2)^2$ の perturbation を Kähler potential とした点を訂正し、標準 $\varphi_0=\sum_i|z_i|^2$ と $\varphi_2=\sum_j(\log|u_j|+\ell)^2$ で証明を修正する。Theorem 1.6 の旧証明に影響するが、主定理の撤回ではない。原論文と訂正を併記する。
 
 ### Abouzaid–Sylvan とそれ以前
 
 Mohammed Abouzaid and Zack Sylvan, **Homological Mirror Symmetry for local SYZ singularities**, [arXiv:2107.05068v1](https://arxiv.org/abs/2107.05068), 2021-07-11, 39 pp.; [PDF](https://arxiv.org/pdf/2107.05068)。arXiv metadata は Zachary Sylvan。journal publication は今回未確認。
 
-Theorem 1.2 は同じ open HMS を独立に証明。Theorem 1.4 は skyscraper と immersed Lagrangian。Proposition 3.1 と §3.1 は local sectorial gluing、cup/Orlov と algebraic pullback/pushforward を比較する。この局所的な関手比較を、本例の compact \(V\)、指定された \(W\)、四成分境界の全 cup の定理と同一視しない。
+Theorem 1.2 は同じ open HMS を独立に証明。Theorem 1.4 は skyscraper と immersed Lagrangian。Proposition 3.1 と §3.1 は local sectorial gluing、cup/Orlov と algebraic pullback/pushforward を比較する。この局所的な関手比較を、本例の compact $V$、指定された $W$、四成分境界の全 cup の定理と同一視しない。
 
 **それ以前の結果：** AS Introduction は Chan–Pomerleano–Ueda と Pomerleano の先行研究を挙げる。CPU, *Lagrangian torus fibrations and homological mirror symmetry for the conifold*, [arXiv:1305.0968v4](https://arxiv.org/abs/1305.0968v4), Comm. Math. Phys. 341 (2016), 135–178, Theorem 1.2 は指定した二対象の wrapped subcategory と resolved-conifold complement 側を比較し、Theorems 1.3–1.4 は球面と例外曲線を扱う。この幾何を今回の $U$ と未確認のまま同一視しない。
 
@@ -91,7 +91,7 @@ $$k[u_1,\ldots,u_n,w_1,w_2]/(u_1\cdots u_n-1-w_1,\;w_1w_2-1)$$
 
 Hülya Argüz, **Equations of mirrors to log Calabi–Yau pairs via the heart of canonical wall structures**, [arXiv:2109.08664v3](https://arxiv.org/html/2109.08664v3), 2023-02-28; *Math. Proc. Cambridge Philos. Soc.* **175** (2023), no. 2, 381–421, DOI [10.1017/S030500412300021X](https://doi.org/10.1017/S030500412300021X)。
 
-Example 5.1, (5.1)–(5.2) は \(\mathbb P^3\) の一つの座標平面内の degree \(d\) 曲線の blowup。Theorem 6.3 は指定された curve parameters を制限した Gross–Siebert mirror と AAK mirror の比較。§6 の compactification は \(\mathbb P^1\times V_{\rm toric}\) の \(0\times H\) に沿う blowup であり、同じ open conic bundle から任意の compactification の圏を同定する結論ではない。Example 5.2 後の CCGK potential 比較は二直線 blowup の例なので、本例の番号と混同しない。HTML の動的な日付表示より arXiv version date を優先する。
+Example 5.1, (5.1)–(5.2) は $\mathbb P^3$ の一つの座標平面内の degree $d$ 曲線の blowup。Theorem 6.3 は指定された curve parameters を制限した Gross–Siebert mirror と AAK mirror の比較。§6 の compactification は $\mathbb P^1\times V_{\rm toric}$ の $0\times H$ に沿う blowup であり、同じ open conic bundle から任意の compactification の圏を同定する結論ではない。Example 5.2 後の CCGK potential 比較は二直線 blowup の例なので、本例の番号と混同しない。HTML の動的な日付表示より arXiv version date を優先する。
 
 ### CCGK
 
@@ -107,32 +107,32 @@ Ludmil Katzarkov, **Homological Mirror Symmetry and Algebraic Cycles**, in *Homo
 
 Andrew Hanlon and Jeff Hicks, **Aspects of functoriality in homological mirror symmetry for toric varieties**, [arXiv:2010.08817v3](https://arxiv.org/abs/2010.08817), 2022-03-02; *Adv. Math.* **401** (2022), 108317, DOI [10.1016/j.aim.2022.108317](https://doi.org/10.1016/j.aim.2022.108317); [PDF](https://arxiv.org/pdf/2010.08817)。
 
-- Corollary D：smooth projective toric \(X_\Sigma\) の FLTZ stopped partially wrapped category と coherent category。
+- Corollary D：smooth projective toric $X_\Sigma$ の FLTZ stopped partially wrapped category と coherent category。
 - Remark 1.1：Fano で Laurent LG stop と関係する。古い定義の FS との比較に技術的留保があるので規約を省略しない。
-- Theorem B / Theorem 5.1：toric divisor の Lagrangian correspondence と \(K_0\) 上の対応。完全な derived pushforward functor は Introduction と Remark 5.2 で expected functoriality を仮定する。
-- Proposition 6.8、Corollary 6.17：toric strata/blowdown に関する stop removal。本例の ambient inclusion \(T\subset M\) への適用は自動ではない。
+- Theorem B / Theorem 5.1：toric divisor の Lagrangian correspondence と $K_0$ 上の対応。完全な derived pushforward functor は Introduction と Remark 5.2 で expected functoriality を仮定する。
+- Proposition 6.8、Corollary 6.17：toric strata/blowdown に関する stop removal。本例の ambient inclusion $T\subset M$ への適用は自動ではない。
 
 ### Seidel
 
-Paul Seidel, **Fukaya \(A_\infty\)-structures associated to Lefschetz fibrations. II 1/2**, [arXiv:1504.06317v2](https://arxiv.org/html/1504.06317v2), 2015-11-11; *Adv. Theor. Math. Phys.* **20** (2016), no. 4, 883–944, DOI [10.4310/ATMP.2016.v20.n4.a5](https://doi.org/10.4310/ATMP.2016.v20.n4.a5)。
+Paul Seidel, **Fukaya $A_\infty$-structures associated to Lefschetz fibrations. II 1/2**, [arXiv:1504.06317v2](https://arxiv.org/html/1504.06317v2), 2015-11-11; *Adv. Theor. Math. Phys.* **20** (2016), no. 4, 883–944, DOI [10.4310/ATMP.2016.v20.n4.a5](https://doi.org/10.4310/ATMP.2016.v20.n4.a5)。
 
-Question 1.1、Remark 5.3 は fiberwise compactification の formal deformation の自明性が一般原理でないことを明示する。Theorem 1.2 / 4.1、Corollary 4.2 は anticanonical Lefschetz pencil と GW 不変量から選ぶ bulk term のもとで formal deformation を自明化する。本文は主結果の完全証明を別途とする。この論文だけで \(T\subset M\)、bulk 未指定、parameter 1 での実際の圏、boundary functor の整合性まで得ることはできない。後続完全証明と本例への適用は未照合。
+Question 1.1、Remark 5.3 は fiberwise compactification の formal deformation の自明性が一般原理でないことを明示する。Theorem 1.2 / 4.1、Corollary 4.2 は anticanonical Lefschetz pencil と GW 不変量から選ぶ bulk term のもとで formal deformation を自明化する。本文は主結果の完全証明を別途とする。この論文だけで $T\subset M$、bulk 未指定、parameter 1 での実際の圏、boundary functor の整合性まで得ることはできない。後続完全証明と本例への適用は未照合。
 
 ### AAK
 
 Mohammed Abouzaid, Denis Auroux and Ludmil Katzarkov, **Lagrangian fibrations on blowups of toric varieties and mirror symmetry for hypersurfaces**, [arXiv:1205.0053](https://arxiv.org/abs/1205.0053); *Publ. Math. IHÉS* **123** (2016), 199–282, DOI [10.1007/s10240-016-0081-9](https://doi.org/10.1007/s10240-016-0081-9); [著者 PDF](https://people.math.harvard.edu/~auroux/papers/slblowup.pdf)。
 
-Assumption 1.4：\(c_1(V)\cdot C>\max(0,H\cdot C)\)。Theorem 1.5 は \(\operatorname{Bl}_{H\times0}(V\times\mathbb C)\) の SYZ mirror、Theorem 1.7 は open conic bundle の SYZ mirror。Remark 1.3 は SYZ と HMS の区別。Theorem 1.6 の generalized SYZ statement は未証明の FS category の性質への依存を明示する。同じ open conic bundle を持つ \(\operatorname{Bl}_{\rm line}(\mathbb P^2\times\mathbb C)\) と compact \(\operatorname{Bl}_{\rm line}\mathbb P^3\) の compactification を混同しない。
+Assumption 1.4：$c_1(V)\cdot C>\max(0,H\cdot C)$。Theorem 1.5 は $\operatorname{Bl}_{H\times0}(V\times\mathbb C)$ の SYZ mirror、Theorem 1.7 は open conic bundle の SYZ mirror。Remark 1.3 は SYZ と HMS の区別。Theorem 1.6 の generalized SYZ statement は未証明の FS category の性質への依存を明示する。同じ open conic bundle を持つ $\operatorname{Bl}_{\rm line}(\mathbb P^2\times\mathbb C)$ と compact $\operatorname{Bl}_{\rm line}\mathbb P^3$ の compactification を混同しない。
 
 ### Auroux と Hori–Vafa
 
-Denis Auroux, **Special Lagrangian fibrations, wall-crossing, and mirror symmetry**, [arXiv:0902.1595](https://arxiv.org/abs/0902.1595); *Surveys Differential Geom.* **13** (2009), 1–47; [著者 PDF](https://people.math.harvard.edu/~auroux/papers/slagjdg.pdf)。§3.3, Propositions 3.3–3.4 は local conic bundle/hypersurface complement の SYZ 原型。p. 29 の \(\operatorname{Bl}_{\rm line}(\mathbb P^2\times\mathbb C)\) の potential、§5 の relative framework は本例の compact relative HMS の証明ではない。
+Denis Auroux, **Special Lagrangian fibrations, wall-crossing, and mirror symmetry**, [arXiv:0902.1595](https://arxiv.org/abs/0902.1595); *Surveys Differential Geom.* **13** (2009), 1–47; [著者 PDF](https://people.math.harvard.edu/~auroux/papers/slagjdg.pdf)。§3.3, Propositions 3.3–3.4 は local conic bundle/hypersurface complement の SYZ 原型。p. 29 の $\operatorname{Bl}_{\rm line}(\mathbb P^2\times\mathbb C)$ の potential、§5 の relative framework は本例の compact relative HMS の証明ではない。
 
 Kentaro Hori and Cumrun Vafa, **Mirror Symmetry**, [arXiv:hep-th/0002222v3](https://arxiv.org/abs/hep-th/0002222), 2000-03-31。toric superpotential の物理的導出の一次資料であり、categorical HMS の定理としては引用しない。
 
 ### Mutation
 
-David Nadler, **Wall-crossing for toric mutations**, [arXiv:1806.01381v2](https://arxiv.org/abs/1806.01381), 2018-06-06; *Proceedings of the Gökova Geometry-Topology Conferences 2018/2019* (2020), 67–89; [PDF](https://arxiv.org/pdf/1806.01381)。Theorem 1.5、Corollary 1.6 は product potential の local schober と mutation。同形の \(\{\prod z_i\neq\epsilon\}\) が現れても、本例の theta-sum potential の FS invariance を主張する結果ではない。
+David Nadler, **Wall-crossing for toric mutations**, [arXiv:1806.01381v2](https://arxiv.org/abs/1806.01381), 2018-06-06; *Proceedings of the Gökova Geometry-Topology Conferences 2018/2019* (2020), 67–89; [PDF](https://arxiv.org/pdf/1806.01381)。Theorem 1.5、Corollary 1.6 は product potential の local schober と mutation。同形の $\{\prod z_i\neq\epsilon\}$ が現れても、本例の theta-sum potential の FS invariance を主張する結果ではない。
 
 James Pascaleff and Dmitry Tonkonog, **The wall-crossing formula and Lagrangian mutations**, [arXiv:1711.03209](https://arxiv.org/abs/1711.03209); *Adv. Math.* **361** (2020), 106850; [PDF](https://arxiv.org/pdf/1711.03209)。Theorem 1.1 は monotone manifold の divisor complement に埋め込まれた Liouville domain、grading 等の条件、非零 HF を持つ exact Lagrangians の disk potentials の比較。Theorems 1.2 / 4.20 は del Pezzo mutation、§5 は高次元例。ambient partial compactification の一般的 FS equivalence ではない。
 
@@ -140,17 +140,17 @@ James Pascaleff and Dmitry Tonkonog, **The wall-crossing formula and Lagrangian 
 
 目標は enhanced/split-closed categories における
 
-\[
+$$
 \begin{array}{ccc}
 \mathcal W(F_D)&\xrightarrow{\cup}&\mathcal W(M,\mathfrak f_D)\\
 \downarrow\simeq&&\downarrow\simeq\\
 \operatorname{Coh}(D)&\xrightarrow{i_*}&\operatorname{Coh}(V)
 \end{array}
-\]
+$$
 
-および quotient \(\mathcal W(M,\mathfrak f_D)\to\mathcal W(M)\) と \(\operatorname{Coh}(V)\to\operatorname{Coh}(V\setminus D)\) の対応。抽象的な boundary HMS から、指定した \(M\) の stop ribbon としての埋込みは従わない。
+および quotient $\mathcal W(M,\mathfrak f_D)\to\mathcal W(M)$ と $\operatorname{Coh}(V)\to\operatorname{Coh}(V\setminus D)$ の対応。抽象的な boundary HMS から、指定した $M$ の stop ribbon としての埋込みは従わない。
 
-標準 adjunction は \(Li^*\dashv i_*\dashv i^!\)。GHHPS Corollary 4.16 は cup の右 adjoint と \(i^!\) を対応させる。cap とだけ書いて左／右 adjoint を混同しない。HK25 Lemma 2.18 の証明には pushforward を pullback の left adjoint とする一文があるが、直後の cup/right-adjoint の記述と標準 adjunction を合わせれば前者は right の誤植と読むのが整合的。主張する図式自体は cup と \(i_*\) である。
+標準 adjunction は $Li^*\dashv i_*\dashv i^!$。GHHPS Corollary 4.16 は cup の右 adjoint と $i^!$ を対応させる。cap とだけ書いて左／右 adjoint を混同しない。HK25 Lemma 2.18 の証明には pushforward を pullback の left adjoint とする一文があるが、直後の cup/right-adjoint の記述と標準 adjunction を合わせれば前者は right の誤植と読むのが整合的。主張する図式自体は cup と $i_*$ である。
 
 **Benjamin Gammage–Vivek Shende, Mirror symmetry for very affine hypersurfaces**, Acta Math. 229 (2022), 287–346；arXiv:1707.02959v3 (2021-01-19)。一次資料：<https://arxiv.org/pdf/1707.02959v3>。
 
@@ -158,7 +158,7 @@ Theorem 7.4.1 は smooth toric variety/対応する toric stack の全 toric bou
 
 **Ganatra–Hanlon–Hicks–Pomerleano–Sheridan, Homological mirror symmetry for Batyrev mirror pairs**, arXiv:2406.05272v2 (2024-11-17)。一次資料：<https://arxiv.org/pdf/2406.05272v2>。
 
-Theorems 4.12–4.13 は cup–microlocalization の左 adjoint–toric boundary \(i_*\) を比較し、**Theorem 4.14** で \(D^b_{dg}\operatorname{Coh}(\partial Y^*)\to D^b_{dg}\operatorname{Coh}(Y^*)\) と \(\operatorname{Perf}\mathcal W(F)\xrightarrow{\cup}\operatorname{Perf}\mathcal W(S)\) の自然準同型まで可換な図式を得る。Corollary 4.16 の右 adjoint は \(i^!\)。Appendix A Theorem A.3 は arclike negative pushoff の partial cap。
+Theorems 4.12–4.13 は cup–microlocalization の左 adjoint–toric boundary $i_*$ を比較し、**Theorem 4.14** で $D^b_{dg}\operatorname{Coh}(\partial Y^*)\to D^b_{dg}\operatorname{Coh}(Y^*)$ と $\operatorname{Perf}\mathcal W(F)\xrightarrow{\cup}\operatorname{Perf}\mathcal W(S)$ の自然準同型まで可換な図式を得る。Corollary 4.16 の右 adjoint は $i^!$。Appendix A Theorem A.3 は arclike negative pushoff の partial cap。
 
 §3.2 の脚注は、任意の sector inclusion に対する Künneth functoriality が GPS で示されているわけではないと注意し、一つの stabilization を固定する。全選択に無条件の canonical 性を付けない。global compact Batyrev theorem と toric local functor theorem の仮定は分ける。
 
@@ -166,8 +166,8 @@ Theorems 4.12–4.13 は cup–microlocalization の左 adjoint–toric boundary
 
 - Definition 2.10のreally full rank は full rank で、さらに exchange columns が saturated な整数部分格子を生成するという条件。等価に rows が $\mathbb Z^n$ を生成し、単なる rational full rank より強い。
 - §2.2 の standing convention は RFR・acyclic。Construction 2.24 の restricted independent-set fan と binomial centers の affine blowups が対象。導入で全モデルのquasi-affine性を述べ、Proposition 2.35では $K_0=\mathbb Z$ を示す。
-- **Theorem 4.4**：全 inactive strata の poset 上の functors の同値。個別 stratum の end pushforward は \((k^*)^L\simeq k_*[-\operatorname{codim}]\) に対応（Remark 2.33：normal bundle trivial）。
-- **Theorem 4.16**：全境界 \(\operatorname{Fuk}(\partial\mathcal X)\simeq\operatorname{Coh}(\partial\mathcal A)\)、boundary inclusion \(\leftrightarrow\partial k_*\)、全 stop removal \(\leftrightarrow\operatorname{Coh}(\mathcal A)\to\operatorname{Coh}(\mathcal A\setminus\partial\mathcal A)\)。個別 strata の shift と全境界図式の正規化を区別する。
+- **Theorem 4.4**：全 inactive strata の poset 上の functors の同値。個別 stratum の end pushforward は $(k^*)^L\simeq k_*[-\operatorname{codim}]$ に対応（Remark 2.33：normal bundle trivial）。
+- **Theorem 4.16**：全境界 $\operatorname{Fuk}(\partial\mathcal X)\simeq\operatorname{Coh}(\partial\mathcal A)$、boundary inclusion $\leftrightarrow\partial k_*$、全 stop removal $\leftrightarrow\operatorname{Coh}(\mathcal A)\to\operatorname{Coh}(\mathcal A\setminus\partial\mathcal A)$。個別 strata の shift と全境界図式の正規化を区別する。
 - Theorems 4.6, 4.7：microlocalization、freezing と stop/handle removal の自然性。
 - **Ansatz 1.8** は constructed mirror と元の affine cluster variety を Weinstein 同一視する追加仮定。§5 全体の self-mirror 応用の条件付き部分と無条件の constructed-mirror HMS を混同しない。
 
@@ -177,21 +177,21 @@ Theorems 4.12–4.13 は cup–microlocalization の左 adjoint–toric boundary
 
 Theorem 1.3 は full-rank sink-recurrent skew-symmetrizable seed の実際の cluster A variety に Weinstein structure を与え、dual cluster stack X との wrapped HMS と tori restriction の互換性を証明する。RFR/unimodular/full-rank は別条件。Appendix A の直接 skeleton 計算は unimodular acyclic case、Appendix B は affine Liouville structure との比較。
 
-Theorem 2.1 の Sylvan–Orlov–Viterbo descent は、Weinstein domains \(O\subset V\) の共通 stop F に swappability、spherical twist による \(\ker q\) の保存、\(J_0c=0\Rightarrow Jc=0\) を要求して pullback square を得る。Lemma 2.2 の正の exact circle action は十分条件。任意 SNC に無条件ではない。Hlavinka の引用時には未公表でも現在は一次本文がある。ただし全 self-mirror Ansatz が自動解消するとは今回確認していない。
+Theorem 2.1 の Sylvan–Orlov–Viterbo descent は、Weinstein domains $O\subset V$ の共通 stop F に swappability、spherical twist による $\ker q$ の保存、$J_0c=0\Rightarrow Jc=0$ を要求して pullback square を得る。Lemma 2.2 の正の exact circle action は十分条件。任意 SNC に無条件ではない。Hlavinka の引用時には未公表でも現在は一次本文がある。ただし全 self-mirror Ansatz が自動解消するとは今回確認していない。
 
 **Si-Yang Liu–Kyungmin Rho, Local Homological Mirror Symmetry**, arXiv:2611.07202v1 (2026-11-04)。一次資料：<https://arxiv.org/pdf/2611.07202v1>。
 
-Theorem 1.4 は既知 HMS pair \((X,Y)\)（X Weinstein sector、Y smooth quasi-projective）と line bundle tensor の mirror である graded exact symplectomorphism を入力に、projective line bundle と stopped mapping cylinder を対応させる。Corollary 1.5 の証明で zero/infinity-section pushforward と Orlov cup を同定し、line bundle／punctured line bundle への stop removal。Corollaries 1.6, 1.7 は projective bundles の chain/cycle gluing。
+Theorem 1.4 は既知 HMS pair $(X,Y)$（X Weinstein sector、Y smooth quasi-projective）と line bundle tensor の mirror である graded exact symplectomorphism を入力に、projective line bundle と stopped mapping cylinder を対応させる。Corollary 1.5 の証明で zero/infinity-section pushforward と Orlov cup を同定し、line bundle／punctured line bundle への stop removal。Corollaries 1.6, 1.7 は projective bundles の chain/cycle gluing。
 
 法束を含む collar に有力だが、基底 HMS と tensor-monodromy は追加入力。任意の log CY3 対の定理ではない。line bundleは $\operatorname{Pic}(Y)$ の元として扱う。
 
 **Benjamin Gammage–Maxim Jeffs, Homological mirror symmetry for functors between Fukaya categories of very affine hypersurfaces**, arXiv:2210.03227v2 (2025-01-02), J. Topology 18 (2025), e70012, DOI:10.1112/topo.70012。一次資料：<https://arxiv.org/html/2210.03227v2>。
 
-Proposition 3.4.1はtoric boundaryのcup–$i_*$とcounterclockwise monodromy–anticanonical tensorの対応を与える。§1.3 は nonzero exponents が Newton boundary、unimodular maximal triangulation、constant exponent が全 maximal cells の vertex 等を仮定し、mirror toric variety を smooth Fano とする。Remark 2 は non-Fano 一般化の未処理点を明記。Theorem 3.4.4(2)：\(\alpha_0\leftrightarrow i_{X*}\)。Theorem 4.2.1：\(\alpha_\infty\leftrightarrow\pi_X^*[1]\)。Theorems 4.2.5/4.3.6：restriction–singularity quotient の mod-2／equivariant graded 版。Theorem 5.0.2：別の inclusion functor。\(\Omega\) と \(\Omega/f\) の grading、canonical twist、shift を落とさない。任意 compactification の全境界 theorem ではない。
+Proposition 3.4.1はtoric boundaryのcup–$i_*$とcounterclockwise monodromy–anticanonical tensorの対応を与える。§1.3 は nonzero exponents が Newton boundary、unimodular maximal triangulation、constant exponent が全 maximal cells の vertex 等を仮定し、mirror toric variety を smooth Fano とする。Remark 2 は non-Fano 一般化の未処理点を明記。Theorem 3.4.4(2)：$\alpha_0\leftrightarrow i_{X*}$。Theorem 4.2.1：$\alpha_\infty\leftrightarrow\pi_X^*[1]$。Theorems 4.2.5/4.3.6：restriction–singularity quotient の mod-2／equivariant graded 版。Theorem 5.0.2：別の inclusion functor。$\Omega$ と $\Omega/f$ の grading、canonical twist、shift を落とさない。任意 compactification の全境界 theorem ではない。
 
 **Gammage–Ian Le, Mirror Symmetry for Truncated Cluster Varieties**, SIGMA 18 (2022), 055；**現行 arXiv:2103.12232v5 (2026-08-05)**。一次資料：<https://arxiv.org/html/2103.12232v5>；<https://sigma-journal.com/2022/055/sigma22-055.pdf>。
 
-現行版は旧 §5 の誤りで §5.2–5.3 の証明が無効となったと明記し、§5 全体を削除。旧版のその節を smooth divisor complement 等の同定に使わない。Truncated cluster HMS と affine blowup pushout Theorem 4.13 は残る。入力は subtori/binomial centers であり、pants \(1+x+y=0\) は元の chart では対象外。高次元 compactification/LG potential は現行 §1.3 で将来課題。
+現行版は旧 §5 の誤りで §5.2–5.3 の証明が無効となったと明記し、§5 全体を削除。旧版のその節を smooth divisor complement 等の同定に使わない。Truncated cluster HMS と affine blowup pushout Theorem 4.13 は残る。入力は subtori/binomial centers であり、pants $1+x+y=0$ は元の chart では対象外。高次元 compactification/LG potential は現行 §1.3 で将来課題。
 
 ## 4. Categorical descentと基本部品
 
@@ -207,9 +207,9 @@ Definition 1.32 は characteristic foliations の orthogonality、互換 definin
 
 **David Nadler, Wrapped microlocal sheaves on pairs of pants**, arXiv:1604.00114v1。<https://arxiv.org/pdf/1604.00114v1>。Theorem 1.13 (=Corollary 5.28) は tailored pants の wrapped microlocal category と monomial LG matrix factorizations の Z/2-graded 同値。指定 Liouville structure の Z-graded Fukaya theorem と無条件に同一視しない。
 
-**Yankı Lekili–Alexander Polishchuk, Homological mirror symmetry for higher-dimensional pairs of pants**, arXiv:1811.04264v6 (2020-02-11), Compositio Math. <https://arxiv.org/pdf/1811.04264v6>。Theorem 1.1.1 は適切な grading/stops と categorical resolution、Corollary 1.1.2 は fully wrapped category と \(D^b\operatorname{Coh}(x_1\cdots x_{n+1}=0)\)。局所 building blocks は既知だが、任意の gluing automorphisms・法束・ambient stop の整合が自動で付くわけではない。
+**Yankı Lekili–Alexander Polishchuk, Homological mirror symmetry for higher-dimensional pairs of pants**, arXiv:1811.04264v6 (2020-02-11), Compositio Math. <https://arxiv.org/pdf/1811.04264v6>。Theorem 1.1.1 は適切な grading/stops と categorical resolution、Corollary 1.1.2 は fully wrapped category と $D^b\operatorname{Coh}(x_1\cdots x_{n+1}=0)$。局所 building blocks は既知だが、任意の gluing automorphisms・法束・ambient stop の整合が自動で付くわけではない。
 
-**Fang–Sun–Zhou, Homological Mirror Symmetry for Conic Bundle**, arXiv:2605.16040v1 (2026-05-15)。<https://arxiv.org/html/2605.16040v1>。Theorem 1.2 は compact toric Fano orbifold S、その Givental polynomial から作る conic bundle の RSTZ skeleton L に対する Weinstein neighborhood と \(\mu\mathrm{Sh}^w(L)\simeq\operatorname{Coh}(K_S\setminus\{w=-1\})\)。導入と Remark 1.4 は一般次元で W(conic bundle) を主張しないと明記。stopped LG relative HMS も扱わない。S=P1 は Proposition 1.1 で wrapped HMS。Theorem 1.6/6.4 の cap formula は characteristic cycles であり全 A-infinity functor ではない。
+**Fang–Sun–Zhou, Homological Mirror Symmetry for Conic Bundle**, arXiv:2605.16040v1 (2026-05-15)。<https://arxiv.org/html/2605.16040v1>。Theorem 1.2 は compact toric Fano orbifold S、その Givental polynomial から作る conic bundle の RSTZ skeleton L に対する Weinstein neighborhood と $\mu\mathrm{Sh}^w(L)\simeq\operatorname{Coh}(K_S\setminus\{w=-1\})$。導入と Remark 1.4 は一般次元で W(conic bundle) を主張しないと明記。stopped LG relative HMS も扱わない。S=P1 は Proposition 1.1 で wrapped HMS。Theorem 1.6/6.4 の cap formula は characteristic cycles であり全 A-infinity functor ではない。
 
 ## 5. 鏡の方程式・退化・幾何的gluing
 
