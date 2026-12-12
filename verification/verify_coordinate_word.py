@@ -1,6 +1,6 @@
 """Check §6 on the two Fermat covers using the unreduced grading.
 
-Only lattice data and possible coefficients are checked.  The nonzero
+We check lattice data, possible coefficients and induced forests.  The nonzero
 coefficient is a separate input from GHHPS.  No disc moduli are counted.
 """
 from itertools import product
@@ -72,6 +72,81 @@ def check(d, deck_size):
           f"{len(SUBSETS)*(h+1)}/{outer}")
 
 
+def check_cycle(d):
+    """Find the actual lift labels, then use the original (two-part) grading."""
+    h = d[0]
+    volume = (1,) * 5
+    reverse = (0, 1, 1, 1, 1)
+    labels = {}
+    for v in SUBSETS:
+        for i in range(h):
+            if in_lattice((v[0] - i, *v[1:]), d):
+                assert v not in labels
+                labels[v] = i
+    assert labels == {EMPTY: 0, E0: 1, reverse: h-1, volume: 0}
+    found = []
+    tested = 0
+    # Unit-free words depend on counts.  Test all count vectors up to length 2h.
+    # The text gives an independent inequality without an arity cutoff.
+    for f, b, t in product(range(2*h + 1), repeat=3):
+        k = f + b + t
+        if k > 2*h:
+            continue
+        for output in labels:
+            tested += 1
+            candidate = coefficient(d, k, (f+t,) + (b+t,)*4, output, 0)
+            if candidate is not None:
+                found.append((f, b, t, output, candidate))
+    assert found == [(1, 1, 0, volume, EMPTY)]
+    print(f"h={h}, cycle: {tested} tests, only forward/backward to volume")
+
+
+def prufer_tree(code, n):
+    """Undirected labelled tree of order n corresponding to a Prüfer word."""
+    remaining = set(range(n))
+    edges = []
+    for i, parent in enumerate(code):
+        leaf = min(remaining.difference(code[i:]))
+        edges.append((leaf, parent))
+        remaining.remove(leaf)
+    if n > 1:
+        edges.append(tuple(sorted(remaining)))
+    return tuple(sorted(tuple(sorted(e)) for e in edges))
+
+
+def check_tree_refinement():
+    """One extra cut at a time, since the half-dimension formula is additive."""
+    trials = trees = 0
+    for n in range(1, 7):
+        codes = product(range(n), repeat=max(n-2, 0))
+        all_trees = {prufer_tree(code, n) for code in codes}
+        assert len(all_trees) == n**max(n-2, 0)
+        trees += len(all_trees)
+        for edges in all_trees:
+            adjacent = [set() for _ in range(n)]
+            for i, j in edges:
+                adjacent[i].add(j)
+                adjacent[j].add(i)
+            for bits in product(range(2), repeat=n):
+                trials += 1
+                loss = sum(bits) - sum(bits[i]*bits[j] for i, j in edges)
+                selected = {i for i in range(n) if bits[i]}
+                components = 0
+                while selected:
+                    components += 1
+                    frontier = [selected.pop()]
+                    while frontier:
+                        new = adjacent[frontier.pop()] & selected
+                        frontier.extend(new)
+                        selected.difference_update(new)
+                assert loss == components
+                assert loss >= int(any(bits))
+    print(f"tree incidence: {trees} labelled trees, {trials} induced forests")
+
+
 if __name__ == "__main__":
     check((5, 5, 5, 5, 5), 625)
     check((8, 2, 8, 8, 8), 1024)
+    check_cycle((5, 5, 5, 5, 5))
+    check_cycle((8, 2, 8, 8, 8))
+    check_tree_refinement()

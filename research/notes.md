@@ -1,6 +1,6 @@
 # 研究ノートの入口
 
-2026-12-12 / v0.14
+2026-12-12 / v0.15
 
 最初に [研究方針](../00_research_plan.md) を読む。本書は現行の数学的資料と証明の所在を示す。再開に旧bundleや過去の会話は必要ない。研究の主目的・優先課題は研究方針、実際に確認した範囲は [検証状態](verification.md) を正本とする。
 
@@ -8,7 +8,7 @@
 
 | 現行原稿 | 内容と再開箇所 |
 | --- | --- |
-| [divisor-complement-hms.tex](../papers/divisor-complement-hms.tex)（主稿） | 第3節の一変数平滑化への延長判定と生成手順の持ち上げ、第4節の五次・二重八次の全空間比較、第5節の円筒の挿入と第6節の座標因子からの非分岐延長の証明案、全次元のlog退化・Betti復元・socle、CY4の全正multidegreeの整数復元、有限標数の圏の非同値、高次Bockstein。`sec:all-dimensional-log`、`thm:cy4-general-integral-reconstruction`、`subsec:cy4-finite-characteristic` が入口。 |
+| [divisor-complement-hms.tex](../papers/divisor-complement-hms.tex)（主稿） | 第3節の一変数平滑化への延長判定と生成手順の持ち上げ、第4節の五次・二重八次の全空間比較、第5節の円筒の挿入による証明案と第6節の座標因子からの非分岐延長、全次元のlog退化・Betti復元・socle、CY4の全正multidegreeの整数復元、有限標数の圏の非同値、高次Bockstein。`sec:all-dimensional-log`、`thm:cy4-general-integral-reconstruction`、`subsec:cy4-finite-characteristic` が入口。 |
 | [fermat-mirror-models.tex](../papers/fermat-mirror-models.tex)（幾何模型・論文II） | 四つの滑らかな重み付きFermat CY3、八種類の座標境界、有限商とKummer変更、fan・SNC中心・整数モノドロミーと全次元の等号剛性。`sec:BP`、`sec:DM`、`sec:octic-nine-flops`、`thm:mr-extremal-support` と証明書付録へ進む。 |
 | [hochschild-polarization.tex](../papers/hochschild-polarization.tex)（論文I） | 一般のstrict CY3に対するHochschild環・BV構造、整数・有理・実係数の偏極復元、複素係数での情報消失、有限Borel/Thom模型、変形障害。序論と「Calabi–Yau類の指定を要しないBV不変量」の節から必要部分へ進む。 |
 | [integral-mirror.tex](../papers/integral-mirror.tex)（論文III） | 五次鏡の整数生成・分岐変形・全Hom、ordinary HHとConnes作用、整数負巡回群、文字格子、高次作用、相対HMS・自然鏡座標。未解決の係数を扱う入口は `v20:sec-finite-windows`、`v21:sec-finite-bar-model`、`v21:sec-character-coherence`。 |
@@ -76,7 +76,11 @@ $$
 
 $r_i=1$（$i>0$）は形式級数環上の代入ではない。各弦列で可能な指数の差は $w$ の倍数で、$q$ の次数を固定したときにのみ有限になる。$q=0$ にも追加の交点が残るため、$\mathfrak m=0$ での準同値をそのまま引用できない。斉次なcone収縮、または弦を閉じた $H_1(W_B)$ 次数を用いる。さらに多変数のHochschild非零性は一般に特殊化で保たれるとは言えない。命題6.2は忘却後の **任意** のcochainを相手にして各項を消すのでこの問題を避ける。
 
-命題6.3で $V_0$ は $W_B$ の相対類を張らない。追加点だけを持つ零入力の円板と、異なる二球面を結ぶstripを区別する。前者は自己chordを閉じて排除できるが、後者は残り得る。標点なしのデータを先に固定してから追加切断を選ぶ。これがPS §7の単純引用では済まない箇所である。比較は $q^2$ を法として行う。補題6.4でもPS §8は基準複素構造を固定しており、相対Moser同定の後に共通の襟を使う。
+**どの係数を比較するか。** $V_0$ は $W_B$ の相対類を張らない。二つの圏の全ての項を標点忘却で比較しようとすると、追加点だけを持つ零入力の円板は自己chordを閉じて排除できても、異なる二球面を結ぶstripは残る。PS §7の定理を直接使う根拠がない。主稿命題6.3ではこの強い比較は不要である。$D$ 側の計数に重みを付け、$r_0^2$ と $r_1,\ldots,r_4$ を零にした部分でだけ、共通の摂動による同じ解を比較する。$B$ 側で得た全係数を代入する操作と、$D$ 側で付けた重みを消す操作は区別する。
+
+球面木に追加の含有条件を課すとき、切断ごとにその切断に含まれる頂点が誘導する森ができる。実次元差の半分には連結成分数の負と法束の次数の負が現れる。円板には新たなjet条件を課さないので、付着点に正の補正が生じない。これはPS Definition 5.8で必要な負次元の補助空間を排除する議論である。
+
+補題6.4では共通の商にある極小模型間の同型の各係数だけを持ち上げる。持ち上げたbar写像で共役して未知の積を定義すれば、二つの既知の変形が同型になることを仮定せずに済む。補題6.5では四切断の組を同時に動かして固定し、共通の襟の内側でのみHamiltonianを使う。基準複素構造を固定するPS §8の範囲を越える点をこの方法で処理した。従って定理6.6は命題4.8と第5節を経由しない。
 
 ### 局所操作と標識付き変形
 

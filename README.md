@@ -1,6 +1,6 @@
 # divisor-complement-hms
 
-2026-12-12 / v0.14
+2026-12-12 / v0.15
 
 **最初に [研究方針：00_research_plan.md](00_research_plan.md) を読む。** 現在の目標、主張の確実性、優先する次の課題をそこにまとめる。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本リポジトリのmainを、因子補空間HMSと圏論的復元に関する現行資料の正本とする。
 
@@ -13,7 +13,7 @@
 - **平滑化後のコンパクトHMSへの延長判定。** [主稿第3節](papers/sections/compact-smoothing.tex) では射影的Gorenstein中心の $\operatorname{Coh}\to\operatorname{Perf}$ へのHochschild制限を証明し、包含を保つ中心のHMSのもとで $\dim HH^2(\operatorname{Perf}(Y_0))=b_2(X)$ を得た。$b_2(X)=1$ では一次非自明な射影平滑化、有限生成族のbrane実現、相対一次類など定理3.5・系3.6の仮定から、変数変換後の一般fiberと全small relative Novikov圏の分裂閉包の同値が従う。一般の最大退化からの幾何的構成は未完成。別定義の絶対Fukaya圏との比較は含まない。
 - **特殊fiberで検査できる生成条件。** [命題3.12・例3.13](papers/sections/compact-generation-example.tex) は生成に使う射と直和因子の持ち上げを判定し、六線束の反例で消えない非対角障害を計算する。[定理5.7](papers/sections/compact-neck.tex) は滑らかな豊富因子の線形系が基点自由で $b_2(X)=1$ のとき、中心の同値とこの条件を満たす有限個の実際のbraneから、形式基底上とNovikov基底変更後の同値を導く証明案である。
 - **五次・二重八次の平滑化。** [定理4.1](papers/sections/compact-fermat.tex) は既知のMilnor fiber HMSと論文IIの解消を使い、256個・343個の消滅球面から小相対圏全体の分裂閉包を $\mathbb C[[q]]$ 上で比較する。[第5節・定理5.6](papers/sections/compact-neck.tex) に、相対一次類の非零性から $\psi'(0)\ne0$ と $t=\psi(T^\lambda)$ での滑らかなfiberへの同値を導く証明案を記した。有限長の円筒で因子上の軌道への分裂を排除し、compactな境界条件に制限してwrapped写像と比較する。新しい解析部分は接着と向き、混合データの整合を含め精査中。二例の中心の同値を局所貼り合わせから構成する課題は残る。
-- **全座標因子からの別証明の試み。** [主稿第6節](papers/sections/compact-coordinate.tex) では、既知の多変数計算から長さ5・8の積の単位成分を取り出す。命題6.2は一変数化後の全Hochschild完全項がこの値を変えないことを示す。異なる二領域での標点忘却と組の変形について命題6.3・補題6.4の解析的証明案を使うと、円筒の比較を経ずに非分岐延長が従う。[次数の検算](verification/verify_coordinate_word.py) と円板の比較の検証を区別している。
+- **二例での非分岐延長。** [主稿第6節・定理6.6](papers/sections/compact-coordinate.tex) は全座標因子でのSheridan–SmithとGHHPSの計算を使う。一因子の圏の円板に追加の交点数を記録し、その全てが零の項だけを共通の摂動で比較する。長さ5・8の積で相対一次類の非零性を検出するので、定理4.1の $\psi$ は可逆である。$t=\psi(T^\lambda)$ で、指定した解消族の一般fiberとbounding後の小相対圏の分裂閉包の同値を得る。第5節の解析的証明案には依存しない。[検算](verification/verify_coordinate_word.py) は次数条件と球面木の次元式の有限部分を扱う。
 - **六対象による判定。** 合成行列は五次で $5\times8$、二重八次で $6\times13$。余核が $\mathbb C[[q]]/(\psi)$ となるので、一般点で全射なら平滑化へ進める。[検算](verification/verify_fermat_smoothing.py) はB側の全極大小行列式を確認する。相対Floer積自体の計算は残る。[命題3.11](papers/sections/compact-generation-example.tex) は特殊fiberでの生成だけでは足りない理由を示す別のSNC例である。
 - **五次の中心の選別。** 通常のスキームとして五つの座標超平面を合わせただけでは一次変形が少なくとも105方向あり、滑らかな五次と超平面切断に必要な1方向と矛盾する。有限群商・半安定化後の中心は対象外である。
 - **三次元相対HMSの最初の部品。** $Y=\operatorname{Bl}_C\mathbb P^3$、$C=\{x_0=0,x_1+x_2+x_3=0\}$、$D$ は四座標平面のstrict transformの和。境界の整数格子から $H^2(D;\mathbb Z)\simeq\mathbb Z(0)\oplus\mathbb Z(-1)^2$ の分裂を確認し、Hacking–KeatingのTheorems 2.22, 2.52による境界HMSを適用できる。入力となる開部分 $U=Y\setminus D\simeq\{uv=1+x+y\}\subset\mathbb A^2\times\mathbb G_m^2$ の開鏡は既知で、$M=\{(a,b,c,t)\in\mathbb A^3\times\mathbb G_m:abc=1+t\}\simeq\mathbb A^3\setminus\{abc=1\}$。[Gammage, arXiv:2105.12863v2](https://arxiv.org/abs/2105.12863v2), Theorem 1.2のstable polarizationのもとで $\mathcal W(M)\simeq\operatorname{Coh}(U)$ を得る。
