@@ -1,0 +1,260 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.31
+\subsection{旧対象と一つの列との間の混合射}\label{subsec:chain-mixed}
+
+次に列を一つ固定して、両端以外の旧対象を戻す。
+両端を経由する導来tensor積が混合射を与えることを示す。
+ここでは絶対側の交点数模型と鏡側の全空間を用いる。
+$\mathcal R=\C[[t]]$、$R=\C[[q]]$、$t=q^d$とし、
+鏡側ではこの項の$q$を$s$と読む。
+記号$t$は各側の以前の変数であり、両側で同じ座標を使うという仮定ではない。
+
+\begin{itemize}
+\item A側では定理\ref{thm:graph-chain}の配置で、
+$G$と$L_0,L_d$を旧対象とする。
+旧対象の$\mathcal R$上の圏$\mathcal E$には、超平面$H_d$への交点数を使う。
+ここで$H_d$は同定理の証明の最後の超平面である。
+$D$への交点数で$L_i$を全て加えた圏を$\mathcal C$とする。
+\item B側では$\Y_H$上で$\mathcal O,\mathcal O(E_I)$を含む
+有限個のperfect対象のfull部分圏を$\mathcal E$とする。
+$\mathcal C$は$\Y_d$上のその引き戻しと、
+$\mathcal L_{I,i}$全てを含むfull部分圏とする。
+共通の線束による捻りを施してもよい。
+\end{itemize}
+両側で旧部分を$\mathcal E_R$、
+列の部分を$\mathcal L$、両端だけの部分を$\mathcal P_R$、
+列の第$i$対象を$K_i$と書く。両端を含む旧対象は、同じ添字を使う。
+各側で$\mathcal E_R$は$\mathcal E$の基底変更となる。
+B側では命題\ref{prop:subdivision-family}と射影公式による。
+A側では命題\ref{prop:graph-obstruction}の全ての対数の主値が
+旧対象に共通なので、各項で$n_1=\cdots=n_d$であり、
+$a_D=d n_d$となる。全ての交点数には同一のデータを用い、
+$H_1,H_d$のいずれでも転送と球面の解を同じ多変数模型から取る。
+自己円板では全ての$n_j$が等しいからである。
+
+\begin{theorem}[両端を経由する混合射]\label{thm:chain-mixed}
+上のいずれの場合も$0<i<d$とし、係数を$\mathcal R$に制限する。
+$\mathcal E$上の右加群として、次の射は擬同型である。
+\[
+ \bigoplus_{a=0}^{d-i-1}\mathcal E(-,K_0)
+ \ \oplus\
+ \bigoplus_{a=0}^{i-1}\mathcal E(-,K_d)
+ \ \longrightarrow\ \mathcal C(-,K_i)|_{\mathcal E}.
+\]
+各成分は$q^a p_{0i}$および$q^a p_{di}$によるYoneda射である。
+左加群については$d-i$個の$\mathcal E(K_0,-)$、
+$i$個の$\mathcal E(K_d,-)$から、
+順に$q^a p_{i0},q^a p_{id}$を使うと擬同型となる。
+ここで各$a$は零から個数より一小さい数までを動く。
+従って$R$上で、旧対象$Z$に対する二つの合成
+\[
+ \begin{aligned}
+ \mathcal L(-,K_i)|_{\mathcal P_R}
+ \otimes^L_{\mathcal P_R}\mathcal E_R(Z,-)|_{\mathcal P_R}
+  &\longrightarrow \mathcal C(Z,K_i),\\
+ \mathcal E_R(-,Z)|_{\mathcal P_R}
+ \otimes^L_{\mathcal P_R}\mathcal L(K_i,-)|_{\mathcal P_R}
+  &\longrightarrow \mathcal C(K_i,Z)
+ \end{aligned}
+\]
+も擬同型である。この二つの擬同型は中心への導来基底変更でも保たれる。
+\end{theorem}
+
+\begin{proof}
+\paragraph{A側の二つの重み.}
+$K_i=L_i$だけを旧対象に加えて計算する。
+$h_i=s_i/s_{i+1}$に対する命題\ref{prop:graph-obstruction}の
+整数重みを$w$とする。
+旧対象だけの射の重みは零である。各旧対象$Z$から$L_i$への
+交点の重みは、$L_i$上の対数の定数の選択により
+\[
+                            w(x)\in\{0,-1\}
+\]
+とできる。逆向きでは$\{0,1\}$である。
+実際、$L_i$上で$h_i$が負の実軸を通る集合は、
+$\operatorname{Re} z_4=0$で$a_i<\operatorname{Im}z_4<a_{i+1}$となる部分である。
+定理\ref{thm:graph-chain}の不等式と高さ関数への$C^1$での近さから、
+これは二つの極を分ける一つの二球面で、横断的な通過である。
+微小な一般位置への移動でもこの条件を保つ。
+一方、全ての旧対象はこの切れ目を避ける。
+従って二つの側では主値とのずれは隣り合う二整数である。
+
+他の対数には全て主値を使えるので、各演算の各項で
+\[
+ \begin{gathered}
+ n_1=\cdots=n_i=:b,\qquad n_{i+1}=\cdots=n_d=:c,\\
+ b-c=\sum w(\text{入力})-w(\text{出力}),\qquad
+ a_D=i b+(d-i)c .
+ \end{gathered}
+\]
+両方とも非負の交点数である。この表示は自己射の転送や解の挿入を保つ。
+特に$p_{0i},p_{i0},p_{di},p_{id}$の重みは順に$0,1,-1,0$である。
+実際、最初の二射の往復では
+式\eqref{eq:graph-chain-winding}と定理\ref{thm:graph-chain}の
+符号の決定から$b-c=1$であり、後の二射では$b-c=-1$である。
+この計算では交点そのものを基底にする。
+次数零の基底の単元倍は最後に調整する。
+
+\paragraph{右加群の分解.}
+$\mathcal C(Z,L_i)$の各交点$x$について、
+次の二群の基底を$\mathcal R$上で使う。
+\[
+ \begin{array}{cl}
+ q^{a-iw(x)}x & 0\le a<d-i,\\
+ q^{a+(d-i)(1+w(x))}x & 0\le a<i .
+ \end{array}
+\]
+$w(x)=0,-1$のいずれでも指数は$0,\ldots,d-1$を一度ずつ動く。
+旧射と一つの混合射$x$を入力し$y$を出力する項で、
+$a_D=dc+i(w(x)-w(y))$である。
+従って第一群では、基底変更後の係数は$q^{dc}=t^c$の重みを持つ。
+同様に$a_D=db-(d-i)(w(x)-w(y))$より、
+第二群では$t^b$を得る。これは全入力数で成り立つ。
+すなわち第一群の各コピーは$H_d$との交点数、
+第二群は$H_1$との交点数だけを使う右加群である。
+各超平面の模型は、同じ絶対側の項をその交点数で読み直して得る。
+固定した入出力では$b-c$が固定されるので、各指数での有限性も保たれる。
+
+$H_d$の模型では$p_{0i}$は同型を与える。
+$L_0$から$L_i$までの二交点の往復で
+$a_D=dc+i$であり、$D$に関する位数が$i$なので$c=0$での係数は非零である。
+逆順も同じである。$H_1$の模型では$a_D=db+d-i$により$b=0$での係数が非零で、
+同様に$p_{di}$が同型を与える。
+従って各コピーへのYoneda射は擬同型である。
+上の基底で戻すと、$w(p_{0i})=0,w(p_{di})=-1$から、
+それぞれ$q^a p_{0i},q^a p_{di}$による射である。
+左加群では$w(x)=0,1$であり、指数の二群を
+\[
+   a+i(1-w(x))\quad(0\le a<d-i),\qquad
+   a+(d-i)w(x)\quad(0\le a<i)
+\]
+と取ると順に$t^c,t^b$の模型になる。
+従ってそれぞれ$p_{i0},p_{id}$が同じ結論を与える。
+なお式\eqref{eq:graph-chain-product}に合わせる単元倍は
+$\mathcal R$の単元だけで足りる。実際、隣接往復の指数は
+巻数から$1+d n_\infty$であり、単調路の積の位数は零である。
+後者も固定した入出力の全ての指数が$d$を法として等しいから、
+定数項の非零な$\mathcal R$の単元である。
+自己射の規格化も自己円板の指数から$\mathcal R$上で行える。
+
+\paragraph{B側の直像.}
+$q=s$と書き、$K_i=\mathcal L_{I,i}$とする。
+旧対象を引き戻したものと$K_i$の間の射についても
+補題\ref{lem:chain-noninterval}の順序の変更を使える。
+同補題の共通細分で旧対象の二通りの引き戻しは一致し、
+各$S_i$への制限は自明な束の複体だから、同じ非輪状性が使える。
+共通細分の比較は稠密開集合で恒等なので、有理関数で指定した射も保つ。
+よって$I$を連続とする。このとき
+\[
+ \begin{aligned}
+ R\pi_*K_i
+    &=\bigoplus_{a=0}^{d-i-1}s^a\mathcal O
+          \ \oplus\ \bigoplus_{a=d-i}^{d-1}s^a\mathcal O(E_I),\\
+ R\pi_*K_i^\vee
+    &=\bigoplus_{a=0}^{i-1}s^a\mathcal O(-E_I)
+          \ \oplus\ \bigoplus_{a=i}^{d-1}s^a\mathcal O .
+ \end{aligned}
+\]
+まず第二式を示す。横断模型で文字$m$の正則性は、
+高さ一の全ての頂点$v$で
+$\langle m,v\rangle\ge\min(v_I,i)$となることである。
+失敗する部分は単体内の二つの開半空間の共通部分なので凸である。
+ここでは単体は細分前の旧面一枚を指す。
+以下の両式で、各小単体上では$\min(v_I,i)$は線型だから、
+失敗する部分と各小単体との交わりは凸である。
+命題\ref{prop:subdivision-family}の相対余鎖計算を使うと
+高次直像は消える。実際、有限個の面への交わりの有無を変えずに
+狭義不等号の差に十分小さい正の下限を課すことで、
+閉じた凸集合の有限被覆の神経としても読める。
+文字を$s^a$と旧座標の整数冪の積で書き、$0\le a<d$とする。
+各旧頂点での不等式から、旧指数は全て非負、
+さらに$a<i$なら$I$内で一以上を要する。
+これで十分なことも明らかである。
+
+第一式では不等式が$\langle m,v\rangle\ge-\min(v_I,i)$であり、
+失敗する部分は二つの開半空間と旧面との交わりの和集合である。
+両方が空でなければ交わることを確認する。
+旧座標の指数を$b_j$とすると、旧頂点での値は$h_j=db_j+a$である。
+失敗を検出する二式は旧頂点で
+$h_j+d\,\mathbf 1_{j\in I}<0$、$h_j+i<0$である。
+$a<d-i$なら第一式が成立する頂点で第二式も成立する。
+$a\ge d-i$なら第二式が成立する頂点で$b_j\le-2$なので
+第一式も成立する。線型性から各半空間が旧面に交わるかは
+頂点で検査できる。よって和集合は空か可縮で、高次直像は再び消える。
+旧指数に許される負の値は$a\ge d-i$で$I$内の$-1$だけである。
+この表示は$x$の単元倍で貼り合うので二式が従う。
+各直和因子への写像はまさに定理の有理関数による合成であり、
+射影公式から両加群の擬同型を得る。
+
+\paragraph{両端に沿った合成.}
+$\mathcal P$を$\mathcal E$の両端への制限とする。
+第一の導来tensor積は基底変更と制限の随伴により
+\[
+    \mathcal L(-,K_i)|_{\mathcal P}
+              \otimes^L_{\mathcal P}\mathcal E(Z,-)|_{\mathcal P}
+\]
+と$\mathcal R$上で同一視できる。実際、両側barの各項で
+$\mathcal P_R$と$\mathcal E_R$にある$R$係数を全て
+最初の加群にまとめるだけである。
+この加群に上の右加群の分解を$\mathcal P$に制限して使う。
+各項は両端の表現可能加群だからYonedaの補題で計算でき、
+合成は上で得た$\mathcal C(Z,K_i)$への擬同型そのものである。
+第二の合成は左加群の分解で同様である。
+ここで導来tensor積には通常の直和によるbar複体を使い、
+必要に応じて平坦な模型を選ぶ。剰余体への導来基底変更はこの積と可換であり、
+中心での主張も従う。
+\end{proof}
+
+\begin{corollary}[旧部分と一列の比較の貼り合わせ]\label{cor:chain-gluing}
+定理\ref{thm:chain-mixed}の二つの圏を、
+一つの係数環上に移して比較する。中心での比較でもよい。
+旧部分どうし、列どうしの対象を保つ準同値を与え、
+両端への二つの制限のgraph両側加群の間に導来圏での同型を指定する。このとき両準同値は和集合の準同値に貼り合わさる。
+\end{corollary}
+\begin{proof}
+始域を$\mathcal C$、終域を$\mathcal D$とし、始域の二部分を
+$\mathcal A,\mathcal B$、共通部分を$\mathcal P$と略記する。
+各準同値のgraphを、始域の対象$Z$に
+$\mathcal D(-,FZ)$を対応させる左加群と見る。
+両端のgraph同型には必要なら終域全体への導来誘導を施す。
+これらを$M_{\mathcal A},M_{\mathcal B}$、共通制限を$M_{\mathcal P}$とする。
+値は右$\mathcal D$加群である。
+full部分圏$\mathcal J$からの導来誘導を
+\[
+  (\operatorname{Ind}_{\mathcal J}M)(Z)
+       =\mathcal C(-,Z)|_{\mathcal J}\otimes^L_{\mathcal J}M
+\]
+と書く。二つの制限同型と随伴から、両側加群
+\[
+ M=\operatorname{Cone}\Big(
+   \operatorname{Ind}_{\mathcal P} M_{\mathcal P}
+    \longrightarrow
+   \operatorname{Ind}_{\mathcal A} M_{\mathcal A}
+   \oplus\operatorname{Ind}_{\mathcal B} M_{\mathcal B}\Big)
+\]
+を作る。二つの写像の一方には負号を付ける。
+$Z\in\mathcal A$なら、左の項から$\mathcal B$の項への射が擬同型である。
+実際、右$\mathcal B$加群$\mathcal C(-,Z)|_{\mathcal B}$は
+$\mathcal P$上の制限から誘導されることが前定理の合成の一方であり、
+それを代入してtensor積の結合性を使えばよい。
+従って$\mathcal A$への制限はYonedaにより$M_{\mathcal A}$となり、
+逆の合成を使えば$\mathcal B$でも同様である。
+これで$M$は各対象で表現可能な加群に擬同型なので準関手を与える。
+制限の二つの同定はconeを定めるホモトピーにより共通部分で両立する。
+混合射に対しては両側の合成とこの準関手の可換図式を取る。
+実際、barによる合成とその間のホモトピーは、それぞれ
+圏と関手の高次成分で与えられる。
+導来tensor積の側は二つの部分で準同値だから擬同型である。
+両側で前定理の二つの合成が擬同型であるため、混合射でも擬同型を得る。
+具体的には右加群のホモトピー射影的な模型で、$M(Z)$と対応する
+表現可能加群を合わせたfull部分圏を経由すれば、準同値の列となる。
+\end{proof}
+
+定理\ref{thm:chain-comparison}だけではこの系の両端の条件は得られない。
+特に旧同値で実球面とその反対側の移動が所定の二線束に移ることと、
+二対象の高次の比較の両立を確かめる必要がある。
+一つの列と旧部分との間では、これらを指定した後に
+混合射を独立の入力とせずに済む。
+
+\input{sections/compact-cap-algebra}
+\input{sections/compact-sphere-span}

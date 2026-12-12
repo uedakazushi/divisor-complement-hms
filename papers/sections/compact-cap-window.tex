@@ -1,0 +1,261 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.31
+\subsection{旧成分の部分集合から得られる線束と中心の生成}
+\label{subsec:cap-window}
+
+命題\ref{prop:subdivision-chain}で使った一座標を、旧成分の任意の
+部分集合に対応する座標の和に替える。この操作で得られる線束を一つずつ
+旧対象に掛けたとき、二重基底変更では中心を生成できる。
+三重以上の基底変更では旧三重交叉の上に障害がある。
+
+命題\ref{prop:subdivision-family}の順序と細分を固定し、
+$\varnothing\ne I\subsetneq\{1,\ldots,5\}$に対し
+\[
+ \begin{aligned}
+    E_I&=\sum_{a\in I}E_a,\qquad v_I=\sum_{a\in I}v_a,\qquad
+    V_{I,j}=\sum_{v_I\ge j}D_v,\\
+    A_{I,k}&=\sum_{j=1}^{k}V_{I,j}
+           =\sum_v\min(v_I,k)D_v,\qquad
+    \mathcal L_{I,k}=\mathcal O_{\Y_d}(A_{I,k})\quad(0\le k\le d).
+ \end{aligned}
+\]
+ここで$D_v$は頂点$v$の成分である。全空間は正則なので、$I$が連続区間で
+なくてもこれらはCartier因子を定める。
+$A_{I,0}=0,\ A_{I,d}=\pi^*E_I$であり、$v_{I^c}=d-v_I$から
+\begin{equation}\label{eq:cap-complement}
+ A_{I^c,d-k}=A_{I,k}+(d-k)Y_d-\pi^*E_I
+\end{equation}
+となる。$Y_d=\operatorname{div}(s)$である。
+
+\begin{theorem}[二重基底変更での十組の捻り]\label{thm:cap-window}
+$d=2$とする。$P$を$\Perf(Y_H)$のsplit生成対象とすると、
+\[
+      L\pi_0^*P,\qquad
+      (L\pi_0^*P)\otimes\mathcal L_{I,1}|_{Y_2}
+                  \quad (|I|=2)
+\]
+は$\Perf(Y_2)$をsplit生成する。
+特に旧中心上の非常に豊富な線束の第零から第三までの冪を使えば、
+合計44個の線束でよい。
+\end{theorem}
+
+\begin{proof}
+\paragraph{全空間上での局所判定.}
+$\mathcal O$と上記十個の$\mathcal L_{I,1}$を全空間上で集めた族を
+$\mathcal B$とする。まず$\Y_d$で
+\[
+       L\pi^*Q\otimes B,\qquad Q\in\Perf(\Y_H),\quad B\in\mathcal B
+\]
+による生成を示す。これらの右直交にある$M\in D_{\mathrm{qc}}(\Y_d)$は、
+随伴と旧全空間でのcompact生成により全ての$B$について
+$R\pi_*(M\otimes B^\vee)=0$を満たす。従って旧全空間の各点の
+アフィン近傍$U$を十分小さく取り、$W=\pi^{-1}U$上で$\mathcal B|_W$の
+厚い閉包$\mathcal T$が$\Perf(W)$に等しいことを示せばよい。
+実際、開制限で直像の消滅が保たれるから、$M|_W$は$\mathcal T$の
+右直交に入り、零となる。一般fiber上では$\pi$は有限なので、
+以下では中心上の点だけを考える。
+
+\paragraph{旧頂点の因子.}
+点を通る旧成分を順に$1,\ldots,r$と振り直す。$U$を縮めて
+他の旧成分を除き、各$E_i$の局所方程式を取る。$W$上で
+\[
+       C_i=D_{2e_i},\qquad B_{ij}=D_{e_i+e_j}\quad(i\ne j)
+\]
+と書く。$C_i\to E_i\cap U$は同型である。
+実際、局所の単体で$2e_i$を含む極大単体は隅の一つだけである。
+壁$a_i=1$の外側のこの単体には、$2e_i$と$e_i+e_j$（$j\ne i$）
+以外の格子点がない。命題\ref{prop:subdivision-family}の格子を
+$(2e_i,1)$で割った商から旧格子を$e_i$で割った商への写像は、
+$(e_i+e_j,1)$の像を旧基底$e_j$の像に送る同型である。
+従って対応する因子のトーリック写像は同型であり、
+滑らかな方向とエタール局所化を戻しても成り立つ。
+
+$r\le4$なので、この点を通らない添字$a$がある。
+$W$上で$\pi^*E_i=2C_i+\sum_{j\ne i}B_{ij}$だから
+\[
+ \mathcal L_{\{i,a\},1}|_W
+   \simeq \pi^*\mathcal O(E_i)|_W\otimes\mathcal O_W(-C_i)
+   \simeq \mathcal O_W(-C_i).
+\]
+従って因子完全列により$\mathcal O_{C_i}\in\mathcal T$である。
+$C_i$はアフィンで、$W$への閉埋め込みは有効Cartier因子なので、
+$C_i$上の任意のperfect複体の直像が$\mathcal T$に入る。
+これを線束で捻った因子完全列の最後の項に使えば、任意の線束$N$について
+\[
+              N\in\mathcal T\quad\Longleftrightarrow\quad
+              N(C_i)\in\mathcal T
+\]
+が従う。よって以下の線束の所属判定では、$\Pic(W)$を全ての$C_i$の
+類で割った群で計算できる。
+
+\paragraph{中点の因子.}
+$\pi^*E_i$と$\operatorname{div}(s)$は$W$上で主因子なので、
+この商群では
+\[
+           \sum_{j\ne i}B_{ij}=0,\qquad \sum_{i<j}B_{ij}=0 .
+\]
+$r\le3$では全ての$B_{ij}$が零である。特に$r=3$では第二式から
+各第一式を引けばよく、二で割る必要はない。
+$r=4$では二つの第一式を足して第二式を引くことにより
+\[
+      B_{12}=B_{34}=U_1,\quad B_{14}=B_{23}=U_2,\quad
+      B_{13}=B_{24}=-U_1-U_2
+\]
+を得る。また
+$A_{\{i,j\},1}=\pi^*(E_i+E_j)-C_i-C_j-B_{ij}$だから、
+類$0,-U_1,-U_2,U_1+U_2$の線束は既に$\mathcal T$に入る。
+
+四面体の隅を除いた八面体で、二つの壁$a_1+a_2=1,\ a_2+a_3=1$の
+共通部分は中点$13$と$24$を結ぶ対角である。
+従って$B_{12},B_{34}$は互いに素で、$B_{14},B_{23}$も互いに素である。
+例えば第一の対に対し、完全列
+\[
+ 0\longrightarrow\mathcal O_W(-B_{12}-B_{34})
+ \longrightarrow\mathcal O_W(-B_{12})\oplus\mathcal O_W(-B_{34})
+ \longrightarrow\mathcal O_W\longrightarrow0
+\]
+を任意の線束で捻る。これにより$U_1$方向の連続する二つの類が
+得られていれば、その方向の全整数の捻りを得る。先の$C_i$による
+捻りの同値を使っている。$U_2$方向についても同じである。
+初めに両座標軸の全ての類が得られ、次に$U_1$と$U_1+U_2$から
+$U_1+nU_2$が全て得られる。最後に$nU_2$と$U_1+nU_2$から
+$mU_1+nU_2$が全て得られる。
+
+これで各$r$について全ての垂直成分の整数結合に対応する線束が
+$\mathcal T$に入る。特に命題\ref{prop:subdivision-window}の
+$\mathcal O(-F)$の全冪が入る。$Z_d\to\Y_H$は有限で$U$はアフィンだから、
+この線束は$W$上で豊富である。従って$\mathcal T=\Perf(W)$となる。
+以上で全空間での右直交が零となり、compact生成の判定でsplit生成を得る。
+
+最後に命題\ref{prop:subdivision-window}と同じく閉埋め込みへの
+導来引き戻しを使って中心での生成を得る。
+各$Q$の旧中心への制限は$P$から作れる。
+旧中心では非常に豊富な線束の一般の四切断は共通零点を持たない。
+そのKoszul複体を捻れば連続する四冪から全冪が作れるので、
+それらの直和を$P$に取れる。
+\end{proof}
+
+\begin{proposition}[一つの部分集合だけを使う捻りの限界]\label{prop:cap-obstruction}
+次の各場合に
+\[
+    (L\pi_0^*Q)\otimes\mathcal L_{I,k}^{\,n}|_{Y_d},
+    \qquad Q\in\Perf(Y_H),\quad 0\le k\le d,\quad n\in\Z
+\]
+の全体は$\Perf(Y_d)$をsplit生成しない。
+\begin{enumerate}
+\item $d=2$で、$I$を全ての連続区間に限る場合。
+\item $d\ge3$で、$I$を全ての空でない真部分集合にわたって動かす場合。
+\end{enumerate}
+いずれも異なる部分集合に対応する線束どうしのtensor積を
+生成操作として加えていない。
+\end{proposition}
+
+\begin{proof}
+旧中心の閉点の上にある閉曲面$\iota:S\hookrightarrow Y_d$を使う。
+旧perfect対象の導来引き戻しは$S$上で自明な束の複体になる。
+そこで$S$上で上記線束の全ての制限の右直交に非零の連接層を取れれば、
+導来随伴によりその直像が$D_{\mathrm{qc}}(Y_d)$での非零の右直交を与える。
+$\Perf(Y_d)$は$D_{\mathrm{qc}}(Y_d)$をcompact生成するから、
+これで非生成が従う。
+
+\paragraph{旧四重点の上.}
+$d=2$とし、旧四重点を通る成分を順に$1,2,3,4$とする。
+前証明の対角$13,24$に対応する$S=B_{13}\cap B_{24}$を取る。
+その像は旧四重点である。対角の錐で割った星のファンでは、
+残る四つのrayは$12,34$と$14,23$がそれぞれ逆向きである。
+実際、各対の二つの格子点の和は$13,24$の和に等しい。
+隣り合う二本は単模性から基底をなし、四つの二次元錐があるので
+$S\simeq\Pp^1\times\Pp^1$である。
+$C_i$は$S$と交わらず、$B_{12},B_{14}$はそれぞれ対応するrayの
+軌道閉包を重複度一で切り出す。よって$U_1,U_2$は二方向の次数一の類に制限される。
+
+連続区間をこの四添字に制限すると再び連続区間になる。
+空集合、全体、一元集合およびその補集合では、
+式\eqref{eq:cap-complement}と前証明から制限は自明である。
+残る二元集合は$12,23,34$なので、冪も含めた制限は
+$\mathcal O_S(n,0)$または$\mathcal O_S(0,n)$の形に限られる。
+どちらから$\mathcal O_S(-1,-1)$への導来Homを取っても、
+一方の$\Pp^1$上で$\mathcal O(-1)$のコホモロジーが零になる。
+従って$\mathcal O_S(-1,-1)$が求める右直交を与える。
+これに対して非連続な$13$による$\mathcal L_{\{1,3\},1}$は
+$\mathcal O_S(1,1)$に制限される。
+
+\paragraph{旧三重開交叉の上.}
+$d\ge3$とする。旧三重開交叉の閉点を固定し、その三添字を$1,2,3$と書く。
+高さ一の三角形で三座標が全て正の格子点$v$を取り、
+$D_v$のこの点上のfiberを$S$とする。横断方向での分割の壁は
+$a_i\in\Z$であり、$v$の星の商格子は$\sum b_i=0$の整数格子、
+隣接する頂点から来るrayは$e_i-e_j$の六本である。
+従って$S$はこの完備ファンの滑らかなトーリック曲面である。
+添字を三で巡回させて$w_i=e_i-e_{i+1}$と書くと、
+$w_1,w_2,w_3$の作る$\Pp^2$のファンの各二次元錐に
+その二辺の和を加えたものになる。
+従って$S$は$\Pp^2$の三座標点のblow-upである。
+直線の引き戻しを$H$、ray $-w_i$の例外曲線を$F_i$と書く。
+
+三添字に制限した$I$が空集合または全体なら、線束の制限は自明である。
+他は式\eqref{eq:cap-complement}により一元集合$\{i\}$だけを調べればよい。
+$S$へ制限するときは$D_v$の係数を
+$\operatorname{div}(s)$の倍数で零にしてよい。
+隣の頂点$v+b$での係数は
+\[
+         \min(v_i+b_i,k)-\min(v_i,k),\qquad b_i\in\{-1,0,1\}
+\]
+となる。$k\ne v_i$ならこれは零または線型関数$b_i$であり、
+線束の制限は自明である。$k=v_i$なら係数は$\min(b_i,0)$である。
+負になる二本は$w_{i-1}$と$-w_i$であり、
+最初のrayの曲線は類$H-F_i-F_{i+1}$を持つ直線のstrict transformである。
+従って線束の制限は$\mathcal O_S(-H+F_{i+1})$である。
+
+各$H-F_j$は一点を通る直線の束が定める射$S\to\Pp^1$による
+$\mathcal O(1)$の引き戻しである。その全ての整数冪は
+$\mathcal O_S,\mathcal O_S(-H+F_j)$から作れる。
+一方、$\mathcal O_S(-H)$と$\mathcal O_S(-F_j)$はともに非輪状である。
+前者はblow-upで構造層の導来直像が構造層となることと射影公式、
+後者は$F_j\simeq\Pp^1$の因子完全列から従う。
+ゆえに$\mathcal O_S(-H)$が求める右直交を与える。
+\end{proof}
+
+\begin{proposition}[二重基底変更での三線束の二項積]\label{prop:cap-product}
+$d=2$で任意の空でない真部分集合$I$を取る。
+全空間上の$\mathcal L_{I,0},\mathcal L_{I,1},\mathcal L_{I,2}$の
+次数付きExt圏は、定理\ref{thm:graph-chain}の$d=2$で$q$を$s$に替えた
+次数付き圏と同型である。中心への導来制限でこの積の剰余を得る。
+\end{proposition}
+\begin{proof}
+非連続な$I$では、隣り合う二頂点で$v_I$の差が二になることがある。
+そこで隣接する二つの線束の差と、両端の差を別々に計算する。
+
+$V_{I,2}$の双対複体は$I$に対応する閉面の細分である。
+$V_{I,1}$の双対複体は、$I^c$に対応する閉面の頂点を全て取り除いた
+誘導部分複体である。これは元の境界からその閉面を除いた空間の変形レトラクトである。
+実際、各小単体で取り除いた頂点の重心座標を零にし、残りを和が一になるように
+規格化する写像と恒等写像を線分で結べばよい。
+一方、その開集合は旧単体の座標で$I$以外を零にして規格化する同じ操作により
+$I$の閉面へ変形収縮する。もともと零の座標が保たれるので境界を出ない。
+従って両複体とも可縮であり、命題\ref{prop:subdivision-family}の有理性と
+交代解像により$R\Gamma(V_{I,j},\mathcal O)=\C$である。
+
+命題\ref{prop:subdivision-chain}と同じく$\mathcal O_{\Y_2}$の
+コホモロジーは次数零、三に各一つの自由$R_s$加群を持つ。
+$V_{I,j}$の因子完全列により$\mathcal O(-V_{I,j})$の次数零は
+$sR_s$、次数三から構造層への写像は同型で、他は零である。
+両端の差は$A_{I,2}=\pi^*E_I$である。
+旧中心で$E_I$の双対複体は一つの閉面だから
+$R\Gamma(E_I,\mathcal O)=\C$である。従って旧全空間上の
+$\mathcal O(-E_I)$の次数零は$t\C[[t]]$、次数三は構造層のそれと同型である。
+有限自由な基底変更$t=s^2$と命題\ref{prop:subdivision-family}の
+$Rh_*\mathcal O=\mathcal O$に射影公式を使えば、
+$\mathcal O(-A_{I,2})$の次数零は$s^2R_s$、次数三の写像はやはり同型となる。
+
+逆向きの差には相対Serre双対性を使う。これで各対のExtは次数零と三に
+各自由階数一だけとなり、有理関数として次数零の基底を
+$p_{ij}=s^{\max(i-j,0)}$と取れる。
+通常の合成は有理関数の積であるから式\eqref{eq:graph-chain-product}に従う。
+次数三への両側作用はtraceによる双対作用、次数三どうしの積は零である。
+全て自由なので中心での主張も従う。
+\end{proof}
+
+三対象を$\Y_H$上の同じ線束の引き戻しで捻ってもこの計算は保たれる。
+異なる部分集合に属する対象間の射や高次積、対応する球面の同時実現は
+この二項積の計算には含めていない。

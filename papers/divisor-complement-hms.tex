@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.30}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.31}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.30}
+\date{2026年12月12日\quad 研究草稿 v0.31}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -85,6 +85,9 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 球面と垂直因子の線束の列で二項積を計算し、細分した中心の
 Hochschild次元が補空間のシンプレクティックコホモロジー次元に
 全次数で一致することを示す。さらに$d\ge2$で分岐の指標を保つcup環同型を与える。
+各列では形式円板上の全高次積を比較し、旧部分との混合射を
+両端に沿う導来tensor積で計算する。
+切断の移送を許した消滅球面の張る中間ホモロジーの格子は指数$d$となる。
 
 一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
 Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
@@ -101,7 +104,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.30）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.31）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -130,6 +133,8 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 定理\ref{thm:subdivision-compact}は、特定の半安定模型で高次切断の
 中心の同値を使わず、超平面での比較とその解析的入力を使う。
 第\ref{sec:subdivision-hh}節の次元計算はこの解析的比較に依存しない。
+第\ref{sec:chain-formality}節では一つの列で準同値を構成する。
+旧部分への貼り合わせは両端での両立を仮定し、複数の列の同時実現は未解決である。
 依存関係・検証範囲は\path{research/verification.md}に記す。
 \end{quote}
 
@@ -391,6 +396,22 @@ $d+1$個の球面と線束の二項積が同じ表示を持つことを示す。
 全射性を用いる。定理\ref{thm:subdivision-cup}では、$d\ge2$のとき
 分岐の指標と巻数の剰余を対応させる次数付き環同型を得る。
 
+第\ref{sec:chain-formality}節では、直線上を往復する道の代数の
+双対加群を解像し、巻数から得られるトーラス作用と形式円板上の
+障害群の消滅条件を組み合わせる。
+定理\ref{thm:chain-comparison}は、各列について二項積を
+全ての高次積の比較へと強める。
+二次切断では定理\ref{thm:cap-window}により、
+こうした列の中間の線束を使った十組の捻りを旧部分に加えると
+鏡の中心全体を生成できる。
+定理\ref{thm:chain-mixed}と系\ref{cor:chain-gluing}では旧部分と一列を
+両端に沿って貼り合わせる条件を示す。
+定理\ref{thm:cap-algebra}で二次切断の十組を一つの行列代数で記述する。
+系\ref{cor:cap-triple}では、相異なる三つの中間対象を用いる合成に
+平滑化の一次類が現れる。
+さらに定理\ref{thm:sphere-span}で、切断を動かして得る球面の
+基本類が張る格子をPicard--Lefschetz公式から決定する。
+
 \subsection{四次元で現れる限界と整数情報}
 
 定理\ref{thm:cy4-hilbert-collision}は、同一の四次元$X$上で
@@ -458,6 +479,8 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-subdivision}
 \input{sections/compact-subdivision-hh}
 \input{sections/compact-subdivision-cup}
+\input{sections/compact-chain-formality}
+\input{sections/compact-chain-mixed}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
@@ -634,6 +657,11 @@ p.~8のConventions、\S3.1の式(3.14)--(3.15).
 \emph{Geometric generation of the wrapped Fukaya category of Weinstein manifolds and sectors},
 arXiv:1712.09126v4, Theorems~1.1 and~1.4, Remark~1.3, \S11.4.
 \url{https://arxiv.org/abs/1712.09126}.
+\bibitem{DeligneWeilI} P.~Deligne,
+\emph{La conjecture de Weil. I},
+Publ. Math. IH\'ES \textbf{43} (1974), 273--307,
+(4.1), (5.1)--(5.4).
+\url{https://www.numdam.org/item/PMIHES_1974__43__273_0/}.
 \bibitem{DeligneHodgeIII} P.~Deligne,
 \emph{Th\'eorie de Hodge, III}, Publ. Math. IH\'ES \textbf{44} (1974), 5--77,
 \S\S8.1--8.2, (8.1.9), Proposition~8.1.20.

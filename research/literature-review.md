@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.30
+2026-12-12 / v0.31
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -602,6 +602,12 @@ Remark 1.2(1)(2)、(9.25)、(9.32)、(9.36)、(11.1)、Condition 12.2 と §12.3
 - [Perutz–Sheridan, arXiv:2203.15482v2](https://arxiv.org/abs/2203.15482v2) Definition 1.1、Lemma 3.2、Definitions 5.4–5.5、§5.3、Proposition 7.1 と Lemma 8.3 の証明を主稿補題12.3で使う。二つの完備化の同型は要求しない。共通の対象上の数え上げを比較し、交点数の写像が単射であることから無標点の帯を内側に閉じ込める。
 - [Sheridan, arXiv:2511.01656v1](https://arxiv.org/abs/2511.01656v1) §§1.2–1.3、4.2、4.7、5.2 の整数次数、bulk変数を零とした小相対圏、単純球面木と強い正則性を区別する。[Ganatra–Sheridan, arXiv:2511.04498v1](https://arxiv.org/abs/2511.04498v1) Remark 1.1、Definition 1.2 と Theorem 1.12 は、一般点の非零なsmooth部分からの生成に使用する。高次切断の中心での生成は従わない。
 - [Deligne, Théorie de Hodge III](https://www.numdam.org/item/PMIHES_1974__44__5_0/) §§8.1–8.2、とくに (8.1.9)、Proposition 8.1.20 と [Kerr–Laza, arXiv:1901.01896v4](https://arxiv.org/abs/1901.01896v4) Theorem 5.3、(5.11)、Proposition 5.5(i) を固有な中心の重みと特殊化の核に用いる。[Antieau–Bhatt–Mathew, arXiv:1909.11437v2](https://arxiv.org/abs/1909.11437v2) §3(a) のHKR濾過について、主稿第13節では標数零の単体的多項式解像で分裂を記した。一次類の作用と全環の比較は同節の対角の二拡大、グラフ上のSerre双対性、分岐と再細分による。既存のHMSを高次切断に仮定していない。これらの計算の初出性は未確定である。
+
+### 球面列と中間ホモロジーの格子
+
+[主稿第14節](../papers/sections/compact-chain-formality.tex) では、第3節の導来traceの分解と第9節のFrobenius双対の鎖上の符号を使う。双対加群の両端による解像、列の形式性、異なる順序の共通細分の比較は本文中に証明を記した。[混合射の比較](../papers/sections/compact-chain-mixed.tex) は第12節の多変数交点数模型を使う。異なる列の同時実現はこの議論から従わない。
+
+[Deligne, La conjecture de Weil. I](https://www.numdam.org/item/PMIHES_1974__43__273_0/), Publ. Math. IHÉS 43 (1974), 273–307, (4.1), (5.1)–(5.4) の複素数上のPicard–Lefschetz公式と消滅類の符号を除く共役性を [定理14.14](../papers/sections/compact-sphere-span.tex) に使う。消滅類が原始格子を整数で張ることは、軸のblow-upと局所相対群から別途確認する。旧超平面のBrieskorn–Pham消滅球面には前記のFutaki–UedaとLekili–Uedaを使う。新しい整数格子の初出性は未確認である。
 
 ### 変数変換の一意性
 

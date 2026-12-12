@@ -1,6 +1,6 @@
 # divisor-complement-hms
 
-2026-12-12 / v0.30
+2026-12-12 / v0.31
 
 **最初に [研究方針：00_research_plan.md](00_research_plan.md) を読む。** 現在の目標、主張の確実性、優先する次の課題をそこにまとめる。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本リポジトリのmainを、因子補空間HMSと圏論的復元に関する現行資料の正本とする。
 
@@ -27,6 +27,9 @@
 - **五次の滑らかな高次切断。** [定理11.8–11.11](papers/sections/compact-periods.tex) は $d\ge2$ について、超平面での256球面を運んだ族が新しい補空間のcompact exact圏を生成しないことを示す。別の二球面の往復の積で一次類を検出し、一般fiberでの生成に256球面を使う。四重点を持つ狭義半安定退化について、指定の包含を保つ中心のHMSと超平面の場合の入力からコンパクトHMSを導く。高次切断での中心のHMS自体は未構成。
 - **半安定化と一般fiber。** [主稿第12節](papers/sections/compact-subdivision.tex) で、五次の超平面の鏡を $t=s^d$ で基底変更し、射影的な単模細分で半安定化した。定理12.4は超平面での入力と第6・7・9節の比較を使い、高次切断の中心の同値を仮定せずに小相対圏・絶対圏とこの一般fiberを比較する。中心では旧256球面からの部分に限る。[追加の $d+1$ 球面](papers/sections/compact-graph-chain.tex) と垂直因子の線束で列内の二項積が一致する。この族を加えても中心のHMSの生成系には足りない。
 - **中心のcup積。** 五次の次数 $d\ge2$ の滑らかな切断について、[定理13.1・系13.6](papers/sections/compact-subdivision-hh.tex) で細分した中心の全次数のHochschild次元と次数二の元による積を計算した。[定理13.10](papers/sections/compact-subdivision-cup.tex) は $\mu_d$ の分岐の作用を巻数の剰余に対応させ、補空間の $SH^*$ と同型な次数付き環を得る。中心の圏同値から誘導されることは未証明。
+- **列の高次積と貼り合わせ。** [定理14.9](papers/sections/compact-chain-formality.tex) では球面と線束の各列で、中心と形式円板にわたる $A_\infty$ 準同値を得た。[定理14.10・系14.11](papers/sections/compact-chain-mixed.tex) は絶対側とB側で旧部分と一列の混合射を両端を経由する導来テンソル積で計算する。貼り合わせには両端上の準同値の両立を要する。
+- **二次切断の鏡の生成代数。** [定理14.4](papers/sections/compact-cap-window.tex) は十組の捻りと旧対象による生成を与える。[定理14.12・系14.13](papers/sections/compact-cap-algebra.tex) は44線束の導来自己射代数を旧全空間上の行列代数で与え、異なる三つの中間対象で平滑化の一次類を検出する。A側での十組の同時実現は未解決。
+- **球面の整数格子。** [定理14.14](papers/sections/compact-sphere-span.tex) では切断を動かした旧256球面が張る $H_3(X\setminus D;\mathbb Z)$ の部分群の商を $\mathbb Z/d$ と決定した。二次切断では85球面を追加して有理基底を取れる。これだけで圏の生成は従わない。
 - **六対象による判定。** 合成行列は五次で $5\times8$、二重八次で $6\times13$。余核が $\mathbb C[[q]]/(\psi)$ となるので、一般点で全射なら平滑化へ進める。[検算](verification/verify_fermat_smoothing.py) はB側の全極大小行列式を確認する。相対Floer積自体の計算は残る。[命題3.11](papers/sections/compact-generation-example.tex) は特殊fiberでの生成だけでは足りない理由を示す別のSNC例である。
 - **五次の中心の選別。** 通常のスキームとして五つの座標超平面を合わせただけでは一次変形が少なくとも105方向あり、滑らかな五次と超平面切断に必要な1方向と矛盾する。有限群商・半安定化後の中心は対象外である。
 - **三次元相対HMSの最初の部品。** $Y=\operatorname{Bl}_C\mathbb P^3$、$C=\{x_0=0,x_1+x_2+x_3=0\}$、$D$ は四座標平面のstrict transformの和。境界の整数格子から $H^2(D;\mathbb Z)\simeq\mathbb Z(0)\oplus\mathbb Z(-1)^2$ の分裂を確認し、Hacking–KeatingのTheorems 2.22, 2.52による境界HMSを適用できる。入力となる開部分 $U=Y\setminus D\simeq\{uv=1+x+y\}\subset\mathbb A^2\times\mathbb G_m^2$ の開鏡は既知で、$M=\{(a,b,c,t)\in\mathbb A^3\times\mathbb G_m:abc=1+t\}\simeq\mathbb A^3\setminus\{abc=1\}$。[Gammage, arXiv:2105.12863v2](https://arxiv.org/abs/2105.12863v2), Theorem 1.2のstable polarizationのもとで $\mathcal W(M)\simeq\operatorname{Coh}(U)$ を得る。
@@ -99,6 +102,6 @@ python3 verification/run_checks.py --suite restart
 python3 verification/run_checks.py --suite all
 ```
 
-`new_math` はCY4の厳密多項式・一般偏極復元・有限標数の3本、`restart` は整数巡回・文字格子などの8本、`relative_model` は境界格子・Orlov生成元・切断変形・PBW比較・巡回対称性の5本、`smoothing` は六対象の合成、射影の障害、座標因子での次数条件、対角と生成、絶対圏の順序付き比較、細分と指標の検算6本、`all` は計81本である。suite間には重複がある。実行入口はソースと必要な証明書を `build/verification/<suite>/` へ写し、そこで結果と終了コードを生成する。登録数と実際に確認した成功件数は区別し、現在の実行成否は [検証状態](research/verification.md) に記す。
+`new_math` はCY4の厳密多項式・一般偏極復元・有限標数の3本、`restart` は整数巡回・文字格子などの8本、`relative_model` は境界格子・Orlov生成元・切断変形・PBW比較・巡回対称性の5本、`smoothing` は六対象の合成、射影の障害、座標因子での次数条件、対角と生成、絶対圏の順序付き比較、細分と指標、列の形式性と混合射の検算7本、`all` は計82本である。suite間には重複がある。実行入口はソースと必要な証明書を `build/verification/<suite>/` へ写し、そこで結果と終了コードを生成する。登録数と実際に確認した成功件数は区別し、現在の実行成否は [検証状態](research/verification.md) に記す。
 
 現行資料だけから再開できる構成とし、旧bundleや過去の会話を取得する必要はない。保存・hub更新・並行作業の扱いは [AGENTS.md](AGENTS.md) に従う。

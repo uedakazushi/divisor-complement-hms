@@ -1,0 +1,177 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.31
+\subsection{切断を動かして得られる球面と中間ホモロジー}
+\label{subsec:sphere-span}
+
+滑らかな五次三次元多様体$X\subset\Pp^4$を固定し、
+$h=c_1(\mathcal O_X(1))$、$D\in|\mathcal O_X(d)|$を滑らかな切断、
+$U=X\setminus D$とする。K\"ahler形式を一つ固定する。
+超平面切断の補空間で選んだ球面族を、$D$を動かすモノドロミーで拡大する。
+以下の計算には中心や一般fiberでの圏同値を仮定しない。
+
+\begin{theorem}[球面で表せる類の整数格子]\label{thm:sphere-span}
+$d\ge2$とする。定理\ref{thm:subdivision-compact}の256球面$G$を選び、
+滑らかな次数$d$の切断の空間のループに沿う対の移送で得られる
+全ての像を考える。定数ループの像も含め、その基本類が生成する部分群を
+$S\subset H_3(U;\Z)$とする。
+正のmeridianに一を与える$\alpha\in H^1(U;\Z/d)$は一意に存在し、
+次の列は完全である。
+\[
+ 0\longrightarrow S\longrightarrow H_3(U;\Z)
+ \xrightarrow{\ \ell\ }\Z/d\longrightarrow0,\qquad
+ \ell(z)=\langle\alpha\smile(h|_U\bmod d),z\rangle .
+\]
+従って$S$は全ての連続写像$S^3\to U$の基本類の像が生成する部分群にも等しい。
+特に$G$にその移送像から$5d^3+50d-55$個を加えることで、
+埋め込み型compact exact graded spin Lagrange球面の基本類による
+$H_3(U;\Q)$の基底を取れる。$d=2$では追加は85個、合計341個となる。
+\end{theorem}
+
+\begin{proof}
+\paragraph{補空間の完全列.}
+以下、係数を省略した群は整数係数とする。滑らかな切断$A$に対し
+$h_A=h|_A$、$M_A=H^2(A)$と置く。
+整数の弱Lefschetz定理から$H_1(A)=0$で、
+$H_2(A)\to H_2(X)=\Z$は全射である。
+従って$M_A$は自由な単模交叉格子で、$h_A$は原始的である。
+双対性と対の完全列から
+\begin{equation}\label{eq:sphere-span-sequence}
+ 0\to M_A/\Z h_A\xrightarrow{\ \partial_A\ }
+ H_3(X\setminus A)=H_c^3(X\setminus A)=H^3(X,A)
+ \longrightarrow H^3(X)\to0
+\end{equation}
+を得る。実際、$H^3(A)=0$である。最後の群も$H_2(X)=\Z$より自由である。
+同じ列は任意の素数を法としても完全である。
+$b_3(X)=204$と定理\ref{thm:subdivision-hh}の証明で計算した
+$b_2(D)=5d^3+50d-2$から、$H_3(U)$の階数は$201+5d^3+50d$である。
+
+Gysin列で$H^0(D;\Z/d)\to H^2(X;\Z/d)$は一を$dh\bmod d=0$に送る。
+$H^1(X;\Z/d)=0$なので留数一の$\alpha$を一意に取れる。
+向きを揃えると
+\begin{equation}\label{eq:sphere-span-link}
+                \ell(\partial_D a)=(a,h_D)\bmod d
+                \qquad(a\in M_D)
+\end{equation}
+である。実際、$\partial_D a$は$a$のPoincar\'e双対の上に法円周を取った
+類であり、円周に沿って$\alpha$を積分すると一になる。
+右辺は$h_D^2=5d$なので商上で定まり、原始性と単模性から全射である。
+任意の写像$S^3\to U$による$\alpha$の引き戻しは零だから、$S\subset\ker\ell$を得る。
+
+\paragraph{超平面からの単射.}
+滑らかな超平面切断$H$を取り、まず$D$を$H$の定義切断の$d$乗に
+十分近い一般の切断で定める。
+$X\setminus H$の$G$には第\ref{sec:compact-fermat}節の
+Brieskorn--Phamの消滅球面のdistinguished basisを使う。
+Fermat代表では四変数の五乗和のMilnor格子の基底であり、
+各変数につき四つの選択がある
+\cite[\S1, (1.1), \S\S2--3]{FU11}\cite[\S6, \S8]{LU22}。
+従って$G$の基本類は$H_3(X\setminus H)$の整数基底をなす。
+Euclid計量で取った有限個の球面を含む閉球の近くではそのK\"ahler形式を保ち、
+無限遠ではFubini--Study形式の定数倍とすることができる。
+実際、$\rho=\sum|z_i|^2$に対するポテンシャル$\varphi(\rho)$を、
+$\rho\varphi'(\rho)$が正の導関数を持つように$\rho$から
+$c_0\log(1+\rho)+\mathrm{const}$へ補間すればよい。$c_0$は十分大きく取る。
+全体を定数倍して類を揃え、定理\ref{thm:period-spheres}の証明と同じ
+滑らかな対のMoser同定を使うと、指定された形式でもこの基底性を保てる。
+
+$\mathcal O_X(1)$に正の計量を取り、$H$の定義切断を$\sigma$とする。
+$W=\{\|\sigma\|\ge c\}$を$G$を内部に含む十分大きい領域とする。
+$c>0$を小さく取ると$N=X\setminus\mathring W$は$H$の閉管状近傍で、
+$\mathring W\hookrightarrow X\setminus H$はホモトピー同値となる。
+$D$の定義切断を$\sigma^d$に十分近く取れば$D\subset\mathring N$であり、
+射影$p:D\to H$は管状近傍の収縮の制限として定まる。
+従って$p^*h_H=h_D$、$\deg p=h_D^2/h_H^2=d$である。
+式\eqref{eq:sphere-span-sequence}の$H$の列から$D$の列へ、
+対$(X,N)$から$(X,D)$へのコホモロジーの制限による可換図式を得る。
+左端は$p^*$が誘導する写像、中央は$\mathring W\subset U$による
+ホモロジーの写像、右端は恒等である。
+
+中央の写像は整数係数でも各素数を法としても単射である。
+実際、$D$の切断を$\sigma'$とし、積計量で$W'=\{\|\sigma'\|\ge c^d\}$
+と置く。$W'$は$U$内で$W$に同位である。
+二切断の直線ホモトピーではレベルの近くでの微分の非消滅が保たれ、
+その外ではノルムの一様な近さから新たなレベル成分は生じない。
+境界の同位は$D$を避ける襟に台を持たせられる。
+$U$の関数$-\log\|\sigma'\|^2$は真に多重劣調和な消尽関数で、
+$D$の近くには臨界点がない。上のレベルより高い側の臨界点を含む
+コンパクトな帯で、小さく摂動してMorse関数にできる。
+摂動後もLevi形式が正定値なので、臨界点でのHessianの負定値部分空間は
+複素直線を含まず、指数は高々三である。
+従って相対Morse理論で$H_4(U,W')=0$となり、任意の係数でも同様である。
+可換図式の左端も単射なので、全ての素数$l$について
+\begin{equation}\label{eq:sphere-span-injective}
+ (M_H/\Z h_H)\otimes\mathbb F_l
+ \ \lhook\joinrel\longrightarrow\
+ (M_D/\Z h_D)\otimes\mathbb F_l
+\end{equation}
+を得る。始域の次元は$53-1=52$である。
+
+\paragraph{消滅類が張る整数格子.}
+$\mathcal O_X(d)$による埋め込みで一般のLefschetz pencilを取り、
+滑らかな一員を$D$とする。必要なら滑らかな切断の空間内の道で
+基点を移してモノドロミーを共役する。
+\cite[(4.1), (5.1)--(5.4)]{DeligneWeilI}により、
+消滅類$\delta\in M_D$は符号を除いて互いに共役で、
+局所モノドロミーは$a\mapsto a+(a,\delta)\delta$である。
+ここでは有理係数での既約性より強い、次の整数での等式を使う。
+\[
+                  \sum_\delta\Z\delta=h_D^\perp\subset M_D .
+\]
+実際、軸の滑らかな連結曲線を吹き上げた全空間を
+$\widehat X\to\Pp^1$とする。滑らかな一つのfiberを無限遠として除いても、
+Thom同型で相対第三ホモロジーがそのfiberの$H_1=0$なので、
+$H_2(D)\to H_2(\widehat X)$の核は変わらない。
+有限平面上では、基点から各臨界値の小円板までの互いに内部で交わらない道を取る。
+円板を固定してその外側の収縮を滑らかな束に持ち上げると、
+基点のfiberに対する相対第三ホモロジーは各小円板の局所相対群の直和となる。
+実際、道の木の上は束であり、小円板はそれぞれ一つの正則fiberで付く。
+各小円板では臨界点の小球の外とその境界も束なので、
+切除により局所対は三変数の二乗和の模型で計算できる。
+小球内で小円板の逆像は星形であり、正則fiberは実二球面に収縮する。
+従って各局所相対第三ホモロジーは$\Z$で、その生成元の境界が消滅球面である。
+対の完全列によりこれらの類が上記の核を整数上で張る。
+
+一方、吹き上げの公式から$H_2(\widehat X)\to H_2(X)$の核は例外因子のfiberの直線の類で
+生成され、この類と例外因子の交点数は$-1$である。
+例外因子の$D$への制限は軸の曲線で類は$dh_D$である。
+従って$H_2(D)$から$X$に送って零になる類は
+$\widehat X$でも零となる。これをPoincar\'e双対で読めば上の等式を得る。
+
+\paragraph{移送した球面の和.}
+滑らかな切断を動かす道は、$X$のHamiltonian同位で実現できる。
+実際、切断の速度のsymplectic法成分を指定し、それに対応する法微分を持ち
+切断上で零となる時間依存Hamiltonianを管状近傍から延長すればよい。
+この同位は対のホモロジーの平行移動を実現する。
+各球面は単連結なので補空間でexactであり、gradingとspinも運べる。
+
+$S$はモノドロミーで保たれ、$\partial_D(p^*a)$を全て含む。
+従ってPicard--Lefschetz公式により
+$(p^*a,\delta)\partial_D\delta\in S$である。
+全ての$a\in M_H$と消滅類$\delta$を動かしたとき、
+整数$(p^*a,\delta)$の最大公約数は一である。
+もし素数$l$が全てを割れば、法$l$で$p^*M_H$は
+$h_D^\perp$の還元に直交する。
+原始性と単模性により$( -,h_D):M_D\to\Z$は全射なので、
+この還元の直交は$l\mid 5d$の場合も$\mathbb F_l h_D$である。
+これは式\eqref{eq:sphere-span-injective}に反する。
+消滅類は符号を除いて共役だから、係数を同じ一つの消滅類の前に集められる。
+よって$\partial_D(h_D^\perp)\subset S$を得る。
+
+式\eqref{eq:sphere-span-sequence}の右端は既に$G$の像で張られる。
+また$(p^*a,h_D)=d(a,h_H)$で、$(a,h_H)$は全整数を走る。
+従って$H_3(U)/S$は$M_D/(h_D^\perp+p^*M_H)\simeq\Z/d$の商である。
+式\eqref{eq:sphere-span-link}からこの商は$\Z/d$そのものである。
+任意の滑らかな切断へは、判別式の補集合の連結性を使って全体を移送する。
+
+有理基底の追加には上のpencilの有限個の局所ループだけを反復すればよい。
+実際、消滅類の共役もこのpencilのモノドロミーで成立するので、
+ここまでの証明はその部分群の軌道だけで通る。
+独立な$G$から始め、既に取った球面の一つを一つの局所ループで運び、
+基本類がそれまでの部分空間に入らなければ加える。
+これ以上加えられなければ部分空間は各生成元で不変であり、
+軌道全体を含むので$H_3(U;\Q)$に等しい。
+\end{proof}
+
+この結果が与えるのは補空間の中間ホモロジーにおける生成である。
+移送した球面の間の射や高次積、compact exact圏のsplit生成は
+ここでは決めていない。
