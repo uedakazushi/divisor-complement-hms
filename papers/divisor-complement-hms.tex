@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.23}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.24}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.23}
+\date{2026年12月12日\quad 研究草稿 v0.24}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -64,7 +64,10 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 小相対圏どうしを全次数で、因子変数を保って比較する。
 指定した生成系上で二つの形式変形を結ぶ一次まで恒等な変数変換は一意である。
 各有限精度でその係数を決める関手方程式は有限個で足り、
-必要な入力数は順に五次で17、六次で20、二重八次で26、十次で32以下である。
+二次以上の精度に必要十分な最大入力数は指定した極小模型で順に
+五次で17、六次で20、二重八次で26、十次で32である。
+四例とも球面族を選ぶと、最初の独立な高次積の類と
+最上位の積の一つの値から変数変換を復元できる。
 
 一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
 Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
@@ -81,7 +84,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.23）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.24）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -99,6 +102,8 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 第\ref{sec:compact-global}節は有限族での結論を使う体上の構成である。
 付値環上で全対象に一斉に摂動を選ぶことは扱わない。
 同節末の変数変換の一意性は有限族の形式模型での主張である。
+第\ref{sec:compact-two}節の座標公式は幾何的な演算を入力とする。
+四例での変数変換の二次係数の値は未計算である。
 依存関係・検証範囲は\path{research/verification.md}に記す。
 \end{quote}
 
@@ -284,6 +289,14 @@ wrapped側の比較も得る。
 命題\ref{prop:formal-coordinate-bound}は生成で使った導来traceの下界を
 Hochschildコホモロジーに移し、四例で全精度に共通な入力数の上界を与える。
 
+第\ref{sec:compact-two}節では、Lekili--Ueda\cite[Theorem~1.6]{LU22}の
+重み付き変形分類を使い、二項積を固定した後に独立な二つの係数を取り出す。
+Futaki--Ueda\cite{FU11}の消滅球面に対して、命題\ref{prop:two-word}は
+最上位の変形を検出する一つの入力列を構成する。
+定理\ref{thm:two-readout}ではこの列の高次積と低い方の係数から
+規格化された変数変換を復元し、系\ref{cor:two-sharp}では
+入力数順に関手方程式を課すときの上界の最小性を示す。
+
 \subsection{四次元で現れる限界と整数情報}
 
 定理\ref{thm:cy4-hilbert-collision}は、同一の四次元$X$上で
@@ -345,6 +358,7 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-absolute}
 \input{sections/compact-stack}
 \input{sections/compact-global}
+\input{sections/compact-two}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
@@ -456,8 +470,9 @@ Geom. Topol. \textbf{24} (2020), 747--884, Remark~1.26, \S6.
 \bibitem{LU22} Y.~Lekili and K.~Ueda,
 \emph{Homological mirror symmetry for Milnor fibers via moduli of $A_\infty$-structures},
 J. Topol. \textbf{15} (2022), 1058--1106.
-Theorems~1.6--1.7, 4.1, 6.11, (3.12)--(3.13), (4.11), \S8.
-\url{https://arxiv.org/abs/1806.04345}.
+Theorems~1.6--1.7, 4.1--4.2, 6.11, Corollary~3.2,
+(3.12)--(3.14), (3.132), (4.11)--(4.12), \S\S5,8.
+\url{https://arxiv.org/abs/1806.04345v5}.
 \bibitem{LU26} Y.~Lekili and K.~Ueda,
 \emph{Rabinowitz Fukaya categories as cluster categories},
 C. R. Math. \textbf{364} (2026), 563--582.

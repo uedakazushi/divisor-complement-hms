@@ -1,8 +1,9 @@
-"""§3 の対角層・最大退化の生成判定に使う有限計算。
+"""対角層・最大退化の生成判定と二項積の Hochschild 鎖に使う有限計算。
 
 多項式恒等式、双対複体、線束の次数と Smith 標準形の模型を検算する。
 導来圏での分解の存在、双対性、HMS 自体の証明ではない。
 """
+from functools import cache
 from itertools import combinations, product
 from math import lcm, prod
 
@@ -185,9 +186,160 @@ def check_trace_bound():
     print("区間表現と trace の低次数、bar 符号、長さ上界 51, 60, 78, 96 OK")
 
 
+def factor_cycle(n, start, radical_square_zero):
+    """各 M の実際の始点・終点と、直後にこの因子で進む矢の本数。"""
+    assert 1 <= start <= n
+    if n == 1:
+        block = [(1, 1, 0)]*2
+    elif radical_square_zero:
+        block = ([(j+1, j, 0) for j in range(start-1, 0, -1)]
+                 + [(1, 1, n-1), (n, n, 0)]
+                 + [(j+1, j, 0) for j in range(n-1, start-1, -1)])
+    else:
+        assert start == 1
+        block = [(j, j, 1) for j in range(1, n)] + [(n, n, 0), (n, 1, 0)]
+    assert len(block) == n+1
+    for (_, target, count), (source, _, _) in zip(block, block[1:]+block[:1]):
+        assert target+count == source
+    return block
+
+
+def shuffles(counts):
+    """同じ方向の矢の順を保った全 shuffle と、方向順からの置換符号。"""
+    if not any(counts):
+        yield (), 1
+    for i, count in enumerate(counts):
+        if count:
+            remaining = counts[:i]+(count-1,)+counts[i+1:]
+            for tail, sign in shuffles(remaining):
+                yield (i,)+tail, sign*(-1)**sum(counts[:i])
+
+
+def check_top_cycle(powers, starts, radical_square_zero, expected):
+    """最上位の鎖を実際に展開し、非懸垂の b_2 の各項を整数上で足す。
+
+    双対因子の間は可換な格子の基底で計算する。検算対象は鎖の非零性と
+    閉性であり、境界でないことや高次積との pairing ではない。
+    """
+    h = lcm(*powers)
+    d = 3*h+2
+    assert len(powers) == len(starts)
+    cycles = [factor_cycle(a-1, i, radical_square_zero)*(h//a)
+              for a, i in zip(powers, starts)]
+
+    def path(x, y):
+        return all(1 <= i <= j < a and (not radical_square_zero or j-i <= 1)
+                   for i, j, a in zip(x, y, powers))
+
+    # 基底 (内部次数, 始点, 終点) を 1 byte の記号にして長い語を圧縮する。
+    # 道は順に書き、双対道は逆向きにたどる。
+    symbols_used = {}
+    basis = []
+
+    def letter(degree, x, y):
+        assert path(x, y) if degree == 0 else path(y, x)
+        key = degree, x, y
+        if key not in symbols_used:
+            symbols_used[key] = len(basis)
+            basis.append(key)
+        return symbols_used[key]
+
+    @cache
+    def multiply(left, right):
+        u, x, y = basis[left]
+        v, z, t = basis[right]
+        assert y == z
+        if u+v == 6:
+            return None
+        if u+v == 3:
+            # 残る双対道の存在条件。もとの道は各 Hom の唯一の基底。
+            return letter(3, x, t) if path(t, x) else None
+        if path(x, t):
+            assert sum(j-i for i, j in zip(x, t)) == 2
+            assert sum(i != j for i, j in zip(x, t)) == 2
+            return letter(0, x, t)
+        assert radical_square_zero and sum(i != j for i, j in zip(x, t)) == 1
+        return None
+
+    leading = bytes([letter(3, starts, starts)])
+    gaps = []
+    for position in zip(*cycles):
+        source, target, counts = zip(*position)
+        gap = []
+        for order, sign in shuffles(counts):
+            # 同一方向内の順序は固定。符号を反転数から独立にも検査する。
+            inv = sum(i > j for k, i in enumerate(order) for j in order[k+1:])
+            assert sign == (-1)**inv
+            word = [letter(3, source, target)]
+            x = target
+            for i in order:
+                y = x[:i]+(x[i]+1,)+x[i+1:]
+                word.append(letter(0, x, y))
+                x = y
+            gap.append((bytes(word), sign))
+        gaps.append(gap)
+    assert len(gaps) == h
+
+    support = set()
+    boundary = {}
+    faces = 0
+    for terms in product(*gaps):
+        pieces, signs = zip(*terms)
+        word = leading+b''.join(pieces)
+        assert len(word) == d+1 and word not in support
+        support.add(word)
+        internal = sum(basis[c][0] for c in word)
+        assert internal == 3*h+3
+        sign = prod(signs)
+        for j in range(d+1):
+            k = (j+1) % (d+1)
+            value = multiply(word[j], word[k])
+            if basis[word[j]][0] or basis[word[k]][0]:
+                # 先頭の双対頂点と最後の文字の巡回積も含む。
+                assert value is None
+            if value is None:
+                continue
+            assert j < d
+            face = word[:j]+bytes([value])+word[j+2:]
+            boundary[face] = boundary.get(face, 0) + sign*(-1)**j
+            faces += 1
+    assert len(support) == expected
+    if radical_square_zero:
+        assert expected == 1
+        full, = support
+        letters = [basis[c] for c in full[1:]]
+        vertices = [starts]+[y for _, _, y in letters]
+        assert vertices[-1] == starts and len(set(vertices)) == d
+        assert all(vertices[i] == x for i, (_, x, _) in enumerate(letters))
+        allowed = []
+        for k in range(1, d+1):
+            if k % 3 == 0:
+                continue
+            shift = (2 if k % 3 == 2 else 1)-k
+            for i in range(d-k+1):
+                deg = sum(a for a, _, _ in letters[i:i+k])+shift
+                x, y = vertices[i], vertices[i+k]
+                if (deg == 0 and path(x, y)) or (deg == 3 and path(y, x)):
+                    allowed.append((i, k, deg))
+        assert allowed == [(i, 1, a) for i, (a, _, _) in enumerate(letters)]+[(0, d, 0)]
+        print(f"h={h}, Q, {d} 頂点, 長さ 2–{d-1} の許容窓なし")
+
+    active = sum(a > 2 for a in powers)  # 一頂点因子には矢がない。
+    assert faces == (0 if radical_square_zero else expected*(h-2)*(active-1))
+    assert faces == 2*len(boundary) and not any(boundary.values())
+    print(f"h={h}, d={d}, 内部次数={3*h+3}, {len(support)} 語, "
+          f"b_2=0（{faces} 非零項、{len(boundary)} 組の相殺）")
+
+
 if __name__ == "__main__":
     check_factorization()
     check_residues()
     check_degrees()
     check_jet()
     check_trace_bound()
+    check_top_cycle((5, 5, 5, 5), (1, 1, 1, 1), False, 13824)
+    check_top_cycle((2, 8, 8, 8), (1, 1, 1, 1), False, 46656)
+    check_top_cycle((5, 5, 5, 5), (1, 2, 3, 4), True, 1)
+    check_top_cycle((3, 6, 6, 6), (1, 2, 3, 5), True, 1)
+    check_top_cycle((2, 8, 8, 8), (1, 1, 2, 3), True, 1)
+    check_top_cycle((2, 5, 10, 10), (1, 1, 2, 3), True, 1)

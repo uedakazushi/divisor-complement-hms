@@ -242,6 +242,36 @@ def test_formal_coordinate():
     print("formal coordinate: cross-ratio, 8 inconsistent systems, 7 Jordan tests")
 
 
+def test_two_coefficients():
+    """§10 の二次係数の恒等式と、基底変更に依らない復元の有理数例。"""
+    from sympy import expand, symbols
+
+    q, x, y, p0, p1, p2 = symbols('q x y p0 p1 p2')
+    for h, e in ((5, 1), (6, 1), (8, 2), (10, 2)):
+        m = h//e
+        # U0 を除いた分母を掛け戻して多項式比較する。
+        linear = p1-m*x*p0
+        quad = p2-m*x*p1+(comb(m+1, 2)*x*x-m*y)*p0
+        difference = expand((1+x*q+y*q*q)**m*(p0+linear*q+quad*q*q)
+                            - (p0+p1*q+p2*q*q))
+        assert all(difference.coeff(q, j) == 0 for j in range(3))
+        for gamma in (Fraction(0), Fraction(-4, 3), Fraction(17, 5)):
+            jets = []
+            for s, t in ((2-q+3*q*q, q), (3+5*q-2*q*q, q+gamma*q*q)):
+                # 先に合成した後、それぞれ独立な双対の単元倍を施す。
+                u = expand(s**e*(2-t+t*t))
+                v = expand(s**h*(3*t-2*t*t))
+                p = expand(7*v+11*u**m)
+                u0 = u.coeff(q, 0)
+                subst = {x: u.coeff(q, 1)/u0, y: u.coeff(q, 2)/u0,
+                         p0: p.coeff(q, 0), p1: p.coeff(q, 1), p2: p.coeff(q, 2)}
+                jets.append(tuple(f.subs(subst)/u0**m for f in (p0, linear, quad)))
+            sm, absolute = jets
+            assert sm[:2] == absolute[:2] and sm[0] == 11 and sm[1] != 0
+            assert (absolute[2]-sm[2])/sm[1] == gamma
+        print(f"h={h}, e={e}, m={m}: ratio identity and three quadratic substitutions")
+
+
 def test_interpolation():
     # §9.1. D = T I + T^(-2) J, J lowers length by one, J^(N+1)=0.
     # Compare the binomial power sum_s (1+D)^s on the J^k diagonal
@@ -348,5 +378,6 @@ if __name__ == "__main__":
     test_interpolation()
     test_energy_length()
     test_formal_coordinate()
+    test_two_coefficients()
     test_families()
     test_novikov()
