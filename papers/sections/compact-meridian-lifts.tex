@@ -1,0 +1,391 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.36
+\section{固有部分の形式変形と持ち上げの間の射}\label{sec:meridian-lifts}
+
+五次三次元多様体で$d\ge2$とする。第\ref{sec:meridian}節では
+旧部分への制限を指定した右proper対象を構成した。
+これらを平滑化の判定に使うため、まず固有部分自身を一変数で変形する。
+次に二次切断で命題\ref{prop:meridian-low}の条件を対象対に拡張する。
+以下$\mathcal W=D^\pi\W(X\setminus D)$、$\mathcal P$はその右proper部分、
+$\mathcal F$は系\ref{cor:proper-hms}のcompact exact部分である。
+
+\input{sections/compact-proper-deformation}
+
+\subsection{固有部分への全忠実関手からの延長}
+\begin{theorem}[右proper対象での判定]\label{thm:lift-extension}
+定理\ref{thm:subdivision-compact}の旧比較を固定する。
+その逆を延長する増強された全忠実関手
+$J:\Perf(Y_d)\to\mathcal P$があれば、それ自身が同値であり
+\[
+   (\mathcal W,\mathcal P)\simeq
+       (D^b_{\mathrm{coh}}(Y_d),\Perf(Y_d))
+\]
+となる。さらに定理\ref{thm:proper-old-order}の形式変形を用い、
+旧部分で小相対圏の比較に合わせて変数を選べば、一般fiberで
+\begin{equation}\label{eq:lift-compact}
+ \begin{aligned}
+ \mathcal M_{\mathrm{sm}}\otimes_{\Lambda,\sigma_{\chi_d}}\Lambda
+   &\simeq D^\pi\F_{\mathrm{abs}}^{\mathrm{all}}(X;\Lambda)\\
+   &\simeq\Perf\big(\Y_d\times_{s\mapsto\psi_d(\chi_d(T^\lambda))}
+                                      \Spec\Lambda\big),
+ \quad \psi_d(q)^d=\psi_H(q^d),\quad
+       \chi_d(q)^d=\chi_H(q^d)
+ \end{aligned}
+\end{equation}
+を得る。この比較では旧生成球面の持ち上げを同定する。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:root-extension}の$\mathcal T$を$G$の逆像と有限生成線束族から
+作り、$J(\mathcal T)$を含む有限模型を取る。
+補題\ref{lem:proper-deformation}で固有部分の生成系に与えた形式変形を
+補題\ref{lem:period-curved}で延長してこの部分に制限する。
+中心の自己射の二次が零なので曲率は消える。
+旧球面の圏にも同じ変形を制限しておく。
+定理\ref{thm:proper-old-order}により旧部分で最初の非零次数は$d$である。
+作用に適合した模型では旧球面の射の重みは全て零なので
+その係数は$q^d$の級数である。$u=q^d$とすると旧部分は$u$の一次で非自明である。
+$\HH^2$の一次元性と定理\ref{thm:compact-smoothing-criterion}の
+形式比較により、旧部分は小相対圏の旧変形の非分岐な変数変更である。
+この変数変更の逆の$d$乗根を取る。すなわち$u\mapsto u a(u)$なら
+$q\mapsto q a(q^d)^{1/d}$とし、旧部分を実際の小相対変形に合わせる。
+初めの一次類は非零定数倍だけ変わる。
+
+次に$\mathcal T$の幾何的持ち上げに対する同じ帰納で、
+$s=\psi(q)$を得る。定理\ref{thm:root-extension}の証明の
+旧部分での比較と補題\ref{lem:root-order}から
+$\psi(q)^d=\psi_H(q^d)$である。従って$\psi'(0)\ne0$であり、
+$\mathcal P$上の一次類の$J(\mathcal T)$への制限は非零である。
+ここで$\mathcal T$の幾何的変形の一次非零性には
+補題\ref{lem:finite-window-ks}を用いた。
+
+定理\ref{thm:proper-recognition}の証明で二球面の像を必要とする箇所は
+まさにこの制限の非零性である。よって定理\ref{thm:root-admissible}と
+$\HH^0(\mathcal P)=\C$で$J$は同値となり、
+系\ref{cor:proper-right}、\ref{cor:proper-essential}でwrapped圏の結論も従う。
+一般fiberでは$G$上の実際の解と比較済みなので、
+定理\ref{thm:root-extension}の一般fiberでの生成と基底変更の証明を
+そのまま適用できる。根の選択には$\psi'(0)$を使う。
+\end{proof}
+
+\begin{corollary}[球面の複体を仮定しない八段階の判定]\label{cor:lift-eight}
+系\ref{cor:root-sphere-test}で、候補を$\mathcal P$の線型化された対象とし、
+球面による表示の仮定を外す。自己射、重み付き旧加群と前向きの射、
+隣接する射の単射性について同じ条件を課す。
+このとき定理\ref{thm:lift-extension}の両同値と
+式\eqref{eq:lift-compact}が成立する。
+\end{corollary}
+\begin{proof}
+候補と旧生成球面を含めた有限模型で上の証明の第一段の変形を使う。
+係数の変換も$q\mapsto\zeta q$と可換であり、線型化を保てる。
+$G$上の比較の同型は$q^d$上のものを使える。
+候補は自己二次が消えるので極小中心からの持ち上げに曲率はなく、
+法$q$での旧加群は既に指定されている。系\ref{cor:proper-right}による
+中心の双対性と系\ref{cor:root-central-eight}で全空間の全忠実関手を得る。
+導来基底変更により、その中心は旧比較の逆を延ばす
+$J:\Perf(Y_d)\to\mathcal P$となる。
+\end{proof}
+
+ここで得た中心の対応は$\mathcal P$を使う。
+$\mathcal F=\mathcal P$は第\ref{sec:lift-generation}節で別に証明する。
+固有部分上の形式変形の全ての対象に対して幾何的円板を定義したことにはならない。式\eqref{eq:lift-compact}そのものには
+定理\ref{thm:subdivision-compact}による旧生成球面だけからの証明もある。
+ここでの追加の結論は、中心のwrapped圏全体の比較と同じ標識のまま
+固有部分の変形をその一般fiberの比較につなげられることである。
+
+\subsection{巻数一の射のconeに再び作用させる}
+以下$\Hom^r$は線型化を忘れた次数$r$の射を表す。
+$m\in\HH^2(\mathcal W)$を巻数一の非零類とする。
+$L\in\mathcal W$に対し
+\[
+   B_L=\operatorname{Cone}(m_L:L[-2]\to L),\qquad
+   C_L=B_L[1]=\operatorname{fib}(m_L:L\to L[2])
+\]
+と置く。線型化を使うときは後者で標的に必要な指標を付ける。
+
+\begin{lemma}[二度目の作用]\label{lem:lift-bockstein}
+全ての$L$について$m_{B_L}=0$である。
+$L_a,L_b\in\mathcal W$に対し
+\[
+ E^r=\Hom^r(L_a,L_b),\quad T^r=\Hom^r(L_a,B_{L_b}),\quad
+ D^r=\Hom^r(C_{L_a},C_{L_b})
+\]
+と置くと自然な完全列
+\begin{equation}\label{eq:lift-double}
+ \begin{aligned}
+ 0&\longrightarrow E^r/mE^{r-2}\longrightarrow T^r
+       \longrightarrow\ker(m:E^{r-1}\to E^{r+1})\longrightarrow0,\\
+ 0&\longrightarrow T^{r+1}\longrightarrow D^r
+                  \longrightarrow T^r\longrightarrow0
+ \end{aligned}
+\end{equation}
+がある。
+\end{lemma}
+\begin{proof}
+Hochschild余鎖の制限は充満部分圏について挿入を保つ。
+補題\ref{lem:proper-tower}による$\HH^3(\mathcal W)\to\HH^3(\mathcal P)$の
+単射性と補題\ref{lem:proper-deformation}の二次までの構造方程式により、
+Gerstenhaber括弧$[m,m]$は$\HH^3(\mathcal W)$で零である。
+
+dg模型で$L$に制限した正規化余鎖を$z$とし、$a=z^0_L$と書く。
+$[z,z]/2$の零入力成分は符号を除き$z^1(a)$なので、
+これは$\Hom^3(L,L)$で零である。実際、dg圏でHochschild境界の
+零入力成分は内部微分による境界である。
+$L\oplus L[-1]$に右上の微分成分$a$を付けた$B_L$で
+$z$を評価すると、対角は$a,a$、右上は符号を除き$z^1(a)$となる。
+これはtwisted complexへの制限の逆を、各辺に接続行列を
+挿入して書いたものである。具体的には、shiftと直和に余鎖を行列として
+延ばし、各入力の間と両端の全てに接続行列を挿入して足す。
+接続の方程式で微分と可換となり、元の圏への制限は恒等だから
+Morita不変性で同じ類を与える。零入力では右上成分を二度続けて
+掛けられない。対角の二つの$a$は左下に恒等射を置いた次数一の
+行列の微分であり、右上成分はそこだけに置いた原始元の微分である。
+これで$m_{B_L}=0$を得る。第一列は第二変数のconeの完全列である。
+第一変数のconeの完全列では$m$の前合成は自然性により
+$m_{B_{L_b}}$の後合成と一致するので零であり、第二列を得る。
+\end{proof}
+
+\subsection{二次切断における混合射の必要十分条件}
+$d=2$として、$Y=Y_H$、$\mathcal D=D^b_{\mathrm{coh}}(Y)$と書く。
+$V$は命題\ref{prop:meridian-restriction}の旧部分への制限である。
+$a=(I,k)$について$I$は二元集合とし、
+\[
+ \begin{aligned}
+   P_a&=J_{\mathrm{old}}H^k,&
+   M_a&=H^k|_{E_{I^c}},&
+   N_a&=H^k(E_I)|_{E_I},\\
+   0&\longrightarrow N_a\longrightarrow H^k
+                     \xrightarrow{q_a}M_a\longrightarrow0 .
+ \end{aligned}
+\]
+ここで$J_{\mathrm{old}}$は旧部分の包含である。
+$V_G(L_a)=M_a$を重み零で満たす同変な$L_a\in\mathcal W$を一つ選ぶ。
+$C_a=C_{L_a}$とし、命題\ref{prop:meridian-low}と同じく
+\[
+          K_a\xrightarrow{p_a}P_a\xrightarrow{f_a}C_a
+                         \xrightarrow{j_a}K_a[1]
+\]
+を取る。$V(C_a)=M_a\oplus M_a[1]$、$V(f_a)=(q_a,0)$、
+$V(K_a)=N_a\oplus M_a$である。$b=(J,l)$も同様とし、
+式\eqref{eq:lift-double}の記号に添字$ab$を付ける。
+以下の判定は高さを有限範囲で取り、$H$を十分高い共通冪として用いる。
+
+\begin{theorem}[持ち上げの間の次数二までの判定]\label{thm:lift-mixed}
+$k<l$とする。次の二条件は同値である。
+\begin{enumerate}
+\item $\Hom^*(K_a,K_b)$は次数零に集中して
+$\dim\Hom^0(P_a,P_b)$と同じ次元であり、
+$\Hom^0(K_a,K_b)\to\Hom_{\mathcal D}(VK_a,VK_b)$は単射である。
+\item 逆向きに$E^{\le2}_{ba}=0$であり、前向きに
+\begin{equation}\label{eq:lift-test}
+ \begin{gathered}
+ E^{<0}_{ab}=E^1_{ab}=0,\qquad
+ E^0_{ab}\xrightarrow[\ \ V\ \ ]{\ \sim\ }\Hom_{\mathcal D}(M_a,M_b),\\
+ \Hom_{\mathcal D}(M_a,H^l)\xrightarrow{q_b\circ(-)}
+       \Hom_{\mathcal D}(M_a,M_b)
+       \xrightarrow{\ m\circ V^{-1}\ }E^2_{ab}\longrightarrow0
+                         \quad\text{が完全}
+ \end{gathered}
+\end{equation}
+である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\paragraph{旧部分を含む射.}
+片方が旧perfect対象なら$V$は射を保つ。
+旧対象が始点なら定義から、終点なら系\ref{cor:proper-right}と
+$Y$の双対性を使い補題\ref{lem:replace-square}と同じtraceの比較による。
+簡単のため以下では前向きの添字$ab$を略し、
+\[
+ A=\Hom_Y(H^k,H^l),\quad U=\Hom_Y(H^k,M_b),\quad
+ F=\Hom_Y(M_a,H^l),\quad B=\Hom_Y(M_a,M_b)
+\]
+と置く。$A\to U$は全射、$F\to A,\ B\to U$は単射である。
+Serre消滅および$M_a,M_b$が極大Cohen--Macaulayであることにより
+\[
+ \begin{array}{c|c}
+ \text{射}&\text{非零となり得る次数とその空間}\\\hline
+ P_a\to P_b&0:A\\
+ P_a\to C_b&-1:U,\quad0:U\\
+ C_a\to P_b&0:F,\quad1:F
+ \end{array}
+\]
+となる。特に$F=\Hom^0(L_a,P_b)$でもある。
+
+\paragraph{消滅と次元.}
+$X^r=\Hom^r(K_a,P_b),\ Z^r=\Hom^r(K_a,C_b)$とする。
+表より$X^r$は零次だけであり、次の完全列がある。
+\[
+  0\to F\to A\to X^0\to F\to0,\qquad
+  D^r\to\Hom^r(P_a,C_b)\to Z^r\to D^{r+1}\to\Hom^{r+1}(P_a,C_b).
+\]
+逆向きでは$\Hom^*(C_b,P_a)$は次数三、四のみ、
+$\Hom^*(P_b,C_a)$は次数二、三のみである。
+よって$r\le1$では$\Hom^r(K_b,K_a)=D^r_{ba}$であり、
+これらの消滅は$E^{\le2}_{ba}=0$と同値である。
+実際、命題\ref{prop:proper-cover}の下からの有界性と
+式\eqref{eq:lift-double}により、$E$の最小非零次数を一つ下げると
+$D$の最小非零次数になる。全て零の場合も含めてよい。
+従って三次元双対性で前向きの二次以上が決まる。
+
+前向きの負次数は$Z^{r-1}$であるから、その消滅は
+$D^{<-1}=0$かつ$D^{-1}\to U$が単射であることに同値である。
+初めの条件は$E^{<0}=0$に等しい。このとき
+$D^{-1}=E^0$で、その元$e$に対応する射は
+\[
+             C_a\longrightarrow L_a\xrightarrow{e}L_b\longrightarrow C_b[-1]
+\]
+である。従って後の単射性は$E^0\to B$の単射性である。
+以下この二条件を仮定する。
+
+零次と一次には
+\[
+ 0\to Z^{-1}\to\Hom^0(K_a,K_b)\to X^0
+       \longrightarrow Z^0\to\Hom^1(K_a,K_b)\to0
+\]
+を使う。$A\to U$が全射なので、$X^0\to Z^0$の余核は
+\[
+       \gamma:F=\Hom^1(C_a,P_b)\xrightarrow{f_b\circ(-)}D^1
+\]
+の余核と同じである。実際、$Z^0\to D^1$は全射で、その核は$U$の像、
+$X^0\to F$も全射である。さらに
+\[
+ \begin{aligned}
+ \dim Z^{-1}-\dim Z^0
+   &= -\dim D^{-1}+\dim D^0-\dim D^1=-\dim T^2,\\
+ \dim\Hom^0(K_a,K_b)-\dim\Hom^1(K_a,K_b)
+   &=\dim A-\dim T^2 .
+ \end{aligned}
+\]
+一行目では$U$の二つの寄与が消え、式\eqref{eq:lift-double}を使った。
+
+\paragraph{零次の射を旧部分で検出する.}
+$X^0$は$V$で検出できるので、
+$\Hom^0(K_a,K_b)$での単射性は
+$Z^{-1}\to\Hom_Y(VK_a,VK_b)$の単射性に等しい。完全列
+\[
+ 0\to U/E^0\to Z^{-1}\to
+       \ker\big(D^0\xrightarrow{(-)\circ f_a} U\big)\to0
+\]
+で$E^0\subset B\subset U$と見ている。左項の射は
+$K_a\to P_a\to C_b[-1]\to K_b$である。
+その$V$による像は$N_a\to M_b$の成分だけを持ち、$U$からの制限である。
+核は$B/E^0$なので、単射性には$E^0=B$が必要である。
+
+次に$T^1=\Hom^0(L_a,C_b)$から$D^0$への単射は
+$C_a\to L_a$による前合成である。$D^0\to E^0=T^0$は
+$L_a[1]\to C_a$への制限で、$V$で見ると第二直和成分の間の射を与える。
+実際、$T^0$の元は$L_a\to L_b\to C_b[-1]$と書ける。
+一方$T^1\to E^0$は$C_b\to L_b$による後合成である。
+従って$E^1=0$かつ$E^0=B$なら上の単射性が成り立つ。
+詳しくは、$z:K_a\to C_b[-1]$から来る射$j_b[-1]z$が$V$で零なら、
+$w=z[1]j_a\in D^0$は第二成分の間で零だから$T^1$から来る。
+また$wf_a=0$で、$q_a$は全射だから第一成分の間でも零である。
+$T^1\to E^0$は今は単射なので$w=0$となる。
+残る$U/E^0$では既に単射性を見た。
+
+\paragraph{一次の射を消す条件.}
+$T^2=0$のとき$D^1=T^1$であり、$\gamma$は
+\[
+       \Hom^0(L_a,P_b)\longrightarrow\Hom^0(L_a,C_b),
+               \qquad x\longmapsto f_bx
+\]
+となる。実際、$L_a[1]\to C_a$への制限は左辺でも同型である。
+これは$V$で$M_a[1]$の包含を見ればよい。従って$E^1=0$なら
+$\gamma$の全射性は$E^0$の$m$による核が$F$の像に等しいことに帰着する。
+またこのとき$T^2=0$は$m:E^0\to E^2$の全射性である。
+以上で第二条件から第一条件が従った。
+
+逆に第一条件のもとでは既に$E^0=B,\ T^2=0$と$\gamma$の全射性を得た。
+$\epsilon\in E^1\subset T^1$を取り、$\epsilon=f_bx$と書く。
+$T^1\to E^0$で零になるから$q_bV(x)=0$である。
+従って$V(f_b)=(q_b,0)$より$V(\epsilon)=0$である。
+この$\epsilon$から来る$w\in D^0$は$V$で零なので、
+$wf_a=0$であり、ある$z\in Z^{-1}$に持ち上がる。
+$V(w)=0$によって$V(z)$は$V(p_a)$を経由する。
+実際、$V(j_a[-1])$との前合成が零であるからである。
+$\Hom_{\mathcal D}(H^k,V(C_b)[-1])=U$の射は全て元の圏で持ち上がるので、
+$U$からの射を引いて$V(z)=0$にできる。
+よって仮定の単射性と$Z^{-1}\to\Hom^0(K_a,K_b)$の単射性で$z=0$、
+従って$w=0,\ \epsilon=0$である。これで$E^1=0$も従い、証明が終わる。
+\end{proof}
+
+\begin{corollary}[二次切断のwrapped対象による判定]\label{cor:lift-compact}
+二元集合と八つの捻りの各組につき一つずつ上記の持ち上げ$L_a$を取る。
+各自己射が式\eqref{eq:meridian-low}を満たし、異なる高さの各対で
+定理\ref{thm:lift-mixed}の第二条件を満たすとする。
+このとき定理\ref{thm:lift-extension}の結論が成り立つ。
+\end{corollary}
+\begin{proof}
+非零指標には$K_a\otimes\xi$を使う。命題\ref{prop:meridian-low}で
+所定の旧加群と自己射を得る。一般fiberで各$T_\alpha$は自明なので、
+定理\ref{thm:root-eight}の指定階数は$\dim\Hom^0(P_a,P_b)$である。
+零指標との対では、片側が旧対象なので旧加群の同定だけで射と
+$V$の単射性が従う。実際、鏡側の$R\pi_{0*}$でも同じ計算ができ、
+片方が旧対象なら双対性と随伴で全ての射を得る。正の捻りの消滅には
+第\ref{subsec:root-positive}項の選択を使う。
+残りの対には前定理を使えばよい。
+旧加群は層なので、十分負の旧線束からの射に作用させれば
+零次の単射性が式\eqref{eq:root-probe}を与える。
+系\ref{cor:lift-eight}により従う。
+\end{proof}
+
+\input{sections/compact-lift-mirror}
+
+\subsection{同変な中心の比較との同値}
+\begin{theorem}[同変な比較の有限判定]\label{thm:lift-equivariant}
+二次切断で、旧部分における同定も同変に指定する。
+次は同値である。
+\begin{enumerate}
+\item 系\ref{cor:lift-compact}の条件を満たす一組の$L_a$がある。
+\item 旧比較の逆を延ばす$\boldsymbol\mu_2$同変な増強全忠実関手
+      $\Perf(Y_2)\to\mathcal P$がある。
+\item 同じ指定を保つ$\boldsymbol\mu_2$同変な対の同値
+      $(\mathcal W,\mathcal P)\simeq(D^b_{\mathrm{coh}}(Y_2),\Perf(Y_2))$
+      がある。
+\end{enumerate}
+ここで鏡側の作用は基底の回転から来るものとする。
+\end{theorem}
+\begin{proof}
+第一条件から第二条件に進む際に、
+系\ref{cor:lift-eight}で用いた定理\ref{thm:root-eight}の構成が
+作用を保つことを確認する。変形は$q$を$-q$に送る作用と整合し、
+$\psi_2(-q)=-\psi_2(q)$である。
+旧変形の同定は$q^2$上で行う。各候補は線型化を備え、
+補題\ref{lem:root-weight-lift}では重み零の線束の自明化を
+他の重みに$s$倍で延ばすので、得られる同型も同変である。
+従って前向きの射を$U$で同定する段階では全ての同型が同変になる。
+鏡側の線束の自然な線型化は、式\eqref{eq:root-push}で
+有理関数の$s^j$の重みを$j$とするものである。
+
+四切断は旧全空間から取るので不変である。
+従って式\eqref{eq:root-four}の複体と次の高さの複体に自然な線型化を入れられる。
+前向きの圏の射複体を$\tau_{\le0}$と$H^0$で置き換える二つの準同値は
+群作用と可換である。例えば同変な半自由加群でdg模型を取り、
+各ラベルの射複体に共役作用を入れればよい。
+複体で置き換える操作との両立には、同定理の証明の通り
+直前の高さからの射で決まる同型を使う。その射が同変なので
+同型も不変であり、有限群の平均で同変な閉射を取れる。
+最後にdg商では各複体の単位の原始元を群で移し合うように添加する。
+前向きの両関手が零に送る複体上では原始元を平均して選べる。
+商への降下とperfect包絡を経ても同変な準同値の図式が残り、
+零指標だけの部分図式は旧比較の指定と整合する。
+これを中心に導来制限して第二条件を得る。
+
+第二条件から第三条件には定理\ref{thm:lift-extension}を使う。
+wrapped圏からの同値は与えられた同変関手に沿った制限Yonedaなので
+同変である。逆に第三条件の同値を用い、
+定理\ref{thm:lift-mirror}の$L_a$を補空間に運ぶ。
+旧部分からの射を取る操作が$R\pi_{0*}$に対応することは随伴による。
+巻数一の類は$\kappa$の非零定数倍となる。
+実際、固有部分へのHochschild制限は同型であり、
+その二次は一次元である。鏡側の$\kappa$は対角の二拡大として
+有界連接圏に作用し、perfect部分での非零性は
+補題\ref{lem:finite-window-ks}による。
+従って例\ref{ex:meridian-low}と定理\ref{thm:lift-mirror}により
+第一条件の全ての検査を満たす。
+\end{proof}
+
+定理で有限なのは対象対と調べる射の次数である。
+各対象対で射の下界は命題\ref{prop:proper-cover}による。
+候補になり得る全ての持ち上げの探索範囲や、任意のwrapped対象に対する
+射の計算の停止時刻を与えるものではない。

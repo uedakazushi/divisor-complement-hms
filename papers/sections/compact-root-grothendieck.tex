@@ -1,0 +1,348 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.36
+\section{根を取った中心のGrothendieck群と指数\texorpdfstring{$d$}{d}の部分格子}
+\label{sec:root-grothendieck}
+
+五次の$d$次切断に対して、補題\ref{lem:meridian-basis}の整数計算を
+細分した鏡に延ばす。$G=\boldsymbol\mu_d$、$R=\Z[u]/(u^d-1)$とし、
+$u$は一次の指標による捻りを表す。指標の生成元は逆に取ってもよい。
+$R$加群の安定同型とは、両辺に有限階数の自由$R$加群を加えた後の同型をいう。
+以下$G_0$は連接層のGrothendieck群であり、
+$K_0(D^b_{\mathrm{coh}})$と同じである。
+
+\begin{theorem}[中心の整数群と同変な整数群]\label{thm:root-grothendieck}
+$d\ge2$、$e_d=200+50d+5d^3$と置く。
+$M=G_0([Y_d/G])$は$\Z\oplus R^{e_d}$と安定同型で、
+両辺に加える自由加群の階数は同じに取れる。ここで$\Z$には$u$が恒等で作用する。
+同変構造を忘れると
+\[
+       M/(1-u)M\xrightarrow{\sim}G_0(Y_d)\simeq\Z^{e_d+1}
+\]
+となる。Euler対について
+\[
+ K_0(\Perf([Y_d/G]))\longrightarrow\Hom_\Z(M,\Z)
+\]
+は全射である。一方、同変perfect複体の同変構造を忘れてから
+$G_0(Y_d)$と対を取ると、$\Hom_\Z(G_0(Y_d),\Z)$の中で
+像の余核は$\Z/d$である。
+\end{theorem}
+
+この定理は高次切断の中心でのHMSを仮定しない。
+まず旧中心の交叉に関する整数の完全性を示し、次にこれを根の空間で使う。
+
+\subsection{旧中心の交代複体}
+
+有限個の閉部分$Z_i$の和$Z$について、各交叉からの直像により
+\begin{equation}\label{eq:root-g0-closed}
+ \bigoplus_{i<j}G_0(Z_i\cap Z_j)
+ \longrightarrow\bigoplus_i G_0(Z_i)
+ \longrightarrow G_0(Z)\longrightarrow0
+\end{equation}
+が完全である。最初の写像は二つの直像の差とする。
+実際、定義イデアルの積の冪が零なので、任意の連接層には
+各商がいずれかの$Z_i$の層となる有限濾過がある。
+各商の類の和を最初の写像の余核に取る。
+二つの濾過$(A_i),(B_j)$は共通の細分の商
+\[
+ \frac{A_i\cap B_j}{(A_{i-1}\cap B_j)+(A_i\cap B_{j-1})}
+\]
+で比較できる。この商は二つの該当成分の交叉上の層であるから、
+余核ではどちらから数えても等しい。短完全列では部分と商の濾過をつなげればよく、
+こうして逆写像を得る。この証明は以下のスタックでも成り立つ。
+
+旧閉交叉を$E^{[I]}$と書き、
+$C_r=\bigoplus_{|I|=r}G_0(E^{[I]})$とする。
+交代境界は添字の昇順で一つずつ除いた閉埋め込みの直像である。
+
+\begin{lemma}[旧交叉の整数完全列]\label{lem:root-g0-old}
+次の列は完全である。
+\[
+ 0\longrightarrow\Z\longrightarrow C_4\longrightarrow C_3
+   \longrightarrow C_2\longrightarrow C_1
+   \longrightarrow G_0(Y_H)\longrightarrow0.
+\]
+最初の写像は$\partial\Delta^4$の向きで四重点の類を足す。
+$C_1,C_2,C_3,C_4$は順に階数$320,80,20,5$の自由アーベル群である。
+各旧閉交叉ではperfect複体と連接層のEuler対は整数上単模である。
+\end{lemma}
+
+\begin{proof}
+まず階数の下界を得てから、境界写像の計算で上界を合わせる。
+\paragraph{交叉の階数とEuler対.}
+命題\ref{prop:character-fixed}の証明から閉交叉のコホモロジーは
+偶数次だけである。$r$重閉交叉のEuler数の和は、
+補題\ref{lem:subdivision-euler}の$c_j$を使い
+\[
+          b_r=\sum_{j=r}^4\binom jr c_j,\qquad
+                 (b_1,b_2,b_3,b_4)=(320,80,20,5)
+\]
+となる。各閉交叉は滑らかで射影的、有理であり、次元は三以下である。
+従って整数の偶数次コホモロジーは自由で代数的サイクルの類で生成される。
+実際、射影空間との間で弱分解定理\cite[Theorem~0.1.1]{AKMW}を使うと、
+非自明なblow-upの中心は点か滑らかな曲線である。
+整数コホモロジーのblow-up公式で加わる偶数次の項は中心の偶数次から来て、
+例外因子の射影束上の相対超平面類との積と直像で与えられる。
+逆向きには引き戻しと直像の合成が恒等なので同じ性質が保たれる。
+
+次元$n$の各交叉で、余次元$p$の整数基底を表すサイクルを取り、
+その各部分多様体を構造層の類に替える。これらの類のEuler行列は単模である。
+実際、Chern指標は余次元$p$から始まり、その項がもとのサイクル類である。
+よってRiemann--Rochにより、余次元$p,q$の間の値は$p+q>n$なら零で、
+$p+q=n$なら$(-1)^p$倍の交叉数である。整数Poincar\'e双対性を使えばよい。
+これで少なくとも上記の階数の自由直和因子が得られる。
+
+曲面以下では実際にこれらが全体を張る。
+点と$\Pp^1$では明らかである。滑らかな曲面の一点のblow-up
+$f:\widehat S\to S$では、$Lf^*$により$G_0(S)$が直和因子になり、
+残りは例外曲線$B$上の$\mathcal O_B(-1)$の一類で生成される。
+実際、開補集合への制限と式\eqref{eq:root-g0-closed}の濾過と同じ議論により、
+追加には$G_0(B)$からの直像で足りる。点のKoszul複体の引き戻しの類は
+$[\mathcal O_B]-[\mathcal O_B(-1)]$なので一類を消せる。
+$\mathcal O_B(-1)$の直像は$f$で零に移り、自己Euler数一を持つ。
+従って弱分解に沿って、有限自由性とEuler数に等しい階数が従う。
+
+\paragraph{三重曲線を測る因子.}
+$C_3$では各曲線について点の類と構造層の類を取る。
+点の部分の境界は単体境界の通常の鎖複体になる。
+実際、同一の有理曲面上では全ての点の類が等しい。
+点の部分は$C_2$においても直和因子であり、構造層からのEuler数で分裂する。
+従って点の部分での$C_3\to C_2$の像は階数六の原始部分群で、
+核は$C_4$からの像に一致する。$C_4$での核は境界球面の基本類である。
+
+残る十本の曲線は、点の部分を法としても原始的に独立である。
+補題\ref{lem:endpoint-ext-bound}と同じ例外成分の番号とray $k/5$の因子$F_k$を使う。
+$1\le i<j\le4$に対して、曲面$E^{[\{i,j\}]}$の上の三本の三重曲線を
+第三の添字の昇順に並べる。次の表で四桁は$k$の四座標であり、
+三つの$F_k$とこれら三曲線の交叉行列はそれぞれ単位行列である。
+\[
+ \begin{array}{c|ccc@{\qquad}c|ccc}
+ ij & \multicolumn{3}{c}{k} & ij & \multicolumn{3}{c}{k}\\ \hline
+ 12&1220&2201&3200 &23&1220&0122&0230\\
+ 13&1220&1022&2030 &24&2201&0122&0302\\
+ 14&2201&1022&2003 &34&1022&0122&0032
+ \end{array}
+\]
+計算には同補題の線型関係を使う。具体的には三重積$F_k E_iE_j$の錐は
+二つの極大錐に含まれる。残るrayと異なる四本の積は共通の錐の有無で決まり、
+繰り返したrayの積は、一方の極大錐の基底で他方の追加rayを表したときの
+対応する係数の負である。$E_5$は$-\sum_{l=1}^4 E_l$で置き換える。
+この表は\texttt{verification/verify\_root\_grothendieck.py}で
+両方の錐から検算できる。交叉数は曲線の構造層の第一Chern類で読め、
+点の類は消す。全ての三重曲線は例外成分を少なくとも二つ使うから、
+各曲線に一つの曲面を選ぶと、符号を除いて十本の係数を独立に取り出せる。
+
+\paragraph{三次元成分.}
+以上で$C_2/\operatorname{im}C_3$は自由で階数$80-6-10=64$である。
+式\eqref{eq:root-g0-closed}により、その群から$C_1$への写像の余核は
+補題\ref{lem:meridian-basis}の証明で計算した$G_0(Y_H)=\Z^{256}$である。
+一方、先に$C_1$の中で階数320の自由直和因子を得た。
+従って階数64の自由群からの写像は単射であり、$C_1$自身が自由で階数320となる。
+これで三次元成分でも先の単模な部分が全体であることが分かる。
+\end{proof}
+
+\subsection{根の交叉の交代複体}
+
+\begin{proof}[定理\ref{thm:root-grothendieck}の証明]
+根の交叉の各項は整数群として分解し、交代複体そのものには$R$の作用を残す。
+\paragraph{同変構造と根の積.}
+全空間$\Y_H$で五つの根$(N_i,z_i)$を独立に取ったスタックを$\mathfrak V$とし、
+$W=(\prod z_i=0)\subset\mathfrak V$、$W_I=(z_i=0\ (i\in I))$とする。
+$I\ne\varnothing$では$p_I:W_I\to E^{[I]}$があり、
+$I\subset J$の閉埋め込みを$j_{J,I}:W_J\to W_I$と書く。
+$L=\bigotimes_i N_i$と置く。$L^d$の指定された自明化に適合する
+$L$の自明化の束を$W$上に取れば、第\ref{sec:root-windows}節の
+$s=0$の根の空間$\mathfrak Y$が得られる。
+よって$W=[\mathfrak Y/G]$であり、$u$は$L$による捻りとする。
+
+定理\ref{thm:root-tilting}と命題\ref{prop:character-fixed}の証明により、
+中心の同値は同変構造を忘れる操作、指標による捻りと整合する。
+有界連接圏にもこの比較を使える。実際、準連接圏への余極限による延長で、
+全てのperfect複体からの射が総有限次元である対象がちょうど有界連接複体である。
+射影スキームでは系\ref{cor:proper-essential}の証明と同じく
+射影空間への閉埋め込みと対角の解像を使えばよい。
+根の側でも、$N^\alpha$の各捻りの旧中心への直像に同じ判定を適用する。
+これらが全て有界連接なら、旧アフィン上の有限群商の表示で、
+有限射による直像の全指標成分が有界連接なので元の複体もそうである。
+有限群による商では誘導と忘却の随伴でも同じことが分かる。
+従って$M=G_0(W)$、$G_0(Y_d)=G_0(\mathfrak Y)$としてよい。
+
+\paragraph{各交叉の分解.}
+$I\ne\varnothing$とする。$W_I$では$I$の位置において線束の$d$乗根を
+切断を零にして取り、それ以外では$E^{[I]}$上の残りの境界の根を取る。
+ここで
+\[
+  Q_i=\bigoplus_{\nu=0}^{d-1} N_i^{-\nu},\qquad
+  N_S^{-a}=\bigotimes_{i\in S}N_i^{-a_i}\quad (1\le a_i<d)
+\]
+と書く。次の分解はまず整数群として取る。
+\begin{equation}\label{eq:root-g0-terms}
+ \begin{aligned}
+ G_0(W_I)&\simeq
+  \bigoplus_{S\subseteq[5]}\ \bigoplus_{a\in\{1,\ldots,d-1\}^S}
+                       G_0(E^{[I\cup S]}),\\
+ F&\longmapsto
+ j_{I\cup S,I*}\left(p_{I\cup S}^*F\otimes N_S^{-a}
+                        \otimes\bigotimes_{i\in I\setminus S}Q_i\right).
+ \end{aligned}
+\end{equation}
+第二行は各直和項から左辺への写像である。空な交叉の群は零とする。
+
+これを一つの根を取るごとに確かめる。線束の根のgerbeでは慣性群
+$\boldsymbol\mu_d$の指標分解を使い、各指標を根線束の冪で零指標へ移す。
+零指標の層は底に降りる。$1,N_i^{-1},\ldots,N_i^{-(d-1)}$の
+最初の項だけを$Q_i$に替えても整数上の基底変換である。
+一方、滑らかな因子の根を取る写像を$p$、根因子の包含を$j$とする。
+このとき底からの平坦引き戻しと、根因子からの非零指標の直像で足りる。
+実際、因子外では同型なので開制限と因子のイデアルによる濾過を使い、
+因子上の層の直像を$p$で引き戻せば、$x=z^d$における$z$の冪の濾過で
+根因子上の全指標が一度ずつ現れる。従って零指標の直像を消去できる。
+独立性にはまず$p_*$で底の項を回収する。残りに$Lj^*$を施すと
+$Lj^*j_*$は$1-N_i^{-1}$倍であるから、非零指標のうち
+$N_i^{-1}$から順に各項を回収できる。
+これらの操作を別の座標の根で引き戻すときは平坦性があり、
+残りの因子も横断的なので、反復により表示を得る。
+
+\paragraph{交代境界.}
+$i\in I$を除く境界で、$S,a$は変わらない。$i\in S$なら、
+式\eqref{eq:root-g0-terms}の係数群の間の写像は恒等である。
+$i\notin S$なら、係数群の間で
+$E^{[I\cup S]}\to E^{[(I\setminus\{i\})\cup S]}$の直像を取る。
+実際、$Q_i$はちょうど$x_i=z_i^d$の引き戻しの濾過の全商を与える。
+この説明は$|I|\ge2$で適用する。
+
+$C'_r=\bigoplus_{|I|=r}G_0(W_I)$と置く。
+$S=\varnothing$の部分は旧交代複体である。
+$S\ne\varnothing$の部分は、次数零に$G_0(E^{[S]})$を置いて
+同じ境界で増大すると可縮である。実際、$s\in S$を一つ選び、
+$s\notin I$なら$s$を順序に従って挿入してその位置の境界符号を掛け、
+$s\in I$なら零とする。$I\cup S$は挿入で変わらず、
+挿入した$s$を除く項が恒等となり、他は二通りの順序で相殺する。
+
+従って式\eqref{eq:root-g0-closed}と補題\ref{lem:root-g0-old}から
+次の二つを得る。
+\begin{align}
+ &0\longrightarrow\Z\longrightarrow C'_4\longrightarrow C'_3
+ \longrightarrow C'_2\longrightarrow C'_1\longrightarrow M
+ \longrightarrow0, \label{eq:root-g0-resolution}\\
+ &M\simeq G_0(Y_H)\oplus
+   \bigoplus_{\varnothing\ne S\subseteq[5]}
+     \bigoplus_{a\in\{1,\ldots,d-1\}^S}G_0(E^{[S]}).
+                                      \label{eq:root-g0-direct}
+\end{align}
+第二式は整数群の分解である。
+旧部分は各$E_i$からの層を$p_{\{i\}}$で引き戻し$Q_i$を掛けて押し出す。
+他の部分は$W_S$から$p_S^*F\otimes N_S^{-a}$を押し出す。
+第一式は$R$線型である。左端の基本類では各四重点における
+四つの根の全指標を一度ずつ使っており、$L$で捻っても不変である。
+
+\paragraph{自由加群と余不変部分.}
+$I\ne\varnothing$で$i\in I$を選ぶと、$N_i$の代わりに
+$L$のデータを用いることができる。実際、切断$z_i$は零であり、
+$L$の冪の自明化と他の根から$N_i$が戻る。
+従って$\mathfrak Y_I=\mathfrak Y\times_W W_I$と書くと、
+$W_I\simeq\mathfrak Y_I\times B\boldsymbol\mu_d$であり、
+$G_0(W_I)$は$G_0(\mathfrak Y_I)\otimes_\Z R$となる。
+前者は式\eqref{eq:root-g0-terms}で整数上有限自由なので、
+$G_0(\mathfrak Y_I)$も整数上有限自由である。
+よって$C'_r$は有限自由$R$加群である。
+
+式\eqref{eq:root-g0-resolution}を整数双対に移す。
+全ての項は整数上自由で、反変作用による$R$の整数双対も$R$である。
+従って$M^\vee$は自明加群$\Z$の第四シジジーである。
+巡回群の$1-u$と$\nu=1+u+\cdots+u^{d-1}$による自由解像では
+第四シジジーは$\Z$である。Schanuelの補題を反復し、
+もう一度整数双対を取ると、$M$は$\Z$と安定同型となる。
+加える自由加群の階数差は式\eqref{eq:root-g0-direct}の整数階数
+\[
+     256+\sum_{r=1}^4 b_r(d-1)^r=1+d e_d
+\]
+から$e_d$である。
+また$G_0(W_I)\to G_0(\mathfrak Y_I)$は余不変部分への射影なので、
+式\eqref{eq:root-g0-closed}の余核と余不変部分を取る操作が可換であることから
+$G_0(\mathfrak Y)=M/(1-u)M$となる。
+安定同型の両辺で余不変部分を取れば、これは自由で階数$1+e_d$である。
+
+\paragraph{同変Euler対.}
+$p_W:W\to Y_H$とする。旧部分からのperfect複体の引き戻しは
+$M$の旧部分と全ての整数対を与え、式\eqref{eq:root-g0-direct}の
+残りの部分には零を与える。実際、$p_{W*}$は高次を持たず、
+旧部分の$Q_i$のうち零指標だけを残し、他の部分は慣性群の非零指標で消す。
+また補題\ref{lem:meridian-basis}のcocoreと旧球面のEuler対は単位行列であり、
+旧球面は旧比較でperfect複体となる。射の向きを逆にしたときは
+三次のSerre双対性により全体の符号だけが変わる。
+
+$S\ne\varnothing$について、$W_S$を$\mathfrak V$に押し出す閉埋め込みを
+$j_S$と書く。$P\in\Perf(E^{[S]})$に対し
+\[
+        j_{S*}(p_S^*P\otimes N_S^{-b}),\qquad
+                     1\le b_i<d\quad(i\in S)
+\]
+の$W$への導来制限を第一変数に取る。$j_S$は正則埋め込みなので
+これはperfectである。$M$の$(T,a)$項とのEuler対は随伴により
+$\mathfrak V$上で計算できる。$i\in T\setminus S$があれば、
+第一変数の$W_T$への導来制限は第$i$の慣性群に対して自明である。
+実際、$S$の方向のKoszul解像しか使わず、$P$は旧交叉から来る。
+第二変数ではこの指標が非自明なので、対は零である。
+
+従って$S=T$の対角部分だけを見ればよい。このとき自己交叉のKoszul解像により、
+法線束の外冪から各$i$について$N_i^{\epsilon_i}$、$\epsilon_i=0,1$が現れる。
+慣性群の不変条件は$b_i-a_i+\epsilon_i\equiv0\bmod d$となり、
+範囲から$a_i=b_i+\epsilon_i$に限る。
+ゆえにこの部分も三角行列であり、$a=b$では外冪の第零項だけが残り、
+$E^{[S]}$上の通常のEuler対になる。これは補題\ref{lem:root-g0-old}で単模である。
+以上により同変perfect複体から$M^\vee$への全射を得る。
+
+最後に、同変構造を忘れた後の射空間は、
+第二変数を全ての指標で捻ったときの同変射空間の直和である。
+従って忘却後のEuler対の像は
+\[
+            \nu M^\vee\subset (M^\vee)^{u=1}
+                          =\Hom_\Z(G_0(Y_d),\Z)
+\]
+である。自由$R$加群では不変部分は全て$\nu$の像であり、
+自明加群$\Z$の上ではその余核が$\Z/d$だから、
+既に示した安定同型で結論が従う。
+\end{proof}
+
+\subsection{被覆の位相とcocoreからの評価}
+
+$U=X\setminus D$とする。被覆$\widetilde U$のdeck変換による作用を用い、
+$u$を一つの生成元に対応させる。
+
+\begin{corollary}[被覆との安定同型と評価の指数]\label{cor:root-g0-cover}
+$M$と$H^3(\widetilde U;\Z)$は、同じ階数の有限自由$R$加群を加えれば同型になる。
+また定理\ref{thm:sphere-span}の球面の基本類が張る群を
+$S\subset H_3(U;\Z)$とする。
+任意のWeinstein表示で、臨界cocoreとのEuler数が$S$上に定める整数一次形式は、
+$\Hom_\Z(S,\Z)$の中で余核$\Z/d$の部分群を生成する。
+従って$K_0(\mathcal W)$と$K_0(\mathcal P)$はいずれも
+階数$e_d+1$の自由アーベル部分群を含む。
+\end{corollary}
+\begin{proof}
+$U$の三次元以下の有限CW模型を被覆に引き戻す。
+定理\ref{thm:character-lattice}の証明より、被覆の一次と二次のホモロジーは零である。
+従って細胞余鎖から
+\[
+ 0\to\Z\to C^0(\widetilde U)\to C^1(\widetilde U)\to C^2(\widetilde U)
+   \to C^3(\widetilde U)\to H^3(\widetilde U;\Z)\to0
+\]
+が得られる。最後の群も整数上自由であり、中央の四項は$R$上自由である。
+$\chi(\widetilde U)=-d e_d$なので式\eqref{eq:root-g0-resolution}と同じ
+整数双対とSchanuelの補題の議論で第一の主張が従う。
+
+式\eqref{eq:tube-cocore}により球面からcocoreへのEuler数は
+共通符号を除いて相対基本類による評価である。
+臨界cocoreは$H^3(U;\Z)$を生成するので、その評価の像は
+$\Hom_\Z(H_3(U;\Z),\Z)$から$S$への制限の像である。
+定理\ref{thm:sphere-span}の完全列の整数双対で余核は$\Z/d$となる。
+球面は$\mathcal P$の対象なので、球面の整数結合で$S$の基底を選び、
+評価が有理独立なcocoreを同数取れば最後の主張を得る。
+\end{proof}
+
+これで細分後の鏡における同変perfect複体の忘却と、
+補空間における球面への評価は、同じ階数と指数を与える。
+安定同型は交叉形式を指定せず、cocoreの類が冪等完備化後の
+$K_0(\mathcal W)$全体を生成することも示していない。
+旧比較を保つ全忠実関手が系\ref{cor:proper-hms}の通りに得られれば、
+その結論と定理\ref{thm:root-grothendieck}から
+$K_0(\mathcal W)\simeq\Z^{e_d+1}$が従う。

@@ -1,0 +1,170 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.36
+\subsection{固有部分の曲率付き変形と旧球面への制限}
+\label{subsec:proper-deformation}
+
+$X$を滑らかな五次三次元多様体、$D$を滑らかな次数$d\ge2$の切断、
+$U=X\setminus D$とする。$\mathcal W,\mathcal P,m$は
+定理\ref{thm:meridian-period}のものを使う。
+ここでは$\mathcal P$の有限生成系上で形式変形を作る。
+全対象上で曲率を消す必要はない。障害を検出するために使うのは
+球面の基本類による有理ホモロジーの生成である。
+
+\begin{lemma}[次数三の検出とmeridianの形式変形]\label{lem:proper-deformation}
+定理\ref{thm:sphere-span}の$H_3(U;\Q)$の基底をなす球面族を$\mathcal S$とする。
+$\mathcal P$の有限個の対象からなる充満部分圏$\mathcal T$で、
+$\mathcal S$を含み、$\mathcal P$をsplit生成するものを取る。
+極小模型での零入力成分は同型
+\[
+ \HH^3(\mathcal T)\xrightarrow{\ \sim\ }
+      \bigoplus_{S\in\mathcal S}\Hom^3(S,S),\qquad
+             [b]\longmapsto (b^0_S)_{S\in\mathcal S}
+\]
+を与える。$R=\C[[q]]$上で中心をこの模型に固定し、
+一次類が$m|_{\mathcal T}$の厳密単位的な曲率付き形式変形が存在する。
+被覆の$\boldsymbol\mu_d$作用に関して各対象の線型化が指定されていれば、
+$q$に$m$と逆の指標を付けて同変に取れる。
+\end{lemma}
+\begin{proof}
+命題\ref{prop:proper-cover}、補題\ref{lem:proper-tower}、
+命題\ref{prop:all-field-closed-open}とMorita不変性から
+\[
+ \SH^*(U;\C)\simeq\HH^*(\mathcal W)
+      \xrightarrow{\sim}\HH^*(\mathcal P)\xrightarrow{\sim}\HH^*(\mathcal T).
+\]
+系\ref{cor:proper-right}の弱いCalabi--Yau構造を制限して
+定理\ref{thm:meridian-period}の証明のtrace計算を使うと、
+$\HH^3(\mathcal T)\simeq\HH_0(\mathcal T)^\vee$である。
+定理\ref{thm:subdivision-hh}の次元表により両辺の次元は
+$201+5d^3+50d=|\mathcal S|$となる。
+
+$S$の単位による長さ零の鎖$[1_S]\in\HH_0(\mathcal T)$は一次独立である。
+実際、臨界cocore $K$ごとに増強された関手
+\[
+   A\longmapsto \operatorname{RHom}_{\mathcal W}(A,K)^\vee
+                   \quad(\mathcal T\longrightarrow\Perf(\C))
+\]
+を使う。値がperfectであることは系\ref{cor:proper-right}の双対性による。
+$\HH_0(\Perf(\C))=\C$への誘導写像は$[1_S]$を像の恒等射の
+超trace、すなわち$\chi HW^*(S,K)$に送る。
+式\eqref{eq:tube-cocore}とその直前の相対handle分解によれば、
+これは共通の符号を除いて$[S]\cdot[K]$であり、$K$を動かすと
+$H_3(U;\C)$の双対を張る。これで$[1_S]$が基底と分かる。
+
+先の弱い双対性で$[b]$を$[1_S]$に評価すると、符号を除いて
+$b^0_S$と$1_S$のCalabi--Yau対になる。
+実際、対角からその双対の$[-3]$への両側加群準同型を$b$に合成し、
+両側barで余鎖と鎖の対を取る。長さ零では追加の左右の入力がないため、
+この準同型の高次成分は現れない。中心が極小で曲率が零なので
+完全余鎖の零入力成分は零である。各$S$での対は完全であるから
+主張の同型を得る。
+
+中心の構造を$\mu_0$、$m|_{\mathcal T}$の正規化された閉代表を$\mu_1$とし、
+bar余導分$\sum_{i\ge0}q^i\mu_i$を作る。正規化したHochschild余鎖には
+零入力も含める。法$q^n$で構造を得たとき、$n\ge2$での障害は
+\[
+      o_n=\sum_{\substack{i+j=n\\i,j>0}}\mu_i\circ\mu_j
+                         \in CC^3(\mathcal T)
+\]
+である。ここで$\circ$は余導分の合成を一出力に射影したものとする。
+余導分とその二乗の交換子が零なので$o_n$は閉じている。
+$S\in\mathcal S$では$\Hom^2(S,S)=0$ゆえ全ての$\mu_j^0(S)$が零であり、
+従って$o_n^0(S)=0$である。先の同型から
+$[\mu_0,\mu_n]=-o_n$を正規化余鎖で解ける。
+極限は$q$進完備化して取る。
+同変の場合は中心の極小模型への縮約を重みごとに取り、
+定理\ref{thm:meridian-weight}の証明の通り$m$の重みは$1$または$-1$である。
+$q\mu_1$と各段の$q^n\mu_n$を平均すればよい。
+\end{proof}
+
+以下、定理\ref{thm:graph-chain}の旧球面族$G$と列$L_0,\ldots,L_d$を取る。
+同定理の構成では$W_{H_*}$を固定した後に各$a_j$を十分小さく取れるので、
+$D$を補題\ref{lem:subdivision-relative}も適用できるほど$H_*$の$d$重切断に
+近くしてから、必要なら対全体を移送する。
+$\mathcal T$にはこれらと$\mathcal S$、さらに
+定理\ref{thm:meridian-period}の$\operatorname{Cone}(m_K)$を入れればよい。
+各球面とcocoreにはシートを選び、$G$では内側の共通のシートを使う。
+coneには標的の指標を変えて$m_K$を同変にした線型化を使う。
+従って補題\ref{lem:proper-deformation}の同変な変形を取れる。
+この後、線型化を指定しない任意の有限個の固有対象を追加しても、
+補題\ref{lem:period-curved}により元の部分を変えずに曲率付き変形を延ばせる。
+
+\begin{theorem}[固有部分の変形の旧球面上での位数]\label{thm:proper-old-order}
+上の同変な変形を$G$に制限したものを$A_G(q)$とする。
+補題\ref{lem:root-order}の記号で$k(A_G)=d$である。
+超平面での$G$の小相対変形を$A_H(q_H)$と書くと、中心で恒等の形式同型
+\[
+             A_G(q)\simeq A_H(\eta(q^d)),\qquad
+       \eta(z)\in z\C[[z]],\quad \eta'(0)\ne0
+\]
+が存在する。特に$q\mapsto q\,c(q^d)$、$c(0)\ne0$の形の基底変更で、
+この制限を$D$の小相対変形に同定できる。
+\end{theorem}
+\begin{proof}
+各球面の自己射の次数二は零なので球面への制限には曲率がない。
+$G$の射は共通シートで全て重み零だから、その上の演算には
+$q^d$の冪だけが現れる。残る問題は$q^d$係数が完全項でないことである。
+
+\paragraph{隣り合う球面の往復.}
+列の内部の全ての射空間は中心で次数零と三にしかなく、
+変形しても微分は零で二項積は結合的である。
+各$i=1,\ldots,d$について中心での次数零の基底を持ち上げて
+\[
+       x_i:L_{i-1}\longrightarrow L_i,\qquad
+       y_i:L_i\longrightarrow L_{i-1}
+\]
+とする。この変形において
+\begin{equation}\label{eq:proper-edge-product}
+                    y_ix_i=q\,u_i(q)1_{i-1},\qquad u_i(0)\ne0
+\end{equation}
+が成り立つ。これには小相対変形との一次の比較だけを使う。
+
+実際、命題\ref{prop:proper-meridian}の証明をこの隣接対に適用する。
+同証明で命題\ref{prop:period-product}を使う前の比較は、
+有限個のcompact exact球面を内部に含む凸領域で行う。
+命題\ref{prop:fermat-one-mark}、\ref{prop:neck-cochain}による
+一標点の比較と補題\ref{lem:quadratic-input}、
+命題\ref{prop:compact-co-restriction}の二コピーの比較により、
+小相対変形の一次類は巻数一のcapのclosed--open像の制限に共通符号を掛けたものとなる。
+ここでは式\eqref{eq:graph-chain-product}で隣接対の小相対側の往復が
+$q$倍と分かる。中心では積が零であり、その一次係数の非零性は
+極小模型で一次類だけに依存する。実際、次数一の余鎖の零入力は
+自己射の次数一の消滅で零、一入力は各方向の次数零の射にスカラーで作用し、
+中心の往復が零なのでそのHochschild微分の二入力成分はこの対で零である。
+二入力以上の成分からも極小性と曲率零で寄与がない。
+ゆえにこのcapの像は非零で、$\HH^2(\mathcal W)=\C m$より
+$m$の非零スカラー倍である。以上で式\eqref{eq:proper-edge-product}を得る。
+
+中心の単調な列の積は式\eqref{eq:graph-chain-product}で非零だから、
+$x=x_d\cdots x_1$と$y=y_1\cdots y_d$は両端間の次数零の基底である。
+結合性で内側の往復から順に消去すれば
+\[
+                      yx=q^d\Big(\prod_{i=1}^d u_i(q)\Big)1_0 .
+\]
+
+\paragraph{両端から旧部分へ.}
+$G$と$L_0,L_d$の充満部分圏を$\mathcal E$とする。
+中心で$G$は$\mathcal E$をsplit生成するので、
+正規化余鎖の制限$CC^*(\mathcal E)\to CC^*(G)$は全射で核は非輪状である。
+もし$G$の$q^d$係数が完全なら、法$q^{d+1}$で$G$上の変形を
+中心で恒等の変換で自明にできる。この変換の補正項を
+$G$以外の対象を含む入力列では零として$\mathcal E$に延ばす。
+次に$q^j$、$1\le j\le d$の順に、残った最初の係数は
+制限の核内の閉余鎖なので、核内の原始元で消せる。
+全ての対象で自己射の次数一が零なのでこれらの変換に零入力はない。
+従って両端でも法$q^{d+1}$で定数変形との同型が得られる。
+微分が零の両端上では一入力成分が二項積を保つので、
+中心で往復が零であることと上の$yx$の計算が矛盾する。
+
+最後に定理\ref{thm:subdivision-compact}の中心での同値と
+定理\ref{thm:subdivision-hh}の$d=1$の場合から
+$\HH^1(G)=0$、$\HH^2(G)=\C$である。
+従って補題\ref{lem:root-order}により位数は$d$である。
+$z=q^d$の変形としては一次類が非零で、超平面での$A_H(q_H)$も
+定理\ref{thm:subdivision-compact}で使った一次非零性を満たす。
+定理\ref{thm:compact-smoothing-criterion}の係数ごとの比較で
+まず一次類を合わせ、以後各段で$\eta$の次の係数により
+Hochschild類の差を消し、正規化余鎖で構造を一致させればよい。
+補題\ref{lem:subdivision-relative}で$D$の小相対変形は$A_H(q^d)$だから、
+$c(z)^d=\eta^{-1}(z)/z$と取れば最後の主張を得る。
+\end{proof}

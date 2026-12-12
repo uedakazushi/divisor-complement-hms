@@ -1,0 +1,230 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.36
+\subsection{被覆上の放射状の消滅円板をcocoreにする}
+\label{subsec:lift-lefschetz}
+
+\begin{theorem}[各放射方向の円板による生成]\label{thm:lift-lefschetz}
+補題\ref{lem:lift-pencil}、命題\ref{prop:cap-radial}の配置で、
+$L_i$の各々について$d$枚の持ち上げを全て取る。
+これらは$\widetilde U$の整数次数付きwrapped圏をsplit生成する。
+実際、一つのLiouville変形による同定のもとで、
+これらの対象は有限型Weinstein模型の指数三のcocoreとなる。
+\end{theorem}
+\begin{proof}
+基底方向に大きな正の二形式を加える方法を使う。
+無限遠の軸の近くでも領域を同じに保つため、先に切断面を指定し、
+そこに至るまでの原始形式を変形する。
+
+\paragraph{原始形式と各円板.}
+$\mathrm d^c f=-\mathrm df\circ J$とし、全体の正の定数倍を省いて
+\[
+     \phi=-\log\|g_d\|^2,\qquad \lambda=\mathrm d^c\phi,\qquad
+     \omega=\mathrm d\lambda,\qquad \rho=|p|^2
+\]
+と置く。下の三つ組$(\phi,\lambda,\omega)$の引き戻しにも同じ記号を使う。
+正の計量を選び、命題\ref{prop:cap-radial}の各局所座標で
+\[
+       e^{-\sqrt{-1}\theta}p=a+\textstyle\sum z_j^2,\quad a>0,
+       \qquad \omega=\mathrm d\mathrm d^c Q,\quad Q=|z|^2/4
+\]
+とする。これは第\ref{subsec:thimble-branch}項の局所ポテンシャルの変更でよい。
+さらに$\phi$の$h=0$への制限をMorseにしておく。
+実際、軸$B=D\cap(h=0)$では$g_d$がこの超平面切断上で横断的に消え、
+制限には$B$の近くで臨界点がない。残るコンパクト部分での微小摂動を
+上の局所座標と全ての$\Delta_i$を避けて延長すればよい。
+実際、$\Delta_i$は軸を避け、$t$が有限な部分にあるので$h=0$と交わらない。
+計量のこれらの変更は
+$D$から離れて行え、正の計量の対数を線型に補間して元の模型と比較できる。
+
+補題\ref{lem:cap-completion}により、$X$上の滑らかな関数$K_i$で
+$(\lambda+\mathrm dK_i)|_{\Delta_i}=0$とできる。
+台は$h=0$を避けてよい。
+さらに節点の近くで$\lambda+\mathrm dK_i=\mathrm d^c Q$とする。
+差は局所的に完全で、$\mathrm d^c Q$は実平面上で零なので、
+$\Delta_i$上での原始関数と定数を合わせてから延長できる。
+
+各持ち上げを$\Gamma_\nu$、その射影の添字を$i(\nu)$、
+対応する$p$の臨界値を$e^{\sqrt{-1}\theta_\nu}a_\nu$と書く。
+命題\ref{prop:cap-radial}により
+$p(\Gamma_\nu)=e^{\sqrt{-1}\theta_\nu}[a_\nu,\infty)$である。
+方向$\theta_\nu$は互いに異なるので、円周上で各方向の近くで一となる
+互いに台の交わらない切断関数$\chi_\nu$を取る。
+$|p|\ge\min_\nu a_\nu$の少し手前から一、零の近くで零となる関数$\eta$により
+\[
+       K=\eta(|p|)\sum_\nu\chi_\nu(\arg p)\,\pi^*K_{i(\nu)}
+\]
+とする。各$\Gamma_\nu$の近くでは対応する$\pi^*K_i$と一致する。
+$\mathrm d^c\rho$は各半径の上で円板に制限すると零である。
+従って任意の$A\ge0$について
+\[
+       \lambda_{A,K}=\lambda+A\,\mathrm d^c\rho+\mathrm dK,\qquad
+       \omega_A=\omega+A\,\mathrm d\mathrm d^c\rho
+\]
+の第一式は全ての$\Gamma_\nu$上で零、第二式はK\"ahler形式である。
+特に円板はLagrangeであり、対応するLiouville場は円板に接する。
+
+\paragraph{一つの切断面での変形.}
+以下、$K_i$は必要に応じて上へ引き戻す。
+大きな$A$を固定し、$\lambda_{s,F}=\lambda+s\,\mathrm d^c\rho+\mathrm dF$で
+次の範囲を同時に使う。
+\[
+ \begin{array}{ll}
+ 0\le s\le A, & F=uK_i,\quad 0\le u\le1,\\
+ s=A, & F=(1-v)uK_i+vK,\quad 0\le u,v\le1 .
+ \end{array}
+\]
+角度による切断を含む$K$は第二行だけに現れる。
+全ての台が$h=0$から離れていることを使い、
+$b=\log\|h^d\|^2$と置く。計量は$g_d$と同じものとする。
+$b$が十分小さいとき零、各台の近くで導関数が一、
+全体で$0\le\kappa'\le1$となる滑らかな関数$\kappa(b)$を選び、
+\[
+        \Phi=\phi+\kappa(b),\qquad
+        W=\{\Phi\le C\}\subset\widetilde U
+\]
+とする。$\kappa(b)$は$h=0$を越えて滑らかであり、
+$\Phi$は各台の近くで$d\cdot\log\rho$と定数だけ異なる。
+ここで$d$は切断の次数であり、$d\cdot\log\rho=\phi+b$である。
+従って各$\Gamma_\nu$は十分大きな$C$で一つの球面に沿って切れる。
+
+$C$を十分大きく取ると、上の全ての原始形式のLiouville場$Z$について
+$\mathrm d\Phi(Z)>0$が$\Phi\ge C$で成り立つことを示す。
+計量$g=\omega(-,J-)$を使い、$V=\ker\mathrm dp$と
+$H=V^{\perp_g}$に分解する。因子の近くには$p$の臨界点がない。
+$g_s=\omega_s(-,J-)$は$V$で$g$に等しく、$H$で
+$\ell g$、$\ell=1+c s|\mathrm dp|_g^2$となる。$c>0$は規約による定数である。
+従って
+\[
+  g_s(Z,-)=\mathrm d\phi+s\,\mathrm d\rho+\mathrm dF\circ J,\qquad
+  (\mathrm d\Phi)_V=(1-\kappa'(b))(\mathrm d\phi)_V .
+\]
+第二式は$\rho\ne0$で用い、$h=0$の近くでは$\Phi=\phi$を使う。
+
+まず軸から離れた$D$の近傍で$t=g_d/h^d$を法座標とする。
+$\rho=|t|^{-2/d}$、$\phi=-\log|t|^2-b$である。
+$F$の台の外では$\mathrm d\Phi(Z)$の垂直項は非負であり、
+台の近くでは零である。水平項では
+$\beta=-\mathrm d\log|t|^2$と置くと
+\[
+   (\mathrm d\Phi)_H=\beta+O(1),\qquad
+   (\mathrm d\phi+s\,\mathrm d\rho)_H=(1+s\rho/d)\beta+O(1).
+\]
+$|\beta|_g$は$|t|^{-1}$と同程度である。
+上の第一行の$\mathrm dF$は有界で、第二行では
+$\arg p=-\arg t/d$を局所的に使って$O(|t|^{-1})$である。
+後者では$s=A>0$が固定されるので、$\ell^{-1}$を掛ける前の
+水平内積はどちらも正となる。
+
+軸の近くでは$F=0$、$\Phi=\phi$である。
+下で$u=h,\ v=g_d$を同じ局所枠とその$d$乗で書いた座標に取る。
+計量は下で滑らかかつ非退化なので、以下の評価は
+$p=u/v^{1/d}$の任意の局所枝に一様である。
+\[
+  \mathrm d\phi=-\mathrm d\log|v|^2+O(1),\qquad
+  \mathrm d\rho=-\frac{\rho}{d}\,\mathrm d\log|v|^2
+                         +|v|^{-2/d}\,\mathrm d|u|^2 .
+\]
+$|u|\ge M|v|$で$M$が十分大きければ、
+第二式の末項は第一項のノルムの$O(1/M)$倍である。
+従って$\langle\mathrm d\phi,\mathrm d\rho\rangle_g>0$となる。
+$\mathrm d\rho$は水平なので、これで$\mathrm d\phi(Z)>0$を得る。
+一方$|u|\le M|v|$では$V$は
+$\mathrm du=(u/(d\cdot v))\,\mathrm dv$で定まり、傾きが有界である。
+従って$|(\mathrm d\phi)_V|_g\ge c_M/|v|$となる。
+実際、$\mathrm dv$が$v/|v|$に等しい有界な垂直接ベクトルを使えばよい。
+また$|\mathrm dp|_g\ge c'|v|^{-1/d}$から
+\[
+   \frac{s}{\ell}|\mathrm d\rho|_g
+       \le C'\frac{|p|}{|\mathrm dp|_g}=O_M(|v|).
+\]
+ゆえに負となり得る交差項は有界で、
+$|(\mathrm d\phi)_V|_g^2$がこれを上回る。
+以上で軸を含む共通の切断が得られた。
+
+\paragraph{臨界点の指数.}
+終点$\lambda_{A,K}$で$A$を十分大きくする。
+Lyapunov関数の候補を$\phi+A\rho$とし、
+各臨界点の近くで$\phi$を$Q$に替え、少し外で元に戻す。
+得た関数を$f_A$とする。臨界点の局所模型では
+$Z=\nabla_{g_A}(Q+A\rho)$であり、
+\[
+       \rho=a^2+2a\sum_j(x_j^2-y_j^2)+\Big|\sum_j z_j^2\Big|^2,
+       \qquad z_j=x_j+\sqrt{-1}y_j .
+\]
+従って原点は指数三、正の流の不安定多様体は局所的に実平面である。
+実際、実平面は不変であり、そこでのHessianは正定値である。
+$\rho$自体がここでMorseなので、$A^{-1}Q+\rho$の臨界点は
+固定した小近傍で原点だけである。
+
+$p=0$の近くでは補正はなく、$Z$は$\phi+A\rho$の勾配である。
+この領域での臨界点は一様にコンパクト部分に限られる。
+実際、$D$に近く$|p|$が小さい点は軸の近傍にあり、
+先の軸の評価は$s$によらない。
+正則座標$(p,y)$を使うと臨界点の方程式は実微分で
+\[
+       \partial_y\phi=0,\qquad 2p+A^{-1}\partial_p\phi=0
+\]
+である。ここで$p$を二つの実座標で表した。
+$A^{-1}=0$での解は$\phi|_{p=0}$のMorse臨界点であり、
+各点で方程式の線型化は可逆である。コンパクト性と陰関数定理から
+大きな$A$ではその各々から一つずつしか生じない。
+$p$方向のHessianは$2A\,\mathrm{id}+O(1)$で、
+そのSchur補は極限で制限のHessianになる。
+従って指数は複素二次元の狭義多重劣調和関数の指数であり二以下である。
+
+残るコンパクト部分では$|p|,|\mathrm dp|$が正の下界を持ち、
+$|A\,\mathrm d\rho|_{g_A}$は$\sqrt A$と同程度である。
+$\mathrm df_A-A\,\mathrm d\rho$と
+$g_A(Z,-)-A\,\mathrm d\rho$は有界なので$\mathrm df_A(Z)>0$となる。
+この議論でコンパクト部分を$A$に先立って固定できることも確認する。
+因子の近くで$K$の台の外なら$Z$は勾配で、
+先の切断の評価は$F=0$で$s$に一様である。
+台の近くでは$t$座標を使い、
+$\mathrm dK$の垂直成分は有界、水平成分は$O(|t|^{-1})$である。
+$|\mathrm dp|_g$が$|p|/|t|$と同程度なので、
+$|\mathrm dK|_{g_A}$と$|\mathrm d\phi|_{g_A}$は$A\ge1$で一様に有界で、
+$|A\,\mathrm d\rho|_{g_A}$は$\sqrt{A\rho}$と同程度である。
+従ってここでも同じ正値性を得る。
+
+これで$W$の完成は有限型Weinstein多様体となる。
+実際、$f_A$は臨界点の近くで真の勾配を与え、
+他では流に沿い狭義に増加する。境界からのLiouville時間を$r$とし、
+外側の短い襟で$f_A$から十分大きい定数と$r$の和へ単調な切断関数で
+補間すれば、増加を保ったまま完成上に延ばせる。
+円筒で積計量を使えば\cite[Definition~2.4]{CDRGG}の擬勾配条件も満たす。
+指数三の不安定多様体はまさに$\Gamma_\nu\cap W$の完成である。
+実際、各円板に$Z$が接し、切断面で外向きで、
+円板内の唯一の臨界点は対応する節点である。
+負の流ではコンパクトな円板内に留まり、$f_A$の単調性からこの点に収束する。
+以上で\cite[Theorem~1.1, Remark~1.3, \S2.2]{CDRGG}により
+これらの完成は生成系となる。
+
+\paragraph{元の完成との同定.}
+原始形式の組$(s,F)$について、共通の道
+$(0,0)\to(A,0)\to(A,K)$を使って完成を同定する。
+各$\nu$について$i=i(\nu)$とすると、この道は端点を固定して
+\[
+     (0,0)\longrightarrow(0,K_i)\longrightarrow(A,K_i)
+                                    \longrightarrow(A,K)
+\]
+に変形できる。実際、途中の二頂点の$K_i$を$uK_i$に替えて
+線分で結べば、先の共通の切断の範囲にある。
+最初の変更が補題\ref{lem:cap-completion}で使うもので、
+後の二つでは原始形式が$\Gamma_\nu$上で常に零である。
+
+具体的には境界のLiouville襟で完成の滑らかな族を自明化し、
+原始形式を$\lambda_\tau$として
+$\iota_{Y_\tau}\mathrm d\lambda_\tau=-\partial_\tau\lambda_\tau$
+を解く。円筒では$\lambda_\tau=e^r\alpha_\tau$なので
+$Y_\tau$は平行移動不変で$\lambda_\tau(Y_\tau)=0$となる。
+従って流は有限時間存在し、完成のexact同型で無限遠では原始形式を保つ。
+後の二線分では襟を決める場が円板に接するので、
+円板も固定して自明化できる。実際、襟を合わせる同位の速度を
+襟内の切断関数で延ばせばよい。このとき
+$\partial_\tau\lambda_\tau$は円板上で零なので$Y_\tau$も接する。
+道のホモトピーでは同一の完成内で円筒状のexact同位を得るため、
+\cite[Remark~2.30]{GPSsector}により対象は同型である。
+こうして個別に完成した持ち上げの全てが、一つの同定で上のcocoreに移る。
+gradingとspinは変形に沿って移し、各円板のgradingの選択の差は
+shiftなので生成性に影響しない。
+\end{proof}

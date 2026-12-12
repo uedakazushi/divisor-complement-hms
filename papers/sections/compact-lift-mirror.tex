@@ -1,0 +1,215 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.36
+\subsection{二次切断の鏡での持ち上げ間の射}
+\label{subsec:lift-mirror}
+
+例\ref{ex:meridian-low}の持ち上げを全て同時に取る。
+$Y=Y_2$、$V=R\pi_{0*}:D^b_{\mathrm{coh}}(Y)\to D^b_{\mathrm{coh}}(Y_H)$、
+$m=\kappa$とする。$a=(I,k),\ b=(J,l)$に対し、$I,J$は二元集合、
+$n=l-k$として
+\[
+  T_a=\sum_{v_I=0}D_v,\qquad
+  L_a=\mathcal O_{T_a}\otimes\pi_0^*H^k,\qquad
+  M_a=V(L_a)=\mathcal O_{E_{I^c}}\otimes H^k
+\]
+と置く。$M_a$の重みは零である。$H$は第\ref{subsec:root-positive}項と
+同じく旧全空間の相対的に非常に豊富な線束の十分高い共通冪を使う。
+$n$だけ捻る操作を$(n)$と略記し、次の二種類の射を比較する。
+\[
+ E_{ab}^r=\Ext^r_Y(L_a,L_b),\qquad
+ \overline E_{ab}^r=\Ext^r_{Y_H}(M_a,M_b).
+\]
+
+五つの添字の分割を
+\[
+ R=(I\cup J)^c,\quad S=I\setminus J,\quad T=J\setminus I,\quad
+ U=I\cap J,\qquad P=I^c=R\sqcup T,\quad Q=J^c=R\sqcup S
+\]
+とする。$E_R$等は該当する旧成分の和である。旧中心上に
+\[
+ \begin{aligned}
+  A&=\mathcal O_{E_R}(-E_S),&
+  A'&=\mathcal O_{E_R}(-E_I),\\
+  B&=\mathcal O_{E_R\cap E_U}(-E_S),&
+  C&=\mathcal O_{E_S\cap E_T}(E_T)
+ \end{aligned}
+\]
+を取る。空の台の層は零とする。$E_U$での制限による完全列
+$0\to A'\to A\to B\to0$がある。
+
+\begin{theorem}[鏡での低次数と旧中心への写像]\label{thm:lift-mirror}
+$n>0$では、旧中心への直像が次の写像を与える。
+\[
+ \begin{array}{c|ccc}
+  r&E_{ab}^r& V &\overline E_{ab}^r\\ \hline
+  0&H^0(A(n))&\xrightarrow{\sim}&H^0(A(n))\\
+  1&0&\xrightarrow{0}&H^0(C(n))\\
+  2&H^0(B(n))&\xrightarrow{0}&H^0(B(n))
+ \end{array}
+\]
+$m:E_{ab}^0\to E_{ab}^2$は全射であり、$V$による零次の同定のもとで
+\begin{equation}\label{eq:lift-mirror-kernel}
+ \ker m=H^0(A'(n))
+   =\operatorname{im}\left(
+       \Hom_{Y_H}(M_a,H^l)\longrightarrow\Hom_{Y_H}(M_a,M_b)\right).
+\end{equation}
+右の写像は標準商$H^l\to M_b$との合成である。
+$n<0$では両側とも全ての$r\le2$で零である。
+
+$n=0$で$I=J$なら両側の次数$0,1,2$の次元は順に$1,0,1$で、
+$V$は次数零で同型、二で零、$m:E_{aa}^0\to E_{aa}^2$は同型である。
+$n=0$で$I\ne J$なら
+\[
+ E_{ab}^*=0,\qquad
+ (\overline E_{ab}^0,\overline E_{ab}^1,\overline E_{ab}^2)
+                       =(0,H^0(C),H^1(C)).
+\]
+全ての場合に両側の負次数は零である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{二周期解像と重み.}
+まず$H$による捻りを省く。全空間$\Y_2$の因子$T_a$と$Y-T_a$の
+標準切断を交互に掛けると、$Y$上の局所自由解像
+\[
+ \cdots\longrightarrow\mathcal O_Y(-Y-T_a)
+ \longrightarrow\mathcal O_Y(-Y)
+ \longrightarrow\mathcal O_Y(-T_a)
+ \longrightarrow\mathcal O_Y
+ \longrightarrow\mathcal O_{T_a}\longrightarrow0
+\]
+を得る。実際、局所方程式の積が$s$なので剰余環で一方の零化イデアルは
+他方の生成するイデアルである。この解像から$\mathcal O_{T_b}$への
+層としての射を取り、$\pi_0$で押し出す。
+
+奇数項に使う計算は
+\begin{equation}\label{eq:lift-mirror-odd}
+ R\pi_{0*}\mathcal O_{T_b}(T_a)
+        =\mathcal O_{E_S}\oplus s^{-1}A'
+\end{equation}
+である。実際、$\mathcal O(-T_a)=\mathcal L_{I,1}(-Y)$なので
+定理\ref{thm:cap-algebra}から、全空間で
+\[
+ \begin{aligned}
+ R\pi_*\mathcal O(T_a-T_b)
+    &=\mathcal O(-E_S)\oplus s\mathcal O(E_T),\\
+ R\pi_*\mathcal O(T_a)
+    &=\mathcal O\oplus s^{-1}\mathcal O(-E_I).
+ \end{aligned}
+\]
+標準包含の余核を取ると、第二項では
+$s\mathcal O(E_T)=s^{-1}\mathcal O(-E_I-E_R)$であるから
+式\eqref{eq:lift-mirror-odd}を得る。偶数項では
+$R\pi_{0*}\mathcal O_{T_b}=\mathcal O_{E_Q}$である。
+従って全ての項が高次直像を持たず、下に有界な複体を項ごとに押し出せる。
+$s^{-h}$は$\mathcal O(hY)$の自明化に伴う重み$-h$の印である。
+以下、指標は二を法として読む。
+
+押し出し後の第$2h$項と第$2h+1$項は順に
+\[
+       s^{-h}\mathcal O_{E_Q},\qquad
+       s^{-h}\mathcal O_{E_S}\oplus s^{-h-1}A'
+                  \qquad(h\ge0)
+\]
+となる。偶数項からの微分は第一項への制限であり、全射で核は
+$s^{-h}A$となる。奇数項からの微分は第二項から次の偶数項への単射で、
+重みの印を外せば
+\[
+             A'\hookrightarrow A\hookrightarrow\mathcal O_{E_Q}
+\]
+である。実際、全空間の有理関数の包含で
+$s^{-1}\mathcal O(-E_I)\hookrightarrow s^{-1}\mathcal O$を
+制限した写像であり、$E_I=E_S+E_U$を使った。
+よって最初の核と、それ以後の三項ずつの複体に分けて
+\begin{equation}\label{eq:lift-mirror-period}
+ R\pi_{0*}R\mathcal Hom_Y(L_a,L_b)
+ \simeq A(n)\ \oplus\
+         \bigoplus_{h\ge1}s^{-h}B(n)[-2h]
+\end{equation}
+を得る。ここで$H$の捻りを戻した。
+
+$m$との合成はこの解像を二項ずらす写像である。
+実際、$i:Y\hookrightarrow\Y_2$に対して$Li^*i_*L_a\to L_a$は、
+上の解像の末尾二項を取り出した複体からの射である。
+そのconeは残りの解像が表す$L_a(-Y)[2]$であり、
+$L_a$からこのconeへの射は解像を残りの項へ射影したものである。
+これは定理\ref{thm:root-admissible}の対角の二拡大の作用であり、
+$s$による自明化を使うと$m_{L_a}$である。
+従って式\eqref{eq:lift-mirror-period}の上で最初は$A\to B$の商、
+その後は$B$の恒等写像となる。全体の符号の選択は核と像に影響しない。
+
+\paragraph{旧中心と零次の同定.}
+$Y_H$でも$E_P$と$E_I$の標準切断を使って同じ解像を作る。
+捻りを除くと偶数項は$\mathcal O_{E_Q}$、奇数項は
+$\mathcal O_{E_Q}(E_P)$である。偶数項からの微分の核は$A$、
+奇数項からの微分の像は$A'$である。奇数項での核は
+$\mathcal O_{E_S}(E_P-E_R)=\mathcal O_{E_S}(E_T)$となり、
+前の偶数項からはその中の$\mathcal O_{E_S}$が像となる。
+例えば局所で$E_R,E_S,E_T,E_U$の方程式を$x,y,z,w$とすれば、
+$xy=0$の環で$xz,yw$を交互に掛けている。
+これで
+\[
+ \mathcal E xt^r_{Y_H}(M_a,M_b)=
+ \begin{cases}
+     A(n)&r=0,\\
+     C(n)&r>0\text{ が奇数},\\
+     B(n)&r>0\text{ が偶数}
+ \end{cases}
+\]
+を得る。零次の比較は両側で同じ$\mathcal O_{E_Q}$への包含である。
+実際、$\mathcal O_Y\to\mathcal O_{T_a}$との前合成を直像すると、
+$\mathcal O_{Y_H}\to\mathcal O_{E_P}$との前合成になる。
+従って$V$は全ての$n$で$H^0(A(n))$上の恒等写像である。
+
+\paragraph{正負の捻り.}
+上の有限個の層と、次の制限写像の核に対し、全ての正の捻りで
+高次コホモロジーが消えるように$H$を選ぶ。
+$n>0$で局所大域スペクトル系列を使えば表の両端の列が得られる。
+新しい二次の射は全て重み一で、$M_a,M_b$は重み零だから
+$V$で零となる。従って一次と二次での余核はそれぞれ
+$H^0(C(n)),H^0(B(n))$である。
+$0\to A'(n)\to A(n)\to B(n)\to0$と
+式\eqref{eq:lift-mirror-period}から$m$の全射性と核が分かる。
+また$\mathcal H om_{Y_H}(\mathcal O_{E_P},\mathcal O_{Y_H})
+=\mathcal O_{E_P}(-E_I)$であり、$\mathcal O_{E_Q}$への商との合成は
+\[
+          \mathcal O_{E_P}(-E_I)\twoheadrightarrow
+              \mathcal O_{E_R}(-E_I)=A'\hookrightarrow A
+\]
+である。最初の全射は$E_R$への制限である。
+正に捻って大域切断を取っても全射なので式\eqref{eq:lift-mirror-kernel}を得る。
+
+一方、$A,A'$は三次元のCartier因子上の線束であり、$B,C$は
+零であるか二次元の局所完全交叉上の線束である。
+それぞれの台の双対化層で双対を取った有限個の層にも
+同じSerre消滅を課せる。従って$n<0$では双対性により、
+$A(n)$は三次、$B(n),C(n)$は二次以外のコホモロジーを持たない。
+両側とも全次数二以下には何も残らない。
+
+\paragraph{等しい捻り.}
+$n=0$で$I\ne J$とする。$A,A'$はそれぞれ
+\[
+        \mathcal O_{E_Q}\to\mathcal O_{E_S},\qquad
+        \mathcal O_{E_{R\cup I}}\to\mathcal O_{E_I}
+\]
+の核である。$S,T$がいずれも空でないから、これらは全て
+空でない真部分集合の成分和である。構造層の導来大域切断は
+$\C$で制限は同型なので、$A,A'$、従って$B$の導来大域切断は零である。
+よって新しい射が全て消える。旧中心では奇数次の層$C$だけが残り、
+その台は二次元なので局所大域スペクトル系列の高次微分は零である。
+
+$I=J$なら$A=\mathcal O_{E_P}$、$A'=\omega_{E_P}$、$C=0$である。
+$R\Gamma(A)=\C$と双対性から$H^0(B)=H^2(B)=\C$、$H^1(B)=0$となる。
+旧中心で$H^0(B)$から出得る第三微分の行き先は$H^3(A)=0$である。
+新しい射では$m$が$H^0(A)\to H^0(B)$を与え、
+二次の射は重みからやはり$V$で零になる。
+\end{proof}
+
+例えば$I=12,J=34$なら、補題\ref{lem:endpoint-ext-bound}の
+交叉数と同補題の証明の多項式から
+\[
+       \chi(C)=\chi(E_S,\mathcal O_{E_S}(E_T))-1
+               =1-\tfrac12 E_S^2 E_T^2=-4
+\]
+となる。従って等しい捻りで旧中心の二次の射は少なくとも四次元あるが、
+新しい持ち上げの間の射は全て消える。

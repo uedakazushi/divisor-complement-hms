@@ -1,0 +1,252 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.36
+\section{消滅円板の完成と固有部分の球面による生成}
+\label{sec:lift-generation}
+
+五次三次元多様体$X$と次数$d\ge2$の滑らかな切断$D$について、
+定理\ref{thm:meridian-period}の生成系を幾何的な対象に替える。
+まず$D$を節点のある切断の近くに動かし、節点で生じる一つの
+消滅円板に対する巻数一の作用を調べる。
+次に被覆上でのLefschetz射影を使ってこの形の円板の生成性を調べる。
+
+\subsection{滑らかな対での円板の移送}
+\begin{lemma}[境界が因子にある円板の完成]\label{lem:cap-completion}
+$[\omega]=\tau[D]$、$\tau>0$とし、
+閉三次元球$\Delta$を$X$にLagrange部分多様体として滑らかに埋め込む。
+$D$と交わるのは$\partial\Delta$だけで、その内向き法線は
+$D$への法射影が各点で非零であるとする。
+このとき$\Delta$から$X\setminus D$のexact円板の完成が定まり、
+滑らかな対とこのような埋め込みの族に沿って移送できる。
+gradingは最初に一つ選び、道に沿って移す。
+有限被覆に原始形式と円板を引き戻すこととも可換である。
+\end{lemma}
+\begin{proof}
+法円周の周期を一とする。因子の近くで法半径を$r$、角度を$\theta$とすると、
+原始形式には局所的に$-\tau\,d\theta$と滑らかな一形式の和を使える。
+実際、接続を用いた第\ref{subsec:lift-geometric}項の模型で
+$\rho\,d\theta$は滑らかであり、対数計量から来る原始形式でも
+局所方程式の偏角の項を除けば滑らかである。
+
+$\Delta$の境界の近くで、因子の局所方程式は$\Delta$の境界定義関数と
+滑らかな非消滅複素関数の積になる。従って原始形式の制限は
+閉球まで滑らかに延び、閉じている。これを$df$と書き、
+$f$を$X$上の滑らかな関数に延ばして、その微分を原始形式から引く。
+この変更の後、Liouville場は$\Delta$に沿って接する。
+
+$r=\epsilon$で切った外部を領域とする。$\epsilon\to0$のとき
+境界に制限した二形式は法円周束への$\omega_D$の引き戻しに収束し、
+変更後の原始形式の角方向の値は$-\tau$に収束する。
+従って十分小さい$\epsilon$で境界は接触型であり、Liouville場は
+$r$の減る側へ向く。$r|_\Delta$には襟で臨界点がない。
+これで切断面はLegendrianであり、その正の円筒を付ければよい。
+二つの延長は定数を合わせて線型に補間できる。
+法座標を変えても、極座標での境界での角の変換は
+向きを保つ円周の微分同相である。したがって二つの原始形式の
+補間は同じ角方向の符号を保ち、二形式を固定した場合も接触性を保つ。
+半径の選択も正の倍率での変更を補間できる。
+
+これらは全てコンパクトなパラメータ区間で一様に行える。
+埋め込みの族での$f$は基点で規格化して積分し、
+延長にはパラメータ付き管状近傍を使う。襟でGray安定性を使い、
+接触形式の正の倍率を円筒の動径座標に吸収すると、
+完成の同一視は無限遠で原始形式を保つように取れる。
+残るコンパクト部分は原始形式の変化を使うMoser法で同定する。
+この同定で円板は円筒状のexact同位をなし、端でのLegendrian同位の
+接触Hamiltonianを動径一次に延ばし、内部では円板上の原始関数を
+延ばせばHamiltonian同位で移る。従ってwrapped圏で同じ対象を与える。
+被覆については切った領域で全ての操作を引き戻せばよい。
+\end{proof}
+
+\input{sections/compact-lift-inner}
+\input{sections/compact-lift-pencil}
+
+\begin{proposition}[放射状の路の射影]\label{prop:cap-radial}
+補題\ref{lem:lift-pencil}の各$t_i$に対して
+$D_t=(g_d-t h^d=0)$の$p$とは逆向きの半径、すなわち
+$t_i$から$0$までの線分に沿って消滅球面を運び、その軌跡を$\Delta_i$とする。
+$L_i$を補題\ref{lem:cap-completion}の完成とすると、
+$C_{L_i}$はcompact exact三球面でsplit生成される。
+さらに$\widetilde U$で引き戻した形式を使うと、
+$p$の各臨界値から外へ向かう半径に沿う消滅円板は
+ちょうどこれらの$\Delta_i$の内部の各持ち上げである。
+\end{proposition}
+\begin{proof}
+$X$のK\"ahler形式を超平面類の正の倍数とし、
+必要なら各節点の互いに素な近傍で
+第\ref{subsec:thimble-branch}項と同じく正則Morse座標において標準にする。
+この近くで$t=g_d/h^d$は非零であり、$p=t^{-1/d}$の任意の局所枝を使える。
+$e^{-i\theta}p=a+\sum z_j^2$、$a>0$の座標に対して標準に取ると、
+他の枝は位相を替えるだけであり、実平面は$p$の外向き半径にも
+$t$の内向き半径にも対応する。両関数の正則fiberの接空間は同じで、
+平行移動は同じsymplectic直交を使う。従ってこの実平面の小球は
+下でも放射状の消滅円板である。
+
+正則な線分上では、各$D_t$内の接空間の$\omega$直交を使い
+$D_t$を保つように基底方向を持ち上げる。具体的には、
+局所方程式に対して
+\[
+ d_X(g_d-t h^d)(v)=\dot t\, h^d,\qquad
+                v\in(TD_t)^\omega
+\]
+が速度を一意に定める。軸上で右辺は零なので、軸は固定される。
+滑らかで固有な族上で正則な閉区間ごとにこの流れが存在し、
+各fiberの形式を保つ。従って球面は$t=0$まで軸を避け、
+軌跡は埋め込まれたLagrange閉球となる。終点では式の右辺が非零なので
+補題\ref{lem:cap-completion}の境界の条件も成立する。
+$D_t$を動かすとき$\Delta_i$をその$t$までで切った閉球も同時に動く。
+軸を避けた部分では$g_d/h^d$が一価なので、途中の閉球と$D_t$との
+交わりは常にその境界だけである。
+
+$t_i$に近い正則な$t$での小球に定理\ref{thm:lift-inner}を使う。
+実際、$g=g_d-t_i h^d$、$b=t_i h^d$、$r=1-t/t_i$とすれば、
+$g/b$での負実半径がこの内向きの半径となる。
+補題\ref{lem:cap-completion}によって一般の$t$まで移すと、
+巻数一の類は$\HH^2$が一次元なので非零定数倍だけ変わり、
+そのfiberの同型類に影響しない。コンパクトな球面はこの移送でも
+コンパクトな球面だから第一の結論を得る。
+
+最後に$p\ne0$で$t=p^{-d}$であり、引き戻した形式に対して
+被覆射は局所symplectic同型だから、上の平行移動がそのまま持ち上がる。
+各$t_i$に対する$d$本の半径の選択は埋め込み円板の持ち上げの選択と一致する。
+\end{proof}
+
+\input{sections/compact-lift-lefschetz}
+
+\subsection{被覆からの降下}
+\begin{theorem}[固有部分の球面による生成]\label{thm:cap-generation}
+五次三次元多様体の滑らかな次数$d\ge2$の切断の補空間で、
+$\mathcal W$は命題\ref{prop:cap-radial}の$L_i$でsplit生成され、
+$\mathcal P$はそれらの$C_{L_i}$でsplit生成される。特に
+\[
+ \mathcal P
+    =\big\langle\text{埋め込み型compact exact graded spin三球面
+                （自明な定数接続）}\big\rangle^{\pi}
+    =\mathcal F .
+\]
+この等式に中心のHMSは仮定しない。
+\end{theorem}
+\begin{proof}
+定理\ref{thm:lift-lefschetz}と命題\ref{prop:cap-radial}により、
+被覆では$L_i$の持ち上げの全体がsplit生成する。
+定理\ref{thm:meridian-weight}と同じく、下の臨界cocoreと$L_i$を
+合わせ、上の持ち上げから下の線型化した対象へ、弦と円板を用いて
+全忠実関手を取る。いずれの台も単連結であり、切った領域での原始形式の
+調整も引き戻せる。線型化を忘れれば、下の各臨界cocoreが
+$L_i$からsplit生成される。よってこれらが$\mathcal W$をsplit生成する。
+
+対角両側加群上の射$m:\Delta_{\mathcal W}\to\Delta_{\mathcal W}[2]$の
+fiberとの導来テンソル積は、各対象$A$を$C_A$に送る完全関手である。
+実際、表現可能加群に作用させればYonedaにより主張のfiberとなる。
+従って各臨界cocoreの$C_A$も$C_{L_i}$でsplit生成される。
+定理\ref{thm:meridian-period}で$\mathcal P$の生成を得る。
+最後に命題\ref{prop:cap-radial}から各$C_{L_i}$は球面でsplit生成され、
+compact exact対象は全て右properであるから三つの圏は等しい。
+\end{proof}
+
+\begin{corollary}[中心から一般fiberまで]\label{cor:cap-final}
+定理\ref{thm:lift-equivariant}の三条件で
+$\mathcal P$を$\mathcal F$に替えても同値である。
+特に系\ref{cor:lift-compact}で指定した持ち上げがあれば、
+標識を保って
+\[
+ (\mathcal W,\mathcal F)\simeq
+ (D^b_{\mathrm{coh}}(Y_2),\Perf(Y_2))
+\]
+および式\eqref{eq:lift-compact}を得る。
+\end{corollary}
+\begin{proof}
+前定理と系\ref{cor:proper-hms}を使う。
+\end{proof}
+
+この生成の証明では、異なる節点での二球面の組を同時に一つのグラフの
+配置として置く必要はない。各組をそれぞれ$D$まで移してから、
+その生成する厚い部分圏に$C_{L_i}$が属することだけを使った。
+従って各$L_i$の旧制限が第\ref{sec:meridian-lifts}節で指定した
+全ての層になることや、異なる$i$の間の積の対応は別に調べる必要がある。
+
+\subsection{実際の小相対圏の全空間での生成}
+\begin{lemma}[二つのfiberによる生成]\label{lem:cap-two-fibers}
+$R=\C[[q]]$とし、$R$線型な小さいdg圏のperfect包絡を$\mathcal A$とする。
+有限族$\mathcal S$が法$q$での導来基底変更と$q$を可逆にした基底変更の
+両方でsplit生成するとき、$\mathcal A$をsplit生成する。
+\end{lemma}
+\begin{proof}
+$\mathcal B=\operatorname{thick}(\mathcal S)$とする。
+各$X\in\mathcal A$の表現可能加群を法$q$に移してから元の圏上に制限すると、
+$q:X\to X$のconeが得られる。実際、各対象での値について
+$R\xrightarrow{q}R$による解像を使えばよい。
+法$q$での生成と制限の完全性から、これは$\mathcal S$上の同じconeたちで
+split生成される。従って$\mathcal A/\mathcal B$で$q$倍は既に同型である。
+この商は$R[1/q]$線型な圏への基底変更を経由する。
+具体的には商の各射複体から$q$を可逆にした射複体への写像が擬同型なので、
+商関手の基底変更を使えばよい。一般fiberで$\mathcal S$が生成し、
+その全てが商で零になるため、商は零である。
+$\mathcal B$は厚いので結論を得る。
+\end{proof}
+
+\begin{theorem}[高次切断での離散付値環上の生成と比較]\label{thm:cap-total}
+定理\ref{thm:subdivision-compact}の設定で$d\ge2$とする。
+$\mathcal S$を定理\ref{thm:cap-generation}で使った各$L_i$の
+二つの球面、旧生成球面$G$、命題\ref{prop:period-product}の二球面の
+和集合とする。実際のbraneに解を入れた定理\ref{thm:proper-relative-generation}の
+小相対圏$\mathcal C_R$について次が成立する。
+\begin{enumerate}
+\item $\mathcal S$の持ち上げは$D^\pi\mathcal C_R$をsplit生成する。
+$\mathcal S$上の小相対模型に$q\mapsto\chi_d(q)$を施すと、
+同じ球面の絶対側の交点数模型と$R$上で準同値である。
+$\chi_d$は定理\ref{thm:subdivision-compact}の規格化したものを使う。
+\item さらに旧比較の逆を延ばす増強全忠実関手
+$\Perf(Y_d)\to\mathcal P$があれば、
+$\psi_H'(0)$の根を適切に選んで
+\[
+        D^\pi\mathcal C_R\simeq
+        \Perf\left(\Y_d\times_{s\mapsto\psi_d(q)}\Spec R\right)
+\]
+となる。中心では指定した関手の逆であり、
+一般fiberの生成系$G$上で式\eqref{eq:lift-compact}と整合する。
+\end{enumerate}
+第一項では中心のHMSは仮定しない。
+\end{theorem}
+\begin{proof}
+有限個の球面を補空間内で微小移動し、相異なる台で互いに横断的、
+三重点なしに取る。全て三球面なので解を取れて、その同型類は一意である。
+法$q$での$\mathcal C_R$は各対象の中心を取る全忠実関手で
+$\mathcal F$に入る。$G$以外の球面も含めて定理\ref{thm:cap-generation}の
+生成系を含むので、中心の分裂閉包は$\mathcal F$である。
+一般fiberでの$\mathcal C_R$の基底変更は、
+$\C((q))$上の小相対圏に全忠実に入る。射複体が有限自由であり、
+解を入れた比較にも同じ基底変更を使えるからである。
+この像の分裂閉包は定理\ref{thm:subdivision-compact}により
+$G$だけで既に生成される。従って補題\ref{lem:cap-two-fibers}が使える。
+
+命題\ref{prop:period-jet}の比較を$\mathcal S$全体に使える。
+実際、球面上で境界を閉じれば$D$との交点数は$d$の倍数である。
+よって中心を同定して法$q^d$で二つの変形が一致するようにできる。
+命題\ref{prop:period-product}の二球面で一次類は非零であり、
+補題\ref{lem:proper-tower}と定理\ref{thm:cap-generation}により
+$\HH^2(\mathcal S)=\C$である。定理\ref{thm:period-quintic}の
+形式比較により、中心で恒等、変数で$\chi(q)=q+O(q^2)$の同型を得る。
+これを$G$へ制限すると、超平面での比較から
+$A_H(\chi(q)^d)$と$A_H(\chi_H(q^d))$が中心で恒等の同型を持つ。
+ここでは中心において、両側で同じexact模型への比較を使う。
+補題\ref{lem:root-order}と$\chi'(0)=1$から$\chi=\chi_d$である。
+
+第二項では定理\ref{thm:lift-extension}により中心で同値を得る。
+$\mathcal S$の鏡での逆像と補題\ref{lem:finite-window-ks}の線束族の和集合を取る。
+全て自己射の一次、二次が消えるため全空間に一意的に持ち上がる。
+この有限族上で変形を比較する。小相対圏からは
+補題\ref{lem:period-curved}で延長し、鏡側では実際の持ち上げを取る。
+両側の一次類はそれぞれ二球面と線束族で非零なので、
+定理\ref{thm:root-extension}の証明の通り
+$\psi_d(q)^d=\psi_H(q^d)$を満たす変数で同型となる。
+これを$\mathcal S$に制限すればよい。
+
+実際、鏡側でも$\mathcal S$だけで全空間をsplit生成する。
+法$q$では中心の同値で、一般fiberでは$G$の持ち上げだけで生成する。
+後者は自己一次の消滅で旧持ち上げの引き戻しに一致するからである。
+射影的で平坦な全空間のperfect圏では、どちらの基底変更でも
+引き戻した対象間の射を導来基底変更で計算でき、豊富な線束の全冪の
+引き戻しで生成できる。よって補題\ref{lem:cap-two-fibers}が適用できる。
+以上で両側の生成部分での比較が全体の同値を与え、
+$G$上の制限の作り方から一般fiberでの整合性も従う。
+\end{proof}
