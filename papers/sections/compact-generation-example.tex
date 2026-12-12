@@ -1,5 +1,5 @@
 % !TeX root = ../divisor-complement-hms.tex
-% 2026-12-12 / v0.11
+% 2026-12-12 / v0.13
 \subsection{平滑化で六線束の生成性が失われる例}
 
 系\ref{cor:alternate-brane-generators}では二つのfiberで生成を仮定した。
@@ -156,3 +156,128 @@ $h^0(Z_0,kH+kT)=(k+1)^3$であり、下界は$5^3-3^3=98$となる。
 従って系\ref{cor:central-hh-rank}の$b_2(X)=1$での中心の同値も成立しない。
 定理\ref{thm:compact-smoothing-criterion}の連続した豊富線束の冪による生成は、
 両fiberでKoszul複体が使えるため、この問題を避けている。
+
+\subsection{中心上の射と分解を用いた全空間の生成判定}
+
+命題\ref{prop:cy-threefold-generation-jump}を踏まえて、
+特殊fiberで使った生成の手順自体を持ち上げる十分条件を与える。
+$A=\C[[t]]$、$\mathcal Y$は$A$上射影平坦とし、
+$Y_0,\mathcal L,L,m$には補題\ref{lem:finite-window-ks}の前の設定を用いる。
+特に$H^1(Y_0,\mathcal O)=0$である。
+
+\begin{proposition}[生成に用いる射と直和因子]\label{prop:lift-generation-steps}
+$P_1,\ldots,P_s\in\Perf(Y_0)$が$\Ext^2(P_i,P_i)=0$を満たすとする。
+次の有限回の操作でこれらから$L^0,\ldots,L^m$を全て作れるとする。
+\begin{enumerate}
+\item 同型、有限直和およびshiftを取る。
+\item $\Ext^1(C,D)=0$のとき、次数零の射$C\to D$のconeを取る。
+\item $C\simeq E\oplus F$で$\Ext^1(E,F)=\Ext^1(F,E)=0$のとき、
+任意の一方の直和因子を取る。
+\end{enumerate}
+このとき各$P_i$には$\mathcal Y$上のperfectな持ち上げが存在し、
+どのように持ち上げてもそれらは$\Perf(\mathcal Y)$をsplit生成する。
+また任意のaffine基底変更後もsplit生成する。
+\end{proposition}
+\begin{proof}
+$A_n=A/(t^n)$、$Z_n=\mathcal Y\times_A A_n$とし、$Z_1=Y_0$とする。
+持ち上げには導来制限と元の対象との同型を含める。
+
+\paragraph{出発対象.}
+\cite[Theorem~3.1.1, Corollary~3.1.2]{LieblichComplexes}により、
+$Z_n$から$Z_{n+1}$への持ち上げの障害は
+$\Ext^2_{Y_0}(P_i,P_i)\otimes (t^n)/(t^{n+1})$にある。
+実際、族は平坦有限表示であり、この核は$t$で消える。
+従って互換な持ち上げの系が得られる。
+各段で局所的な剰余体への導来制限はもとの$P_i$と同じなので、
+得られた有界連接複体はperfectである。
+完全Noether局所環上のproperな族なので
+\cite[Proposition~3.6.1]{LieblichComplexes}で系を有界連接複体に代数化する。
+特殊fiber上での剰余体判定と非perfect locusの像の閉性から
+定理\ref{thm:proper-relative-generation}の証明と同じく全空間上perfectとなる。
+
+\paragraph{射.}
+$\widetilde C,\widetilde D$を既に得た持ち上げとする。
+$K=R\Hom_{\mathcal Y}(\widetilde C,\widetilde D)$は$A$上perfectで、
+$K\otimes_A^{\mathbf L}\C=R\Hom_{Y_0}(C,D)$である。
+$\Ext^1(C,D)=0$なら$H^1(K)/t=0$、ゆえに$H^1(K)=0$である。
+従って$H^0(K)\to\Hom(C,D)$は全射で、持ち上げた射のconeが使える。
+ここでは中間のconeの自己$\Ext^2$消滅は不要である。
+
+\paragraph{直和因子.}
+$\widetilde C$を固定する。射影$e$を$Z_n$で冪等元$e_n$に持ち上げたとする。
+$Z_{n+1}$への射としての持ち上げ障害
+\[
+ \partial_n(e_n)\in\Ext^1_{Y_0}(C,C)\otimes (t^n)/(t^{n+1})
+\]
+は、$e_n^2=e_n$により
+\[
+             \partial_n(e_n)=e\partial_n(e_n)+\partial_n(e_n)e
+\]
+を満たす。実際、$\widetilde C$の有界ベクトル束表示と有限affine被覆の
+\v Cech積を用い、平坦な自己射dg代数を取る。$e_n$の代表を一段持ち上げた
+次数零の元を$v$とすると、$dv$が障害を表す。
+$d(v^2)=v\,dv+(dv)v$が上の式を与える。
+従って障害は二つの非対角成分だけを持ち、仮定により零である。
+持ち上がった射を$u$とすると、$u^2-u$は二乗零の核に入る。
+実際、この核の元は$t^n$で割り切れる閉元で表せる。
+よって
+\[
+                    u-(2u-1)(u^2-u)
+\]
+が所望の冪等元$e_{n+1}$となる。
+
+この系は全空間の冪等元になる。実際、今度は$K=R\Hom(\widetilde C,\widetilde C)$として
+\[
+ 0\longrightarrow H^0(K)/t^n\longrightarrow
+ H^0(K\otimes_A^{\mathbf L}A_n)\longrightarrow H^1(K)[t^n]\longrightarrow0
+\]
+の右端の遷移は$t$倍である。$H^1(K)$のtorsionは固定した$t$冪で消えるので
+右端の逆極限は零であり、左端の逆極限は$H^0(K)$である。
+完備性と冪等完備性により分解を得る。
+この議論では両直和因子の自己$\Ext^1$は消えていなくてもよい。
+
+\paragraph{終点.}
+得られた$L^j$の持ち上げは$\mathcal L^j$と同型である。
+実際、$\Ext^1(L^j,L^j)=0$なので上の射の議論で恒等射が二つの持ち上げの間に延びる。
+そのconeは特殊fiberで零であり、導来Nakayamaとproper性から零となる。
+従って持ち上げの生成する厚い部分圏に$\mathcal L^j$が全て入る。
+$N+1$個の共通零点のない切断が持ち上がり、
+Koszul複体を捻って全ての冪が得られる。
+$\mathcal L$は相対的に豊富で底がaffineなので、これらが全空間をsplit生成する。
+affine基底変更の射による準連接導来直像は保守的であり、
+compact生成系の引き戻しも生成系である。
+\end{proof}
+
+\begin{example}[六線束で持ち上がらない射影]\label{ex:off-diagonal-projector}
+命題\ref{prop:cy-threefold-generation-jump}の生成手順のどこに問題があるかを
+一次で見る。$\rho:\mathcal Y\to B$を自然な射とし、
+$\mathcal V=\rho^*E\otimes p^*\mathcal O(-T)$とする。
+実は$\mathcal V$は全空間でも六線束の生成する部分圏に入る。
+基底のKoszul複体から$p^*(H+bF-T)$を全て作れるので、
+$\operatorname{Sym}^2 E$の拡大による三段の濾過を使い、上の対称二乗の完全列の
+中央項を$-T$で捻って引き戻したものが作れる。右端も生成対象の一つであり、
+左端が$\mathcal V$である。
+
+一方、$E_0=\mathcal O\oplus\mathcal O(2)$の第二因子への射影を引き戻して
+$\mathcal V_0$の冪等元$e$を取る。拡大を局所分裂して計算すると、
+特殊fiberの対角遷移を右から除くと、$t^2$を法とする一次変分の非対角項は$t\xi$である。
+ここで$\xi$は$H^1(\Pp^1,\mathcal O(-2))$の生成元を表す。
+局所射影の差はこの項と$\operatorname{diag}(0,1)$の交換子なので、
+$\partial_1(e)$の第二因子から第一因子への成分は符号を除き
+$t\rho_0^*\xi$である。これは非零である。射影束と最後の射影直線では
+構造層の導来直像が構造層であり、二重被覆では直像の直和分解があるため、
+この引き戻しは単射である。従って対象$\mathcal V$が既に存在しても、
+指定した射影は一次でさえ延びない。
+
+具体的に、$\Pp^1$の標準二開被覆で無限遠側から$z$側への遷移と
+射影の差を取ると
+\[
+ g=\begin{pmatrix}1&tz\\0&z^2\end{pmatrix},\qquad
+ g\begin{pmatrix}0&0\\0&1\end{pmatrix}g^{-1}
+ -\begin{pmatrix}0&0\\0&1\end{pmatrix}
+ =\begin{pmatrix}0&tz^{-1}\\0&0\end{pmatrix}
+\]
+である。二つの開集合での一次補正により右上の係数に加わるのは
+$z^{-2}\C[z^{-1}]+\C[z]$の元だけなので、$z^{-1}$は消えない。
+\path{verification/verify_generation_projector.py}はこの等式と冪等元の補正式を検算する。
+\end{example}

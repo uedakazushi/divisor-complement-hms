@@ -1,6 +1,6 @@
 # divisor-complement-hms
 
-2026-12-12 / v0.12
+2026-12-12 / v0.13
 
 **最初に [研究方針：00_research_plan.md](00_research_plan.md) を読む。** 現在の目標、主張の確実性、優先する次の課題をそこにまとめる。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本リポジトリのmainを、因子補空間HMSと圏論的復元に関する現行資料の正本とする。
 
@@ -11,6 +11,7 @@
 [Lekili–Ueda](https://arxiv.org/abs/2111.06541)とHacking–Keatingの二次元構成、既知のtoric／cluster相対HMSとdescent、Batyrev型compact HMS、Ganatra–SheridanのVSHSを入力として区別する。既に得た不変量の成果は独立した論文として保持し、鏡の構成と相互に検証する。
 
 - **平滑化後のコンパクトHMSへの延長判定。** [主稿第3節](papers/sections/compact-smoothing.tex) では射影的Gorenstein中心の $\operatorname{Coh}\to\operatorname{Perf}$ へのHochschild制限を証明し、包含を保つ中心のHMSのもとで $\dim HH^2(\operatorname{Perf}(Y_0))=b_2(X)$ を得た。$b_2(X)=1$ では一次非自明な射影平滑化、有限生成族のbrane実現、相対一次類など定理3.5・系3.6の仮定から、変数変換後の一般fiberと全small relative Novikov圏の分裂閉包の同値が従う。一般の最大退化からの幾何的構成は未完成。別定義の絶対Fukaya圏との比較は含まない。
+- **特殊fiberで検査できる生成条件。** [命題3.12・例3.13](papers/sections/compact-generation-example.tex) は生成に使う射と直和因子の持ち上げを判定し、六線束の反例で消えない非対角障害を計算する。[定理5.7](papers/sections/compact-neck.tex) は滑らかな豊富因子の線形系が基点自由で $b_2(X)=1$ のとき、中心の同値とこの条件を満たす有限個の実際のbraneから、形式基底上とNovikov基底変更後の同値を導く証明案である。
 - **五次・二重八次の平滑化。** [定理4.1](papers/sections/compact-fermat.tex) は既知のMilnor fiber HMSと論文IIの解消を使い、256個・343個の消滅球面から小相対圏全体の分裂閉包を $\mathbb C[[q]]$ 上で比較する。[第5節・定理5.6](papers/sections/compact-neck.tex) に、相対一次類の非零性から $\psi'(0)\ne0$ と $t=\psi(T^\lambda)$ での滑らかなfiberへの同値を導く証明案を記した。有限長の円筒で因子上の軌道への分裂を排除し、compactな境界条件に制限してwrapped写像と比較する。新しい解析部分は接着と向き、混合データの整合を含め精査中。二例の中心の同値を局所貼り合わせから構成する課題は残る。
 - **六対象による判定。** 合成行列は五次で $5\times8$、二重八次で $6\times13$。余核が $\mathbb C[[q]]/(\psi)$ となるので、一般点で全射なら平滑化へ進める。[検算](verification/verify_fermat_smoothing.py) はB側の全極大小行列式を確認する。相対Floer積自体の計算は残る。[命題3.11](papers/sections/compact-generation-example.tex) は特殊fiberでの生成だけでは足りない理由を示す別のSNC例である。
 - **五次の中心の選別。** 通常のスキームとして五つの座標超平面を合わせただけでは一次変形が少なくとも105方向あり、滑らかな五次と超平面切断に必要な1方向と矛盾する。有限群商・半安定化後の中心は対象外である。
@@ -84,6 +85,6 @@ python3 verification/run_checks.py --suite restart
 python3 verification/run_checks.py --suite all
 ```
 
-`new_math` はCY4の厳密多項式・一般偏極復元・有限標数の3本、`restart` は整数巡回・文字格子などの8本、`relative_model` は境界格子・Orlov生成元・切断変形・PBW比較・巡回対称性の5本、`smoothing` は六対象の検算1本、`all` は計76本である。suite間には重複がある。実行入口はソースと必要な証明書を `build/verification/<suite>/` へ写し、そこで結果と終了コードを生成する。登録数と実際に確認した成功件数は区別し、現在の実行成否は [検証状態](research/verification.md) に記す。
+`new_math` はCY4の厳密多項式・一般偏極復元・有限標数の3本、`restart` は整数巡回・文字格子などの8本、`relative_model` は境界格子・Orlov生成元・切断変形・PBW比較・巡回対称性の5本、`smoothing` は六対象と射影の障害の検算2本、`all` は計77本である。suite間には重複がある。実行入口はソースと必要な証明書を `build/verification/<suite>/` へ写し、そこで結果と終了コードを生成する。登録数と実際に確認した成功件数は区別し、現在の実行成否は [検証状態](research/verification.md) に記す。
 
 現行資料だけから再開できる構成とし、旧bundleや過去の会話を取得する必要はない。保存・hub更新・並行作業の扱いは [AGENTS.md](AGENTS.md) に従う。

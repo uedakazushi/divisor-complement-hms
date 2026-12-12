@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.12
+2026-12-12 / v0.13
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -513,6 +513,8 @@ directed代数を $A$ と比較した後には、quotient bimoduleと境界切�
 - [Bondal–Orlov](https://arxiv.org/abs/alg-geom/9712029v1) Theorem 3.1 と GHHPS Lemma 4.8, Theorem 4.9 のsmooth Fanoにおけるdg自己同値の記述を、[相対模型第22節](sections/relative-cup-recognition.tex) ではcounitのconeに適用する。反標準類の数値決定と開鏡の巡回作用による軌道選択は本例での議論である。
 - [Keller §4.6(b),(c)](https://webusers.imj-prg.fr/~bernhard.keller/publ/dih.pdf) のgraph bimodule判定にGorenstein双対を使う。特異中心のperfect圏がcoherent圏を生成するとは仮定しない。[Bondal–Van den Bergh](https://arxiv.org/abs/math/0204218) Theorems 2.1.2, 3.1.1 は準連接導来圏のcompact生成に使う。
 - [Sheridan v2](https://arxiv.org/abs/1709.07874v2) Remark 1.26、(6–3)、Lemma 6.4、Corollary 6.5 と [Perutz–Sheridan v2](https://arxiv.org/abs/2203.15482v2) §9.4 を照合した。smooth divisorの巻数一と相対一次類について前者はsketch、後者はAssumption 5.2の証明を省略している。[主稿第3節](../papers/sections/compact-smoothing.tex) は一次比較を入力とする。一般fiberの生成は [Ganatra–Sheridan v1](https://arxiv.org/abs/2511.04498v1) Remark 1.1、Definition 1.2、Theorem 1.12 の連結・整数grading・small relative Novikov圏のsmooth full subcategoryの範囲である。
+
+- [Lieblich, Moduli of complexes on a proper morphism, v2](https://arxiv.org/abs/math/0502198v2) §3 の平坦有限表示の設定、Theorem 3.1.1、Corollary 3.1.2 と Proposition 3.6.1 の証明を確認した。主稿命題3.12では完備Noether局所環上の射影平坦族に使う。後者の互換性は証明に即して上の次数の複体を下の次数に導来制限する向きに読む。自己 $\operatorname{Ext}^2$ 消滅が持ち上げの存在を与える。生成の各射と冪等元の障害は別に扱う。
 
 ### 五次・二重八次の一変数族
 

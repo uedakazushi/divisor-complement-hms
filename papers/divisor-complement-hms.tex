@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.12}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.13}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.12}
+\date{2026年12月12日\quad 研究草稿 v0.13}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -42,6 +42,8 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 五次と二重八次では、消滅球面から小相対圏全体を離散付値環上で比較し、
 一標点の円板と巻数一のcapを比較して平滑化パラメータの一次非零性を導く。
 六対象の次数零の合成の余核は、形式変数変換の生成するイデアルを決める。
+さらに、特殊fiberでの生成に使う射と直和因子の持ち上げ条件を与え、
+中心における幾何的な対象の実現から全空間の生成に進む判定を得る。
 
 一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
 Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
@@ -58,7 +60,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.12）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.13）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -171,6 +173,11 @@ Ben-Zvi--Francis--Nadler\cite{BFN}の導来基底変更で族全体に移す。
 解消したスキーム上で定数の場合を含む比較を行う。
 命題\ref{prop:cy-threefold-generation-jump}により、特殊fiberでの生成から
 一般fiberでの生成への移行に追加の議論が必要なことも分かる。
+命題\ref{prop:lift-generation-steps}はLieblich\cite{LieblichComplexes}の
+複体の変形と代数化の結果に、生成に使う射の持ち上げと
+冪等元の非対角障害の計算を加え、中心上で検査できる十分条件を与える。
+この条件と一次比較を組み合わせた定理\ref{thm:central-generation-extension}
+では、中心の同値と指定された有限個のbraneを入力とする。
 定理\ref{thm:fermat-relative-disk}の非分岐結論に必要な解析的入力は
 注意\ref{rem:fermat-first-order-gap}に明示した。
 命題\ref{prop:fermat-one-mark}では面積と因子類の比例を使い、
@@ -330,6 +337,10 @@ arXiv版Corollary~3.22, Theorem~4.7.
 \emph{The cyclic open--closed map and variations of Hodge structures},
 arXiv:2511.04498v1 (2025), Remark~1.1, Definition~1.2, Theorems~1.12, 1.17.
 \url{https://arxiv.org/abs/2511.04498v1}.
+\bibitem{LieblichComplexes} M.~Lieblich,
+\emph{Moduli of complexes on a proper morphism},
+arXiv:math/0502198v2 (2005), Theorem~3.1.1, Corollary~3.1.2, Proposition~3.6.1.
+\url{https://arxiv.org/abs/math/0502198v2}.
 \bibitem{GP21neck} S.~Ganatra and D.~Pomerleano,
 \emph{A Log PSS morphism with applications to Lagrangian embeddings},
 arXiv:1611.06849v3 (2021), \S4.

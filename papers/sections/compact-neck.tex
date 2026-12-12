@@ -1,5 +1,5 @@
 % !TeX root = ../divisor-complement-hms.tex
-% 2026-12-12 / v0.12
+% 2026-12-12 / v0.13
 \section{単一の滑らかな因子での円筒の挿入}\label{sec:compact-neck}
 
 定理\ref{thm:fermat-relative-disk}の二例について、
@@ -582,3 +582,77 @@ bounding cochainを選んだときの一次の差は零入力を許した完全�
 $\psi$の同定や、別に定義した絶対Fukaya圏への同値の移送は含まない。
 また、中心の同値には\cite{LU22}を用いた。
 最大退化のstratumからWeinstein sectorを関手的に作る問題は残る。
+
+\subsection{一般の中心への適用条件}\label{subsec:extension-test}
+
+ここまでの一次計算と、二例に固有の中心の構成を分離する。
+以下でも、自然な整数gradingで自由ホモトピー類を制限しない
+$\SH$とwrapped圏を使う。特にmeridianの可縮性を要求しない。
+
+\begin{theorem}[中心上の有限個の対象を用いる延長]\label{thm:central-generation-extension}
+次の条件を課す。
+\begin{enumerate}
+\item $X$は連結な滑らかな射影CY三次元多様体で$b_2(X)=1$、
+$D$は滑らかな豊富因子で$|D|$は基点を持たない。
+\cite[Definition~1.2]{GaSh25}の小相対圏をとり、
+$[\omega,\theta]=\lambda[D]$、$\lambda>0$とする。
+$W\subset U=X\setminus D$は$U$の変形レトラクトである
+標準の有限型Weinstein領域で、その完備化を$U$のLiouville模型とする。
+\item 系\ref{cor:central-hh-rank}の包含を保つ中心の同値が与えられている。
+$Y_0$は射影的Gorensteinであり、補題\ref{lem:finite-window-ks}の設定を
+満たす射影平坦な一次非自明な族$\mathcal Y/\C[[t]]$の特異な中心で、
+一般fiberは滑らかである。
+\item $W$内部の有限個の実際のcompact exact graded spin braneからなる
+full部分圏$\mathcal S$が、中心の同値によって
+$P_1,\ldots,P_s\in\Perf(Y_0)$のfull部分圏と対応する。
+各$P_i$の自己$\Ext^1,\Ext^2$は零である。
+これらから命題\ref{prop:lift-generation-steps}の三操作で
+$L^0,\ldots,L^m$を作れるとする。
+\end{enumerate}
+このとき、$t\mapsto\psi(q)$を与える完備局所環の同型が存在して、
+$R=\C[[q]]$上と、$\lambda$を指数群に含む許されるNovikov体上で
+\[
+\begin{aligned}
+ D^\pi\mathcal C_R
+   &\simeq \Perf(\mathcal Y\times_{t\mapsto\psi(q)}\Spec R),\\
+ D^\pi\F^{\mathrm{sm}}(X,D;\Lambda^{\mathrm{sm}})^{\mathrm{bc}}
+   &\simeq \Perf(\mathcal Y\times_{t\mapsto\psi(T^\lambda)}
+                         \Spec\Lambda^{\mathrm{sm}})
+\end{aligned}
+\]
+を得る。両方で$\mathcal S$の持ち上げはsplit生成系である。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:lift-generation-steps}は中心での生成と、
+任意の持ち上げによる全空間、一般fiber、基底変更後の生成を与える。
+従って$\mathcal S$は特殊fiberでcompact圏をsplit生成する。
+系\ref{cor:alternate-brane-generators}と命題\ref{prop:compact-formal-dichotomy}
+の幾何的な一次比較以外の入力が揃う。
+
+次に一次比較について、第\ref{sec:compact-fermat}節の二例で使った
+条件を確認する。$b_2=1$とK\"ahler類の存在から$h^{0,2}=0$で、
+$K_X$の自明性とSerre双対性により$h^{0,1}=0$である。
+弱Lefschetzにより$D$は連結で$H^1(D;\mathbb R)=0$、
+Thom同型により$H_2(X,W;\Z)=\Z$である。
+従って係数は交点数一変数であり、管状近傍で原始形式を合わせられる。
+$|D|$の基点自由性と面積の比例から命題\ref{prop:fermat-one-mark}の
+四枚から一枚への比較がそのまま適用できる。
+交点数一の閉じた泡は単純で、実次元六、$c_1=0$である。
+補題\ref{lem:finite-waist}から命題\ref{prop:neck-cochain}までの議論には
+$W$内部のcompact exact graded spin braneを使い、境界条件が球面であることは使わない。
+補題\ref{lem:quadratic-input}では定理\ref{thm:all-dim-log-degeneration}
+の巻数一の基本類を使う。命題\ref{prop:compact-co-restriction}の二重化は
+有限個のcompact braneで成立し、最後の制限同型には仮定した包含の同値と
+上で示したsplit生成を使える。これで相対一次類は非零である。
+
+自己$\Ext^2$消滅で指定braneをboundingし、自己$\Ext^1$消滅で
+形式比較の際の零入力の変換を除ける。従って定理\ref{thm:proper-relative-generation}
+と命題\ref{prop:compact-formal-dichotomy}により第一の同値と
+$\psi'(0)\ne0$が従う。第二の同値では一般fiberのsmooth性と
+\cite[Theorem~1.12]{GaSh25}を使う。
+\end{proof}
+
+この判定では、線束の各冪を個別にLagrangianで実現する必要はない。
+逆に、中心で単に厚い部分圏が全体であることだけでは第三条件を満たさない。
+第\ref{sec:compact-fermat}節の二例では、第三条件の三操作を検証する代わりに
+補題\ref{lem:fermat-simultaneous-generator}で全空間の生成を直接確保した。

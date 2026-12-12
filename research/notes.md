@@ -1,6 +1,6 @@
 # 研究ノートの入口
 
-2026-12-12 / v0.12
+2026-12-12 / v0.13
 
 最初に [研究方針](../00_research_plan.md) を読む。本書は現行の数学的資料と証明の所在を示す。再開に旧bundleや過去の会話は必要ない。研究の主目的・優先課題は研究方針、実際に確認した範囲は [検証状態](verification.md) を正本とする。
 
@@ -8,7 +8,7 @@
 
 | 現行原稿 | 内容と再開箇所 |
 | --- | --- |
-| [divisor-complement-hms.tex](../papers/divisor-complement-hms.tex)（主稿） | 第3節の一変数平滑化への延長判定、第4節の五次・二重八次の全空間比較、第5節の円筒の挿入と非分岐延長の証明案、全次元のlog退化・Betti復元・socle、CY4の全正multidegreeの整数復元、有限標数の圏の非同値、高次Bockstein。`sec:all-dimensional-log`、`thm:cy4-general-integral-reconstruction`、`subsec:cy4-finite-characteristic` が入口。 |
+| [divisor-complement-hms.tex](../papers/divisor-complement-hms.tex)（主稿） | 第3節の一変数平滑化への延長判定と生成手順の持ち上げ、第4節の五次・二重八次の全空間比較、第5節の円筒の挿入と非分岐延長の証明案、全次元のlog退化・Betti復元・socle、CY4の全正multidegreeの整数復元、有限標数の圏の非同値、高次Bockstein。`sec:all-dimensional-log`、`thm:cy4-general-integral-reconstruction`、`subsec:cy4-finite-characteristic` が入口。 |
 | [fermat-mirror-models.tex](../papers/fermat-mirror-models.tex)（幾何模型・論文II） | 四つの滑らかな重み付きFermat CY3、八種類の座標境界、有限商とKummer変更、fan・SNC中心・整数モノドロミーと全次元の等号剛性。`sec:BP`、`sec:DM`、`sec:octic-nine-flops`、`thm:mr-extremal-support` と証明書付録へ進む。 |
 | [hochschild-polarization.tex](../papers/hochschild-polarization.tex)（論文I） | 一般のstrict CY3に対するHochschild環・BV構造、整数・有理・実係数の偏極復元、複素係数での情報消失、有限Borel/Thom模型、変形障害。序論と「Calabi–Yau類の指定を要しないBV不変量」の節から必要部分へ進む。 |
 | [integral-mirror.tex](../papers/integral-mirror.tex)（論文III） | 五次鏡の整数生成・分岐変形・全Hom、ordinary HHとConnes作用、整数負巡回群、文字格子、高次作用、相対HMS・自然鏡座標。未解決の係数を扱う入口は `v20:sec-finite-windows`、`v21:sec-finite-bar-model`、`v21:sec-character-coherence`。 |
@@ -55,6 +55,10 @@ $$
 3. 一次の相対KSと巻数一のclosed–openの同定を選んだモデルで検証する。ここまで揃えば定理3.5が全次数の一致とsmall relative Novikov圏の生成を与える。変数変換の係数とVSHS・整数markingの同定は別に残る。
 
 商を取らない五座標超平面の和では、五次式の変形126方向から座標と定数倍の21方向を除いた105方向が残る。系3.4の次元障害を、変更後の中心やstackへ流用しない。
+
+**中心で生成を検査する場合。** [命題3.12](../papers/sections/compact-generation-example.tex) は出発対象の自己 $\operatorname{Ext}^2$ 消滅、coneを作る射の始域から終域への $\operatorname{Ext}^1$ 消滅、直和因子間の両向きの $\operatorname{Ext}^1$ 消滅を別に使う。中間対象すべてを剛体にする必要はない。例3.13の $\mathcal V$ は全空間でも六線束から作れるが、第二因子への射影は $tz^{-1}$ により一次から持ち上がらない。自己Extだけの検査が失敗する箇所である。
+
+[定理5.7](../papers/sections/compact-neck.tex) はその条件を小相対圏への延長に使う。基点自由な滑らかな豊富因子、$b_2=1$、固定した中心の同値等を仮定する。一般形で論文IIに依存していた部分は中心を実現する操作と、全空間の生成系の具体的な構成である。定理5.7ではその二つを仮定と有限の生成手順に切り分けた。定理5.6の二例では命題3.12を使わず普遍族から生成対象を直接持ち上げる。
 
 ### 五次・二重八次の平滑化と一次類
 
