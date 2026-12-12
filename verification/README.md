@@ -1,6 +1,6 @@
 # 計算と再現
 
-2026-12-12 / v0.13
+2026-12-12 / v0.14
 
 ここには現行四論文・二研究ノートの証明を補助する数学的計算ソースを置く。原稿の一般証明、一次資料の適用確認、有限計算、形式証明器による証明は異なる。各プログラムのコメントと出力に検証の射程を明示している。Floer多角形やactualなpolygon countや五次鏡の係数 $c_5$ を算出したプログラムは含まれていない。
 
@@ -18,7 +18,7 @@ python3 verification/run_checks.py --suite smoothing
 python3 verification/run_checks.py --suite all
 ```
 
-`restart` は整数巡回・文字格子・有限bar計算の8本、`new_math` はCY4の3本、`relative_model` は三次元相対模型の5本、`geometry` はfan・Kummer・モノドロミー等の22本、`smoothing` は平滑化の合成行列と射影の障害の2本、`all` は計77本の入口を順序付きで実行する。これらのsuiteは重複を持つ。別に `integral_hh_compute.py` を共用計算モジュールとして置き、独立の検算数には含めない。
+`restart` は整数巡回・文字格子・有限bar計算の8本、`new_math` はCY4の3本、`relative_model` は三次元相対模型の5本、`geometry` はfan・Kummer・モノドロミー等の22本、`smoothing` は平滑化の合成行列・射影の障害・座標因子の次数条件の3本、`all` は計78本の入口を順序付きで実行する。これらのsuiteは重複を持つ。別に `integral_hh_compute.py` を共用計算モジュールとして置き、独立の検算数には含めない。
 
 入口は必要なソースと証明書を `build/verification/<suite>/` へ写し、その中で実行する。JSONとログと `summary.json` は同じ出力先にでき、現行ソースや入力証明書を上書きしない。結果の再生成にはネットワーク、外部サービス、Libraryの旧ファイルは不要である。依存Pythonパッケージの導入は別途必要となる。
 
@@ -28,6 +28,7 @@ python3 verification/run_checks.py --suite all
 | --- | --- | --- |
 | 生成手順の持ち上げ | `verify_generation_projector.py` | 主稿命題3.12・例3.13。冪等元の補正、非対角項、二開被覆での $z^{-1}$ の係数 |
 | 五次・二重八次の平滑化 | `verify_fermat_smoothing.py` | 主稿命題4.6・系4.7。群の全元、不変単項式、六対象の合成の極大小行列式、中心の関係と一次評価 |
+| 座標因子からの一次類の検出 | `verify_coordinate_word.py` | 主稿命題6.2。格子、被覆次数、閉じた列、次数から許される出力と完全項の消滅 |
 | 三次元相対模型 | `verify_relative_threefold_model.py` | 相対模型ノートの臨界値・楕円判別式・境界Gram/Smith・判別形式・rim residue・Euler格子・Cox quiverと30反標準単項式 |
 | Orlovの六生成元 | `verify_relative_orlov_generators.py` | 三つのchartのKoszul contracting homotopy、全次数、二cone・基底変更・ExtからのEuler形式・点関係 |
 | 反標準切断の変形 | `verify_relative_section_deformations.py` | Cox微分作用とEuler関係、toric/specified切断のrank9/11と像21/19、pencilの軌道恒等式、smooth K3の数値、三軌道の代表、トーラスの周期・単元格子、twistのEuler差、五次の126−21=105 |
@@ -63,6 +64,6 @@ python3 verification/run_checks.py --suite all
 
 現在の `relative_model` 5/5を実行し、全て終了コード0を確認した。従来の境界格子・判別式・Cox quiverの検算に加え、各プログラムが上表のKoszul収縮・Cox微分・有限bar/PBW計算を確認する。一次重みのbar複体の次元は $(24,102,129)$、二つの微分のrankは $(24,77)$ でHH²は一次元となる。二次重みでは $(4,18,28)$ と $(4,14)$ からHH²は零となる。PBW積は二つの変数を記号的に保持して198組全ての合成可能な三入力を検算した。追加の巡回対称性検算はPBW代数の有限行列・radical powers・固定被覆の判別式等を確認する。一般の変形分類・KS核・blow-up補正三角と、完全性・Floer trace・条件付き剛性は本文の数学的証明であり、有限計算だけを根拠としていない。
 
-現行の全77本を一つの `all` 実行で再検算し、全て終了コード0を確認した。平滑化の検算では、五次の極大小行列式56個のうち4個、二重八次の1716個のうち20個が非零で、どれも $\pm t$ となる。B側の一次評価は両例とも $-1$ である。六線束の反例では直和射影の障害を表す Laurent 単項式の係数は1となる。相対円板の $q$ 係数の非零性は検算していない。実行順序と終了コードは `build/verification/all/summary.json` に生成される。
+現行の全78本を一つの `all` 実行で再検算し、全て終了コード0を確認した。平滑化の検算では、五次の極大小行列式56個のうち4個、二重八次の1716個のうち20個が非零で、どれも $\pm t$ となる。B側の一次評価は両例とも $-1$ である。六線束の反例では直和射影の障害を表す Laurent 単項式の係数は1となる。主稿第6節では、$q^0$ での内側と外側の候補を五次で各192通り、二重八次で各288通り排除した。$q^1$ の純粋な列の候補は $r_0$ の単位成分だけで、$q^2$ では指数が $w$ だけ移ることも確認した。相対円板の計数値、標点忘却と接着は検算の対象外である。実行順序と終了コードは `build/verification/all/summary.json` に生成される。
 
 回収ソースのPython構文と、回収した三論文・研究ノートのラベル・参照・引用キーの整合も点検した。一般証明の全件再検証や形式証明を意味しない。新しい定理の数学的点検、現在の実行成否、六原稿の組版・保存の状態は [research/verification.md](../research/verification.md) を参照する。元資料の過去の成功ログを今回の実行結果として転記していない。

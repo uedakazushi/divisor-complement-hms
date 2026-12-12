@@ -1,6 +1,6 @@
 # 研究ノートの入口
 
-2026-12-12 / v0.13
+2026-12-12 / v0.14
 
 最初に [研究方針](../00_research_plan.md) を読む。本書は現行の数学的資料と証明の所在を示す。再開に旧bundleや過去の会話は必要ない。研究の主目的・優先課題は研究方針、実際に確認した範囲は [検証状態](verification.md) を正本とする。
 
@@ -8,7 +8,7 @@
 
 | 現行原稿 | 内容と再開箇所 |
 | --- | --- |
-| [divisor-complement-hms.tex](../papers/divisor-complement-hms.tex)（主稿） | 第3節の一変数平滑化への延長判定と生成手順の持ち上げ、第4節の五次・二重八次の全空間比較、第5節の円筒の挿入と非分岐延長の証明案、全次元のlog退化・Betti復元・socle、CY4の全正multidegreeの整数復元、有限標数の圏の非同値、高次Bockstein。`sec:all-dimensional-log`、`thm:cy4-general-integral-reconstruction`、`subsec:cy4-finite-characteristic` が入口。 |
+| [divisor-complement-hms.tex](../papers/divisor-complement-hms.tex)（主稿） | 第3節の一変数平滑化への延長判定と生成手順の持ち上げ、第4節の五次・二重八次の全空間比較、第5節の円筒の挿入と第6節の座標因子からの非分岐延長の証明案、全次元のlog退化・Betti復元・socle、CY4の全正multidegreeの整数復元、有限標数の圏の非同値、高次Bockstein。`sec:all-dimensional-log`、`thm:cy4-general-integral-reconstruction`、`subsec:cy4-finite-characteristic` が入口。 |
 | [fermat-mirror-models.tex](../papers/fermat-mirror-models.tex)（幾何模型・論文II） | 四つの滑らかな重み付きFermat CY3、八種類の座標境界、有限商とKummer変更、fan・SNC中心・整数モノドロミーと全次元の等号剛性。`sec:BP`、`sec:DM`、`sec:octic-nine-flops`、`thm:mr-extremal-support` と証明書付録へ進む。 |
 | [hochschild-polarization.tex](../papers/hochschild-polarization.tex)（論文I） | 一般のstrict CY3に対するHochschild環・BV構造、整数・有理・実係数の偏極復元、複素係数での情報消失、有限Borel/Thom模型、変形障害。序論と「Calabi–Yau類の指定を要しないBV不変量」の節から必要部分へ進む。 |
 | [integral-mirror.tex](../papers/integral-mirror.tex)（論文III） | 五次鏡の整数生成・分岐変形・全Hom、ordinary HHとConnes作用、整数負巡回群、文字格子、高次作用、相対HMS・自然鏡座標。未解決の係数を扱う入口は `v20:sec-finite-windows`、`v21:sec-finite-bar-model`、`v21:sec-character-coherence`。 |
@@ -71,6 +71,12 @@ $$
 補題5.4では作用の隙間で内側を部分複体にした後、もし二次増大の複体で境界なら有限台の原始元の外側を再び線型に変えて直極限での非零性に反する。命題5.5では全wrapped圏を二重化せず、有限個の球面だけに二つの添字を用いる。零になる領域を持つcompact用のHamiltonianをcocoreに使うと定数自己chordが退化する。内側の共通の殻と外側で異なる二組のデータを使う理由である。
 
 定理5.6は以上を用いた非分岐延長の証明案である。接着の一様性、両側の行列式線の規約と混合データを精査する。論文I・IIIの周期からの座標公式を一次比較の根拠として用いない。左辺は小相対圏の分裂閉包で、別の絶対圏との比較、指定SNC成分からのsectorの構成、一般の相対HMSは残る。
+
+**一変数化の注意。** [主稿第6節](../papers/sections/compact-coordinate.tex) で使うのは被覆群625元・1024元のうち $[e_0]$ が作る長さ5・8の閉じた列である。球面を持ち上げた全族が一因子補空間を生成する必要はない。非零性を検出した後、別の消滅球面系が特殊fiberを生成することを使う。二つの族の和集合に制限した一次類が仲介する。
+
+$r_i=1$（$i>0$）は形式級数環上の代入ではない。各弦列で可能な指数の差は $w$ の倍数で、$q$ の次数を固定したときにのみ有限になる。$q=0$ にも追加の交点が残るため、$\mathfrak m=0$ での準同値をそのまま引用できない。斉次なcone収縮、または弦を閉じた $H_1(W_B)$ 次数を用いる。さらに多変数のHochschild非零性は一般に特殊化で保たれるとは言えない。命題6.2は忘却後の **任意** のcochainを相手にして各項を消すのでこの問題を避ける。
+
+命題6.3で $V_0$ は $W_B$ の相対類を張らない。追加点だけを持つ零入力の円板と、異なる二球面を結ぶstripを区別する。前者は自己chordを閉じて排除できるが、後者は残り得る。標点なしのデータを先に固定してから追加切断を選ぶ。これがPS §7の単純引用では済まない箇所である。比較は $q^2$ を法として行う。補題6.4でもPS §8は基準複素構造を固定しており、相対Moser同定の後に共通の襟を使う。
 
 ### 局所操作と標識付き変形
 

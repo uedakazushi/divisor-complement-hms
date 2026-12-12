@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.13
+2026-12-12 / v0.14
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -419,7 +419,7 @@ Definition 1.32 は characteristic foliations の orthogonality、互換 definin
 - **§1.5, Theorem B**：dimension $\ge3$、指定 characteristic、B-side fan smooth、A-side MPCS、connectedness condition のもと relative Fukaya への fully faithful functor。原文の quasi-equivalence の追加条件は SS §2.5 の foundational properties。
 - その **relative Fukaya 圏の基礎条件は後続の Ganatra–Sheridan 2511.04498 が解消を明記する**。従って「Batyrev relative HMS は基礎論待ち」として残さない。これは幾何学的条件を取り除いたり、指定境界との相対関手を自動的に追加したりする結果ではない。
 - very affine toric-boundary limit から deformation する手法であり、任意の smooth ample divisor complement に対する指定相対図式の定理ではない。
-- 関連 [2312.01949v3](https://arxiv.org/abs/2312.01949v3), *Integrality of mirror maps and arithmetic homological mirror symmetry for Greene–Plesser mirrors*, 2024-06-05, は arithmetic/positive-characteristic 方向。今回は書誌・abstract と後続基礎論中の参照を確認し、個別定理の算術仮定は完全監査していない。
+- 関連 [2312.01949v3](https://arxiv.org/abs/2312.01949v3), *Integrality of mirror maps and arithmetic homological mirror symmetry for Greene–Plesser mirrors*, 2024-06-05, は arithmetic/positive-characteristic 方向。主稿第6節では §§2–3 の被覆圏と積を使用。以下に示す標数零の計算に限って照合し、算術版HMSの全仮定は監査していない。
 
 ### Ganatra–Sheridan 2511.04498 と relative Fukaya の基礎論
 
@@ -528,6 +528,13 @@ directed代数を $A$ と比較した後には、quotient bimoduleと境界切�
 - [Ganatra–Pomerleano 1611.06849v3](https://arxiv.org/abs/1611.06849v3) Lemma 4.14 と (4.38)–(4.45) は因子側の面積評価と球面の境界項を扱う。Lemmas 4.24–4.25、Remark 4.26 で基本cycleに対して法線方向を忘れ、補正なしに定義できる。[1811.03609v2](https://arxiv.org/abs/1811.03609v2) §2.2、Lemmas 2.10, 2.15–2.18、Corollary 2.19、(3.39)–(3.49)、Theorem 4.30、Theorem 5.30の証明 (5.38) を使用する。主稿補題5.1では円板を接着したまま有限長で評価する。
 - [Ganatra 1304.7312v1](https://arxiv.org/abs/1304.7312v1) §§3.2–3.3、Remark 4.1、Definitions 4.6–4.13、Lemma 4.4、§5.4、Appendix B.3 と Sheridan Appendix B.3, B.6 を照合した。式(4.8)のHamiltonianの引き戻しを採用し、解と境界条件はLiouville流の逆像を用いる。主稿命題5.5の有限個のcompact対象での二重化および式(3.43)の次数符号の移送は別に記述した。
 - [Rabah 2607.03234v2](https://arxiv.org/abs/2607.03234v2) Theorem 1.2 は Definition 2.1 の正単調性を仮定する。今回の $c_1(X)=0$、正の面積類には適用できない。主稿第5節の目標は一次の非零性で、全変形の同型をこの文献から導いていない。
+
+### 全座標因子の一次計算と一因子への移送
+
+- [Sheridan–Smith 1709.08937v2](https://arxiv.org/abs/1709.08937v2) §1、Remark 2.2、Lemmas 3.2, 3.7、(3–40), (3–48)–(3–51) から被覆、grading、埋め込み、全座標因子での一次計算を照合した。[Sheridan 1709.07874v2](https://arxiv.org/abs/1709.07874v2) Definitions 3.20, 3.39 の面条件は正象限と絶対類の半直線で確認する。
+- [Ganatra–Hanlon–Hicks–Pomerleano–Sheridan 2312.01949v3](https://arxiv.org/abs/2312.01949v3) §2.4 の全liftとshift、(2–1)、Lemma 3.4、Proposition 3.5、§3.4 の引き戻しを使用。主稿の符号は $y_p$ の記号を経由せず、SS (3–9) から $|r_i|=(2-2d_i,d_i e_i)$ とする。$\Xi$ の $z_0^h$ 成分を取ると一語だけが残る。鏡写像全体と主稿の $\psi$ の一致を引用していない。
+- [Perutz–Sheridan 2203.15482v2](https://arxiv.org/abs/2203.15482v2) §7 は同じ領域での因子系の比較であり、§8 の Proposition 8.1 は基準複素構造を固定する。主稿命題6.3・補題6.4はその外への拡張案。特に Definitions 7.2, 7.12 の入力punctureがない場合、Lemmas 7.29–7.32 の安定性と忘却後のstripに注意する。絶対圏との比較は同論文 Conjecture 1.7 と区別する。
+- [Ganatra 1304.7312](https://arxiv.org/abs/1304.7312) (2.2)–(2.3), Remark 2.1 と Sheridan (A–1) は右・左作用を合わせると同じ挿入符号を与える。入力の記載順を変えるだけでKoszul反転を追加しない。行列式線の交換は別に追跡する。
 
 ### 大域化の達成基準
 

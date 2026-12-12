@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.13}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.14}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.13}
+\date{2026年12月12日\quad 研究草稿 v0.14}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -41,6 +41,7 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 仮定して、一次非自明な平滑化の一般fiberへのHMS延長判定を与える。
 五次と二重八次では、消滅球面から小相対圏全体を離散付値環上で比較し、
 一標点の円板と巻数一のcapを比較して平滑化パラメータの一次非零性を導く。
+また、全座標因子の計算から、長さ五と八の積で一次類を検出する別の方法を与える。
 六対象の次数零の合成の余核は、形式変数変換の生成するイデアルを決める。
 さらに、特殊fiberでの生成に使う射と直和因子の持ち上げ条件を与え、
 中心における幾何的な対象の実現から全空間の生成に進む判定を得る。
@@ -60,13 +61,15 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.13）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.14）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
 一般定理とその帰結の初出性は追加の文献照合を要する。
 第\ref{sec:compact-neck}節は新たな解析的証明案である。
 通常のFloer接着を使い、符号および混合データの整合性は引き続き精査を要する。
+第\ref{sec:compact-coordinate}節では代数的検出と、異なる二領域での
+標点忘却および組の変形に関する解析的証明案を区別する。
 依存関係・検証範囲は\path{research/verification.md}に記す。
 \end{quote}
 
@@ -185,6 +188,13 @@ Ben-Zvi--Francis--Nadler\cite{BFN}の導来基底変更で族全体に移す。
 因子上の軌道への分裂を排除し、compactな境界条件の二重化によって
 wrapped写像への制限を比較する。定理\ref{thm:compact-two-families}で
 二例の小相対圏の分裂閉包について非分岐の延長を得る。
+第\ref{sec:compact-coordinate}節ではSheridan--Smith \cite{SSGP}、
+Ganatra--Hanlon--Hicks--Pomerleano--Sheridan \cite{GHHPS}の
+多変数の計算を用い、球面の被覆で一つの閉じた列の積を取り出す。
+他の変数を忘れると新しい零次の積が生じるが、命題\ref{prop:coordinate-word}により
+この一語の係数はなお全Hochschild完全項を消す。
+命題\ref{prop:coordinate-forget}ではPerutz--Sheridan \cite[\S7]{PerSher}の
+標点忘却で、二つの領域が異なるために現れるstripを扱う。
 既知のcompact HMSとの関係で、ここでの課題は指定したSNC中心上の同値を
 その解消族に沿って延長することである。
 命題\ref{prop:fermat-six-products}は、平滑化への到達と分岐次数を
@@ -244,6 +254,7 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-generation-example}
 \input{sections/compact-fermat}
 \input{sections/compact-neck}
+\input{sections/compact-coordinate}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
@@ -312,6 +323,14 @@ Theorem~4.6(b),(c).
 \emph{Generators and representability of functors in commutative and noncommutative geometry},
 Mosc. Math. J. \textbf{3} (2003), 1--36, Theorems~2.1.2, 3.1.1.
 \url{https://arxiv.org/abs/math/0204218}.
+\bibitem{SSGP} N.~Sheridan and I.~Smith,
+\emph{Homological mirror symmetry for generalized Greene--Plesser mirrors},
+arXiv:1709.08937v2, \S\S1--3.
+\url{https://arxiv.org/abs/1709.08937v2}.
+\bibitem{GHHPS} S.~Ganatra, A.~Hanlon, J.~Hicks, D.~Pomerleano and N.~Sheridan,
+\emph{Integrality of mirror maps and arithmetic homological mirror symmetry for Greene--Plesser mirrors},
+arXiv:2312.01949v3, \S\S2--3.
+\url{https://arxiv.org/abs/2312.01949v3}.
 \bibitem{SherVers} N.~Sheridan, \emph{Versality of the relative Fukaya category},
 Geom. Topol. \textbf{24} (2020), 747--884, Remark~1.26, \S6.
 \url{https://arxiv.org/abs/1709.07874v2}.
