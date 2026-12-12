@@ -1,6 +1,6 @@
 # 研究ノートの入口
 
-2026-12-12 / v0.9
+2026-12-12 / v0.10
 
 最初に [研究方針](../00_research_plan.md) を読む。本書は現行の数学的資料と証明の所在を示す。再開に旧bundleや過去の会話は必要ない。研究の主目的・優先課題は研究方針、実際に確認した範囲は [検証状態](verification.md) を正本とする。
 
@@ -8,11 +8,11 @@
 
 | 現行原稿 | 内容と再開箇所 |
 | --- | --- |
-| [divisor-complement-hms.tex](../papers/divisor-complement-hms.tex)（主稿） | 全次元のlog退化・Betti復元・socle、CY4の全正multidegreeの整数復元、有限標数の圏の非同値、高次Bockstein。`sec:all-dimensional-log`、`thm:cy4-general-integral-reconstruction`、`subsec:cy4-finite-characteristic` が入口。 |
+| [divisor-complement-hms.tex](../papers/divisor-complement-hms.tex)（主稿） | 第3節の一変数平滑化への延長判定、全次元のlog退化・Betti復元・socle、CY4の全正multidegreeの整数復元、有限標数の圏の非同値、高次Bockstein。`sec:all-dimensional-log`、`thm:cy4-general-integral-reconstruction`、`subsec:cy4-finite-characteristic` が入口。 |
 | [fermat-mirror-models.tex](../papers/fermat-mirror-models.tex)（幾何模型・論文II） | 四つの滑らかな重み付きFermat CY3、八種類の座標境界、有限商とKummer変更、fan・SNC中心・整数モノドロミーと全次元の等号剛性。`sec:BP`、`sec:DM`、`sec:octic-nine-flops`、`thm:mr-extremal-support` と証明書付録へ進む。 |
 | [hochschild-polarization.tex](../papers/hochschild-polarization.tex)（論文I） | 一般のstrict CY3に対するHochschild環・BV構造、整数・有理・実係数の偏極復元、複素係数での情報消失、有限Borel/Thom模型、変形障害。序論と「Calabi–Yau類の指定を要しないBV不変量」の節から必要部分へ進む。 |
 | [integral-mirror.tex](../papers/integral-mirror.tex)（論文III） | 五次鏡の整数生成・分岐変形・全Hom、ordinary HHとConnes作用、整数負巡回群、文字格子、高次作用、相対HMS・自然鏡座標。未解決の係数を扱う入口は `v20:sec-finite-windows`、`v21:sec-finite-bar-model`、`v21:sec-character-coherence`。 |
-| [relative-threefold-model.tex](relative-threefold-model.tex) | 主目標の証明。K3・整数格子・境界高次構造、Orlov・blowup・KSの具体化を保持する。現在の入口は `sec:divisor-transport` のトーラス内thimble、`sec:cyclic-real-geometry` の対称性と固定点、`sec:floer-comparison` のPBW分類、`sec:cyclic-floer-criterion` の条件付き消滅。残る比較は `sec:remaining`。 |
+| [relative-threefold-model.tex](relative-threefold-model.tex) | 主目標の局所証明ノート。第21–22節の単元格子と条件付きcup復元、K3・整数格子・境界高次構造、Orlov・blowup・KSの具体化を保持する。現在の入口は `sec:divisor-transport` のトーラス内thimble、`sec:cyclic-real-geometry` の対称性と固定点、`sec:floer-comparison` のPBW分類、`sec:cyclic-floer-criterion` の条件付き消滅。残る比較は `sec:remaining`。 |
 | [research-notes.tex](research-notes.tex) | 論文を使うための辞書、反例・障害、位相的K理論の適用限界、整数模型、未構成の比較関手、算術データだけからは決まらない高次作用の実現例。論文IIIと重なる完全証明は論文を参照する。 |
 
 四つの論文と二つの研究ノートは、本文と文献を持つ独立した日本語LuaLaTeX原稿である。論文I・II・IIIは上表の現行ファイルを指し、全次元の主稿とは分担している。定理の識別子は参照の安定性のため固定している。
@@ -47,6 +47,14 @@ $$
 $$
 
 を目指す。$q=0$ の同値は族の同値を自動的に与えない。HK25 Theorem 1.2の二次元の結果は手本だが、その変形理論・分類を三次元へ移したとはしない。
+
+**一変数での再開点。** [主稿第3節](../papers/sections/compact-smoothing.tex) の系3.2は、射影Gorenstein中心で包含を保つ上の同値から $\dim HH^2(\operatorname{Perf}(Y_0))=b_2(X)$ を導く。$b_2(X)=1$ のときの手順は次の通り。
+
+1. $H^1(\mathcal O)=H^2(\mathcal O)=0$ と、平滑化が一次で自明でないことを確かめる。一般二重交叉の $xy=t$ なら足りる。$xy=q^r$、$r>1$ への変更後はこの検査を使えない。
+2. 十分高い偏極の連続した冪を選ぶ。射影空間の次元とイデアルの生成次数を覆う長さを取り、関係の一次変形を積で検出する。幾何的braneを別の組で実現する場合は、系3.6の特殊・一般両fiberの生成と自己Ext消滅を確認する。
+3. 一次の相対KSと巻数一のclosed–openの同定を選んだモデルで検証する。ここまで揃えば定理3.5が全次数の一致とsmall relative Novikov圏の生成を与える。変数変換の係数とVSHS・整数markingの同定は別に残る。
+
+商を取らない五座標超平面の和では、五次式の変形126方向から座標と定数倍の21方向を除いた105方向が残る。系3.4の次元障害を、変更後の中心やstackへ流用しない。
 
 ### 局所操作と標識付き変形
 
@@ -441,9 +449,9 @@ $$
 \theta_D=euvyz-uy^2z-uyz^2\in H^0(V,3H+F).
 $$
 
-[開部分による境界認識](sections/relative-open-recognition.tex) は、同じ $U$ と四面体境界を持つ $uyz(ev-y-z)$ と $euy(vz-u(eu+y))$ を区別する。被約SNCならこれで全軌道である。局所化で $e_1$ が非可逆なら第一の型であり、これは $s\bmod e$ が8次元の商で非零という第一段の条件である。正実thimbleを頂点0へ対応させ、その局所化後のEndを $\mathbb C[U]$ と同定し、頂点1から2への唯一の矢のconeが消えないことを調べる。固定標識では $u,y,z,ev-y-z$ の各射 $g$ について $hg=s$ を第一段で解けば切断の直線が決まる。stop removalとこの極限の一致、全体scalar、対象・射の標識は未確認である。
+[開部分による境界認識](sections/relative-open-recognition.tex) は第一・第二のSNC軌道に加え、非SNCの第三代表 $euv(yz-e^2u(u+v))$ を与える。後二者は例外因子を含む。[正確トーラスの局所系](sections/relative-torus-characters.tex) で得た開鏡の単元格子上の三巡回作用は非自明であり、境界に延びれば第一軌道を強制する。[相対関手の認識](sections/relative-cup-recognition.tex) の条件下で文字の像は $U\setminus E$ となる。そこで $eu$ が非消滅でも $U$ 全体で可逆とは言えない。
 
-Seidelの一意性を使うには、Fukaya側のdirected代数と $A$ の同定、quotientと $P[1]$ の同定、およびnoncommutative divisor構造を先に構成する。この条件のもとでsection classが一致すれば、全高次積の各構造定数を列挙せずに境界の $A_\infty$ 構造を比較できる。directed代数については、下記の三つのFloer入力を同じdouble-star pathsとbraneの移送を保って構成すれば、三巡回対称性から二係数の消滅が従う。境界側では上記の三単項式で表される切断を30次元空間内のclassとして同定する必要があり、他の27座標の消滅を自動的に仮定しない。全境界圏の生成、cup–$i_*$、stop removal–restriction、全strataの自然性はこの代数的判定とは別の課題である。
+Seidelの一意性を使うには、Fukaya側のdirected代数と $A$ の同定、quotientと $P[1]$ の同定、およびnoncommutative divisor構造を先に構成する。この条件のもとでsection classが一致すれば、全高次積の各構造定数を列挙せずに境界の $A_\infty$ 構造を比較できる。directed代数については、下記の三つのFloer入力を同じdouble-star pathsとbraneの移送を保って構成すれば、三巡回対称性から二係数の消滅が従う。定理22.1の仮定が得られれば、随伴からquotientとsectionを復元できる。全体scalarは規格化に依存する。全境界圏の生成、cup–$i_*$、stop removal–restriction、全strataの自然性はこの代数的判定とは別の課題である。
 
 ここでの一意性は固定した $A,P$ の標識を保つ同型についてのもので、canonicalな同型・cyclic pairing・Calabi–Yau類の比較や、非標識の圏のmoduliを主張しない。quotientの標識だけを忘れるとその自己同型は $\mathbb C^\times$ であり、section classはscalar倍までになる。異なる $\tau$ の $s_\tau$ は比例しない一方、全ての $\tau\ne0$ の幾何学的な対は $e$ のscaleで同型となる。この同型は $A$ に非自明に作用するので、固定した $A$ の比較と矛盾しない。
 

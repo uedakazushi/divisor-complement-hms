@@ -1,6 +1,6 @@
 # 現行資料の検証状態
 
-2026-12-12 / v0.9
+2026-12-12 / v0.10
 
 本書は現行の主張について、何がどの方法で確認されたかを示す。作業履歴や過去の成功ログの集積ではない。数学の方針は [研究方針](../00_research_plan.md)、証明の入口は [研究ノート](notes.md)、計算の再現方法は [verification/README.md](../verification/README.md) を参照する。
 
@@ -14,15 +14,16 @@
 | 既存計算 | 統合時の既存67本、CY4の拡張時の3本の成功を保持。今回この70本は変更せず再実行していない。 | 現行 `all` 75本の一括再実行。 |
 | 相対模型の厳密計算 | 現行 `relative_model` 5/5が終了コード0。既存4入口に巡回対称性・PBW不変量・固定被覆・二因子保存幾何・adapted metricの有限式を追加して全5入口を実行。 | Floer多角形のcount、解析的完備性・Floer traceの形式検証、一般証明を有限計算だけで証明したこと。 |
 | 形式証明器 | 未実施。 | Python・SymPyのassert成功を形式証明として扱わない。 |
-| LuaLaTeX組版 | v0.8相対模型61頁・主稿20頁をLuaLaTeX・latexmkで組版。終了コード0、PDF・SyncTeX生成、未解決参照・引用・欠落文字・overfull・LaTeX警告なし。変更節・導入・文献の選択頁を表示点検。 | 変更していない三独立稿・旧来のTeX研究ノートを再組版したとはしない。 |
-| GitHub mainへの反映 | v0.8の本文・方針・再現資産14ファイルを [c9cb615](https://github.com/uedakazushi/divisor-complement-hms/commit/c9cb61597b5589855a36e6636c6d127b9dd9aff6) に通常コミットで保存。mainをfetchし、全14ファイルの内容一致、ローカルindexとremote treeの一致、作業treeのclean状態を確認した。 | ローカル生成だけを保存の証拠としない。PDF・中間生成物はGitで追跡しない。 |
-| research-hubの更新 | v0.8の対象repo保存後に [b6122a3](https://github.com/uedakazushi/research-hub/commit/b6122a3e9a8d05589877135510d5e6eb70faa27c) で、新しい幾何・条件付き剛性・残る三Floer入力・再開先を反映。直前の最新READMEの該当行と版だけを変更し、mainの全内容を再取得して一致を確認した。 | 対象repo保存とhub更新を同一操作と扱わない。他研究の並行変更を上書きしない。 |
+| LuaLaTeX組版 | 主稿25頁・相対模型70頁、LuaLaTeXとlatexmkで終了コード0。PDF・SyncTeX生成、最終ログに警告・未解決参照・欠落文字・overfullなし。 | 他の四原稿の再組版、全頁の目視点検、VS Code UI操作は含まない。 |
+| 保存の確認 | 本文の正本は本repoのmain。研究一覧の要約はresearch-hubのmain。 | mainのハッシュをそれぞれリモートと照合する。 |
 
-## v0.9の境界認識
+## 平滑化と相対関手の検証範囲
 
-[第13節](sections/relative-open-recognition.tex) で単元の基底、一般fiber、可約fiberの軌跡、SNCの二分岐、局所化と第一段の因数分解を論理点検した。独立査読・形式証明・初出性の確認は未実施。Fukaya側での適用は条件付きである。
+[主稿第3節](../papers/sections/compact-smoothing.tex) はKellerの反対側の全忠実性をGorenstein双対から導く点、連続した線束の隣接射の基底変更、arity zeroの消滅、相対KSからの帰納、一般fiberの生成を別担当と論理点検した。SheridanとPerutz–Sheridanの幾何的比較で証明が略されている箇所は定理3.5の入力とした。既知の五次stackとの同定、具体的なSNC中心での包含付き同値、braneの実現、絶対圏との比較は未証明。
 
-拡張した verify_relative_section_deformations.py は、両代表の反標準次数、二つの開方程式の一致、座標変換、8次元の商を検算する。各代表につき六つのCox chartで四成分の空でない各部分集合を取り、方程式とJacobianの最大行列式（四成分なら方程式のみ）の生成するイデアルが単位イデアルであることを計180通り確認した。分類の網羅性は本文の証明による。relative_model は5/5成功、全75本は再実行していない。相対模型のみLuaLaTeX・latexmkで64頁、終了コード0、未解決参照・警告・欠落文字・overfullなし。VS Code UIは未操作。
+[境界三軌道](sections/relative-open-recognition.tex) は成分の重複度、単元射、可約fiberのLaurent方程式、作用の持ち上げを点検した。[第21節](sections/relative-torus-characters.tex) は周期・grading、文字の分離、Eisensteinの適用と整数格子を確認。[第22節](sections/relative-cup-recognition.tex) は別担当と、双対性とEuler対称性、counitのcone、局所化、capとcupの随伴、反復cotwistのshiftを点検した。実際の停止付き圏の同定と全忠実性の消滅条件の成立は未確認である。外部査読・初出性・形式証明はいずれも未確認。一次資料の使用箇所は[文献比較](literature-review.md#境界認識と延長判定で使う入力)に記す。
+
+拡張した検算は二つのSNC代表について各六つのCox chart、四成分の空でない部分集合15通りの計180通りでヤコビアン判定を行い、さらに第三代表の非横断性、周期式、指数格子、Euler差、五次式126方向から座標変換等の21方向を引く計算を確認した。relative_model の5本が成功した。これらは有限計算であり、軌道の網羅性や変形比較の一般証明は本文にある。
 
 ## 新しい幾何と巡回剛性の点検
 
@@ -207,8 +208,4 @@ $74k-45\equiv3^{e-1}\pmod{3^e}$ は任意の $e\ge1$ に対して解を持ち、
 
 ## 組版・参照の確認
 
-v0.8では相対模型ノートに二因子保存接続、対称な幾何と正実生成元、巡回剛性の三節を統合し、主稿の導入と参照先を更新した。二原稿をLuaLaTeX・latexmkで組版し、相対模型61頁・主稿20頁、終了コード0、PDF・SyncTeX生成を確認した。最終ログに未解決参照・引用・欠落文字・overfull・LaTeX警告はない。相対模型1・21・23・26・53・57・58・61頁と主稿2頁を表示点検した。独立した不変量の証明本文は変更していない。変更していない三つの独立稿と旧来のTeX研究ノートの従来の組版成功を、今回の再実行と扱わない。
-
-この環境では標準TeX LiveにLuaTeX-ja・Harano Ajiと必要なfont mapを補った実行環境を使用した。リポジトリの再現手順は通常のTeX Liveと同パッケージを前提とし、この作業環境だけの絶対パスを依存として追加しない。PDFとSyncTeXは `build/` に出力し、Gitで追跡しない。latexmkとVS Code設定の既存の有効な内容を保持し、VS Code UIの操作は行っていない。
-
-変更したMarkdown六ファイルの91個のローカルリンク先を確認した。再帰的に読んだ相対模型12ソースの197ラベル・22文献、主稿8ソースの43ラベル・15文献に参照切れ・重複はない。新しいPythonソースとdriverの構文、登録75入口・数学的ソース76本の構成、`git diff --check`も確認した。これらは数学的な一般証明の全件再検証や形式証明ではない。
+標準TeX LiveにLuaTeX-ja・Harano Ajiを補った環境で、リポジトリ直下から latexmk -norc -r .latexmkrc papers/divisor-complement-hms.tex research/relative-threefold-model.tex を実行した。変更したMarkdownのローカルファイル参照を検査し、主稿の定理3.5・系3.6、相対模型の定理13.1・21.1・22.1と系22.2–3の番号をauxで確認した。外部URLの網羅的な死活確認は含まない。

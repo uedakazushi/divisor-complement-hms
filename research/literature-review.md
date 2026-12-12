@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.8
+2026-12-12 / v0.10
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -505,6 +505,14 @@ $$i^!=Li^*(-)\otimes\det N_{Z/V}[-c],\qquad
 この条件付き消滅は `prop:fixed-cover-double-star`、`cor:cyclic-branes`、`cor:four-traces-from-sheets` と代数的な `cor:order-three-trace-criterion` を組み合わせたものである。四つの次数集中と次元をPBW比較から得ればtraceは決まり、追加の独立なtrace仮定は要らない。$C_3$ は $T$ を保たないため、作用は特殊化後の代数に用い、formal二変数族への作用は仮定しない。通常代数として非零補正が矢印の取り直しで消えないことも、$\dim J^3=38,40$ の二型として確認した（`prop:pbw-two-unmarked-types`）。導来同型の分類ではない。
 
 directed代数を $A$ と比較した後には、quotient bimoduleと境界切断類 $s_1=euvyz-uy^2z-uyz^2$ を同定し、Seidel Lemma 2.12を全高次構造の比較に用いる。AS Lemma 3.9の成分別cup計算を重み付きgluingへ移すことが、その具体的な着手点となる。生成・stop・HK境界鏡・cup関手は別途必要であり、六臨界点、整数格子、固定被覆、一次HKR方向の一致だけから相対HMSを結論しない。上の具体結果の初出性は未確認である。
+
+### 境界認識と延長判定で使う入力
+
+- [CDRGG v4](https://arxiv.org/abs/1712.09126v4) Theorems 1.1, 1.4 と Remark 1.3 は有限型Weinsteinでのcocore生成、open–closed、局所系の扱いを与える。[Ganatra v1](https://arxiv.org/abs/1304.7312v1) Theorems 1.2–3, Corollary 12.1 の非退化条件と合わせると、全wrapped fiberの弱いsmooth CY双対を得る。[Brav–Dyckerhoff](https://arxiv.org/abs/1606.00619v1) Example 2.12 (2.13) はlocally perfectな対象に使える。停止付き全空間がCYという仮定は使わない。
+- [Sylvan](https://arxiv.org/abs/1908.02317v1) Definition 1.1, Theorem 1.3, §4.1 はswappableでstop removalを満たすstopの球面関手を扱う。正のwrap-onceはcounitのconeの逆。monodromyはdual cotwistの $[-2]$。商には [GPS v4](https://arxiv.org/abs/1809.03427v4) Theorems 1.13, 1.20 と Example 1.23、負のpushoffでの右随伴には [GHHPS v2](https://arxiv.org/abs/2406.05272v2) Theorem A.3, Proposition A.29 がある。後者は同じ拡張定義関数のarclike対象に適用する。正確なstopとcompletionは本例で検証を要する。
+- [Bondal–Orlov](https://arxiv.org/abs/alg-geom/9712029v1) Theorem 3.1 と GHHPS Lemma 4.8, Theorem 4.9 のsmooth Fanoにおけるdg自己同値の記述を、[相対模型第22節](sections/relative-cup-recognition.tex) ではcounitのconeに適用する。反標準類の数値決定と開鏡の巡回作用による軌道選択は本例での議論である。
+- [Keller §4.6(b),(c)](https://webusers.imj-prg.fr/~bernhard.keller/publ/dih.pdf) のgraph bimodule判定にGorenstein双対を使う。特異中心のperfect圏がcoherent圏を生成するとは仮定しない。[Bondal–Van den Bergh](https://arxiv.org/abs/math/0204218) Theorems 2.1.2, 3.1.1 は準連接導来圏のcompact生成に使う。
+- [Sheridan v2](https://arxiv.org/abs/1709.07874v2) Remark 1.26、(6–3)、Lemma 6.4、Corollary 6.5 と [Perutz–Sheridan v2](https://arxiv.org/abs/2203.15482v2) §9.4 を照合した。smooth divisorの巻数一と相対一次類について前者はsketch、後者はAssumption 5.2の証明を省略している。[主稿第3節](../papers/sections/compact-smoothing.tex) は一次比較を入力とする。一般fiberの生成は [Ganatra–Sheridan v1](https://arxiv.org/abs/2511.04498v1) Remark 1.1、Definition 1.2、Theorem 1.12 の連結・整数grading・small relative Novikov圏のsmooth full subcategoryの範囲である。
 
 ### 大域化の達成基準
 

@@ -1,6 +1,6 @@
 # 計算と再現
 
-2026-12-12 / v0.8
+2026-12-12 / v0.10
 
 ここには現行四論文・二研究ノートの証明を補助する数学的計算ソースを置く。原稿の一般証明、一次資料の適用確認、有限計算、形式証明器による証明は異なる。各プログラムのコメントと出力に検証の射程を明示している。Floer多角形やactualなpolygon countや五次鏡の係数 $c_5$ を算出したプログラムは含まれていない。
 
@@ -27,7 +27,7 @@ python3 verification/run_checks.py --suite all
 | --- | --- | --- |
 | 三次元相対模型 | `verify_relative_threefold_model.py` | 相対模型ノートの臨界値・楕円判別式・境界Gram/Smith・判別形式・rim residue・Euler格子・Cox quiverと30反標準単項式 |
 | Orlovの六生成元 | `verify_relative_orlov_generators.py` | 三つのchartのKoszul contracting homotopy、全次数、二cone・基底変更・ExtからのEuler形式・点関係 |
-| 反標準切断の変形 | `verify_relative_section_deformations.py` | Cox微分作用とEuler関係、toric/specified切断のrank9/11と像21/19、pencilの軌道恒等式、smooth K3の数値 |
+| 反標準切断の変形 | `verify_relative_section_deformations.py` | Cox微分作用とEuler関係、toric/specified切断のrank9/11と像21/19、pencilの軌道恒等式、smooth K3の数値、三軌道の代表、トーラスの周期・単元格子、twistのEuler差、五次の126−21=105 |
 | 正交叉重みのdirected変形 | `verify_relative_floer_comparison.py` | 84基底、五つの正重みの有限bar複体、HH²の次元1/1/0/0/0、198三入力の二変数PBW結合則、14関係 |
 | 巡回対称性と幾何の有限式 | `verify_relative_symmetry.py` | PBW乗法の単射性・商の交叉、四trace、radical powers、固定被覆の判別式、二因子保存閉埋込みとpole表、adapted metricの有限証明書 |
 | CY4・Hilbert・整数torsion | `verify_cy4_collision.py` | 主稿の原始偏極の組、Gysin行列とSmith形 |

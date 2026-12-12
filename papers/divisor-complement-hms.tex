@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.8}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.10}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.8}
+\date{2026年12月12日\quad 研究草稿 v0.10}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -37,6 +37,8 @@ $X,D$の全Betti数を復元する。正次数部分のannihilatorが
 $X$の原始中間コホモロジーのベクトル空間に一致し、
 その唯一の非零次数が$n$となる。
 全cup環のlog模型との分裂や、Hodge構造の圏論的実現は仮定しない。
+三次元で$b_2(X)=1$のとき、中心の同値と有限線束族のbrane実現、相対一次類の比較を
+仮定して、一次非自明な平滑化の一般fiberへのHMS延長判定を与える。
 
 一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
 Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
@@ -53,7 +55,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.8）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.10）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -104,6 +106,8 @@ compact convex Lefschetz模型、境界の$m_4$に現れる反標準切断類を
 固定被覆のdouble-star経路と$C_3$のFloer traceから、
 そのdirected代数がPBW型であるという条件のもとで両変形係数の消滅を示す。
 同じ経路での対象・重みの同定、平坦なFloer模型、特殊化と模型移送の三入力は残る。
+同ノートではさらに開鏡の単元格子への巡回作用をexactトーラスで検出し、
+停止付き圏・twist・商の仮定から境界とcupを復元する条件付き定理を与える。
 これは幾何的・関手的な相対HMSの証明とは区別し、本稿の独立した不変量の証明の入力には用いない。
 
 本稿の独立した役割は、こうしたHMS構成を検証するために、
@@ -144,6 +148,17 @@ $H^a(U)\to H^a(S)$が$a\le n-2$で同型、$a=n-1$で単射になることであ
 残る高次数の微分をSteinのCW次元で消す。
 この議論は任意係数でassociated graded環を計算するが、
 一般の整数拡大やcup環全体の分裂を主張しない。
+
+\subsection{三次元の平滑化への帰結}
+定理\ref{thm:compact-smoothing-criterion}は、$b_2(X)=1$で中心の同値を
+既に得た場合の延長を扱う。Keller\cite{KellerHH}の制限判定と上の次数別次元から
+compact側の一次変形空間を決め、射影的平滑化を有限個の積で検出する。
+Sheridan\cite{SherVers}のversality、Perutz--Sheridan\cite{PerSher}の相対圏、
+Ganatra--Sheridan\cite[Theorem 1.12]{GaSh25}の生成判定との関係を
+第\ref{sec:compact-smoothing}節で述べる。
+指定された幾何的中心での同値とbraneの実現はこの定理の入力である。
+一方、系\ref{cor:raw-quintic-obstruction}は五つの座標超平面の和そのものを
+滑らかな五次三次元多様体の超平面補集合の中心候補から除く。
 
 \subsection{四次元で現れる限界と整数情報}
 
@@ -195,6 +210,7 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 別稿\cite{CompanionI,CompanionIII}で扱い、本稿の証明の入力には用いない。
 
 \input{sections/all-dimensional-log-degeneration}
+\input{sections/compact-smoothing}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
@@ -255,9 +271,23 @@ arXiv:2104.11129v2, Theorems~4.1, 5.3 and~5.4.
 \emph{Functorial Homological Mirror Symmetry for Acyclic Cluster Varieties},
 arXiv:2611.12751v1 (2026), Theorems~4.4 and~4.16.
 \url{https://arxiv.org/abs/2611.12751v1}.
+\bibitem{KellerHH} B.~Keller,
+\emph{Derived invariance of higher structures on the Hochschild complex},
+Theorem~4.6(b),(c).
+\url{https://webusers.imj-prg.fr/~bernhard.keller/publ/dih.pdf}.
+\bibitem{BVdB03} A.~Bondal and M.~Van den Bergh,
+\emph{Generators and representability of functors in commutative and noncommutative geometry},
+Mosc. Math. J. \textbf{3} (2003), 1--36, Theorems~2.1.2, 3.1.1.
+\url{https://arxiv.org/abs/math/0204218}.
+\bibitem{SherVers} N.~Sheridan, \emph{Versality of the relative Fukaya category},
+Geom. Topol. \textbf{24} (2020), 747--884, Remark~1.26, \S6.
+\url{https://arxiv.org/abs/1709.07874v2}.
+\bibitem{PerSher} T.~Perutz and N.~Sheridan,
+\emph{Constructing the relative Fukaya category}, \S9.4.
+\url{https://arxiv.org/abs/2203.15482v2}.
 \bibitem{GaSh25} S.~Ganatra and N.~Sheridan,
 \emph{The cyclic open--closed map and variations of Hodge structures},
-arXiv:2511.04498v1 (2025), Introduction and Theorem~1.17.
+arXiv:2511.04498v1 (2025), Remark~1.1, Definition~1.2, Theorems~1.12, 1.17.
 \url{https://arxiv.org/abs/2511.04498v1}.
 \bibitem{GP20} S.~Ganatra and D.~Pomerleano,
 \emph{Symplectic cohomology rings of affine varieties in the topological limit},
@@ -297,7 +327,7 @@ Publ. Math. IH\'ES \textbf{40} (1971), 5--57,
 \path{papers/integral-mirror.tex}.
 \bibitem{RelativeModel}
 \emph{最初の三次元相対鏡模型：exact Lefschetz構造・相対dg模型・directed積の有限判定},
-本研究の研究ノート, 2026年12月12日, v0.8.
+本研究の研究ノート, 2026年12月12日, v0.10.
 \path{research/relative-threefold-model.tex}.
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,252 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.10
+\section{三次元の中心から一変数平滑化への延長判定}
+\label{sec:compact-smoothing}
+
+この節の係数は$\C$である。圏は$\Z$次数付きの増強を備え、
+Hochschild複体はarity zeroも含む全複体を用いる。
+特異な中心に対し、wrapped側の計算がcompact側の変形の次元を
+どう拘束するかを先に示す。
+
+\begin{proposition}[Gorenstein中心での制限]
+\label{prop:gorenstein-hh-restriction}
+$Y$が射影的Gorensteinスキームなら、包含による制限は
+\[
+ CC^*(D^b_{\mathrm{coh}}(Y))\longrightarrow CC^*(\Perf(Y))
+\]
+の擬同型を与える。特に滑らかさは不要である。
+\end{proposition}
+\begin{proof}
+$\mathcal A=\Perf(Y)$、$\mathcal B=D^b_{\mathrm{coh}}(Y)$とする。
+Keller\cite[Theorem 4.6(b),(c)]{KellerHH}を包含のgraph bimoduleに使う。
+一方の全忠実性は包含そのものである。反対側で必要なのは
+$\mathcal B^{\mathrm{op}}$の対象$B$を左$\mathcal A$加群
+$P\mapsto\operatorname{RHom}_Y(B,P)$に送る関手の全忠実性である。
+実際、これを示せば有限coneと直和因子を取っても全忠実である。
+$\mathbb D B=R\mathcal Hom_Y(B,\mathcal O_Y)$と置く。
+Gorenstein性より$\mathcal O_Y$は局所的に双対化複体のshiftであり、
+$\mathbb D$は有界coherent圏の反同値である。
+$P$はperfectなので
+\[
+ \operatorname{RHom}_Y(B,P)\simeq
+ \operatorname{RHom}_Y(P^\vee,\mathbb D B).
+\]
+$P\mapsto P^\vee$で左右を交換すると、これは$\mathbb D B$の制限Yoneda加群である。
+$D_{\mathrm{qc}}(Y)$はperfect complexesでcompact生成されるので
+\cite[Theorems 2.1.2, 3.1.1]{BVdB03}、この加群表示は全忠実である。
+以上でKellerの両条件が成立し、しかも得られる写像は制限そのものである。
+\end{proof}
+
+\begin{corollary}[中心での変形次元]
+\label{cor:central-hh-rank}
+$X$を連結な滑らかな射影CY三次元多様体、$D$を滑らかな豊富因子、
+$U=X\setminus D$とする。包含を保つ中心の同値
+\[
+ (\W(U),\F_{\mathrm{ex}}(U))\simeq
+ (D^b_{\mathrm{coh}}(Y_0),\Perf(Y_0))
+\]
+がsplit閉包であり、$Y_0$が射影的Gorensteinなら
+$\dim\HH^2(\Perf(Y_0))=b_2(X)$である。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:gorenstein-hh-restriction}と定理\ref{thm:all-dim-betti-reconstruction}
+の$j=2<3$を合成する。
+\end{proof}
+
+\subsection{有限個の線束による一次平滑化の検出}
+
+$\mathcal Y\to\Spec\C[[t]]$を射影平坦族とし、中心$Y_0$は連結被約、
+$H^1(Y_0,\mathcal O)=H^2(Y_0,\mathcal O)=0$とする。
+相対的に十分高い非常に豊富な線束$\mathcal L$を取り、
+$L=\mathcal L|_{Y_0}$とする。正の全ての冪$L^j$の高次cohomologyを
+Serre消滅で零にしておく。$|L|$による埋込み先を$\Pp^N$とする。
+$Y_0$の斉次イデアルの生成次数と$N,2$の全て以上の整数$m$を取り、
+\[
+ \mathcal T_0=\{L^j:0\le j\le m\}
+\]
+のfull dg圏を考える。この有限族は$\Perf(Y_0)$をsplit生成する。
+実際、共通零点を持たない$N+1$切断のKoszul複体を順に捻ると、
+正負全ての冪が生成される。これらが生成するのは例えば閉埋込みのpushforwardが
+準連接導来圏で保守的であり、射影空間上の全ての捻りが生成することから従う。
+同じ証明は一般fiberにも適用できる。切断は$H^1(L)=0$で持ち上がり、
+共通零点のないことはproper性により保たれる。
+
+\begin{lemma}[一次の検出]
+\label{lem:finite-window-ks}
+$\mathcal Y\bmod t^2$が中心上恒等の自明変形と同型でなければ、
+$\{\mathcal L^j\}_{0\le j\le m}$の定める変形の類は
+$\HH^2(\mathcal T_0)$で非零である。特に一般の二重交叉点で
+局所式が$xy=t$である平滑化に適用できる。
+\end{lemma}
+\begin{proof}
+$\epsilon^2=0$とし、$t=\epsilon$へ特殊化する。
+中心のcohomology上へ転送した構造を$\mu+\epsilon\nu$と書く。
+ここでの転送は特殊fiberで単位を保つ複体の分裂を取り、可縮対の可逆な微分blockを
+消去し残りの微分を転送してから通常の木の公式を使えばよい。
+類が零なら$\nu=[\mu,h]$である。対象ごとに正規化した複体で
+$h_0$は各自己射の次数1に入り$H^1(\mathcal O)=0$ゆえ零である。
+従って一次の基底変更で、対象を固定し中心上恒等に、全ての次数零の積は自明化される。
+実際、$\mu_1=0$なのでarity 2で残るのは$[\mu_2,h_1]$だけであり、
+微分の変化も零である。非負の線束差の次数零Homは基底変換し、
+その積は切断の積である。
+
+$V_1=H^0(Y_0,L)$とする。隣接する各Homの自明化を
+$A_i:V_1[\epsilon]\to H^0(\mathcal Y_\epsilon,\mathcal L_\epsilon)$
+と書く。$i=0,\ldots,m-2$に対して
+\[
+ A_i(a) A_{i+1}(b)=A_i(b) A_{i+1}(a).
+\]
+$A_{i+1}=A_i(1+\epsilon B_i)$と置けば$aB_i(b)=bB_i(a)$である。
+$a$が消えない開集合上で$B_i(a)/a$を取ると、これらは貼り合わさり
+$Y_0$上の正則関数になる。従って定数であり、全ての$A_i$は単元倍を除き同じである。
+よって$A_0$を座標として、次数$m$以下の中心の全関係が一次族で成立する。
+これは対称代数から切断環への全射性を要しない。
+$A_0$による一次の射影埋込みは$Y_0\times\Spec(\C[\epsilon]/(\epsilon^2))$を経由し、
+平坦性とNakayamaによってその像はこの定数族に等しい。
+これは仮定に反する。最後に$xy=\epsilon$では$x,y$の持ち上げを変えても
+右辺の一次係数の$(x,y)$を法とした値1は消えない。
+\end{proof}
+
+\begin{corollary}[商を取らない五つの座標超平面の障害]
+\label{cor:raw-quintic-obstruction}
+$Y_0=(F=x_0x_1x_2x_3x_4=0)\subset\Pp^4$を通常のスキームとする。
+このとき$\dim\HH^2(\Perf(Y_0))\ge105$である。
+従って系\ref{cor:central-hh-rank}の中心の同値は$b_2(X)<105$なら存在しない。
+特に滑らかな五次三次元多様体とその滑らかな超平面切断では不可能である。
+\end{corollary}
+\begin{proof}
+超曲面完全列から$L=\mathcal O(1)$が前項の消滅を満たし、$m=5$でよい。
+任意の五次式$G$に対し$F+\epsilon G$の族と六線束を取る。
+これは相対Cartier因子であり平坦である。得られるHochschild一次類は$G$に線形である。
+実際、全係数の極大イデアルの二乗を零にした普遍一次族で同時に転送し、
+そのイデアル上の線形写像で特殊化できる。
+前補題の証明から、類が零なら$A_0$による一次の射影座標変換で定数族になる。
+従って$G$は$x_j\partial_i F$の線形結合である。方程式の定数倍もこの中に含む。
+逆にこれらの変形は座標変換で線束ごと自明である。
+相異なる単項式は$F$と$i\ne j$の20個であるから
+$\binom94-21=105$の独立な類を得る。最後は弱Lefschetzから$b_2(X)=1$である。
+\end{proof}
+
+この除外は双対複体が同じでもスキームとしての中心を指定する必要を示す。
+有限群商のstack、半安定化で変更した中心、論文IIの五成分模型はこの計算の対象外である。
+
+\subsection{相対変形と一般fiberでの生成}
+
+\begin{theorem}[一変数の延長判定]
+\label{thm:compact-smoothing-criterion}
+系\ref{cor:central-hh-rank}の中心の同値と$b_2(X)=1$を仮定する。
+$\mathcal Y$は前項の仮定を満たす一次非自明な族で、一般fiberは滑らかとする。
+次の幾何的入力を要求する。
+\begin{enumerate}
+\item $\mathcal T_0$が中心の同値で、相対圏の構成領域内の実際の
+compact exact graded spin branesの有限full部分圏$\mathcal S$に$A_\infty$準同値で対応する。
+\item 相対圏は\cite[Remark 1.1, Definition 1.2, Theorem 1.12]{GaSh25}の
+small relative設定にあり、係数は交点数の変数$q$の$\C[[q]]$、$|q|=0$とする。
+その一次変形類は$\mathcal S$上で、正の巻数一の像を持つ
+$d_D\in\SH^2(U)$のclosed--open像と一致する。
+この写像はwrapped closed--openのfull部分圏への制限とする。
+\end{enumerate}
+このとき$\psi\in q\C[[q]]$、$\psi'(0)\ne0$が存在し、
+$q\mapsto T^\lambda$（$\lambda>0$は交点数1の相対類の面積で、Novikov指数群に属する）のNovikov基底変更後に
+\[
+ D^\pi\F^{\mathrm{sm}}(X,D;\Lambda^{\mathrm{sm}})^{\mathrm{bc}}
+ \ \simeq\
+ \Perf\bigl(\mathcal Y\times_{\,t\mapsto\psi(T^\lambda)}
+                  \Spec\Lambda^{\mathrm{sm}}\bigr)
+\]
+を得る。左辺は同文献のbounding cochain付き小相対圏の分裂閉包である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{二つの接方向.}
+$\mathcal S$はcompact側をsplit生成する。
+命題\ref{prop:all-field-closed-open}、命題\ref{prop:gorenstein-hh-restriction}、
+Morita不変性により
+\[
+ \SH^2(U)\xrightarrow{\ \sim\ }\HH^2(\W(U))
+ \xrightarrow{\ \sim\ }\HH^2(\mathcal S)\simeq\C
+\]
+となる。従って指定したA側一次類は非零である。
+B側一次類も補題\ref{lem:finite-window-ks}により非零である。
+
+\paragraph{曲率と転送.}
+各対象の中心での自己射の次数2は$H^2(Y_0,\mathcal O)=0$なので、
+正付値のbounding cochainが帰納的に取れる。
+実際、$q^n$を法として曲率を消した段階で残る次数$n$の係数は
+$A_\infty$関係により元の微分の閉元であり、原始元の負を$q^n$倍して加えればよい。
+一次類の変化はarity zeroを許したcoboundaryである。
+
+両側を共通の中心のstrictly unital minimal模型上に転送する。
+中心の準同値はminimal模型の間では同型であり、それを定数に延長して
+特殊fiberを揃える。B側は有限affine被覆で各線束差のČech複体を取り、
+各$t^n$を法とした模型の逆極限を使える。各項は平坦で、
+基底を法$t$から持ち上げれば位相的自由になる。
+各段階で得た複体はproperな族の完全な導来大域切断の基底変更を計算し、
+その逆極限は完備環上の元の導来大域切断を計算する。
+実際、有限自由複体での完備化は自明であり、Čech各項の遷移は全射である。
+従って一般fiberでも正しいHomを与える。
+両側で中心の複体をcohomologyと可縮対に分けると、
+可縮対の微分の可逆blockは完備性により持ち上がる。
+これを消去した収縮に積の転送公式を使う。
+曲率消去後なので各arityで木の和は有限、係数の極限は形式位相で取れる。
+転送後の微分が族全体で零と仮定する必要はない。
+
+\paragraph{全次数の一致.}
+$q^n$を法として二つの構造が一致していれば、
+差の$q^n$係数は二つの$A_\infty$関係の差から中心のHochschild 2-cocycleである。
+$t=\psi(q)$の$q^n$係数を一つ変えると差の類はB側一次類のその倍だけ変わる。
+従って差を完全にでき、$n=1$での係数は両側非零なので零でない。
+残ったcoboundaryを正規化された次数1のcochainで表す。
+そのarity zeroは$H^1(Y_0,\mathcal O)=0$により零である。
+従ってこのcochainに符号を選び$q^n$を掛けたcoderivationを指数化すれば、
+曲率を入れずに$q^{n+1}$まで一致させられる。
+無限合成は$q$進収束する。ここでは既に存在する二つの変形を比較しており、
+$\HH^3$全体の消滅は使っていない。
+
+\paragraph{一般fiber.}
+$\lambda>0$なので形式的な変数変換と関手をNovikov体に移せる。
+線束族は一般fiberもsplit生成するから、対応する有限full部分圏は
+滑らかな射影一般fiberのperfect圏とMorita同値となる。
+特に対角がperfectなのでこの部分圏はhomologically smoothである。
+$X$は連結でgradingは整数であり、対象は実際のbounding済みbraneである。
+従って\cite[Theorem 1.12]{GaSh25}によって全small relative圏をsplit生成する。
+\end{proof}
+
+\begin{corollary}[別の生成族での適用]
+\label{cor:alternate-brane-generators}
+定理\ref{thm:compact-smoothing-criterion}で、線束族のbrane実現に代えて
+$\mathcal Y$上の有限個のperfect complexesを次の条件で使ってもよい。
+各々の特殊fiberでの自己$\Ext^1,\Ext^2$は零であり、
+族は特殊fiberと一般fiberの両方でsplit生成する。
+特殊fiberは実際のcompact branesに対応し、その部分圏上で同じ一次比較を仮定する。
+\end{corollary}
+\begin{proof}
+B側でこの族と線束族の合併のfull dg圏を変形する。
+各完全複体は射影スキーム上で有界なベクトル束複体で表せるので、
+前のČech計算と転送は同じく適用できる。転送の分裂を各Homごとに取れば、
+合併の一次類はそれぞれの部分圏の一次類に制限される。
+両包含とも中心でMorita同値だから、両制限はHochschild同型である。
+従って一方の非零性は他方にも移る。自己$\Ext^2$と$\Ext^1$の消滅が
+それぞれboundingとarity zeroの基底変更の除去に十分であり、残りの証明は同じである。
+\end{proof}
+
+\begin{remark}[幾何入力と適用範囲]
+滑らかな単一因子、$c_1(X)=0$ではSheridan
+\cite[Remark 1.26, Lemma 6.4, (6--3), Corollary 6.5]{SherVers}
+の$\kappa=0$の場合が巻数一の判定とversalityの先行結果である。
+\cite[\S9.4]{PerSher}は同論文のAssumption 5.2を相対圏が満たすと述べる。
+前者の幾何的証明はsketchで、後者もこの箇所の証明を省略している。
+ここでは使用する圏と係数での一次比較を入力として明示した。
+新たに調べたのは、Gorenstein中心の包含による制限と、特異な中心でも
+有限個の線束の積に平滑化の一次非自明性が残るという点である。初出性は未確定である。
+
+例えば双対複体が$S^3$で、各連結stratumが正次数の構造層cohomologyを持たない
+射影SNC中心なら、交叉strataによる構造層の交代解像から$H^1,H^2$の消滅を得る。
+半安定な一般二重交叉は補題の$xy=t$に該当する。
+しかし中心の同値だけでは、有限線束族の像が個々の幾何的braneであるとは言えない。
+twisted complexや直和因子しか得られない場合は、相対圏への持ち上げと
+生成定理の適用を別に示す必要がある。特に本節は論文IIIのstackや分岐変形に
+そのまま適用する定理ではない。
+$b_2(X)>1$では高次の差を一つのパラメータで消す議論は使えない。
+また別の定義による絶対Fukaya圏との比較、整数係数の同値、周期による$\psi$の規格化は含まない。
+\end{remark}

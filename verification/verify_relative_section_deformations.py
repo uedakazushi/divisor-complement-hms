@@ -75,6 +75,16 @@ def main():
     assert sp.expand(diff-((-h*h-2*h*k+4*h+3*k)*P+h*(3-h)*Q)) == 0
     assert set(sp.solve([diff.coeff(P),diff.coeff(Q)], (h,k))) == {(0,0),(3,1)}
     print("Third orbit, period, cyclic lattice and twist Euler identities: verified")
+    # Ordinary coordinate hyperplanes in P^4, without orbifold sectors.
+    x = sp.symbols("x0:5")
+    product = sp.prod(x)
+    from itertools import combinations_with_replacement
+    quintics = {sp.prod(m) for m in combinations_with_replacement(x, 5)}
+    changes = {b*sp.diff(product, a) for a in x for b in x}
+    assert changes < quintics
+    assert (len(quintics), len(changes), len(quintics - changes)) == (126, 21, 105)
+    assert all(b**5 not in changes for b in x)
+    print("Raw quintic embedded tangent quotient: 126 - 21 = 105")
     # Each pair is a coefficient and a differentiated variable.
     derivations = [
         (e, e),

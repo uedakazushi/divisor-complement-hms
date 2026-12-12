@@ -1,6 +1,6 @@
 # 因子補空間のHMS・圏論的復元・整数構造
 
-2026-12-12 / v0.9
+2026-12-12 / v0.10
 
 ## 研究固有の目標
 
@@ -8,9 +8,9 @@
 
 | 段階 | 目標と完成条件 | 現在の状態 |
 | --- | --- | --- |
-| 局所の一般定理 | toric対と境界内の曲線のblow-upから得る幾何的なクラスについて、指定境界の鏡、cup–pushforward、stop removal–restriction、全surface/curve/point strataを比較する。正種数の中心にはdg ambient圏を許す。 | 任意種数の横断的な曲線blow-upに対するB側の補正三角・全strata restrictionを証明。最初の例では六thimbleのtorus内配置と、double-star経路のFloer代数がPBW型であれば無補正となる剛性を証明。相対HMSは未証明。 |
+| 局所の一般定理 | toric対と境界内の曲線のblow-upから得る幾何的なクラスについて、指定境界の鏡、cup–pushforward、stop removal–restriction、全surface/curve/point strataを比較する。正種数の中心にはdg ambient圏を許す。 | 任意種数の横断的な曲線blow-upに対するB側の補正三角・全strata restrictionを証明。最初の例では六thimbleのtorus内配置と、double-star経路のFloer代数がPBW型であれば無補正となる剛性を証明。停止付き圏と商等を仮定した境界・cup復元判定を得た。相対HMSは未証明。 |
 | 研究の中心 | 最大NC CY3中心 $Y_0$ から実際のWeinstein空間 $M(Y_0)$ を貼り、指定された $X\setminus H$ と同定する。wrapped/coherentとcompact/perfectの同値を証明する。 | 局所相対関手、実際のsector cover、補空間同定が未完成。 |
-| 平滑化と族 | 相対Fukaya変形とlog smoothing $\mathcal Y/R$ のKodaira–Spencer類・障害・高次変形を比較し、基底変更と生成のもとで $\mathcal F(X;\Lambda)\simeq\operatorname{Perf}(\mathcal Y_\eta)$ へ延長する。 | 長期目標。中心の圏同値だけからは従わない。 |
+| 平滑化と族 | 相対Fukaya変形とlog smoothing $\mathcal Y/R$ のKodaira–Spencer類・障害・高次変形を比較し、基底変更と生成のもとで $\mathcal F(X;\Lambda)\simeq\operatorname{Perf}(\mathcal Y_\eta)$ へ延長する。 | 主稿第3節で $b_2(X)=1$ の条件付き延長判定。指定中心の同値・braneと相対一次類の実現は残る。 |
 | Hodge理論 | cyclic realizationの接続とpairingを比較し、整数markingとlog nearby cyclesを加えてミラーの周期・monodromy・LMHS・mirror map・Yukawa結合を記述する。 | 未構成。compact relative VSHSの既知一般定理と、NC貼り合わせ・整数・極限への拡張を区別する。 |
 
 [Lekili–Ueda](https://arxiv.org/abs/2111.06541)と[Hacking–Keating](https://arxiv.org/abs/2503.05680)の二次元の構成が出発点である。元の因子補空間HMSの目標を中心に保ち、局所の数値的一致から実際の関手・空間・変形・整数構造の比較へ進む。大域目標を既証明の成果として扱わない。正値性、曲線中心、交叉、法束、log構造など、幾何的に検査できる条件で適用クラスを定める。双対複体が $S^3$ であるだけで鏡や平滑化を決めず、各境界にはHK25 §2のmaximal NC CY surfaceを使い、Kulikovのd-semistabilityは一律に課さない。
@@ -25,9 +25,11 @@
 
 境界の相対SNC解消と正係数のample境界から、標準の代数的Stein構造とdeformation同値なcomplete finite-type convex構造、正則値の有限経路に沿う完全なexact平行移動、六つの実際のcompact exact Lagrangian球面とthimbleを構成した。選んだthimble全体を保つcofinal endの修正により、compact exact convex Lefschetz coreも得た。全空間のcompletionを既知open HMSの指定されたstop・polarizationと比較すること、HK境界鏡とのWeinstein同定、Floer生成は未証明である。
 
-B側では $s_\tau=uyz(ev-\tau(y+z))$ の境界pencil、六直線束のfull strong collection、16矢・14関係・84次元の代数 $A$、boundary Koszul dg模型を固定した。$H^*(B_\tau)=A\ltimes A^\vee[-2]$ の一つのdual入力を持つ $m_4$ のbar類は、$\operatorname{Ext}^3_{A^e}(A^\vee,A)\simeq H^0(-K_V)\simeq\mathbb C^{30}$ の切断 $s_\tau$ そのものであり、非零切断の境界代数は非formalである。Seidelの既知一意性定理の仮定を確認し、固定した $A,P=A^\vee[-3]$ 上ではsection classが全高次構造を標識を保つ同型まで決めることも示した。**次の中心課題は、Fukaya側のdirected代数を $A$ と同定し、noncommutative divisorのquotientとsection classを構成して、指定境界の $euvyz-uy^2z-uyz^2$ と比較することである。** canonicalなCalabi–Yau構造や標識を忘れた圏の分類は主張せず、相対HMS・cup・全strataの貼り合わせは引き続き未完成とする。
+B側では $s_\tau=uyz(ev-\tau(y+z))$ の境界pencil、六直線束のfull strong collection、16矢・14関係・84次元の代数 $A$、boundary Koszul dg模型を固定した。$H^*(B_\tau)=A\ltimes A^\vee[-2]$ の一つのdual入力を持つ $m_4$ のbar類は、$\operatorname{Ext}^3_{A^e}(A^\vee,A)\simeq H^0(-K_V)\simeq\mathbb C^{30}$ の切断 $s_\tau$ そのものであり、非零切断の境界代数は非formalである。Seidelの既知一意性定理の仮定を確認し、固定した $A,P=A^\vee[-3]$ 上ではsection classが全高次構造を標識を保つ同型まで決めることも示した。**次の中心課題は、停止付き圏の六対象が生成し、そのdirected代数が $A$ となることと、商における巡回作用の比較である。** canonicalなCalabi–Yau構造や標識を忘れた圏の分類は主張せず、相対HMS・cup・全strataの貼り合わせは引き続き未完成とする。
 
-**境界を認識する別の経路。** [定理13.1・系13.2](research/sections/relative-open-recognition.tex) により、開部分が $U$ である被約SNC反標準境界は $V$ 上で二軌道に分類された。次はsectionの作用によるHomの極限とstop removalを比較し、正実生成元の自己準同型環と $e_1$ の非可逆性を追う。これで指定軌道が決まり、さらに $u,y,z,ev-y-z$ の可逆性から固定座標での切断を定数倍まで決められる。全体係数の規格化と局所化の幾何的構成は残る。
+**停止付き圏からの境界復元。** [第13節](research/sections/relative-open-recognition.tex) で同じ開部分を持つ反標準境界を三軌道に分類した。[第21節](research/sections/relative-torus-characters.tex) のexactトーラスが検出する単元格子への三巡回作用が延びれば指定軌道だけが残る。[定理22.1](research/sections/relative-cup-recognition.tex) は停止付き圏の同値、fiberの弱いCY双対、cupの随伴とtwist、巡回作用付きの商を入力とし、cap像での境界同値とcupに整合する全fiber圏からの関手を導く。実際の幾何でこれらの入力を検証し、反復cotwistの消滅と像の生成を証明する必要がある。
+
+**コンパクトHMSへの延長。** [主稿第3節](papers/sections/compact-smoothing.tex) でGorenstein中心におけるHochschild制限、包含を保つ中心の同値のもとでの変形次元 $b_2(X)$、有限線束族による射影平滑化の一次検出を証明した。$b_2(X)=1$ なら定理3.5の幾何入力のもとで高次変形の差を変数変換で除け、一般fiberのsmooth性からsmall relative圏での生成が従う。系3.6により自己Extの次数1,2が零で両fiberを生成する別の族も使える。通常の五座標超平面の和は105方向のため除外。論文IIの変更済み中心やstackは別に検査する。
 
 先行研究の版・定理・仮定・比較は [先行研究調査](research/literature-review.md)、具体的な幾何と証明は [研究ノート](research/notes.md#三次元の相対hmsと貼り合わせ) を正本とする。Hlavinka Theorem 4.16はcluster modelの境界全体のpushforwardとstop removalまで扱うが、そのquasi-affine模型に射影的な $V$ はそのまま入らない。Koževnikovのvery affine完全交叉、Bai–Haneyの条件付きintrinsic HMSも、指定した単一の滑らかな豊富因子補空間との同定を自動的には与えない。今回の対を直接扱う完成定理は調査では確認できなかったが、初出性を確定したとはしない。 Sheridan–Smith／GHHPSのrelative HMSの旧基礎条件はGanatra–Sheridan, arXiv:2511.04498とその前提文献により解消されている。MPCS・embeddedness等の幾何的条件と採用するrelative圏の範囲を保ち、古い条件付き表示を現在の未解決事項として残さない。
 
@@ -73,9 +75,9 @@ Brieskorn–Pham型のstack HMSと、五次・二重八次などの具体的な�
 
 ## 優先課題と具体的な着手方法
 
-1. **同じdouble-star経路に対する三Floer入力。** [相対三次元模型ノート](research/relative-threefold-model.tex) の `thm:cyclic-directed-rigidity`, `sec:remaining` から始める。固定被覆の分岐transposition $(01),(01),(02),(02),(03),(03)$ を持つ経路を共通に選び、(i) toric六対象の順序・grading・Cox重みを同定し、(ii) 二因子への交叉で重み付けた平坦なminimal模型を作り、(iii) $q_a=q_b=1$ を対称なcompact coreへ移送する。二因子保存模型と対称模型のbrane比較も(iii)に含む。これができれば四つのtrace $(2,1,2,1)$ が二係数を消すため、個別のpolygon countだけに依存せずdirected代数を $A$ に同定できる。正実thimbleのopen image $\mathcal O_U$ を基準点とし、Hanlonのadapted divisionへの有限metric証明書を使って(i)を進める。標準toric primitiveの非exact性は未解消。その後にFukaya側のnoncommutative divisorとquotient $P[1]$ を構成し、30次元空間内のsection classを $euvyz-uy^2z-uyz^2$ と比較する。指定stop、HK境界鏡、生成、cup–$i_*$、stop removal、全strataの自然性は別工程とする。
+1. **同じdouble-star経路に対する三Floer入力。** [相対三次元模型ノート](research/relative-threefold-model.tex) の `thm:cyclic-directed-rigidity`, `sec:remaining` から始める。固定被覆の分岐transposition $(01),(01),(02),(02),(03),(03)$ を持つ経路を共通に選び、(i) toric六対象の順序・grading・Cox重みを同定し、(ii) 二因子への交叉で重み付けた平坦なminimal模型を作り、(iii) $q_a=q_b=1$ を対称なcompact coreへ移送する。二因子保存模型と対称模型のbrane比較も(iii)に含む。これができれば四つのtrace $(2,1,2,1)$ が二係数を消すため、個別のpolygon countだけに依存せずdirected代数を $A$ に同定できる。正実thimbleのopen image $\mathcal O_U$ を基準点とし、Hanlonのadapted divisionへの有限metric証明書を使って(i)を進める。標準toric primitiveの非exact性は未解消。指定stopと作用付き商を比較して定理22.1を適用する。fiberのcocore対で系22.2の消滅を検査し、像の生成、HK境界鏡、全strataの自然性へ進む。
 2. **B側で得た曲線操作とKS公式の鏡側実現。** `thm:blowup-section-compatibility` の補正三角とfirst normal jet、全strata restrictionをWeinstein surgeryの比較目標にする。最初の例では `thm:orlov-six-generators` の二cone・Koszul複体・cross RHomを実際のthimble図式へ対応させる。`thm:section-ks-kernel` により固定markingの30方向と非標識の族の像21/19/18次元を区別できたので、鏡側でそのKS像を実現する。全derived変形の同値やcyclic pairingは別に構成する。正種数中心には曲線のdg圏を保持し、CY構造・normal data・整数marking・log平滑化方向を局所段階から指定する。
-3. **実際の五次模型の部品と貼り合わせ。** 論文IIの五次節とfan証明書から、五つの三次元成分・十個の二重曲面・十個の三重曲線・五つの四重点を持つ $\partial\Delta^4$ の図式を抽出する。各成分の境界鏡を整合させ、sectorial descentで貼り、得られたWeinstein多様体を五次超曲面の滑らかな超平面補空間と同定する。座標平面内の四曲線に沿うweighted graph模型との同定は未証明であり、既存の幾何模型の検証と分けて扱う。
+3. **実際の五次模型の部品と貼り合わせ。** 変更済み中心がスキームかstackかを確定し、主稿第3節の仮定、特に平滑化の一次非自明性と両fiberでの有限生成族を検査する。 論文IIの五次節とfan証明書から、五つの三次元成分・十個の二重曲面・十個の三重曲線・五つの四重点を持つ $\partial\Delta^4$ の図式を抽出する。各成分の境界鏡を整合させ、sectorial descentで貼り、得られたWeinstein多様体を五次超曲面の滑らかな超平面補空間と同定する。座標平面内の四曲線に沿うweighted graph模型との同定は未証明であり、既存の幾何模型の検証と分けて扱う。
 4. **Brieskorn–Pham・Batyrev型の既知定理と比較した三次元HMS。** 上の相対構成が扱える曲線中心・boundary修正・貼り合わせを定め、BP型の既知のstack HMSだけに依存しないクラスへ広げる。compact生成、有限群への同変性、grading、normal bundleと高重交叉の整合を確認する。五次・二重八次の模型と最小モノドロミーの剛性は比較に使うが、十次の指定局所模型のcrepant解消射の不存在を全大域Kulikov模型の不存在へ拡張しない。
 5. **独立した不変量論文の公表準備。** 全次元復元・CY4整数復元・有限標数非同値の有効な証明と検算を保持し、先行性を照合する。GPのprimitive unitと係数変更、Ganatra/CDRGGの任意標数・spin・gradingの適用は確認済み。非原始境界の退化はGP既知、射影超曲面の超平面補集合のスペクトル分裂はBlakey既知という比較を維持する。複素wrapped圏による $L_k,M_k$ の識別、整数closed–open比較、この補空間の圏論的混合Hodge実現は独立した未解決課題として残す。Hodge側の $(4,1)$ 型 $56k-1,84k-29$ や、最初のcup積が両者で同じであるという障害を保存し、同じrank検査を繰り返さない。
 6. **整数五次鏡のactual係数。** 論文III `v21:sec-finite-bar-model`、`v20:sec-finite-windows`、`v21:sec-character-coherence` から、原始markerを保つ有限bar/Koszul SDRで $c_5$ と整数mixed拡張を計算する。通常の二次微分の標的ではmod25を用い、mod5での零を $c_5=0$ の証明にしない。文字作用の一次homotopy補正を保持する。主たる三次元相対HMSの構成を、この独立課題の完了待ちにしない。
@@ -84,7 +86,7 @@ Brieskorn–Pham型のstack HMSと、五次・二重八次などの具体的な�
 
 | パス | 役割 |
 | --- | --- |
-| `papers/divisor-complement-hms.tex` | 本文のある主公表稿。不変量についての独立論文として、全次元復元、CY4の全正multidegreeの整数復元、有限標数の非同値、Bockstein、Hodge情報を保持する。三次元相対HMSの完成稿ではない。 |
+| `papers/divisor-complement-hms.tex` | 本文のある主公表稿。一変数平滑化への延長判定と、全次元復元、CY4の全正multidegreeの整数復元、有限標数の非同値、Bockstein、Hodge情報を保持する。三次元相対HMSの完成稿ではない。 |
 | `papers/hochschild-polarization.tex` | 論文I：CY3のHH・BV・偏極・曲率変形。 |
 | `papers/fermat-mirror-models.tex` | 論文II：具体的鏡中心・有限商・Kummer・モノドロミー。五次の既存模型を相対HMSと貼り合わせの試験に使う。 |
 | `papers/integral-mirror.tex` | 論文III：整数五次鏡・高次巡回・相対変形と自然座標。 |
