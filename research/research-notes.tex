@@ -1,0 +1,5439 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\input{../papers/sections/japanese-fonts}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage{xcolor,hyperref,fancyhdr}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={CY三次元補集合HMS：再利用可能な知見},pdfauthor={}}
+\setlist{itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small CY三次元補集合HMS：再利用可能な知見}\fancyhead[R]{\small 再開稿 v0.1}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{conjecture}[theorem]{予想}
+\newtheorem{remark}[theorem]{注意}
+\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\Pp}{\mathbb P}\newcommand{\A}{\mathbb A}
+\newcommand{\W}{\mathcal W}\newcommand{\F}{\mathcal F}\newcommand{\Y}{\mathcal Y}\newcommand{\coh}{\operatorname{Coh}}\newcommand{\Perf}{\operatorname{Perf}}\newcommand{\Pic}{\operatorname{Pic}}\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\Spf}{\operatorname{Spf}}\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\Ext}{\operatorname{Ext}}\newcommand{\coker}{\operatorname{coker}}\newcommand{\hocolim}{\operatorname*{hocolim}}\newcommand{\Dsg}{\operatorname{D}_{\mathrm{sg}}}\newcommand{\vol}{\operatorname{Vol}}\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}\newcommand{\End}{\operatorname{End}}\newcommand{\MF}{\operatorname{MF}}
+\title{Calabi--Yau因子補集合HMSの研究ノート\\偏極復元・整数高次作用・自然鏡座標}
+\author{}
+\date{2026年12月12日\quad 再開稿 v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+本ノートはCalabi--Yau三次元多様体の豊富因子補集合HMSを進めるための
+再利用可能な知見をまとめる。整数・有理・実圏からの偏極復元と全複素BV環の分類は論文I、
+Fermat型の鏡・Kummer模型・整数モノドロミーは論文IIに置く。
+ここでは、整数格子と実符号数、高次円周作用、topological $K$理論の適用範囲、
+有限周期局所化と全古典変形障害の消滅、六次の二倍境界の平滑化、
+相対鏡の指定、十次に残る大域問題を扱う。
+未構成の関手と未証明の一般化を、既知の計算から区別する。
+根gerbeの整数Thom模型、標準shiftを保つ巻数一の局所Floer比較、
+有限近似の上端kernelとBocksteinも扱う。
+cyclic理論が選ぶmeridian直線、生成対象の曲率障害、三種類の変形問題の障害群を区別する。
+整数相対sphere族、五次鏡の明示的Koszul模型、非零曲率族と対象の非持上げ、
+標数五の対角化可能群、非曲率なMorita変形の正確な像、全標数の一般生成と非平坦性、
+相対KSの非零性、実際の消滅球面による全small relative HMS、
+幾何的cyclic open--closed比較と自然な鏡座標の正規化を扱う。
+四次分岐族の全meridian冪の正確なannihilatorと全次数Hom表、
+proper五対象圏の整数formalityとConnes torsion、および四つの$A_4$格子のnormも記す。
+二次数norm模型へのmixed retractionと通常のKeller completionは排除される。
+自然鏡座標の整数形式同型、標数五のjetとFrobenius合同、
+整数Thom模型の二次・三次微分、normと高次接続を持つ有限mixed拡張も扱う。
+全character-cover圏の通常Hochschild複体を整数小複体へ比較し、
+全次数の自由群と標数五を含む係数変更を決定する。
+さらに、固定軸への実際の制限関手から整数Connes作用を決める方法と、
+全spectral sequenceの先に残る整数拡張を整理する。
+残余towerの零性とprimitiveな自明文字格子、有理の高次巡回模型、
+全整数二次微分の位数五制約も整理する。
+さらに、実際の忘却関手と最高二外積次数の比較により原始類を規格化し、
+五と互いに素な巻数での整数二次作用の非消滅と、三次作用の自由成分を決定する。
+actualな有限次数窓、ordinary $d_2$ の標的による検出に必要な最小の五進精度、
+characterを保つ四生成元分裂の障害、整数線形方程式によるmixed射影の判定も記す。
+固定した位数五の生成元に対する二次係数、五の倍数の巻数、
+残余torsionと整数拡張、および全mixed比較は区別して管理する。
+整数 $E_4$ 退化と偶数巡回群、最初の位数五の非分裂拡張、
+文字格子の整数不可分性と rank $106$ 下界、文字作用の高次整合性の検出器も整理する。
+研究の作業履歴は記載しない。
+\end{abstract}
+
+\begin{quote}\small
+\textbf{再開稿・検証状態（2026年12月12日、v0.1）。}
+本文には既存資料の数学的内容と証明を統合している。
+これは既存証明の全件再検証前の研究稿であり、本文に証明があること、
+本稿の個別点検、有限計算、形式証明、外部査読を区別する。
+現行の主張状態と本稿の確認範囲はリポジトリの研究方針と
+\path{research/notes.md}を参照する。
+論文Iは\path{papers/hochschild-polarization.tex}、
+論文IIは\path{papers/fermat-mirror-models.tex}、
+論文IIIは\path{papers/integral-mirror.tex}を指す。
+本文中の定理識別子は証明と参照の対応を保つため固定している。
+\end{quote}
+
+\tableofcontents
+
+\section{研究の問題と保持すべきデータ}
+\subsection{三次元版の予想の形}
+$X$は滑らかな連結射影strict Calabi--Yau三次元多様体、
+$E$は滑らかな豊富因子、$U=X\setminus E$とする。
+ここでstrictとは$K_X\simeq\mathcal O_X$および
+$H^1(X,\mathcal O_X)=H^2(X,\mathcal O_X)=0$を意味し、単連結性は含めない。
+標準Liouville構造と$K_X$からの整数gradingを使う。
+鏡の最大退化に対応するデータを$\mathfrak m$と書き、少なくとも次を含める。
+\begin{enumerate}
+\item 偏極対$(X,E)$の変形型、必要なmarking、symplectic class、grading。
+\item 積分affine構造、cell decomposition、偏極のpiecewise linear関数、
+monodromy方向、原始な底パラメータと整数局所系。
+\item 成分と全stratumの複素構造、log構造、貼り合わせ、slab/wallデータ、
+有限安定化群とその作用。必要な場合にはB-fieldとgerbe。
+\end{enumerate}
+この入力から、圏同値を定義に使わない幾何構成によって
+properな被約Gorenstein中心$Y_0(\mathfrak m)$を指定する。
+全空間の相対標準束を自明とし、一般ファイバーが滑らかなCY三次元多様体で
+$N^3\ne0$を満たすとき、目標は
+\[
+ \W(X\setminus E)\simeq\coh(Y_0(\mathfrak m)),\qquad
+ \F(X\setminus E)\simeq\Perf(Y_0(\mathfrak m))
+\]
+を包含と互換的に構成することである。
+任意の数値に対する鏡の存在・一意性は、この形だけでは定義も証明もされない。
+具体的なGross--Siebert構成や明示的多項式の族ごとに入力を狭める必要がある。
+
+球型の退化では指定log模型の骨格を$S^3$型とする。
+非SNC中心自身の成分nerveに一律にこの条件を課さない。
+十次の節点三重交叉の中心は、その区別を必要とする。
+無基底変更でのSNCスキーム模型も一般には要求できない。
+原偏極の六次・十次の整数最高指数$3,1$は、論文IIのSNC整数障害にかかる。
+
+\subsection{数値から復元できるものと不足するもの}
+論文Iは$\HH^*(\W(U))$のcup環が
+\[
+ (r,e,q)=\bigl(b_2(X),\chi(X),E^3+c_2(X)E\bigr)
+\]
+だけで決まることを示す。逆にこれら三つはその環から回収できる。
+さらに$H^3(X;\C)$の自然な像は環のsocleであり、
+\[
+ \dim\operatorname{Soc}\HH^*(\W(U))=2r+2-e
+\]
+である。この等式の$+2$は$H^0(X)$と$H^6(X)$に由来する。
+
+$\Pp^1\times\Pp^1\times\Pp^2$内の同じ滑らかな$(2,2,3)$超曲面$X$上の
+$\mathcal O_X(1,2,3)$と$\mathcal O_X(1,8,1)$の二偏極は、
+全cup環が同型でもHilbert多項式が異なる。
+従って単一のcup環をさらに計算するだけでは、この例の偏極は区別できない。
+一方、同じ偏極$H$の異なる既知の正の倍数$mH,nH$に対応する二圏からは
+\[
+ q_m=m^3d+mc,\qquad
+ d=\frac{q_m/m-q_n/n}{m^2-n^2},\qquad c=q_m/m-m^2d
+\]
+を用いて$d=H^3,c=c_2(X)H$を回収できる。
+この二つの主張は、一圏の不変量と偏極の塔の不変量の違いを示す。
+
+\section{整数cup環と低次数BVが保持する情報}
+\subsection{整数のlog分裂と、その適用範囲}
+strict Calabi--Yau設定では$H^1(U;\Z)=H^1(S_E;\Z)=0$である。
+論文Iは、任意のmeridian lift $s$に対して
+\[
+ \SH^*(U;\Z)\simeq
+ H^*(U;\Z)\oplus\bigoplus_{j\ge1}H^*(S_E;\Z)t^j,
+ \qquad |\alpha t^j|=|\alpha|+2j
+\]
+という非標準的なfiltered環同型を与える。
+右辺の積は境界制限と通常のcup積で定める。
+これは原始偏極やtorsion消滅を仮定しない。
+境界の正次数は二以上なので、そのwinding一のliftの積は全次数八以上にあり、
+下位の$F_1$が零となることが鍵である。
+
+$H_1(X;\Z)=0$、$H_2(X;\Z)$がtorsion-free、$[E]$が原始的なら、
+この環は$R_{r-1,q-r-2,2r+2-e}(\Z)$に同型である。
+従って同じ$(2,2,3)$超曲面上の二偏極は、整数cup環でも区別できない。
+一方、$H_2(X)$のtorsionを許すと、
+境界制限の像$V$はambient格子の直交補空間の有限指数部分格子となり得る。
+原始性を外すと$H^4(S_E;\Z)=\Z/m$が残り、
+境界の交点形式を$m$で還元した積がlog環に現れる。
+これらを複素係数の標準形へ形式的に置き換えてはいけない。
+
+\subsection{二つの次数と一つの演算による復元}
+$H_1(X;\Z)=0$とし、$[E]=m\ell$を原始分解する。
+整数弱Lefschetzと相対コホモロジーから
+$i^*:H^2(X;\Z)\hookrightarrow L=H^2(E;\Z)$の像は原始である。
+従って$h=i^*[E]=mh_0$でも$h_0$は原始である。
+$\pi:S=S_E\to E$を$N_{E/X}$の向き付き単位円周束とする。
+$L$はunimodular、$d=h^2>0$であり、境界円周作用は
+\[
+ \delta_S=\pi^*\pi_*:
+ K=h^\perp\longrightarrow L/\Z h,
+ \qquad u\longmapsto[u]
+\]
+となる。$(h_0,-):L\to\Z$は全射で、その核が$K$、$h$の像が$d/m$だから
+\[
+ \ker\delta_S=0,\qquad
+ \coker\delta_S=\Z/(d/m).
+\]
+自由商$L/\Z h_0$への射影後の余核は$\Z/(d/m^2)$である。
+この二つの余核を混同すると、非原始偏極の復元で$m$を一つ失う。
+
+\cite{GP21}のprimitive log PSS--BV互換性と\cite{GP20}の局所PSS比較により、
+\[
+ \Delta_5:\SH^5(U;\Z)\to\SH^4(U;\Z)
+\]
+は$\delta_S$を正確に実現する。
+ここで$\SH^5=H^3(S_E)t$、
+$0\to H^2(S_E)t\to\SH^4\to\Z t^2\to0$であり、
+次数四・五の$F_0$は零である。
+全windingでのBV互換性を仮定する必要はない。
+
+\[
+ \SH^4\simeq\Z^{q-2}\oplus\Z/m,
+ \quad \SH^5\simeq\Z^{q-3},
+ \quad \ker\Delta_5=0,
+ \quad\coker\Delta_5\simeq\Z\oplus\Z/(d/m).
+\]
+したがって$\mu=|\operatorname{Tors}\SH^4|$、
+$\nu=|\operatorname{Tors}\coker\Delta_5|$とおけば
+\[
+ m=\mu,\qquad E^3=\mu\nu,\qquad
+ c_2(X)E=\operatorname{rank}\SH^4+2-\mu\nu.
+\]
+零群の位数は一とする。これはfiltrationやcup積を追加せずに読み取れる。
+例えば五次三次元多様体の$E\in|2H|$では
+$m=2,d=40,q=140$であり、
+$\operatorname{Tors}\SH^4=\Z/2$、
+$\operatorname{Tors}\coker\Delta_5=\Z/20$となる。
+
+\subsection{多重円周作用のSmith形}
+$D=h_0^2=d/m^2$、$b=\operatorname{rank}L\ge2$とおく。
+境界の位相的な$k$重円周作用については、全ての$k\ge1$に対し
+\[
+ \coker(k\delta_S)\simeq
+ \Z/g\oplus(\Z/k)^{b-2}\oplus\Z/(kmD/g),
+ \qquad g=\gcd(k,m)
+\]
+と計算できる。これは境界円周作用の式であり、全windingのFloer BV余核を
+そのまま与えるという主張ではない。
+
+証明を残す。自由商への写像の余核は$\Z/D$なので、
+$K$と$Q=L/\Z h\simeq\Z^{b-1}\oplus\Z/m$の基底を選ぶと
+\[
+ \delta_S(e_i)=f_i\ (1\le i<b-1),\qquad
+ \delta_S(e_{b-1})=Df_{b-1}+a\theta,\qquad m\theta=0
+\]
+とできる。全余核が巡回群$\Z/(mD)$であることから$\gcd(a,D,m)=1$である。
+$f_{b-1}$に$\theta$の倍数を加え、中国剰余定理を使うと$a$を$m$と互いに素にできる。
+$\theta$の生成元を取り替えれば$a=1$となる。
+残る二生成元の表示行列は
+\[
+ \begin{pmatrix}kD&0\\ k&m\end{pmatrix}
+\]
+であり、そのSmith不変因子が$g,kmD/g$である。
+$g\mid k\mid kmD/g$だから上の直和はSmith順序にもなっている。
+$b=1$では$D=1,K=0,Q=\Z/m$であり、全ての$k$で余核は$\Z/m$となる。
+
+\subsection{有理・実係数で保持される交叉形式}
+$q>3$とし、$W=\SH^5(U;\Q)$に
+\[
+ B(x,y)=(\Delta x)y\in\SH^9(U;\Q)
+\]
+を定める。この値の張る線$\ell$はBV代数から内在的に定まり、
+$B:W\otimes W\to\ell$は非退化対称である。
+filtrationから積の下位補正がなく、projection formulaにより
+$h^\perp\subset H^2(E;\Q)$の交叉形式に一致する。
+線$\ell$の基底を指定しないため、得られるのは相似類である。
+
+同一cup環の二例の符号数は$(118,329)$と$(106,341)$であり、
+全体の符号反転でも一致しない。従って有理・実BV代数は非同型である。
+複素数上では同じ次元の非退化対称形式は同型なので、この形式だけでは区別しない。
+この二例ではさらにsocle成分の消滅が分かるため、全複素BV代数も同型となる。
+
+
+\subsection{全BV作用素と一つのsocle成分}
+\label{subsec:v8-notes-full-bv}
+strict Calabi--Yau設定で係数を$\Q$または$\C$とする。
+整数第一ホモロジーの消滅はこの係数での主張には要らない。
+任意のmeridian lift $s$と、それに対応するcup分裂$\Phi_s$に対し、
+論文Iの全BV表示は
+\[
+ \Phi_s^{-1}\Delta\Phi_s=\Delta_{\log}+E_\eta,
+ \qquad \Delta_{\log}(\alpha t^j)=j\pi^*\pi_*(\alpha)t^j
+\]
+である。$E_\eta$の非零成分は$t^2\mapsto\eta$だけであり、
+\[
+ \eta=\Delta(s^2)\in H^3(X;\mathbf k)
+   =\operatorname{Ann}_{\SH^*}(\SH^{>0})
+\]
+はliftに依存しない。
+
+この計算に使える一般原理を整理する。
+$R=R_{a,k,g}(\mathbf k)$の基底を固定し、
+$M=\Delta_5:\langle sB,D\rangle\to\langle C,sA\rangle$を対称な同型とする。
+windingを保ち、$F_0$上で零になる全BV作用素は、
+\[
+ \eta\in P,\qquad K\in\operatorname{Sym}_a(\mathbf k)
+\]
+の二つで決まる。可能な追加行列は
+\[
+ \Delta(s^nD_j)=(n+1)s^nM(D_j)
+        +n s^{n+1}\sum_iK_{ij}A_i
+\]
+に現れる。局所winding二の公式
+$\operatorname{gr}_2\Delta(sD)=2s\operatorname{gr}_1\Delta(D)$が$K=0$を強制する。
+この局所公式はSeidel \cite[Lemmas~3.5--3.6]{SeiFukII}のloop rotation比較と、
+$S_E$上の$k$重回転のtraceが$k\pi^*\pi_*$であることから得られる。
+GPのprimitive全体PSS比較を全windingへ拡張して仮定する必要はない。
+
+一方、任意の$\zeta\in P$について$s^2\mapsto\zeta$のみを持つ写像を加えても、
+七項恒等式と平方零は保たれる。
+従って全ての局所先頭演算とBV公理を指定しても、$\eta$の消滅は強制されない。
+非零$\eta$の代数模型の存在と、実際のFloer理論での実現は別問題である。
+
+有限Hamiltonian段階での周期局所化をさらに使うと、幾何的には常に$\eta=0$である。
+従って幾何的な全複素BVの完全分類は三数組$(r,e,q)$で与えられる。
+証明は論文Iの一般消滅定理に置いた。
+有限最小模型で$D(s^2)=u\eta$となり、$u$を反転した後にも
+定数部分$H^3(U)$が単射に残ることが決め手である。
+理由は、境界形式が非退化な二つの直交ブロック
+$A_0= i^*H^2(X)\cap h^\perp$と$V=(i^*H^2(X))^\perp$に分かれ、
+複素数上では各ブロックの形式が次元で決まるためである。
+抽象的な非零$\eta$模型はBV公理を満たすが、上の周期単射性を満たさない。
+代数的な反例と幾何的な実現可能性をこの条件で区別できる。
+
+\subsection{モノドロミー不変部分による消滅判定}
+\label{subsec:v8-notes-monodromy}
+$H_1(X;\Z)=0$を満たす滑らかな射影対の族$(X_b,E_b)$では、
+Liouville変形の自然性と$\eta$のlift独立性から
+\[
+ \eta_b\in H^3(X_b;\Q)^{\pi_1(B,b)}
+\]
+となる。$H^3(X_b)\to H^3(U_b)$の単射はGysin列、
+$H^3(U_b)\to\SH^3(U_b)$の単射はlogスペクトル系列の退化による。
+この二つの根拠を区別する。
+
+特に$Y$を四次元、$-K_Y$をvery ample、
+$H_1(Y;\Z)=H^3(Y;\Q)=0$とする。
+一般の反標準pencilのbase locusを$Z$とすると
+\[
+ H^3(\operatorname{Bl}_Z Y;\Q)
+   =H^3(Y;\Q)\oplus H^1(Z;\Q)=0.
+\]
+Deligneの大域不変サイクル定理 \cite{Del71}から、
+very ampleなambient因子で切った対の$\eta$は零になる。
+因子の特異値をさらに除いても、同じ全空間の滑らかな射影コンパクト化を使える。
+滑らかな対のパラメータ空間の道連結性により、一般の対から任意の対へ消滅を運べる。
+
+この基準は射影空間内の全ての滑らかなCalabi--Yau完全交叉三次元多様体と
+$E\in|mH|$、$m\ge1$に適用できる。
+また$(2,2,3)$超曲面上の$(1,2,3)$と$(1,8,1)$にも適用できる。
+従ってこれらでは全有理・複素BV作用素がlog表示に一致する。
+原始偏極、$H_1(X;\Z)=0$、$H_2(X;\Z)$が自由という条件では、
+整数cup分裂と各次数のtorsion消滅により、この等式を同じ分裂の整数版へ降ろせる。
+有理化後の等式を整数へ戻す際に必要なのは、この値域のtorsion消滅である。
+
+\subsection{整数open--closedを全素体で検出する方法}
+Hochschild\emph{ホモロジー}を通常のホモロジー次数で書くと、
+整数open--closed比較は
+\[
+ \operatorname{OC}_\Z:\HH_j(\W_\Z(U))\xrightarrow{\sim}\SH^{3-j}(U;\Z),
+ \qquad \operatorname{OC}_\Z B=\Delta\operatorname{OC}_\Z
+\]
+となる。整数grading、Spin brane、background class $0$のquadratic Floerモデルを固定する。
+幾何的鎖写像は同じ符号付きcountから全係数で作られる。
+Ganatra \cite[\S1.4, Proposition~7]{GanCyc}は幾何的構成の任意環での有効性と
+Connes互換chain homotopyを与える。
+全ての素体での同型とcocore生成には\cite{CDRGG,Gan13}を使う。
+
+ここで再利用できる代数的補題は次のものである。
+各次数が自由な整数複体間の固定した鎖写像$f$が、
+$\Q$と全ての$\mathbb F_p$への係数変更後に擬同型なら、整数でも擬同型である。
+実際、$T=\operatorname{Cone}(f)$について
+\[
+ 0\to T\xrightarrow{p}T\to T\otimes\mathbb F_p\to0
+\]
+から$H^i(T)$上の全素数の乗法が可逆になり、これは$\Q$ベクトル空間となる。
+有理化の非輪状性から$H^i(T)=0$である。
+有界性と有限生成性は不要である。
+整数Connes互換性は、体ごとの等式を戻すのではなく、整数chain homotopyを直接使う。
+mixed complexのMorita不変性は可換基礎環上で成立する \cite{Kel06}。
+
+$H_1(X;\Z)=0$なら、以上から
+\[
+ \HH_{-1}=\Z^{q-2}\oplus\Z/m,\quad
+ \HH_{-2}=\Z^{q-3},\quad
+ \coker B=\Z\oplus\Z/(d/m)
+\]
+となる。従って整数線型の次数付きenhanced Morita同値類は$m,d,q,c_2(X)E$と
+Hilbert多項式を決定する。
+Calabi--Yau classを追加データとして保存する同値に限定する必要はない。
+この主張は整数Hochschild\emph{コホモロジー}のcup同型を意味しない。
+
+\subsection{正標数と素数冪係数に残る整数情報}
+$H_1(X;\Z)=0$、原始偏極かつ$H_2(X;\Z)$が自由なら、
+全整数symplectic cohomologyが自由である。
+そのためConnes作用素も単純に係数変更でき、
+\[
+ \operatorname{rank}_{\mathbb F_p}B=q-3-\mathbf 1_{p\mid d}
+\]
+となる。二例の始域・値域の次元は$447,448$であり、
+\[
+ \begin{array}{c|cc}
+ &E_1\ (d=270)&E_2\ (d=198)\\\hline
+ \operatorname{rank}_{\mathbb F_5}B&446&447\\
+ \operatorname{rank}_{\mathbb F_{11}}B&447&446
+ \end{array}
+\]
+である。従って標数$5$または$11$の任意の体上で二つのwrapped圏はMorita非同値である。
+一方、複素係数では全BV環が同型であり、複素線型圏の非同値はまだ結論されない。
+
+明示的な導来係数変更
+$\mathcal A_R=\W_\Z(U)\otimes_\Z^{\mathbb L}R$、$R=\Z/p^a$については
+\[
+ \coker B_R=R\oplus\Z/p^{\min(a,v_p(d))}
+\]
+が$p$進指数を記憶する。
+各素体での同型類だけでは、例えば
+$[\Z\xrightarrow{p}\Z]$と$[\Z\xrightarrow{p^2}\Z]$を区別できない。
+全素体検出は、固定した整数鎖写像の擬同型性を判定する補題である。
+
+
+\subsection{実符号数はHilbert多項式まで決定する}
+有理・実BVの形式の差は、Calabi--Yau類を指定しない圏の差へ移せる。
+実際、$\mathcal A=\W_{\mathbf k}(U)$、$\mathbf k=\Q,\mathbb R$について
+$\sigma=\mathrm{OC}^{-1}(1)\in\HH_3(\mathcal A)$を取ると、
+cap双対性$D_\sigma:\HH^j\to\HH_{3-j}$は
+\[
+ \mathrm{OC}\,D_\sigma\,\mathrm{CO}=\operatorname{id},\qquad
+ D_\sigma^{-1}BD_\sigma=\mathrm{CO}\,\Delta\,\mathrm{CO}^{-1}
+\]
+を満たす \cite{Gan13,GanCyc}。
+$\HH^0=\mathbf k$なので、弱いsmooth CY類は非零scalarの違いしかなく、
+その違いは上の作用素で相殺される。
+cup・cap・Connesの同時Morita不変性 \cite{AK19}により、
+このBV作用素は整数次数付きenhanced Morita不変量となる。
+
+ここでstrict CYのみを仮定してよく、$H_1(X;\Z)=0$や$[E]$の原始性は不要である。
+線値形式$\beta(x,y)=(\Delta x)y$の非退化性は
+$H^3(S_E;\mathbf k)\simeq h^\perp$とprojection formulaから従う。
+値の線は積の像として内在的に定まり、$\SH^9$全体を一次元とする必要はない。
+
+$q=\chi(E)$、$d=E^3$と書くと、Hodge指数定理とNoether公式は
+\[
+ P=2p_g(E)=\frac{d+q}{6}-2,\qquad N=q-3-P
+\]
+を原始形式の正負の指数として与える。
+Yauの定理とChern--Weil公式から$c_2(X)E\ge0$であり、$d\le q$なので
+\[
+ N-P=\frac{2q-d}{3}+1>0.
+\]
+従って線の基底による全体の符号反転を忘れても$P=\min(P,N)$を選べる。
+このため
+\[
+ d=6\min(P,N)-q+12,\qquad
+ c_2(X)E=2q-6\min(P,N)-12
+\]
+はmarkingのない有理・実圏から回収される。
+例えば$q=450$と符号数$\{118,329\}$、$\{106,341\}$は、
+それぞれ$(d,c)=(270,180)$、$(198,252)$を与える。
+
+整数torsionが係数拡大で消えることと、実符号数から$d,c$を回収できることは両立する。
+複素数体上では符号数がないので、この復元をそのまま複素圏へ移すことはできない。
+また、有理・実係数の結果は$m=\operatorname{div}[E]$の回収を主張しない。
+
+
+\subsection{周期化と境界圏}
+論文Iの環計算から
+\[
+ \SH^*(U;\C)[s^{-1}]
+ \simeq H^*(S_E;\C)\otimes\C[s,s^{-1}]
+\]
+が非標準的に成り立ち、核は$H^3(X;\C)$である。
+この環の式と全BV表示はRabinowitz型比較の整合性条件となる。
+wrapped圏の局所化の同定には、別途関手の構成が必要である。
+包含互換的なHMSがあれば形式的に
+\[
+ \W(U)/\F(U)\simeq\Dsg(Y_0)
+\]
+を得る。Rabinowitz圏との同定には\cite{GGV,LU26}の仮定を確認する。
+この商と因子$E$のFukaya圏との比較も独立した問題である。
+
+
+
+\section{実数・複素数への係数拡大で失われる情報}
+\label{sec:v7-complex-boundary}
+
+\subsection{境界環と円周作用が定める対称形式}
+$H_1(X;\Z)=0$とし、前節の$L,h=mh_0,K$に加えて
+$Q=L/\Z h$、$D=h_0^2=d/m^2$とおく。
+整数係数の自由部分のPoincar\'e pairingは
+\[
+ (Q/\operatorname{Tor}Q)\otimes K\longrightarrow\mathbb Z,
+ \qquad ([x],v)\longmapsto(x,v)
+\]
+であり、完全対である。
+従って$Q/\operatorname{Tor}Q\simeq K^*$の下で
+$\overline\delta_S$は$K$のGram写像そのものである。
+特に
+\[
+ K^*/K\simeq\mathbb Z/D,\qquad |\det(K)|=D.
+\]
+複素数または実数に係数拡大すると$\delta_S$は同型になる。
+$W=H^3(S;\mathbb F)$、$T=H^2(S;\mathbb F)$と書けば
+\begin{equation}
+ B(v,w)=\langle\delta_S(v)\smile w,[S]\rangle
+ \label{eq:v7-boundary-form}
+\end{equation}
+は$W$上の非退化対称形式であり、$K$の交叉形式に一致する。
+ここで$\mathbb F=\mathbb R$または$\mathbb C$である。
+
+\begin{proposition}[複素境界データの分類]
+向き付きの組
+\[
+ \bigl(H^*(S;\mathbb C),\smile,\delta_S,[S]\bigr)
+\]
+の同型類は$\operatorname{rank}K$だけで決まる。
+従って整数の可除度$m$と判別群の位数$D$は、複素化したこの組から回収できない。
+\end{proposition}
+\begin{proof}
+正次数の非零な積は$T\otimes W\to H^5(S;\mathbb C)$だけであり、これは完全対である。
+そのため環と$\delta_S$の組は、$W$上の形式\eqref{eq:v7-boundary-form}と同値である。
+複素数上の非退化対称形式は次元だけで分類される。
+形式のisometryを$W$に取り、$T$にはその双対を取れば、
+top classを固定する環と円周作用の同型が得られる。
+\end{proof}
+
+実数上では、$\delta_S$と向きを固定すると$B$のsignatureが残る。
+$h^2>0$なので$\sigma(E)=\sigma(K)+1$である。
+さらに$E$がCalabi--Yau三次元多様体の因子なら、
+随伴公式と四次元のsignature公式から
+\[
+ \sigma(E)=\frac{d-2\chi(E)}3,\qquad
+ d=3\bigl(\sigma(K)+1\bigr)+2\chi(E)
+\]
+が成り立つ。従って、向きと実数構造を残した境界環と円周作用も$d$を回収する。
+複素化で失われるのは、単なる行列表示の選択だけではなくこのsignatureである。
+
+二つの例では
+\[
+\begin{array}{c|rrrrr}
+ &b_2^+(E)&b_2^-(E)&\operatorname{sig}(K)&p_g(E)&\chi(\mathcal O_E)\\\hline
+ E_1&119&329&(118,329)&59&60\\
+ E_2&107&341&(106,341)&53&54
+\end{array}
+\]
+となる。従って実数の組は同型でなく、複素数の組は同型である。
+Hodge構造を残す場合も、$p_g$の違いによって区別できる。
+
+\subsection{環境部分空間の位置も複素数上では区別を残さない}
+$r=b_2(X)$とし、$M=i^*H^2(X;\mathbb R)\subset H^2(E;\mathbb R)$とする。
+$H_1(X;\mathbb Z)=0$、$K_X\simeq\mathcal O_X$から$H^{2,0}(X)=0$である。
+Hodge index theoremにより、$M$上の交叉形式はsignature $(1,r-1)$を持つ。
+$h\in M$だから
+\[
+ A_0=M\cap h^\perp,\qquad
+ V=M^\perp,\qquad K_{\mathbb R}=A_0\mathbin{\perp}V
+\]
+となり、$A_0$は負定値の$r-1$次元部分空間である。
+境界への制限写像を$\rho_j:H^j(U)\to H^j(S)$とすると
+\[
+ \delta_S^{-1}\bigl(\rho_2H^2(U)\bigr)=A_0,\qquad
+ \rho_3H^3(U)=V,\qquad
+ \ker\rho_3=H^3(X).
+\]
+第一式の同定には、$M/\mathbb Fh$を
+$a\mapsto a-(a,h)h/d$で$A_0$に写すことを用いる。
+
+複素数上では、同じ次元の非退化部分空間に直交群が推移的に作用する。
+従って$(K_{\mathbb C},B,A_0)$、ひいては境界制限を含むdiagramの同型類は、
+$\dim K$、$r-1$、$\dim H^3(X)$だけで決まる。
+二例ではこれらは$447,2,152$で一致する。
+これはambient classの個別のmarkingを固定しない主張である。
+例えば$x,y,z$という三つの指定された類を固定すれば、
+$ax+by+cz=0$という商での関係そのものに追加情報が残る。
+
+二例の$M$上のGram行列は
+\[
+ G_1=\begin{pmatrix}0&9&12\\9&0&9\\12&9&6\end{pmatrix},\qquad
+ G_2=\begin{pmatrix}0&3&26\\3&0&5\\26&5&18\end{pmatrix}.
+\]
+$x,y$を$h^\perp$へ射影した二つのベクトルを基底に取ると
+\[
+ G_{A,1}=\frac15\begin{pmatrix}-54&9\\9&-24\end{pmatrix},\qquad
+ G_{A,2}=\frac1{99}\begin{pmatrix}-1250&97\\97&-32\end{pmatrix}.
+\]
+行列式は$243/5$と$103/33$であり、ともに負定値である。
+複素数上のcongruenceでは、この数値の違いも残らない。
+
+\subsection{log表示から全Floer BVへの移行}
+上のdiagramの同型は、$t$を固定することにより
+\[
+ H^*_{\log}(X,E;\mathbb C)
+ =H^*(U;\mathbb C)\oplus\bigoplus_{k\ge1}H^*(S;\mathbb C)t^k
+\]
+のwindingを保つ代数同型に延びる。
+実際、$H^*(U)$内の正次数同士の積は次数の理由で零であり、
+混合積は境界制限で決まる。
+さらにこの同型は、位相的な先頭演算
+\[
+ \Delta_{\log}(\alpha t^k)=k\delta_S(\alpha)t^k,\qquad
+ \Delta_{\log}|_{H^*(U)}=0
+\]
+とも可換である。従って二例の複素log代数とこの演算は同型である。
+
+論文Iの全BV表示により、log演算からの差は$t^2\mapsto\eta$だけである。
+二例ではモノドロミーによって$\eta=0$なので、上の同型は全Floer BVの同型を与える。
+抽象的なBV表示では$\eta$の零・非零が追加され得るが、
+本研究の幾何設定では一般消滅定理により常に$\eta=0$である。
+また自由な円周作用のBorel同変コホモロジーは
+$H^*_{S^1}(S;\mathbb Z)\simeq H^*(E;\mathbb Z)$であり、
+$H^2(BS^1;\mathbb Z)$の生成元は$\pm h$に移る。
+このより強い同変データと向きからは、$h^2=d[E]^*$を直接読み取れる。
+
+\section{Fermat五次の有限対称性による独立な消滅証明}
+\label{sec:v8-finite-quintic}
+
+\begin{proposition}[有限群不変部分による判定]
+\label{prop:v8-finite-invariants}
+本ノートのstrict Calabi--Yau設定で$\eta=\Delta(s^2)$がmeridian liftに依存せず、
+通常のPSS写像を通じた$H^3(X;\Q)$の単射像に属するとする。
+有限群$G$が対$(X,E)$に作用し、補集合のLiouville構造と
+正の法円周の向きを保つと仮定する。
+このとき$H^3(X;\Q)^G=0$ならば$\eta=0$である。
+\end{proposition}
+
+\begin{proof}
+群作用に関してBVと積は自然である。
+また$g^*s$と$s$は同じwinding一の境界単位を持つため、
+meridian liftの独立性から$g^*\eta=\eta$となる。
+通常のPSS写像と$H^3(X)\to H^3(U)$は群作用に関して自然なので、
+$\eta$の一意な原像$\eta_X\in H^3(X;\Q)$も$G$不変である。
+仮定から$\eta_X=0$、従って$\eta=0$である。
+\end{proof}
+
+\begin{theorem}[任意の次数の五次超曲面対]
+\label{thm:v8-quintic-finite}
+$X\subset\Pp^4$を滑らかな五次超曲面、$H=\mathcal O_X(1)$とし、
+$m\ge1$、$E\in|mH|$を任意の滑らかな因子とする。
+このとき$\Delta(s^2)=0$である。
+\end{theorem}
+
+\begin{proof}
+まずFermat五次
+\[
+ X_F=\{x_0^5+x_1^5+x_2^5+x_3^5+x_4^5=0\}
+\]
+を取り、$G=\mu_5$を$x_0$のみに乗法的に作用させる。
+射影$q:X_F\to\Pp^3$、
+$[x_0:x_1:x_2:x_3:x_4]\mapsto[x_1:x_2:x_3:x_4]$は全域で定義され、
+$X_F/G\simeq\Pp^3$を与える。
+有限群の商の有理コホモロジーは群不変コホモロジーに等しいから、
+\[
+ H^3(X_F;\Q)^G=H^3(\Pp^3;\Q)=0.
+\]
+ここでは分岐があっても問題はない。
+有限商$q$は高次直接像$R^iq_*\Q$を持たず、
+$(q_*\Q)^G=\Q$である。
+有理係数で不変部分を取る操作は平均化によって完全なので、
+Lerayと平均化が上の等式を与える。
+
+$D_m\subset\Pp^3$を分岐面に横断的な一般の次数$m$の滑らかな面として、
+$E_m=q^{-1}(D_m)$を取る。
+これは滑らかな$G$不変因子で、$E_m\in|mH|$である。
+その定義切断$\sigma_m$は$x_1,x_2,x_3,x_4$のみの多項式であり、
+Fubini--Studyから誘導されるHermitian計量も$G$不変である。
+従って$\phi=-\log\|\sigma_m\|$から作るLiouville形式は$G$不変である。
+この作用は複素法線を複素線形に写すため正の法円周の向きも保つ。
+命題\ref{prop:v8-finite-invariants}を適用して、この対で$\eta=0$を得る。
+
+最後に、五次の方程式と次数$m$の方程式の積パラメータ空間で、
+五次およびその交叉が滑らかである点の集合は非空のZariski開集合であり、
+複素位相で道連結である。
+また$H^1(\Pp^4,\mathcal O(m-5))=0$だから、
+任意の$E\in|mH|$はambientな次数$m$の方程式で表される。
+従って任意の滑らかな対$(X,E)$は上の$(X_F,E_m)$へ滑らかな対の族で結べる。
+対の変形に関する$\eta$の自然性により、全ての対で消滅する。
+\end{proof}
+
+\begin{remark}[有限計算による独立検算]
+Fermat五次のJacobian環は
+$\Q[x_0,\ldots,x_4]/(x_0^4,\ldots,x_4^4)$である。
+$H^{3-q,q}$のresidue表示に現れる単項式の次数は$5q$であり、
+$x_0$の指数$b_0\in\{0,1,2,3\}$に対する$G$の固有値は
+$\zeta_5^{b_0+1}$である。
+どの単項式も固有値$1$を持たない。
+次数$0,5,10,15$の次元はそれぞれ$1,101,101,1$、
+全$H^3$での四つの非自明固有値の重複度はそれぞれ$51$である。
+これは上記の商による証明とは別に、不変部分が零であることを確かめる。
+\end{remark}
+
+\section{BV以後の高次円周作用と局所三次transgression}
+\label{sec:v9-cyclic-higher}
+
+本節では標数零の体$\mathbf k$上で$\eta=0$のcup--BV標準形
+$R=R_{a,k,g}(\mathbf k)$を扱う。
+論文Iでは有限周期局所化から、全加法的$S^1$正規形まで証明した。
+本節はその計算に使う反例、次数規約、局所三次係数と積の正規化に関する注意を保持する。
+実際のFloer局所三次係数の\emph{非消滅}は確定している。
+一方、cupと整合した指定基底で係数を$j^3/d$と同定する比較、
+および全整数$u$作用を保つ比較は別の問題である。
+
+\subsection{有限周期単射性を用いる低次数消滅の原理}
+
+有限次元$S^1$複体$C_0\subset C$について、高次作用が$C_0$上で零であり、
+$H(C_0)\to H(C)$および$H(C_0((u)))\to H(C((u)))$が単射であるとする。
+さらに$H^1(C)=H^{<0}(C)=0$なら、
+$x\in H^4(C)$かつ$\Delta x\in H^3(C_0)$から$\Delta x=0$が従う。
+実際、$C_0$を保つ相対的contractionで最小模型へ移すと、
+次数制約によって$Dx=u\Delta x$が厳密に成立する。
+$u$を反転すれば$\Delta x$は境界となり、周期単射性がこれを排除する。
+
+因子補集合では、有限傾きの$S^1$ continuationを有限telescopeにまとめ、
+$C_0$を定数軌道部分、$x$を巻数二までの$s^2$とする。
+Zhaoの証明に含まれる有限Hamiltonian段階の局所化
+\cite[Lemmas~5.4--5.5, Theorem~6.1の証明]{Zhao19v9}が周期単射性を与える。
+ordinary logスペクトル系列の退化を有限段階へ移すには、
+旧作用窓のassociated graded上でcontinuationが局所同型を誘導することも用いる。
+これを確保するため、Hamiltonianを旧軌道のcollar上で固定し、外側で傾きを増す。
+従って原始性やmeridianの可縮性によらず$\eta=0$となる。
+
+同じ有限段階の局所化から、隣接する二段階の$S^1$ coneの周期コホモロジーは零である。
+局所BVの同型対を消去した後には次数差五の二元しか残らないため、
+局所三次作用は非零である。この議論で必要なのはその非零性であり、
+cup基底での数値$j^3/d$の同定ではない。
+以下の代数補題と組み合わせると、全体の加法的$S^1$構造が決まる。
+
+\subsection{次数と完備化}
+
+最小$S^1$複体の規約を
+\[
+ \delta_0=0,\quad\delta_1=\Delta,\quad
+ |\delta_r|=1-2r,\quad
+ \sum_{i+j=n}\delta_i\delta_j=0
+\]
+とする。$|u|=2$とおき、負の同変複体は
+\begin{equation}\label{eq:v9-negative-complex}
+ (R[[u]],D),\qquad D=\sum_{r\ge1}u^r\delta_r,
+ \qquad (R[[u]])^n=\prod_{p\ge0}u^pR^{n-2p}
+\end{equation}
+である。これは次数付きの完備化であり、$R^{<0}=0$の場合には
+固定した全次数$n$の積は有限である。
+Ganatraの$u$線型模型もこの次数付き規約を採用する
+\cite[\S2.3, (2.29)--(2.34)]{GanCyc}。
+周期化は、この\emph{固定した完備複体}を作った後の
+$R((u))=R[[u]]\otimes_{\mathbf k[u]}\mathbf k[u,u^{-1}]$とする。
+Hamiltonianの帰納極限と完備化の順序は別の問題である。
+smooth $3$-CY双対性とcyclic open--closed比較を用いる場合、
+通常のホモロジー添字では
+\[
+ HH_j\simeq SH^{3-j},\qquad
+ HC^-_j\simeq H^{3-j}(SC^{hS^1})
+\]
+となり、ホモロジー規約の$u$の次数は$-2$である。
+
+\subsection{BVホモロジーと端の列}
+
+各$j\ge1$について
+\[
+ x_j=s^j,\quad z_j=s^{j-1}\tau,\quad
+ T_j=\langle s^jA_i,s^{j-1}C_\alpha\rangle,\quad
+ W_j=\langle s^jB_\alpha,s^{j-1}D_i\rangle
+\]
+とおく。これらの次数は順に$2j,2j+5,2j+2,2j+3$、
+windingはすべて$j$である。
+$N=a+k$とすると、$\Delta:W_j\to T_j$は$jM$という同型であり、
+他の成分では零である。
+
+\begin{proposition}[BVホモロジー]
+\label{prop:v9-bv-homology}
+次数付きベクトル空間として
+\begin{equation}\label{eq:v9-bv-homology}
+ H_\Delta(R)=\mathbf k[s]\oplus A[2]
+ \oplus(B\oplus P)[3]\oplus\mathbf k[s]\tau[7].
+\end{equation}
+ここで$\dim A=a$, $\dim B=k$, $\dim P=g$であり、
+$\mathbf k[s]$という表示は基底の塔を表す。
+一般にcup積はこのホモロジーには降りない。
+\end{proposition}
+\begin{proof}
+各$W_j\to T_j$を消去すれば表示を得る。
+例えば$C_\alpha$は適当な$W_1$のBV像であるが、
+$B_\alpha C_\alpha=\tau$はBV境界ではない。
+従って、表示\eqref{eq:v9-bv-homology}をcup代数の商と読んではならない。
+\end{proof}
+
+$u$進スペクトル系列を$E_1$上の$d_1$が$\Delta$となるように番号付けする。
+列$p$を$u$次数、内部次数を$q$とすると
+$d_r:(p,q)\mapsto(p+r,q+1-2r)$である。
+負の同変理論では列$p<0$が存在しないため
+\begin{equation}\label{eq:v9-e2-edge}
+ E_2^{0,*}=\ker\Delta,\qquad
+ E_2^{p,*}=u^pH_\Delta(R)\quad(p\ge1)
+\end{equation}
+となる。第零列まで一律に$H_\Delta$とするのは誤りである。
+実際、$\Delta y$には
+\[
+ (D/u)y=\Delta y+u\delta_2y+u^2\delta_3y+\cdots
+\]
+という閉じたliftがあり、そのコホモロジー類は$u$で消える。
+
+\subsection{BVだけでは高次退化を強制しない}
+
+\begin{proposition}[任意に遅い最初の高次微分]
+\label{prop:v9-arbitrary-higher-obstruction}
+$g>0$とする。任意の$r\ge2$と$0\ne\kappa\in P$に対して
+\[
+ \delta_r(s^{r+1})=\kappa
+\]
+だけを非零の追加作用とし、他の基底上の$\delta_r$および
+$\delta_i$ ($i\ne1,r$)を零とおくと、これは最小$S^1$複体を定める。
+そのcupと$\delta_1$は元のものと同じであり、すべての作用はwindingを増やさず、
+$F_0R=\langle1,A,B,P\rangle$上の高次作用は零である。
+しかし$d_2,\ldots,d_{r-1}$は零で、
+\[
+ d_r[s^{r+1}]=[\kappa]\ne0
+\]
+となる。
+\end{proposition}
+\begin{proof}
+$\Delta$の像は$\bigoplus T_j$にあり、$\delta_r$はそこで零である。
+また$\Delta\kappa=\delta_r\kappa=0$なので、
+$\Delta\delta_r+\delta_r\Delta=\delta_r^2=0$である。
+$s^{r+1}$と$\kappa$はともに非零のBVホモロジー類である。
+第零列の源から第$r$列の標的へ向かう上記微分は従って非零となる。
+この作用は自由代数上の
+$\kappa\partial_s^{r+1}/(r+1)!$から商に降りるため、
+追加で微分作用素の位数$\le r+1$を要求しても反例は残る。
+\end{proof}
+
+この例はstrict mixed complexとしても実現できる。
+$e=s^{r+1}$に対し、$1\le i\le r-1$について
+\[
+ |x_i|=2r+2-2i,\qquad |y_i|=|x_i|+1,\qquad b x_i=y_i
+\]
+という可縮対を加える。$R$上では$b=0$とし、
+\[
+ Be=y_1,\quad Bx_i=y_{i+1}\ (i<r-1),\quad
+ Bx_{r-1}=(-1)^{r-1}\kappa,\quad By_i=0
+\]
+とおく。他の$R$の基底上では$B=\Delta$である。
+このとき$b^2=B^2=bB+Bb=0$であり、
+\[
+ (b+uB)\bigl(e-ux_1+u^2x_2-\cdots+(-u)^{r-1}x_{r-1}\bigr)
+ =u^r\kappa.
+\]
+$w(x_i)=w(y_i)=r+1-i$とすればfiltrationも保たれる。
+従って、strict mixed complexであること自体からも退化は従わない。
+これは代数的反例であり、特定のFukaya圏の実現例を主張してはいない。
+
+\subsection{境界円周束における非零の\texorpdfstring{$d_3$}{d3}}
+
+\begin{proposition}[有限Cartan模型の三次transgression]
+\label{prop:v9-local-cartan-d3}
+$E$を閉じた連結な向き付けられた実四次元多様体とし、
+$H^1(E;\mathbf k)=H^3(E;\mathbf k)=0$とする。
+$h\in H^2(E;\mathbf k)$と、$\int_Ez=1$なる$z\in H^4(E;\mathbf k)$について
+$h^2=d z$, $d\ne0$を仮定し、整数$j\ge1$を固定する。
+有限模型
+\[
+ C=H^*(E;\mathbf k)\otimes\Lambda(\theta),\quad
+ |\theta|=1,\quad b\theta=h,\quad B_j\theta=j,
+ \qquad D_j=b+uB_j
+\]
+を考える。$b,B_j$は基底の$H^*(E)$上で零とする。
+この模型のBVホモロジーは$\langle1,z\theta\rangle$であり、
+$u$進スペクトル系列の最初の高次微分は
+\begin{equation}\label{eq:v9-cartan-transgression}
+ d_3[z\theta]=\frac{j^3}{d}\,u^3[1]\ne0.
+\end{equation}
+$E_4=E_\infty$であり、負の同変コホモロジーは
+\begin{equation}\label{eq:v9-local-negative}
+ \mathbf k[u]/(u^3)\cdot1\ \oplus\
+ \bigl(\mathbf k[u]/u\bigr)^{b_2(E)-1}[2]
+\end{equation}
+に同型である。周期化すると零になる。
+\end{proposition}
+\begin{proof}
+Gysin複体から$H^2(C)=H^2(E)/\mathbf kh$、
+$H^3(C)=h^\perp\theta$を得る。
+$B_j:h^\perp\theta\to H^2(E)/\mathbf kh$は$j$倍の同型である。
+残るBVホモロジーの次数は$0,5$なので$d_2=0$である。
+次の等式は模型上で直接成立する：
+\begin{equation}\label{eq:v9-cartan-three-term-lift}
+ D_j\left(z\theta-\frac{ju}{d}h\theta
+                  +\frac{j^2u^2}{d}\theta\right)
+       =\frac{j^3}{d}u^3.
+\end{equation}
+これが\eqref{eq:v9-cartan-transgression}を与える。
+また$D_j$は$\theta H^*(E)[u]$から$H^*(E)[u]$への
+$h+ju$による乗法であり、これは単射である。
+余核は$H^*(E)$に$u=-h/j$を作用させた加群である。
+$1,h,z$の長さ三の列と、$h^\perp$の長さ一の列に分ければ
+\eqref{eq:v9-local-negative}を得る。
+\end{proof}
+
+\begin{remark}[境界Borel作用と、正規化を保存する比較の範囲]
+\label{rem:v9-local-comparison-scope}
+$h$が整数Euler類である場合、円周束$S\to E$上のwinding $j$回転作用には
+同じ非零transgressionが存在する。
+この主張には、$H^*(E)$の環を微分形式の部分環として実現する仮定は不要である。
+不変接続$\theta$を選び、曲率を$H=d\theta$、$Z=H^2/d$とおくと、
+実際のCartan微分$d+ju\iota_{\partial_\theta}$に対して
+\eqref{eq:v9-cartan-three-term-lift}が$h,z$を$H,Z$に替えた形で成立する。
+Cartan模型とBorel同変コホモロジーの対応は
+\cite[\S\S1--3]{BottTu01}を参照。
+標数零では有限stabilizer $\mu_j$は正次数コホモロジーに寄与せず、
+$H^*_{S^1}(S;\mathbf k)\simeq H^*(E;\mathbf k)$で
+$u=-h/j$となる。
+有理係数の式も実係数への忠実な係数拡大から従う。
+符号はEuler類とCartan微分の規約に依存する。
+
+有限模型そのものと全微分形式模型との擬同型を要求するなら、
+基底のformalityをEuler類と整合的に用いる等の別の議論が必要である。
+上の直接計算は、その擬同型を仮定せずtransgressionを証明している。
+また、既知の\emph{単独BV作用素}の局所Floer比較だけでは、
+この\emph{全$S^1$作用}の比較は得られない。
+本研究では、別の有限周期局所化の議論によって全加法的$S^1$擬同型類と
+局所$d_3$の非消滅を決定した。ここで未証明なのは、上のCartan模型との
+正規化や積を保つ全$S^1$比較である。
+
+より強い既知の局所結果として、Kwon--van Koert
+\cite[\S8.3, (34), Lemma 8.12]{KwonKoert16v9}は、有限近似の局所同変Floerホモロジーを
+$H_*(S\times_{S^1}S^{2N+1})$と、所定の次数シフトおよび向きの局所係数系を伴って同定する。
+本稿の二例では、$E$の単連結性と$h$の原始性から$S$も単連結であり、
+$TU$の複素自明化を$S$および軌道のcapping diskへ制限すれば同論文の仮定(ST)を満たす。
+さらに$H^1(S;\mathbb Z/2)=0$なのでLemma 8.12により向きの局所係数系も自明になる。
+論文Iでは、この固定$N$の整数比較を一つ選んで係数変更することにより、
+係数完全列とBocksteinの自然性まで得ている。有界有限自由整数複体では、
+整数ホモロジーの同型だけからもSmith標準形によりある鎖ホモトピー同値が存在する。
+この固定$N$の比較だけから$u$進filtrationとの自然性は従わない。
+標準Gysin作用そのものは、Ginzburg--G\"urelの比較定理を用いて、
+巻数一の安定局所群について別に同定できる\cite[Proposition~2.22]{GG16v12}。
+その単一作用素の$D(\Z[u])$同型も論文Iで得た。
+これは、固定した最上次数類まで正規化した全$S^1$比較とは異なる。
+従って、これだけから上の係数$j^3/d$を同じ正規化でFloer側の$d_3$へ移したとは主張しない。
+\end{remark}
+
+\begin{remark}[三次係数だけでは複素数体上で$d$を回収しない]
+\label{rem:v9-local-scalar-rescaling}
+正規化した$M$が単位行列となる複素標準形では、任意の
+$\lambda,\gamma\in\mathbf C^*$に対して
+\[
+ s\mapsto\lambda s,\quad\tau\mapsto\gamma\tau,\quad
+ (A,B)\mapsto\sqrt{\gamma/\lambda}\,(A,B),\quad
+ (C,D)\mapsto\lambda\sqrt{\gamma/\lambda}\,(C,D)
+\]
+はcup--BV自己同型である。
+局所式$\delta_3(z_j)=j^3c\,x_j$の係数は、この同型の下で
+$c\mapsto c\lambda/\gamma$と変わる。
+従って、$c=1/d$という値を非零であること以上の複素不変量として使うには、
+meridianや最上次数類の追加の正規化が必要である。
+\end{remark}
+
+\subsection{加法的正規形を与える代数補題}
+
+\begin{theorem}[局所周期消滅からの負の同変正規形]
+\label{thm:v9-conditional-negative-normal-form}
+式\eqref{eq:v9-negative-complex}の最小$S^1$複体について、次を仮定する。
+\begin{enumerate}
+ \item 各$R^n$は有限次元で、すべての$\delta_r$はwindingを増やさず、
+ $\delta_r|_{F_0R}=0$である。
+ \item $\Delta$の可縮対$W_j\to T_j$を消す際に、windingを保つ
+ contractionを用いる。
+ $F(u)=D/u$をこのcontractionで移した作用素を
+ $\beta(u)=u\beta_2+u^2\beta_3+\cdots$と書く。
+ 各正windingについて、その局所三次作用は
+ \[
+ \operatorname{gr}_j^F\beta_3(z_j)=c_jx_j,
+ \qquad c_j\in\mathbf k^*.
+ \]
+ この仮定は、全局所$S^1$複体と境界Cartan模型との
+ filtrationに整合する比較が得られれば、$c_j=j^3/d$として従う。
+\end{enumerate}
+このとき$\beta_2=0$であり、$u$進スペクトル系列は$E_4$で退化する。
+次数付き$\mathbf k[u]$加群として、非標準的な同型
+\begin{equation}\label{eq:v9-global-negative-normal}
+ H^-(R,D)\simeq
+ F_0R[[u]]\ \oplus\
+ \bigoplus_{j\ge1}T_j\otimes\mathbf k[u]/u
+ \ \oplus\
+ \bigoplus_{j\ge1}\bigl(\mathbf k[u]/(u^3)\bigr)x_j
+\end{equation}
+が存在する。ここで$|x_j|=2j$, $|T_j|=2j+2$である。
+この仮定は論文Iで実際のFloer複体について証明した。
+有限telescopeの定数部分からの周期同型は、各正巻数商の周期消滅を与える。
+局所BV対を消去した後には次数$2j,2j+5$の二元しか残らないので、
+周期消滅から$c_j\ne0$が従う。正規化した値$c_j=j^3/d$は必要ない。
+\end{theorem}
+\begin{proof}
+各$W_j\to T_j$の逆を用いたcontractionはwindingを保つ。
+形式的な行列消去を$F(u)=\Delta+u\delta_2+\cdots$に施すと、
+$W_j\to T_j$という同型の直和と、
+$K=H_\Delta(R)$上の$\beta(u)$とに分解できる。
+同型ブロックの逆行列は$u$進級数として存在し、
+固定した全次数では$R^{<0}=0$により必要な項数は有限である。
+消去は$F_0R$を固定して行える。
+$\beta(u)^2=0$から
+\[
+ \beta_2^2=0,\qquad
+ \beta_2\beta_3+\beta_3\beta_2=0
+\]
+を得る。
+
+$\beta_2(z_j)$の次数は$2j+2$である。
+$K$のその次数には$x_{j+1}$しかないが、そのwindingは$j+1$なので
+$\beta_2(z_j)=0$となる。
+一方、仮定と次数から
+\[
+ \beta_3(z_j)=c_jx_j\quad(j\ge2),\qquad
+ \beta_3(z_1)=c_1x_1+a_0\quad(a_0\in A)
+\]
+である。反交換関係を$z_j$に適用すると
+$\beta_2(x_j)=0$を得る。
+$F_0R$上の零性と合わせて$\beta_2=0$である。
+この議論はスペクトル系列で$z_j$が生き残ると先に仮定してはいない。
+
+次いで$\beta_3^2=0$から$\beta_3(x_j)=0$を得る。
+従って$\beta_3$は$z_j\mapsto c_jx_j$という対を消去し、
+$j=1$で$x_1$を$x_1+c_1^{-1}a_0$に替えれば、残りは$F_0R$である。
+$\beta/u^2=\beta_3+u\beta_4+\cdots$に同じ消去を施す。
+残った空間の次数は$0,2,3$だけで、高次作用の次数は$-7$以下なので零である。
+
+ここで$D/u$の可縮対を$D$について消してはいけない。
+実際には、上記の\emph{基底変換}を元の微分$D$に適用すると、
+$W_j\xrightarrow{u}T_j$、$z_j\xrightarrow{u^3}x_j$、
+および$F_0R$上の零微分というブロックを得る。
+そのコホモロジーが\eqref{eq:v9-global-negative-normal}である。
+第零列の$u$-torsionもこの表示に含まれる。
+\end{proof}
+
+\begin{corollary}[同じ完備複体の周期化]
+\label{cor:v9-conditional-tate}
+定理\ref{thm:v9-conditional-negative-normal-form}の仮定下では、
+同じ完備複体の$u$による局所化のコホモロジーは
+$F_0R((u))$である。
+\end{corollary}
+\begin{proof}
+$\mathbf k[u,u^{-1}]$は$\mathbf k[u]$上平坦であり、
+\eqref{eq:v9-global-negative-normal}の二種類のtorsionは局所化で消える。
+\end{proof}
+この系と論文Iの有限telescopeによる仮定確認から、本研究の設定では
+同じ次数付き完備複体の周期群を$H^*(U)((u))$と計算できる。
+これは明示的正規形からの結論であり、一般の周期symplectic cohomologyの局所化定理を代用しない。
+通常の周期理論と、作用切断ごとに周期化してから極限を取る理論は区別を要する。
+例えばZhaoの局所化定理は後者を対象とする
+\cite[Theorem~1.1, \S8]{Zhao19v9}。
+
+\subsection{最上次数の負のcyclic lift}
+
+\begin{proposition}[最上次数のliftは一意]
+\label{prop:v9-top-negative-lift}
+$R^{<0}=0$かつ$R^0=\mathbf k$なら、任意の上記最小$S^1$構造について
+\[
+ H^0(R[[u]],D)\longrightarrow R^0
+\]
+は同型である。
+従って、対応する$3$-CY状況では$HC^-_3\to HH_3$は同型となる。
+\end{proposition}
+\begin{proof}
+全次数$0$の鎖は$R^0$のみであり、全次数$-1$の鎖は存在しない。
+また$\delta_r(1)$の内部次数は$1-2r<0$なので、$D(1)=0$である。
+\end{proof}
+これは最上次数のliftの一意性であり、全高次作用の消滅を意味しない。
+なお幾何的なMorse部分複体では、すべての高次円周作用をstrictに零とする
+Floer dataが存在する\cite[Lemma~7, (4.61)--(4.65)]{GanCyc}。
+この事実とも命題\ref{prop:v9-arbitrary-higher-obstruction}は両立する。
+
+
+\section{位相的\texorpdfstring{$K$}{K}理論による複素線型圏の整数構造：適用範囲と障害}
+\label{sec:v9-ktop-audit}
+
+本節では $X\subset\mathbb P^1\times\mathbb P^1\times\mathbb P^2$ を
+滑らかな $(2,2,3)$ 超曲面とし、
+\[
+ E_1\in|\mathcal O_X(1,2,3)|,\qquad
+ E_2\in|\mathcal O_X(1,8,1)|,\qquad U_i=X\setminus E_i
+\]
+を考える。因子は滑らかとする。
+$\mathcal A_i=\operatorname{Perf}\mathcal W(U_i;\mathbb C)$ と書く。
+以下の結果は $K^{\mathrm{top}}(\mathcal A_i)$ 自体の計算ではない。
+複素線型圏に自然な整数構造を導入する候補について、
+既知の比較定理を適用できる範囲を確定するものである。
+
+\subsection{Blancの構成にpropernessは不要である}
+
+Blanc \cite[Theorem 1.1]{Blanc16v9} は任意の小さな複素線型dg圏
+$\mathcal A$ に対して $KU$ 加群スペクトル $K^{\mathrm{top}}(\mathcal A)$ と
+自然なChern写像
+\[
+ \operatorname{ch}^{\mathrm{top}}:
+ K^{\mathrm{top}}(\mathcal A)\longrightarrow HP(\mathcal A)
+\]
+を構成する。$K^{\mathrm{top}}$ はMorita不変であり、完全列をfiber列へ送る。
+従って非properなwrapped圏にも構成そのものは適用できる。
+一方、比較写像を複素化したものが同値であることは別の主張である。
+BlancのTheorem 1.1(b),(d)は
+$\mathcal A=\operatorname{Perf}(Y)$、$Y$ が分離的有限型複素スキームの場合を扱い、
+同論文Conjecture 1.7はsmooth proper dg圏について定式化されている。
+$\mathcal W(U)$ がsmoothであることだけから、この比較の同値性は従わない。
+
+\subsection{通常の位相的\texorpdfstring{$K$}{K}理論の確定計算}
+
+\begin{proposition}[二つの補集合の通常の位相的$K$群]
+\label{prop:v9-ordinary-ku}
+両方の $i=1,2$ に対して
+\[
+ H^0(U_i;\mathbb Z)=\mathbb Z,\qquad
+ H^2(U_i;\mathbb Z)=\mathbb Z^2,\qquad
+ H^3(U_i;\mathbb Z)=\mathbb Z^{597},
+\]
+であり、その他の正次数のコホモロジーは零である。
+従って
+\[
+ KU^0(U_i)\simeq\mathbb Z^3,\qquad
+ KU^1(U_i)\simeq\mathbb Z^{597}.
+\]
+さらにrankの核 $\widetilde {KU}^0(U_i)$ と $KU^1(U_i)$ の元同士の積は全て零である。
+両方の複素接束 $TU_i$ は自明であり、特にstable polarizationをもつ。
+\end{proposition}
+
+\begin{proof}
+Lefschetzの定理から $H_1(X;\mathbb Z)=0$、$H^2(X;\mathbb Z)=\mathbb Z^3$ であり、
+$H_2(X;\mathbb Z)$ も自由である。
+$E_i$ の座標 $(1,2,3)$、$(1,8,1)$ はいずれも原始的なので、
+Gysin列は $H^1(U_i)=0$ と $H^2(U_i)=\mathbb Z^2$ を与える。
+既出の計算 $r=3$、$e=-144$、$q=450$ とGysin列から
+\[
+ b_3(X)=2r+2-e=152,\qquad
+ \operatorname{rank}\ker\{H^2(E_i)\to H^4(X)\}=q-r-2=445
+\]
+を得る。自由群の拡張として $H^3(U_i)=\mathbb Z^{152+445}$ である。
+$U_i$ は滑らかなaffine三次元多様体なので有限な三次元CW型をもち、
+$H^{>3}(U_i)=0$ である。
+
+$KU$ のAtiyah--Hirzebruchスペクトル系列では、次元から唯一可能な非零微分は
+$H^0\to H^3$ の $d_3$ である。単位が永久サイクルでありBott周期性を用いると、
+この微分も零となる。rankによる分裂により
+$KU^0=\mathbb Z\oplus H^2$ を得る。
+$H^1=0$ なので $KU^1=H^3$ であり、加法的拡張の曖昧さもない。
+積の主張はskeletal filtrationの乗法性とCW次元三から従う。
+
+最後に、三次元CW複体上の複素rank三の束は $c_1$ で分類される。
+実際、$BU(3)\to K(\mathbb Z,2)$ は三次元Postnikov切断で同値である。
+$c_1(TU_i)=0$ なので接束は複素束として自明である。
+unitary frameから実rank三のLagrangian部分束を選べる。
+\end{proof}
+
+この命題とBlancのスキーム比較から
+$K^{\mathrm{top}}(\operatorname{Perf}(U_i))$ の群も上記の値をもつ。
+ここで $\operatorname{Perf}(U_i)$ は $\mathcal A_i$ と異なる圏であり、
+両者を同定する主張はしていない。
+通常の位相的 $KU$ 群とその積は、本稿の $d_1=270$ と $d_2=198$ を区別しない。
+
+\subsection{wrapped圏の位相的\texorpdfstring{$K$}{K}理論を位相空間のそれと同定できない}
+
+\begin{proposition}[cotangent bundleによる一般的な誤同定の反例]
+\label{prop:v9-ktop-cotangent-counterexample}
+$M$ を閉じた単連結Spin多様体とする。このとき
+\[
+ K^{\mathrm{top}}(\operatorname{Perf}\mathcal W(T^*M;\mathbb C))\simeq KU,
+ \qquad
+ HP(\mathcal W(T^*M;\mathbb C))\simeq HP(\mathbb C).
+\]
+特に $M=S^3$ なら、wrapped圏の $K^{\mathrm{top}}_1$ は零である一方、
+$KU^1(T^*S^3)=\mathbb Z$ である。
+従って一般に $K^{\mathrm{top}}(\mathcal W(U))\simeq KU(U)$ とはいえない。
+\end{proposition}
+
+\begin{proof}
+Abouzaid \cite[Theorem 1.1]{Abouzaid11v9} によりwrapped圏は
+$C_*(\Omega M;\mathbb C)$ のperfect module圏にMorita同値である。
+このchainsをhomological gradingでconnectiveなdg代数と見る。
+単連結性によりaugmentation
+\[
+ C_*(\Omega M;\mathbb C)\longrightarrow\mathbb C
+\]
+は $H_0$ 上で同型である。
+従ってこれはKonovalov \cite[\S5]{Konovalov21v9} の意味でのderived nilpotent extensionである。
+同論文Theorem 5.5は $K^{\mathrm{st}}$ の同値性を与え、
+Bott元を逆にして $K^{\mathrm{top}}$ の主張を得る。
+$HP$ については同論文Theorem 5.1に記されたGoodwillieのderived nil-invarianceを用いる。
+\end{proof}
+
+\subsection{本稿の圏にはconnective還元が存在しない}
+
+\begin{proposition}[負のHochschild homologyによる障害]
+\label{prop:v9-nonconnective-obstruction}
+$\mathcal A_i$ はconnectiveな複素dg代数にMorita同値ではない。
+より一般に、全ての射複体がhomological degree非負であるdg圏にもMorita同値ではない。
+\end{proposition}
+
+\begin{proof}
+connectiveな射複体からなるdg圏では、Hochschild chainsのbar表示の各項もconnectiveである。
+その幾何学的実現はconnectiveなので、$HH_j=0$ $(j<0)$ となる。
+一方、本稿のopen--closed同型と既出の群計算は
+\[
+ HH_{-1}(\mathcal A_i)=SH^4(U_i;\mathbb C)=\mathbb C^{448},\qquad
+ HH_{-2}(\mathcal A_i)=SH^5(U_i;\mathbb C)=\mathbb C^{447}
+\]
+を与える。Hochschild homologyのMorita不変性から矛盾する。
+\end{proof}
+
+従ってKonovalovのconnective dg代数についての比較結果を、
+本稿のwrapped圏に直接適用することはできない。
+GPS \cite[Theorem 1.4]{GPS24v9} のmicrolocal sheaf比較は利用できる：
+stable polarizationは命題\ref{prop:v9-ordinary-ku}で確保され、
+real analytic化とsubanalytic coreは同論文Corollary 7.28で扱われる。
+しかしこの比較はmicrosupportを制限したmicrolocal圏との同値であり、
+通常の位相空間の $KU$ との同値ではない。
+
+Bai--Haine \cite[Corollary 3.8, Remark 3.12]{BaiHaine26v9} は
+exit-path圏をもつ層化空間上の\emph{full constructible sheaf圏}のlocalizing invariantを
+各stratumのlocal system圏へ分解する。
+有限層化、または対象のinvariantがfinitaryであることが必要である。
+各stratumがKonovalovの比較定理の仮定を満たす場合には、
+このfull constructible圏について $K^{\mathrm{top}}\otimes\mathbb C\simeq HP$ を得る。
+一般のmicrosupport制限を加えた圏へは、この分解をそのまま適用できない。
+実際、full constructible圏のcompact objectsはexit-path mapping spaceのchainsという
+connectiveな多対象代数で生成されるので、命題\ref{prop:v9-nonconnective-obstruction}と同じ障害がある。
+必要なのは、本稿のmicrolocal圏の具体的なlocalization表示と、その核を含めた別の計算である。
+
+\subsection{周期化とHochschild格子への移送の限界}
+
+Zhao \cite[Theorem 1.1]{Zhao19v9} の局所化定理は
+\[
+ HP^*_{S^1,\mathrm{loc}}(U;\mathbb Q)
+ \simeq H^*(U;\mathbb Q)((u))
+\]
+を与える。しかしこの $\mathrm{loc}$ 版は、Floer telescopeを取ってから周期化する
+通常のperiodic symplectic cohomologyと異なる。
+同論文\S8ではdiskに対し前者が $\mathbb Q((u))$、後者が零となる。
+従ってこの定理から、通常のcategorical $HP(\mathcal A_i)$ を
+$H^*(U_i)((u))$ と置き換えることはできない。
+ただし本研究の因子補集合では、論文Iの明示的な全加法的$S^1$正規形から、
+同じ次数付き完備複体を周期化することによって別途この同型を証明できる。
+これはZhaoの二理論を一般に同一視した結果ではない。
+
+さらに、BlancのChern像が $HP$ 内の格子を与える場合にも、
+これを必要なHochschild格子へ移す自然な経路には障害がある。
+混合複体の先頭項写像は常に
+\[
+ \operatorname{im}\{HC^-_j(\mathcal A)\longrightarrow HH_j(\mathcal A)\}
+ \subset\ker\{B:HH_j(\mathcal A)\longrightarrow HH_{j+1}(\mathcal A)\}
+\]
+を満たす。実際、$x=x_0+ux_1+\cdots$ がnegative cyclic cycleなら、
+$(b+uB)x=0$ の係数比較から $Bx_0=-bx_1$ である。
+今回 $B:HH_{-2}(\mathcal A_i)\to HH_{-1}(\mathcal A_i)$ は単射なので、
+\[
+ HC^-_{-2}(\mathcal A_i)\longrightarrow HH_{-2}(\mathcal A_i)
+ \quad\text{は零写像である。}
+\]
+したがって $HP$ 内のChern像をnegative cyclic homologyの先頭項として移すだけでは、
+偏極次数の整数復元で用いたrank $447$ の格子を得られない。
+
+有限Smith因子の消失も明示できる。
+自由アーベル群 $\mathbb Zx\oplus\mathbb Zy$ 上の混合複体
+$b=0$、$Bx=\nu y$、$By=0$ $(\nu\ne0)$ を考える。
+その整数Connes写像の余核は $\mathbb Z/\nu$ であるが、
+複素化して $u$ を可逆にした複体では $uB$ が同型となり、この二項部分のhomologyは零になる。
+これは周期化した複素ベクトル空間だけから、このSmith因子を読み戻せないという局所的な障害である。
+実際の $K^{\mathrm{top}}(\mathcal A_i)$ や積と整合する高次calculusに
+偏極情報が全くないことを主張するものではない。
+
+\begin{remark}[本文で証明したことと未計算の対象]
+通常の $KU(U_i)$ の同型、connective Morita模型の不存在、
+上記のHochschild格子への移送の障害は証明済みである。
+全加法的$S^1$正規形から、symplectic側の周期コホモロジーは
+各偶数次数で次元$3$、各奇数次数で次元$597$と計算される。
+通常のホモロジー添字では$HP_\ell(\mathcal A_i)\cong H^{3-\ell}$であるから、
+categorical $HP$の偶数次数の次元は$597$、奇数次数は$3$である。
+両例の加法的cyclic構造は同型である。
+未計算なのは$K^{\mathrm{top}}(\mathcal A_i)$、そのChern写像の像・格子、
+およびcup・cap積と整合する高次calculusである。
+これらによる二つの複素線型wrapped圏の識別には、具体的なmicrolocal localization表示、
+またはChern写像と高次構造の比較を新たに与える必要がある。
+加法的な正規形は、積を保存するmixed構造のformalityを意味しない。
+もしこの圏で$K^{\mathrm{top}}\otimes\C\to HP$のChern比較が同型と証明されれば、
+$K^{\mathrm{top}}$の偶奇の有理階数は$(597,3)$でなければならない。
+これは通常の$KU(U_i)$の$(3,597)$と異なる。
+この必要条件はChern比較の成立を仮定したものであり、$K^{\mathrm{top}}$の計算ではない。
+\end{remark}
+
+\section{全古典変形障害の消滅と幾何的変形への接続}
+\label{sec:v9-primary-obstruction}
+
+この節では標数零の体を係数とし、論文Iの全BV表示を用いる。
+Hochschild cochainの次数を保つclosed--open同型によって
+$\HH^2(\W(U))=\SH^2(U)$と同一視する。
+meridian liftを$s$、$A=H^2(U)$とすれば
+\[
+ \HH^2(\W(U))=\mathbf k s\oplus A,\qquad
+ \Delta(s^2)=\eta\in P\subset\HH^3(\W(U)).
+\]
+$P$は$H^3(X)$に対応するsocleである。
+$A$の指定はcompactificationとwinding filtrationを用いるので、
+この表示自体をmarkingのない圏の標準座標とは呼ばない。
+
+\begin{proposition}[一次変形の二次障害]
+\label{prop:v9-primary-obstruction}
+次数二の元$v=\lambda s+a$、$w=\mu s+b$、$a,b\in A$に対して
+\[
+ [v,w]=\lambda\mu\eta
+\]
+である。ここでGerstenhaber括弧の符号は
+$[v,w]=\Delta(vw)-(\Delta v)w-v\Delta w$である。
+これはsmooth $3$-CY双対性を右cap積で表したときの通常のHochschild括弧であり、
+符号付きcalculus恒等式 \cite[Proposition~32, (30)--(34)]{Men11}から従う。
+右capと左contractionの変換を含む証明は論文Iに記した。
+従ってHochschild dg Lie代数$CC^*(\W(U))[1]$のMaurer--Cartan変形における
+$v$の二次障害は
+\[
+ \operatorname{ob}_2(v)=\frac{\lambda^2}{2}\eta\in\HH^3(\W(U))
+\]
+である。
+論文Iの一般消滅定理から、本研究の幾何設定では$\eta=0$である。
+従って全ての次数二の一次変形は二次まで延長できる。
+この結論は全Hochschild複体によるcurved変形を許す。
+\end{proposition}
+
+\begin{proof}
+全BV表示から$\Delta v=\Delta w=0$、
+$\Delta(sa)=\Delta(sb)=0$、$\Delta(ab)=0$である。
+$\Delta(vw)=\lambda\mu\Delta(s^2)$が括弧の式を与える。
+cochain代表$\gamma_1$に対して
+$\gamma=t\gamma_1+t^2\gamma_2$を代入したMaurer--Cartan方程式の$t^2$係数は
+\[
+ d\gamma_2+\tfrac12[\gamma_1,\gamma_1]=0
+\]
+である。この方程式の可解性は右辺のコホモロジー類の消滅と同値なので結論を得る。
+この直接計算は二次までを扱う。全次数の延長可能性は、次のcyclic理論から従う。
+\end{proof}
+
+\begin{corollary}[compactification変形による消滅判定]
+\label{cor:v9-relative-mc-criterion}
+Hochschild cochains上に、一次項が$\lambda s+a$、$\lambda\ne0$である
+形式的Maurer--Cartan元が構成できれば$\eta=0$である。
+実際には、$t^3$を法とした構成だけで十分である。
+この判定はcurved $A_\infty$変形を許す全Hochschild複体について述べている。
+非曲率変形のみを扱う場合は、用いる部分複体とその比較を別に確認する必要がある。
+\end{corollary}
+
+\subsection{二つの低次cyclic写像による全障害の消滅}
+\begin{theorem}[古典的な全Hochschild MCの持上げ]
+\label{thm:v12-notes-all-obstructions}
+全normalized Hochschild cochainはarity zeroを含める。
+本設定の$\mathfrak g=CC^*(\W(U))[1]$について、任意の局所Artin小拡大
+$R'\twoheadrightarrow R$に沿って任意の既存MC元を持ち上げられる。
+その古典的gauge同値類のfunctorは非標準的に
+$\Spf\mathbf k[[t_1,\ldots,t_r]]$である。
+\end{theorem}
+\begin{proof}
+strong CY class $\sigma\in HC^-_3$の閉代表を選ぶ。
+既出の加法的正規形とcyclic open--closedから
+\[
+ HC^-_0\xrightarrow{\sim}HP_0\simeq H^3(U),\qquad
+ 0\to\mathbf k u\sigma\to HC^-_1\xrightarrow{\pi}HH_1\to0
+\]
+を得る。$\dim HC^-_1=r+1$、$HC^-_2=0$である。
+MC元とnegative-cyclic cycleの同時liftを記述する補助dg Lie代数を
+\[
+ \mathfrak D_\sigma=(\mathfrak g\ltimes CC^-[-4])_{(0,\sigma)}
+\]
+とする。ここでは鎖を$C^i=C_{-i}$でcohomologicalに読み、
+$K[n]^i=K^{i+n}$と約束する。
+Cartan公式とcap双対は$H^i(\mathfrak D_\sigma)=HC^-_{2-i}$を与え、
+Tsyganのdg calculusからabelianな周期複体への$L_\infty$射が得られる
+\cite{Tsygan07v12,dTVdB14v12}。
+小拡大の障害は、その$H^2$写像の核
+$\ker(HC^-_0\to HP_0)$へ入る。上の同型によりこの核は零である。
+
+忘却射の接写像は$D_\sigma^{-1}\pi$で全射である。
+任意のsource liftと指定されたtarget liftの差は小拡大の核に値を持つ閉cochainなので、
+この接全射を用いてsource側のclosed補正とtarget側のgaugeで除去できる。
+これで忘却射のformal smoothnessとtargetの障害消滅が従う。
+$H^0(\mathfrak g)=HH^1=0$であるため、古典gauge同値類は
+接空間$HH^2$に対応する$r$次元形式円板となる。
+dg模型でのperiod射、符号、完備化および小拡大の詳細は論文Iに証明した。
+ordinary algebraに固有のcyclic消滅をwrapped模型へ流用してはいない。
+\end{proof}
+
+従って、選んだ二次liftに対する三次障害と全ての高次Kuranishi障害は零である。
+一方、$HC^-_1\to HP_1$には一次元の核があり、全次数でのHodge退化は成り立たない。
+全Hodge退化を要しないことが、この次数別の方法の要点である。
+
+\subsection{既存のcompactification構成との接続条件}
+Borman--El Alami--Sheridan \cite{BEASL}は
+symplectic cochainsの$L_\infty$構造とHochschild cochainsへの
+$L_\infty$ closed--open写像を構成している。
+したがってsymplectic側で一次項がmeridianとなるMaurer--Cartan元を作る方法は、
+存在が確定した形式MCと幾何的compactificationを比較する入口になる。
+ただし\cite[\S1.1, Construction~A, \S1.4]{BEASMC}のcompactificationによる構成は
+正の単調性と正の反標準係数を仮定している。
+同論文はCalabi--Yau compactificationへの類似の拡張を予想として述べており、
+本研究の$K_X=\mathcal O_X$の設定への適用は既存定理の範囲にない。
+さらに、同論文\S1.2の一次項とlog PSS meridianとの同定も、
+そこでは期待される比較として記されている。
+
+Perutz--Sheridan \cite{PSRel}のrelative Fukaya圏は整数係数でも構成される。
+一般の補集合では、そのcompact部分圏の変形とwrapped圏全体の変形を結ぶ追加比較を要する。
+一方、複素Fermat五次では\cite[Theorem~6.2]{LU22V13}と
+\cite[Theorem~4.6]{KellerV14}による全Hochschild restrictionの擬同型から、
+full curved変形類の抽象的なwrapped延長が一意に得られる。
+幾何的なwrapped polygon族と比較関手の構成は、この抽象的延長とは別の問題である。
+
+全cochain側では、既存の任意のArtin MC元の高次延長は確定した。
+五次については、後述する鏡の多項式族によるmeridian方向の実現も得られた。
+複素Fermat五次では相対KSの非零性も公刊されたsmooth-divisor判定から従い、
+実際の消滅球面から全small relative Novikov圏のHMSと幾何的cyclic比較が得られる。
+自然な交点変数$q$もperiodから正規化できる
+（節\ref{v16:notes-full-relative}、\ref{v16:notes-period}）。
+残る問題はwrapped側の幾何的な関手、固定した矢印とorientationの係数、
+および整数格子との整合である。
+全cochain側の三次以降の障害を再び未解決課題へ戻さない。
+
+\section{関手的な境界平滑化を検証する方法}
+次節の六次pencilは、既存HMSと新しい局所問題を同時に持つ最初の試験例である。
+目標は二成分境界と滑らかな境界の補集合の間に、
+幾何学的に定義されたsectorial／stopped図式を作ることである。
+まず局所図式に必要なLagrangian、方向、grading、continuationを定義し、
+その後に鏡のrestriction・pushforward・局所化の図式と比較する。
+
+GHHPS \cite{GHHPS24}, Theorem~4.14のcup--$i_*$互換性は出発点になるが、
+そのtoric境界は全座標成分を含む。
+六次の$|2H|$を扱うには、全境界の類$6H$との間に必要な
+stop removalや部分境界の比較も明示しなければならない。
+単に同じ超曲面上にあることから$|2H|$版の関手が存在するとしてはいけない。
+
+有限個の局所圏が同値であるだけでは、大域HMSは従わない。
+同じ指標圏上でhomotopy coherentな同値を持つ図式と、
+\[
+ \W(U)\simeq\operatorname*{hocolim}\mathcal A_\bullet,\qquad
+ \coh(Y_0)\simeq\operatorname*{hocolim}\mathcal B_\bullet
+\]
+を同時に構成する必要がある \cite{GPS24,GS23}。
+任意の閉被覆に対するunderived交叉の圏を、そのままcoherent圏の
+colimitと置くことはできない。derived交叉と全ての高次互換性を追う。
+
+compact側では、wrapped同値でcompact braneの像がperfectになることと、
+全perfect対象がその像で生成されることを分ける。
+自由BP商ではdisjoint matching arcsが後者を与えるが、
+全指数が群位数に等しい自由五次商にはその証明は適用できない。
+
+\section{六次の二倍境界を平滑化する明示的pencil}
+\label{sec:v6-sextic-boundary-pencil}
+$X_6=\{u^3+z_1^6+z_2^6+z_3^6+z_4^6=0\}\subset\Pp(2,1,1,1,1)$
+とし、$H=\mathcal O_{X_6}(1)$ とおく。
+\[
+ E_t=\{z_1z_2-tu=0\}\cap X_6,\qquad E_\infty=\{u=0\}\cap X_6
+\]
+は $|2H|$ の pencil であり、$E_0=D_1\cup D_2$、$D_i=\{z_i=0\}\cap X_6$ である。
+これは全 toric 境界の類 $6H$ ではなく、二つの重み一成分の和である。
+
+\begin{proposition}[平滑化sectionの六つの零点]
+\label{prop:v6-sextic-smoothing-nodes}
+$C=D_1\cap D_2$ は genus $4$ の滑らかな曲線で、
+$u|_C\in H^0(C,\mathcal O_C(2H))$ は六つの単純零点からなる因子 $B$ を持つ。
+$\{E_t\}$ の全空間は $t=0$ 上の $B$ でのみ通常二重点を持ち、
+局所式は $xy=tz$ である。
+一方の成分に対応する ideal $(x,t)$ を blow-up する small resolution により、
+中心が
+\[
+ E'_0=\operatorname{Bl}_B(D_1)\cup_C D_2
+\]
+である semistable family が得られる。
+法束は
+\[
+ N_{C/\operatorname{Bl}_BD_1}\otimes N_{C/D_2}
+ \cong\mathcal O_C(2H-B)\cong\mathcal O_C
+\]
+を満たす。
+\end{proposition}
+\begin{proof}
+$C$ は重み付き射影平面 $\Pp(2,1,1)$ 内の六次曲線で、特異点を避ける。
+随伴公式から $K_C=2H|_C$、$\deg H|_C=H^3=3$ なので $2g-2=6$ である。
+$u=0$ を課すと $z_3^6+z_4^6=0$ となり、$\Pp^1$ 上の六つの相異なる点を得る。
+その近傍で $x=z_1$, $y=z_2$, $z=u$ は $X_6$ の正則局所座標だから、
+pencil の式は $xy=tz$ となる。
+$(x,t)$ の blow-up は通常二重点の二つの small resolution の一方であり、
+非Cartier成分 $D_1$ をその点で blow-up し、$D_2$ は変えない。
+六点以外でこの ideal は可逆なので、操作は大域的に貼り合わさる。
+もとの二法束はそれぞれ $\mathcal O_C(H)$ であり、
+六点を blow-up した側の法束だけが $\mathcal O_C(-B)$ 倍される。
+$B\in|2H|_C$ より結論が従う。
+\end{proof}
+
+$H^3=3$, $c_2(X_6)H=42$ より $\chi(D_i)=45$ である。
+三つの Euler 数は区別して保持する必要がある：
+\[
+ \chi(E_0)=45+45-(-6)=96,\qquad
+ \chi(E'_0)=51+45-(-6)=102,\qquad
+ \chi(E_t)=51+45-2(-6)=108.
+\]
+最後の式は二成分 semistable smoothing の Euler 公式であり、
+$\chi(E_t)=(2H)^3+c_2(X_6)(2H)=24+84=108$ と一致する。
+$t\ne0$ では $u=z_1z_2/t$ を消去して
+\[
+ z_1^6+z_2^6+z_3^6+z_4^6+t^{-3}z_1^3z_2^3=0\subset\Pp^3
+\]
+となる。偏微分から $t^3=\pm1/2$ 以外で滑らかなことが直接分かる。
+$t=\infty$ の Fermat 境界にも滑らかな locus 内で繋がる。
+
+以上は境界の平滑化の幾何計算である。
+補集合側の Weinstein 操作およびその mirror functor はまだ同定していない。
+次の比較で追うべき局所項は、$C\setminus B$ 上の通常の二成分平滑化と、
+六点 $B$ 上の $xy=tz$ 補正である。
+
+
+\section{鏡の中心と相対比較に関する有用な補題}
+\subsection{法束の等式は曲面上の線束の同型である}
+滑らかな全空間を持つ半安定CY三次元退化$\mathcal Y\to\Delta$で、
+$Y_0=\bigcup_iY_i$、$S=Y_i\cap Y_j$、
+$T=\sum_{k\ne i,j}Y_k|_S$とする。全中心が主因子であることから
+\[
+ N_{S/Y_i}\otimes N_{S/Y_j}\otimes\mathcal O_S(T)\simeq\mathcal O_S
+\]
+が従う。随伴公式から$K_{Y_i}+B_i\sim0$、$K_S+T\sim0$も得る。
+K3のtriple point formulaが二重曲線上の次数を与えるのに対し、
+ここでは二重曲面上の可逆層の同型が必要であり、交点数だけでは代用できない。
+
+\subsection{Picard群の持ち上げは変形方向を選ばない}
+proper SNC三次元中心$Y_0$について、各stratumの連結成分$S$が
+$H^0(S,\mathcal O_S)=\C$、$H^{>0}(S,\mathcal O_S)=0$を満たし、
+双対複体が$S^3$と同相だとする。
+SNC交叉の増大構造層複体は完全なので
+\[
+ H^i(Y_0,\mathcal O_{Y_0})\simeq H^i(S^3;\C).
+\]
+従って$H^1(\mathcal O_{Y_0})=H^2(\mathcal O_{Y_0})=0$である。
+$\mathcal Y\to\operatorname{Spf}\C[[t]]$がflatなら、
+$Y_n\subset Y_{n+1}$のsquare-zero idealは$\mathcal O_{Y_0}$に同型で、
+unitsの完全列より
+\[
+ H^1(\mathcal O_{Y_0})\longrightarrow\Pic(Y_{n+1})
+ \longrightarrow\Pic(Y_n)\longrightarrow H^2(\mathcal O_{Y_0})
+\]
+を得る。両端が零だから全ての線束は一意な同型類として持ち上がる。
+自己同型の一意性や任意の非flat厚化の主張ではない。
+
+従ってK3の鏡の方向の選択に使われる「全線束の持ち上げ」を、
+この三次元クラスで追加しても方向を絞れない。
+monodromy ray、log構造、偏極の相対変形classを直接追う必要がある。
+同じ議論はtame DMスタックの\'etale siteにも適用できる。
+
+\subsection{二重八次で比較が済んだデータ}
+論文IIの九本のflopは、三十六成分模型と標準二重八次鏡の$t=s^4$引戻しを
+穿孔底上で比較し、整数$H^3$、Poincar\'e pairing、Hodge filtration、
+Gauss--Manin connection、正規化residueを同定する。
+\[
+ T_{\mathrm{new}}=T_{\mathrm{old}}^4,\qquad
+ N_{\mathrm{new}}=4N_{\mathrm{old}},\qquad\kappa_{
+ \mathrm{new}}=128.
+\]
+この特定の比較を未解決問題として繰り返さない。
+残るのはintrinsic鏡と明示的Kummer模型の対応、中心のlog・圏構造を伴う相対比較、
+および一般の倍偏極への関手的な拡張である。
+穿孔底上の同じVHSだけで、中心のcoherent圏を交換することはできない。
+
+\section{十次で残る問題を局所と大域に分ける}
+\subsection{追加分岐で消えない指定局所targetの障害}
+二重基底変更で現れる局所模型
+\[
+ Q=\A^4/\mu_2(1,1,1,1),\qquad s=av
+\]
+に$s=u^b$を施して正規化すると
+\[
+ Q_b\simeq\A^4/\mu_{2b}(1,-1,b,b).
+\]
+標準symplectic formは不変だが、symplectic reflectionsが生成する部分群は
+常に指数二である。\cite{Ver00}により、どの$b$にも指定targetへの
+滑らかなcrepant resolution morphismは存在しない。
+従ってこのtargetを固定して追加rootと解消射を繰り返す方法では前進しない。
+
+ただし、局所terminal点の存在から、別の大域的crepant双有理模型まで排除できない。
+六次の同じ粗空間上には、scalar $\mu_2$点を持つ模型と滑らかなcrepant模型が
+異なるfanとして共存する。論文IIに明示的な格子・ray比較を収録する。
+十次で探すべきものは、上の局所targetへの解消射を経由しない模型である。
+
+\subsection{Newtonと下位stratumのinertia}
+十次の重み$2,5$の境界のNewton chamberは、
+対応する格子に非格子頂点$(7,1,1,1)$を持つ。
+自然な追加rootはそれぞれ$5,2$で、標準パラメータでは$t=u^{10}$へ至る。
+これはKulikov模型の存在証明ではない。
+
+最深点だけにinertiaがある退化の最高整数pairingは論文IIで扱う。
+十次の残存$\mu_2$点は二重stratum上にあるため、その仮定に入らない。
+必要なのは下位stratumの局所格子と貼り合わせを含むchain-levelの整数計算である。
+四重点の数と安定化群の位数だけを重み付きで足す公式を、無条件には使わない。
+
+\section{先行研究を使う際の判断基準}
+\begin{center}\small
+\begin{tabular}{@{}p{.23\linewidth}p{.34\linewidth}p{.34\linewidth}@{}}\toprule
+入力&利用できる内容&別に必要な内容\\\midrule
+Ganatra--Pomerleano \cite{GP20,GP21}&logスペクトル系列とprimitive BV比較&全巻数の全体PSS互換性（本稿では用いない）\\
+Blakey \cite{Bla26}&指定偏極付きFloer spectrumと超曲面のsplitting&一般CY3のspectrum・chain-level比較\\
+GHHPS \cite{GHHPS24}&toric境界のaffine HMSとcup--$i_*$互換性&単一の滑らかな境界への操作\\
+Bai--Haney \cite{BH26}&条件付きintrinsic鏡とfully faithful embedding&指定補集合の生成と相対中心の比較\\
+Goncharov \cite{Gon26}&指定toric退化のlog smooth模型&本研究のKummer中心との同定\\\bottomrule
+\end{tabular}
+\end{center}
+新しい文献により同じ関手的問題が解けていれば、主定理の再配置を優先する。
+数値の追加や模型数の増加だけを進展の指標にしない。
+次の研究方針と判定可能な目標は、別ファイルの研究計画にまとめる。
+
+
+\section{重み付きReeb軌道族の積分Borel模型と有限安定化群}
+\label{sec:v10-orbit-gerbe}
+\subsection{根gerbeという幾何模型}
+$L=N_{E/X}$、$S=S(L)$とし、巻数$j$の閉Reeb軌道族の
+時間回転を$\lambda\cdot v=\lambda^jv$とする。
+このBorel空間$\mathcal B_j=ES^1\times_{S^1}S$は、
+$E$上の$L$の$j$乗根の$\mu_j$--gerbeのclassifying spaceである。
+これを単に粗商$E$へ置き換えると、積分torsionを失う。
+
+$u\in H^2(BS^1;\Z)$、$h=c_1(L)$とし、$H_1(E;\Z)=0$なら
+\[
+ H^*(\mathcal B_j;\Z)=H^*(E;\Z)[u]/(h-ju),\qquad H^{\text{odd}}(\mathcal B_j;\Z)=0.
+\]
+幾何的証明は$E\times BS^1$上の直線束$L\boxtimes\mathcal U^{-j}$のGysin列である。
+$h-ju$が非零因子なのは$H^*(E;\Z)$が自由で、$-j$という最高$u$係数が
+単射であるため。$u$は$BS^1$から引き戻される\emph{指定された}生成元である。
+
+\subsection{非原始偏極の全Smith型と検証用行列}
+$h=mh_0$、$h_0$原始、$D=h_0^2>0$、$b=b_2(E)\ge2$とし、
+$g=\gcd(m,j)$、$v=\gcd(D,j/g)$を置く。
+\[
+ \begin{array}{c|l}
+ 2&H^2=\Z^b\oplus\Z/g\\
+ 4&H^4=\Z\oplus(\Z/j)^{b-2}\oplus(\Z/g)^2\oplus\Z/(jv)\\
+ \ge6\text{ 偶数}&H^{2n}=(\Z/j)^{b-2}\oplus(\Z/g)^2
+ \oplus\Z/(jv)\oplus\Z/(j^3/(g^2v))
+ \end{array}
+\]
+であり、奇数次数は零である。$u$作用は次数六以上で同型。
+このSmith型の詳証は論文Iの巻数付きBorel定理に置く。
+ここでは独立に再計算できる整数行列を記す。
+
+$f_0=(h_0,-):H^2(E;\Z)\to\Z$に対して$f_0(e)=1$を選び、
+$h_0=De+t w$と書く。$w$は$\ker f_0$の基底の一つで
+$\gcd(D,t)=1$である。次数四と六の有限表示行列は
+\[
+ \begin{pmatrix}m&0&0\\-j&0&mD\\0&-j&mt\\0&0&-j\end{pmatrix},\qquad
+ \begin{pmatrix}-j&m&0&0\\0&-j&0&mD\\0&0&-j&mt\\0&0&0&-j\end{pmatrix},
+\]
+これらに$(b-2)$本の$\Z/j$を加えればよい。
+同梱の整数Borel検証プログラムで、
+整数Smith形の定数・素数冪の場合も検査する。
+
+\subsection{原始偏極の\texorpdfstring{$p$}{p}進検出}
+原始な$h$の場合、
+\[
+ \operatorname{Tors}H^4(\mathcal B_j;\Z)
+ =(\Z/j)^{b-2}\oplus\Z/(j\gcd(j,d)),\qquad d=h^2.
+\]
+$j=p^a$とすると最後の巡回因子の$p$進指数は
+\[
+ a+\min\{a,v_p(d)\}.
+\]
+従って巻数$p^a$の塔から$v_p(d)$をすべて回収できる。
+非原始な場合にも、$H^2$の$\Z/\gcd(m,p^a)$から$v_p(m)$を回収し、
+$a$を十分大きくして$H^4$の$\Z/(p^a\gcd(D,p^{a-v_p(m)}))$から
+$v_p(D)$を回収できる。これらは$S^1$--標識付き\emph{局所}データであり、
+wrapped圏の内在的な同値不変量としての復元は未証明である。
+
+二例では$b=448,m=1$で、巻数$5$の$H^4$のtorsionが
+$E_1:(\Z/5)^{446}\oplus\Z/25$、
+$E_2:(\Z/5)^{447}$に分かれる。
+標数$5$の単なるgraded vector spaceは一般にこの$p$進拡張を回収しない。
+固定した有限Borel近似の局所Floer鎖比較を整数上で選ぶと、
+Bocksteinの階数まで移せる。巻数$5$では第一・第二Bocksteinの階数が
+$(446,1)$と$(447,0)$になり、巻数$11$では逆転する。
+各$\beta_r$は第$r$ページに残る類上の微分である。
+
+\subsection{整数\texorpdfstring{$u$}{u}--局所化と有理周期化の厳密な差}
+$\mathcal B_j$の$u$--局所化は$j=1$なら零であるが、$j>1$では非零。
+$h^3=0$と$h=ju$から、$u$を反転した後$j^3=0$である。
+従ってこれは有限安定化群$\mu_j$から生じるtorsionの二周期的なtailである。
+$j$を可逆にする係数体では零になる。特に$\Q$または$\C$係数での
+局所Borel周期化は零となり、v9の有理Cartan模型と一致する。
+
+この差をFloer理論で検出するために必要な比較は、
+\emph{整数係数・$u$--作用・Bockstein／orientation系に自然な}
+局所Floer--Borel同定である。固定した有限Borel近似については、
+Kwon--van Koertの符号付き鎖対応から整数比較とBockstein自然性を得た。
+巻数一の安定局所群では標準shiftと単一$\Z[u]$比較が得られる。
+全巻数での高次$S^1$構造と、全$N\to N+1$の鎖安定化を同時に比較するには追加の構成が必要である。
+また$u$--局所化した$H^*(\mathcal B_j)$と圏の$HP$、Tate Floer theoryを
+同一視してはならない。局所と全Hamiltonian direct limitは別の操作である。
+
+\subsection{複素数上の識別と根gerbe}
+任意の$j$について、$\mu_j$--gerbeの$\C$係数コホモロジーは
+$H^*(E;\C)$と一致する（$\mu_j$の高次群コホモロジーは消える）。
+従って、今回見つかったtorsionだけでは二つの複素wrapped圏を区別できない。
+一方、整数／$p$進HMSの鏡側で全stratumの安定化群を捨てると、
+このtorsionは鏡へ移せない。これがroot-gerbe模型を研究計画に残す理由である。
+
+\subsection{一つの有限巻数による整数復元}
+\label{subsec:v11-one-winding-reconstruction}
+
+$h=mh_0$、$D=h_0^2$、$d=m^2D$、$b=b_2(E)$とする。
+巻数$j$で$g_j=\gcd(m,j)$を置くと、既得のSmith型は
+\[
+ \rho_j:=\frac{|\operatorname{Tors}H^4(\mathcal B_j;\Z)|}{j^{b-1}}
+ =g_j^2\gcd(D,j/g_j)
+ =\gcd(d,jg_j)
+\]
+を与える。最後の等式は素数ごとの付値で確かめられる。
+$\alpha=v_p(m)$、$a=v_p(j)$、$\beta=v_p(D)$とすると、
+両辺の付値は
+\[
+ 2\min(\alpha,a)+\min\{\beta,a-\min(\alpha,a)\}
+ =\min\{2\alpha+\beta,a+\min(\alpha,a)\}
+\]
+である。従って$\rho_j\mid d$であり、
+\[
+ \rho_j=d\quad\Longleftrightarrow\quad (d/m)\mid j.
+\]
+
+Calabi--Yau三次元の滑らかな豊富境界では$q=\chi(E)=b+2$かつ
+$0<d\le q$である。ここで
+\[
+ J=\operatorname{lcm}(1,2,\ldots,q)
+\]
+を選べば、$m\mid J$および$d/m\mid J$であるから
+\[
+ m=|\operatorname{Tors}H^2(\mathcal B_J;\Z)|,\qquad
+ d=\frac{|\operatorname{Tors}H^4(\mathcal B_J;\Z)|}{J^{b-1}},\qquad
+ c=q-d
+\]
+を得る。したがって、\emph{加法的な整数コホモロジー群だけを用いても}、
+無限個の巻数の塔を指定しなくても、
+一個の明示的な有限巻数から偏極の可除度とHilbert多項式を復元できる。
+実際の計算では$J$は過大になりやすく、小さい素数冪の巻数の方が有用である。
+この復元は標識付き局所Borelデータの主張であり、
+wrapped圏そのものの内在的不変量という主張ではない。
+
+指定された$u$作用を含む次数付き整数Borel加群を用いられるなら、
+任意の一個の$j$で十分である。cup積全体の保存は必要ない。
+実際、$M=H^2(E;\Z)$、$z_E$を正の基本類とすると、
+有理化への像として
+\[
+ H^2(\mathcal B_j;\Z)_{\mathrm{free}}
+ =M+\Z(h/j),\qquad
+ H^4(\mathcal B_j;\Z)_{\mathrm{free}}
+ =\frac{\rho_j}{j^2}\Z z_E
+\]
+である。後者は$1,m/j,d/j^2$が生成する$\Q$内の部分群の計算であり、
+$\gcd(j^2,mj,d)=\rho_j$を使う。
+自由アーベル群内の可除度を$\operatorname{div}$と書けば
+\[
+ m=g_j\operatorname{div}(u\cdot 1),\qquad
+ d=\rho_j\operatorname{div}(u^2\cdot 1)
+\]
+となる。ここで$1$は$H^0\cong\Z$の生成元であり、その符号の選択は可除度に影響しない。
+この復元に必要なのは、加法的なThom--cone比較が保存する$u$作用そのものである。
+
+\subsection{巻数の反復写像と\texorpdfstring{$u$}{u}の正規化}
+\label{subsec:v11-root-iteration}
+
+$k=rj$なら、$k$乗根$M$を$j$乗根$M^{\otimes r}$へ送る写像
+$F_{k,j}:\mathcal B_k\to\mathcal B_j$がある。
+これは$S^1$の準同型$\lambda\mapsto\lambda^r$と$S(L)$の恒等写像から誘導され、
+\[
+ F_{k,j}^*|_{H^*(E)}=\mathrm{id},\qquad F_{k,j}^*u_j=r u_k
+\]
+を満たす。比較と必要なcochainホモトピーを選べば、加法的Thom--cone模型では
+\[
+ a u_j^n\longmapsto r^n a u_k^n,\qquad
+ \theta a u_j^n\longmapsto r^n\theta a u_k^n
+\]
+で表され、$h-ju_j$は$h-ku_k$へ写る。
+これは$\Z[u_j]\to\Z[u_k]$、$u_j\mapsto r u_k$に関する半線型写像である。
+幾何的には円周束の引戻し写像なのでThom三角と係数Bocksteinに自然であるが、
+一つの固定した$u$を保存するcontinuation写像とは区別する必要がある。
+任意の特異cochain代表について、$B[r]^*\upsilon=r\upsilon$が
+鎖上の等式になると仮定しているのではなく、基底分裂の標準性も主張しない。
+
+$F_{k,j}$のホモトピーファイバーは$B\mu_r$であり、$r$点集合ではない。
+従って、この写像を$r$重被覆として通常の有限被覆transferを適用してはならない。
+基底選択による任意の分裂ではなく、根を冪乗する幾何的写像を
+巻数間の自然性の出発点とする。
+
+\subsection{整数周期化における明示的nullhomotopy}
+\label{subsec:v11-integral-localized-contraction}
+
+$\mathcal K_j$で$u$を反転すると、$h^3=0$より
+\[
+ (h-ju)(h^2+jhu+j^2u^2)=-j^3u^3
+\]
+が成立する。次数$-1$の写像を
+\[
+ T(a)=-\theta u^{-3}(h^2+jhu+j^2u^2)a,
+ \qquad T(\theta a)=0
+\]
+で定めれば
+\[
+ dT+Td=j^3\mathrm{id}
+\]
+である。すなわち、$j^3$は局所化したBorelコホモロジーを消すだけでなく、
+加法的複体上で明示的にnullhomotopicである。
+$j$を可逆にする係数環では$j^{-3}T$が複体の収縮を与える。
+ここでも局所化する対象は指定されたBorel複体であり、
+Hamiltonian極限やcategorical $HP$との同一視を含めていない。
+
+
+\subsection{有限Borel局所比較の先に残る自然性}
+\label{subsec:v11-local-unwrapping-agenda}
+固定した$N$での整数局所Floer--Morse対応は、整数鎖複体を共通に選ぶことで
+係数変更とBocksteinに自然となる。従ってこの段階を、全$u$線形比較が未完成であることを
+理由に未解決へ戻す必要はない。
+一方、全近似の同時比較に必要な鎖ホモトピーは別に構成する。
+
+境界collar上のHamiltonian円周作用を$\phi_t$とする。
+$H=f(r)$に対して$y(t)=\phi_{-jt}x(t)$とおくと、unwrapping後のHamiltonianは
+$K=f(r)-jr$となる。元の時間回転$x(t)\mapsto x(t+\theta)$は
+\[
+ y(t)\longmapsto\phi_{j\theta}y(t+\theta)
+\]
+に変換される。$K$の定数軌道族では、これは$S(E)$上の$j$倍円周作用である。
+従って円周作用の重み$j$は、変換後にも保持しなければならない。
+単に「小さいHamiltonianだから定数軌道」として自明な円周作用に置き換えると、
+有限安定化群の整数torsionを失う。
+
+標準shiftについては、Ginzburg--G\"urelの
+Lemma~2.17がhyperplane incidenceとGysinを比較し、Proposition~2.22が
+Morse--Bott同型との可換性を任意係数で与える\cite{GG16v12}。
+巻数一では、この外部入力と自由ホモロジーの代数的形式性から、
+単一shiftに関する導来比較まで得られる。
+以下は、さらに全有限近似と高次構造を整合させる場合の課題である。
+\begin{enumerate}
+\item $\mathbb{CP}^N$の超平面に対するparameter evaluation constraintを、
+局所Floer--Morse対応の鎖ホモトピーの中でも保持する。
+\item $S^{2N+1}\hookrightarrow S^{2N+3}$に関する安定化写像と、上の比較を整合させる。
+各$N$について独立に存在する鎖同値だけでは、この整合性は従わない。
+\item homotopy fixed-point型の逆極限を取る場合、有限段階の双対化と次数規約を固定し、
+必要なMittag--Leffler条件またはderived inverse limitを用いる。
+\item 孤立した局所軌道族の比較から、全Floer複体の作用フィルトレーション付き比較へ進む。
+\end{enumerate}
+この議論では、有限Borel\emph{ホモロジー}と、その有限自由双対としての
+コホモロジーを区別する。有限近似のPoincar\'e双対性を使うなら、
+実次元$2N+5$による$N$依存のシフトを毎回記す必要がある。
+
+
+% Independent notes supplement. No cross-document theorem labels are required.
+% Bibliography keys: Tsygan07v12, dTVdB14v12.
+
+\section{内在的meridian直線と形式変形の適用範囲}
+\label{sec:v12-notes-deformation}
+
+以下では$U=X\setminus E$をstrict Calabi--Yau三次元対の補集合、
+$\mathcal A=\W(U;\mathbf k)$、$r=b_2(X)$とし、$\mathbf k$の標数を零とする。
+論文Iの変形定理により、全normalized Hochschild cochain
+$\mathfrak g=CC^*(\mathcal A)[1]$の古典的MC変形には、
+任意の局所Artin小拡大に対する障害がない。
+そのgauge同値類の基底は非標準的に$r$次元形式円板である。
+ここでは、この結果を次の研究へ用いる際の追加構造と境界を記録する。
+
+\subsection{cyclic理論が指定する一次元部分空間}
+
+strong CY classを$\sigma\in HC^-_3(\mathcal A)$とし、
+cap双対を$D_\sigma:\HH^2\xrightarrow{\sim}\HH_1$と書く。
+既出の加法的$S^1$計算から、自然写像について
+\[
+ 0\longrightarrow\mathbf k u\sigma
+ \longrightarrow HC^-_1(\mathcal A)
+ \xrightarrow{\pi}\HH_1(\mathcal A)\longrightarrow0,
+ \qquad \dim HC^-_1=r+1,
+\]
+\[
+ \rho:HC^-_1(\mathcal A)\twoheadrightarrow HP_1(\mathcal A),
+ \qquad \dim HP_1=r,
+ \qquad \rho(u\sigma)\ne0
+\]
+を得る。従って
+\begin{equation}
+ T=\ker\rho,\qquad
+ L_{\rm cyc}=D_\sigma^{-1}\bigl(\pi(T)\bigr)\subset\HH^2
+ \label{eq:v12-notes-cyclic-line}
+\end{equation}
+はいずれも一次元である。実際、$T\cap\mathbf k u\sigma=0$なので
+$\pi|_T$は単射である。
+
+$HC^-_3=\mathbf k\sigma$より、strong CY classは非零定数倍まで一意である。
+$\sigma$を定数倍すると$D_\sigma$も同じ定数倍になるため、
+直線$L_{\rm cyc}$は変わらない。
+mixed complexとcap作用の自然性から、これはCY classを追加指定しない
+整数次数付きenhanced Morita不変量である。
+幾何的な分裂$\HH^2=H^2(U)\oplus\mathbf k s$を選べば
+\[
+ L_{\rm cyc}=\mathbf k(s+a_0),\qquad a_0\in H^2(U)
+\]
+と書ける。$T$はwinding一の$u^3$-torsionの最低次数の類であり、
+そのmodulo $u$の像は非零meridian先頭項を持つ。
+
+\subsection{cup--BV平行移動と識別能力}
+
+上の直線が内在的であることと、圏の同値類を識別できることは別の主張である。
+$\eta=\mathsf K=0$のcup--BV標準形では、任意の$a\in H^2(U)$に対し
+\[
+ \phi_a(s)=s+a
+\]
+とし、その他の標準生成元を固定するcup--BV自己同型が存在する。
+cup関係式と$\Delta\tau=0$を代入すればBVとの可換性も確認できる。
+従って全てのmeridian lift直線はこれらの平行移動で移り合う。
+
+特に主二例では、線を指定したcup--BV環からも複素非同値は従わない。
+両例の古典形式基底も共に三次元形式円板である。
+ただし、これらのcup--BV自己同型が実際の圏の自己同値、
+あるいは全Hochschild calculusの自己同型へ持ち上がるとは主張しない。
+$L_{\rm cyc}$の主な役割は、compactificationや鏡側の幾何的パラメータとの
+\emph{一次同定の基準}を与えることである。
+
+\subsection{選択後のperiod一定形式曲線}
+
+本編で用いた補助dg Lie代数$\mathfrak D_\sigma$は、
+Hochschild MCとnegative-cyclic CY cycleの同時liftを記述する。
+その古典基底は次元$r+1$、忘却先のbare基底は次元$r$であり、
+忘却射はformally smoothである。
+忘却射の接空間の核$\mathbf k u\sigma$はCY cycleの定数倍方向に対応する。
+
+Tsyganのdg Cartan calculusから構成するperiod $L_\infty$射について、
+模型とhomotopy inverseを一つずつ選ぶ
+\cite[Theorem~1]{Tsygan07v12}
+\cite[出版版Lemmas~10.3--10.4; arXiv版Lemmas~12.3--12.4]{dTVdB14v12}。
+この射が誘導する古典形式基底の写像
+\[
+ \operatorname{Def}_{\mathfrak D_\sigma}
+ \longrightarrow \widehat{HP_1(\mathcal A)}
+\]
+の接写像は$\rho$である。ここで右辺は$HP_1$に対応する形式ベクトル空間を表す。
+$\rho$が全射なので、形式陰関数定理により零fibreは一次元形式円板となる。
+その忘却射の接写像は$D_\sigma^{-1}\pi|_T$で単射である。
+従ってbare基底のある座標の像は曲線変数について非零一次項を持ち、
+その一変数形式級数を逆にすることで座標環の射が全射と分かる。
+これにより、bare基底内に接線$L_{\rm cyc}$を持つ形式曲線が得られる。
+
+この曲線は\emph{選択後の存在}であり、period射の模型やhomotopy inverseを
+変更した場合の独立性は本稿で証明していない。
+式\eqref{eq:v12-notes-cyclic-line}の直線の内在性とは区別する。
+また、ここでいう零fibreは古典形式基底のfibreであって、
+derived homotopy fibreではない。
+幾何的なcanonical mirror mapの構成とも同一視しない。
+
+\subsection{曲率を許す変形と次の優先課題}
+
+全normalized cochainはarity $0$を含むので、
+本研究の障害消滅は曲率を許す$A_\infty$形式変形に対する結果である。
+元のstrictly unital dg模型がuncurvedであることだけから、
+得られた全形式変形もuncurvedであるとはいえない。
+arity $0$を除いた部分dg Lie代数の変形問題を指定する場合には、
+全cochainへの包含によって消える障害が、部分問題では残り得る。
+節\ref{sec:v13-notes-curvature}では、その全小拡大障害を
+$Q_A=\coker(HH^2\to H^2(A))$に置き、非零meridianの一次像を排除する。
+これは一般のramified形式族の排除とは異なる。
+
+同様に、$\HH^1=0$を用いた古典変形関手の形式円板表示と、
+$\HH^0=\mathbf k$に由来するhigher automorphismの存在を区別する。
+全dg Lieのhomotopy abelianityは結論ではない。主二例では
+$\{s,B_\alpha\}=M_\alpha\ne0$が残るため、実際にhomotopy abelianではない。
+加法的$S^1$正規形からcup-compatibleな同型や$BV_\infty$ formalityを仮定していない。
+
+従って次の研究では、以下の順で比較を具体化する。
+\begin{enumerate}
+ \item 五次鏡では、後述する多項式族が非零KSと古典的普遍形式円板を与える。
+ 複素係数では相対KSの非零性、非分岐な形式座標による比較、
+ 全small relative Novikov圏のHMS、幾何的cyclic・接続比較、
+ 自然な交点変数に対する鏡座標の正規化まで得られる。
+ $r=1$なので一次方向は$L_{\rm cyc}$と一致する。
+ 次に指定されたsigned polygon係数と整数格子の正規化を比較する。
+ \item 曲率を消した対象を必要とするときは、そのbounding dataを指定する。
+ 球面対象の全次数持上げと全wrapped生成対象の一次障害を区別する。
+ 全cochain側のunobstructednessだけでこの条件を省略しない。
+ \item 幾何的relative wrapped圏とHMS関手を構成し、
+ 得られた代数的形式MCおよびcyclic classとの対応を比較する。
+ 複素二例の識別には、大域的な高次演算や異なるwindingと定数部分の相互作用を調べる。
+\end{enumerate}
+全cochain側の三次以降の古典障害は既に全て消えているため、
+次の課題はその障害の再探索ではなく、
+指定された幾何的・uncurved・HMS変形問題との比較である。
+
+
+\section{有限Borel targetの導来的模型と自然性}
+\label{sec:v12-finite-borel-derived-notes}
+
+以下は位相的targetの精密化である。Floer解析を置き換えるものではない。
+$A=H^*(E;\Z)$は次数$0,2,4$にある有限自由アーベル群とし、
+$P=\Z[u]$、$R_N=P/(u^{N+1})$、$A_N=A\otimes R_N$と置く。
+$\mathcal B_{j,N}$は$E\times\mathbb {CP}^N$上の
+$L\boxtimes\mathcal U_N^{-j}$の円周束である。
+
+\begin{proposition}[各有限段階の加法的Thom cone]
+\label{prop:v12-finite-thom-cone}
+各固定$N\ge0$について、有限自由整数複体
+\[
+ \mathcal K_{j,N}=A_N\oplus\theta A_N,
+ \qquad |\theta|=1,\qquad
+ d(a)=0,\quad d(\theta a)=(h-ju)a
+\]
+と$C^*(\mathcal B_{j,N};\Z)$の間に、$D(P)$での同型が存在する。
+この同型はThom--Gysin三角を比較し、整数係数で一つ選べば
+任意の係数変更およびBocksteinと両立する。
+基底やconeの比較写像の標準的な選択、およびDGA同型は主張しない。
+\end{proposition}
+
+\begin{proof}
+無限近似で固定した閉cochain$\upsilon$を$\mathbb {CP}^N$へ制限し、
+右cup積によって全cochainに右$P$作用を与える。
+相対Thom cocycleを\emph{左}から掛けるThom写像は右$P$--線型である。
+したがって幾何的なcochainは
+\[
+ C^*(E\times\mathbb {CP}^N;\Z)^{*-2}
+ \xrightarrow{\ e_N\smile-\ }
+ C^*(E\times\mathbb {CP}^N;\Z)
+\]
+のconeであり、$[e_N]=h-ju$である。
+
+有限近似では$A_N$が自由$P$--加群でないため、
+無限近似の自由加群の議論をそのまま流用してはならない。
+代わりに自由分解
+\[
+ F_N=P\oplus v_NP,\qquad |v_N|=2N+1,
+ \qquad dv_N=u^{N+1}
+\]
+を使う。$\upsilon^{N+1}$は$\mathbb {CP}^N$上で完全なので、
+$dw_N=\upsilon^{N+1}$となる整数cochain$w_N$を選べる。
+$A$の斉次基底$a_i$を表す閉cochain$c_i$を用いて
+\[
+ a_i\longmapsto p_E^*c_i,\qquad
+ a_i v_N\longmapsto p_E^*c_i\smile p_{\mathbb {CP}^N}^*w_N
+\]
+を右$P$--線型に延長すると、
+$A\otimes F_N\to C^*(E\times\mathbb {CP}^N;\Z)$という擬同型を得る。
+一方、augmentation $F_N\to R_N$も擬同型である。
+
+ここでEuler射を同定するため、偶数次数の射のrigidityを確認する。
+$\operatorname{RHom}_P(A_N,A_N)$は
+$\operatorname{Hom}_P(A\otimes F_N,A_N)$で計算できる。
+このHom複体の微分は$u^{N+1}A_N=0$により零である。
+$A_N$は偶数次数だけにあるので、偶数次数の射は全て$a_i$上の値で決まり、
+奇数次数の生成元$a_iv_N$上の値は零である。
+従って、偶数次数の導来射はそのコホモロジー作用によって一意に決まる。
+特に移されたEuler射は$h-ju$に等しい。
+coneを取ると表示した模型を得る。
+
+$\mathcal K_{j,N}$は有限自由整数複体であり、
+$\mathcal B_{j,N}$は有限CW型を持つ。
+従って、整数で選んだ比較への導来的係数変更は通常のテンソル積で計算でき、
+係数完全三角とそのconnecting mapを保存する。
+\end{proof}
+
+\begin{remark}[幾何的な塔と代数的表示の区別]
+$\mathbb {CP}^N\subset\mathbb {CP}^{N+1}$に関する幾何的Thom三角は
+pullbackに自然であり、$u$作用と係数変更も同時に自然である。
+上の命題は各$N$のconeの存在を証明している。
+任意に選んだ全てのcone比較が鎖レベルで厳密に可換する、という主張を
+追加するものではない。
+以下のコホモロジー、$u$作用、Bocksteinに関する自然性は、
+幾何的三角そのものから得られる。
+\end{remark}
+
+\subsection{核・余核、pullback、およびBockstein}
+
+任意の係数環$R$について$A_{N,R}=A_N\otimes R$とすると、
+基底のコホモロジーが偶数次数だけにあるため、Gysin完全列は標準的な同定
+\begin{align*}
+ H^{2r}(\mathcal B_{j,N};R)
+  &\cong\operatorname{coker}\bigl(h-ju:A_{N,R}^{2r-2}\to A_{N,R}^{2r}\bigr),\\
+ H^{2r+1}(\mathcal B_{j,N};R)
+  &\cong\operatorname{ker}\bigl(h-ju:A_{N,R}^{2r}\to A_{N,R}^{2r+2}\bigr)
+\end{align*}
+を与える。後者は円周方向のGysin写像を通した同定である。
+$u$作用は両辺で多項式の$u$を掛ける作用に一致する。
+$N+1$から$N$へのpullbackは、右辺では
+$A[u]/(u^{N+2})\to A[u]/(u^{N+1})$の射が誘導する核・余核の写像である。
+従って、この表示では全$N$のコホモロジーと$u$作用を明示できる。
+
+例えば$\bar b\in A_{N,\mathbb F_p}$が$(h-ju)\bar b=0$を満たすとき、
+整数lift $b$について$(h-ju)b=p c$と書けば、一次Bocksteinは
+\[
+ \beta_1[\theta\bar b]=[\bar c]
+\]
+で計算できる。偶数次数の類は閉じた整数cochainへliftするので、
+偶数次数から出る一次Bocksteinは零である。
+高次Bocksteinも同じ整数coneと係数完全三角から計算する。
+切断射は$(h-ju)$と整数での除算に可換するため、これらは$N$のpullbackと整合する。
+これは有限段階の奇数次kernelを捨てた商環では計算できない情報である。
+
+\subsection{最上次数のkernelを具体的に残す}
+
+$h=mh_0$、$h_0^2=D$、$d=m^2D$とし、
+\[
+ g=\gcd(m,j),\qquad
+ \rho=\gcd(j^2,mj,d)=g^2\gcd(D,j/g)
+\]
+と置く。$N\ge2$では
+\[
+ \kappa_N=
+ \frac{d z_Eu^{N-2}+jhu^{N-1}+j^2u^N}{\rho}
+\]
+が整数類であり、$A_N^{2N}$上のEuler作用の核の原始生成元となる。
+実際、$x=a z_Eu^{N-2}+y u^{N-1}+c u^N$に対するkernel方程式は
+\[
+ jy=ch,\qquad ja=\langle h,y\rangle.
+\]
+$h_0$の原始性と$\rho=\gcd(j^2,mj,d)$から、全整数解は
+$x\in\Z\kappa_N$に限られる。
+したがって
+\[
+ H^{2N+1}(\mathcal B_{j,N};\Z)=\Z[\theta\kappa_N],
+ \qquad
+ u^2\kappa_N=\frac d\rho z_Eu^N.
+\]
+また、切断射は$\kappa_{N+1}\mapsto u\kappa_N$を満たす。
+各固定次数は$N$を大きくすると安定範囲に入る一方、
+この自由奇数次群は常に有限近似の上端に現れる。
+
+位数と階数も明示できる。
+$T_j=\operatorname{Tors}H^4(\mathcal B_j;\Z)$と書くと、$N\ge2$で
+\[
+\begin{array}{c|ccccc}
+ k&2N+1&2N+2&2N+3&2N+4&2N+5\\ \hline
+ H^k(\mathcal B_{j,N};\Z)
+  &\Z&T_j&\Z^b&\Z/g&\Z
+\end{array}
+\]
+となる。有限群の同型は群としての同型であり、基底を標準化したものではない。
+これはEuler行列から直接従い、向き付けた閉多様体
+$\dim_{\mathbb R}\mathcal B_{j,N}=2N+5$のPoincar\'e双対性とも整合する。
+次数$k\le2N$では無限Borelコホモロジーと一致する。
+
+\subsection{巻数一の二項sphere-bundle模型}
+
+巻数一にはさらに小さい加法的模型がある。
+$A$を$u\cdot a=ha$による$P$--加群とみなすと
+\[
+ \mathcal J_N=A\oplus\xi_N A,\qquad |\xi_N|=2N+1,
+ \qquad d(\xi_N a)=h^{N+1}a
+\]
+は$D(P)$で$\mathcal K_{1,N}$と同型である。
+実際、無限cone $\mathcal K_1$は、$u\mapsto h$、$\theta\mapsto0$による
+$A$の自由$P$--分解である。
+従って
+\[
+ \mathcal K_{1,N}=\mathcal K_1\otimes_P R_N
+ \ \longleftarrow\ \mathcal K_1\otimes_P F_N
+ \ \longrightarrow\ A\otimes_P F_N=\mathcal J_N
+\]
+の両矢印は擬同型となる。
+この模型は、幾何的な$S(L^{\oplus(N+1)})$のEuler類$h^{N+1}$を反映する。
+
+$N=1$では$d\xi_1=h^2=d z_E$なので、次数三から四に
+$\Z\xrightarrow{d}\Z$が残る。
+$N\ge2$では$h^{N+1}=0$であり、$\mathcal J_N$の微分は零になる。
+そのコホモロジーは$A\oplus\xi_N A$で、両方の直和成分上で$u=h$である。
+代数的な切断は$\xi_{N+1}\mapsto h\xi_N$で表され、
+コホモロジー上では幾何的なpullbackと一致する。
+特に$N=2$から$N=1$への$H^4$のpullbackは
+\[
+ \Z\longrightarrow\Z/d
+\]
+という剰余写像である。
+これに対し、ホモロジーの共変写像$H_3(\mathcal B_{1,1})\to
+H_3(\mathcal B_{1,2})$は$\Z/d\to0$である。
+反変のコホモロジー写像と共変のホモロジー写像を混同してはならない。
+
+\subsection{Floer比較に要求する範囲}
+
+位相側のThom塔、指定した$u$、係数Bocksteinは以上で明示される。
+固定$N$のFloer鎖同値からは、その$N$における整数群とBocksteinが移る。
+巻数一の安定局所群の標準shiftと$u$の比較は、論文Iと次節の範囲で得られる。
+全有限近似の鎖写像、異なる$N$のFloer安定化との同時比較は、追加の自然性の証明を要する。
+ただし偏極次数の復元だけなら、$N\ge2$での次数$0,2,4$と
+$u^2:H^0\to H^4$の同定で十分である。
+非原始偏極の$m$も復元する場合は、自由$H^2$格子中の$u\epsilon$と
+低次数torsionの位数を加える。
+整数生成元の符号や$u\mapsto-u$は可除度を変えないが、
+$u$を非単元の整数倍へ置き換えることは許されない。
+
+
+\section{積を保つ複素局所比較と整数shiftの対照}
+\subsection{Euler類を保持するKähler formality}
+コンパクトKähler曲面$E$と正則直線束$L$について、Chern曲率は閉じた$(1,1)$形式である。
+従って$dd^c$ lemmaのformality zigzagは、その類$h=c_1(L)$を同時に保持できる
+\cite[\S6]{DGMS75v12}。
+Hirsch拡大を取り、法円周の収縮を加えると
+\[
+ \mathcal C(E,h)=H^*(E;\C)\otimes\Lambda(\theta),\qquad
+ d\theta=h,\quad\iota\theta=1
+\]
+というmixed CDGAを得る。巻数$j$のCartan微分は$d-ju\iota$である。
+Cartan--Borel比較の規約は\cite{BottTu01}による。
+これは積を保つ位相的局所模型であり、大域的なFloer積の比較を含まない。
+
+$H^1(E;\C)=0$かつ$h^2\ne0$なら、複素交叉形式の分類から、
+同じ$b_2(E)$を持つ二つの$(E_i,h_i)$について、$h_1\mapsto h_2$を満たす
+graded algebra同型がある。
+$h_i^2=d_i z_i$、$\int_{E_i}z_i=1$とすれば、最上次数は
+\[
+ z_1\longmapsto\frac{d_2}{d_1}z_2
+\]
+と変わる。これを$\theta\mapsto\theta$、$u\mapsto u$で延長すると、
+全$j$のCartan CDGA、円周方向のGysin、$j\mapsto rj$に対する$u\mapsto ru$を
+同時に比較できる。証明の詳細は論文Iに置いた。
+
+主二例は$b_2(E_i)=448$なので、この全体系は複素数体上で同型である。
+従って局所三次作用の係数や局所積をさらに計算するだけでは識別できない。
+もし絶対的な積分汎関数まで指定すれば$d_1=d_2$が必要になる。
+実際に失われているのは、この積分の正規化と整数格子であり、$u$自体は上の同型で固定されている。
+
+\subsection{巻数一の整数標準shiftと最初の有限段階}
+単連結な原始境界、正radial Morse--Bott族、capping、仮定(ST)、
+向きの局所係数系の自明性を仮定する。
+Ginzburg--G\"urelの標準shiftを保つMorse--Bott比較
+\cite[Proposition~2.22]{GG16v12}は、巻数一に対して
+\[
+ (V_*,\mathsf U)\cong(H_*(E;\Z),h\frown-),\qquad
+ V_*=HF^{\mathrm{loc},S^1}_{\sigma_1+*}(\Sigma_1;\Z)
+\]
+を与える。$\sigma_1=\mu_{\rm RS}-2$、$\mathsf U$の符号は$u=h$に合わせる。
+文献の逆向きの時間reparametrizationを使う場合には普遍Chern類の符号も合わせる。
+いずれの規約でも
+\[
+ \mathsf U^2[E]=d[\mathrm{pt}],\qquad
+ \coker(\mathsf U^2:V_4\to V_0)=\Z/d
+\]
+であり、二例では$\Z/270$と$\Z/198$になる。
+mod $5$の$\mathsf U^2$の階数は$(0,1)$、mod $11$では$(1,0)$である。
+安定局所群自体は整数上自由なので、この巻数一の区別にBocksteinを使う必要はない。
+
+自由コホモロジーを持つdg $P=\Z[u]$加群$C$には、
+$M=H^*(C)$とその作用$u_M$から
+\[
+ Q=(P\otimes M)\oplus\theta(P\otimes M),\qquad
+ d(\theta x)=ux-u_Mx
+\]
+という二段semi-free分解を作れる。
+cycle代表$i(x)$と$dK(x)=u_Ci(x)-i(u_Mx)$を選ぶと、
+$x\mapsto i(x)$、$\theta x\mapsto K(x)$が$Q\to C$の擬同型である。
+従って$C\simeq(M,0)$が$D(P)$で成立する。
+これを巻数一の標準shiftの厳密鎖代表と導来双対に適用すると
+\[
+ (C_1^\vee,u)\simeq(H^*(E;\Z),0,u=h\smile-)
+\]
+となる。これは単一作用素の非標準的な導来比較であり、
+全$S^1$演算や全有限近似の整合的な比較ではない。
+
+一方、有限近似は$\mathcal B_{1,N}=S(L^{\oplus(N+1)})$であり、
+そのEuler類は$h^{N+1}$である\cite[\S3.2]{HatcherVBv12}。
+$N=1$のGysin列には$\Z\xrightarrow{d}\Z$が残るため
+\[
+ H^4(\mathcal B_{1,1};\Z)=H_3(\mathcal B_{1,1};\Z)=\Z/d.
+\]
+固定$N=1$の整数Floer鎖比較から、同じtorsionが
+$HF^{\mathrm{loc},S^1,1}_{\sigma_1+3}$に現れる。
+$N\ge2$ではこの次数のホモロジーは零となる。
+安定化後の$d$は群のtorsionから消えるが、標準shiftの二回合成に残る。
+この二つの検出を、同じ局所群についての矛盾した計算と扱わない。
+
+
+\section{Curved変形、生成対象、uncurved変形を区別するための辞書}
+\label{sec:v13-notes-curvature}
+
+この節の入力は二つである。第一に全normalized Hochschild dg Lie代数
+$\mathfrak g=CC^*(\mathcal A)[1]$の古典MC functorがsmoothであること、
+第二に$\mathcal A=\W(X\setminus E)$のcup環が既知であることを用いる。
+前者から固定対象上のuncurved変形のsmoothnessは自動的には従わない。
+
+\subsection{三つの変形問題と異なる障害群}
+
+$A$を元がuncurvedなdg模型、$\mathfrak h=CC^{\ge1}(A)[1]$とする。
+arity $0$を取り出す射は複体の完全列
+\[
+ 0\longrightarrow\mathfrak h\longrightarrow\mathfrak g
+ \longrightarrow A[1]\longrightarrow0
+\]
+を与える。正arity部分はLie idealではないので、
+これをabelian dg Lie quotientの完全列としては扱わない。
+
+\begin{center}
+\begin{tabular}{p{.29\linewidth}p{.28\linewidth}p{.31\linewidth}}
+\hline
+問題 & 障害の所在 & 消滅の意味\\
+\hline
+全curved $A_\infty$変形 & $\HH^3$ & 本研究では全小拡大で消える\\
+全familyを変更してuncurved liftを選ぶ & $\operatorname{coker}(\chi^2:\HH^2\to H^2(A))$ & 指定されたuncurved変形の次段階が存在する\\
+指定済みcurved familyで対象$L$を持ち上げる & $\operatorname{Ext}^2(L,L)$ & $L$のbounding equationを解ける\\
+\hline
+\end{tabular}
+\end{center}
+
+第二行の障害は、任意のfull liftのarity-zero curvatureのコホモロジー類を、
+full liftを変更する自由度$\operatorname{im}\chi^2$で割ったものである。
+第三行ではfamilyを固定しているため、この商を取ってはいけない。
+$\chi^2$が全射であることと$\operatorname{Ext}^2(L,L)=0$であることは、
+別の問題に対する別の十分条件である。
+
+対象$L$の線型bounding lift$\widetilde b$に対して
+\[
+ F=\sum_{n\ge0}\mu^n(\widetilde b,\ldots,\widetilde b)
+ \in\operatorname{End}^2(L)\otimes I
+\]
+を計算する。小拡大では$F$は元の微分で閉じており、
+$\widetilde b\mapsto\widetilde b+\eta$に対して$F\mapsto F+\mu^1\eta$となる。
+従って$[F]=0$が必要十分であり、解が存在すればそのgauge類は
+$\operatorname{Ext}^1(L,L)\otimes I$のtorsorとなる。
+ここで解いている式は$\mu^{b,0}=0$であり、
+$\mu^{b,0}$が単位の倍数であるというweak bounding equationとは区別する。
+
+\subsection{有限bar長と、生成対象が持たなければならない自己準同型}
+
+smoothなdg algebra $A$について、対角bimoduleのcompact性により
+\[
+ A_\Delta\xrightarrow{r}B_{\le N}(A)\longrightarrow A_\Delta,
+ \qquad \text{合成}=\operatorname{id}
+\]
+となる有限bar長$N$が存在する。
+このことは$B_{\le N}$そのものがcompactであることを要求しない。
+normalized Hochschild cochainのarity $\ge1$部分から来る
+$N+1$個のcup積はこの有限bar段階上で零だから、Hochschild cohomologyでも零である。
+従ってcharacteristic写像の核は冪零idealである。
+この原理の既存の形はlength filtrationとghost lemmaで記述される
+\cite[Corollary~3.10]{KatzarkovKerr13}\cite[Lemma~6.13]{Chen26}。
+本研究の応用では、propernessを一切仮定しないことが必要である。
+
+cup正規形における非零meridian係数を持つ$x=a+\lambda s$に対しては
+$x^n$の$\C[s]$への像が$\lambda^ns^n$である。
+従って任意のsplit-generator $G$に対し
+\[
+ \chi_G(x)^n\ne0\quad(n\ge1),\qquad
+ \C[\chi_G(x)]\subset\operatorname{Ext}^*(G,G)
+\]
+である。特に自己準同型コホモロジーは全ての正の偶数次数で非零である。
+これは、候補となるquiver・dg algebra・mirror模型を選ぶ際に使える制約である。
+cohomologically bounded aboveな模型や、次数二の自己準同型を持たない生成対象は
+このwrapped圏のMorita模型にはなれない。
+
+$\HH^2$内のcup冪零元はちょうど$H^2(U)$であり、全てsquare-zeroである。
+一方$L_{\mathrm{cyc}}=\C(s+a_0)$なので、
+\[
+ \HH^2=\underbrace{\{x:x^2=0\}}_{\mathcal N^2}
+ \oplus L_{\mathrm{cyc}}
+\]
+は内在的な分解である。
+固定smooth dg Morita模型上のuncurved一次変形のKodaira--Spencer像は
+$\mathcal N^2$に含まれるが、$\ker\chi_G^2=\mathcal N^2$とは主張しない。
+$r=1$ではこの像は零である。
+これも、uncurved変形functorそのもののrigidityや
+その高次・ramifiedな像の消滅を意味しない。
+
+\subsection{一般のpointwise bounded above模型の除外}
+
+\begin{lemma}
+体上のsmall smooth dg category $\mathcal C$において、
+全ての$\mathcal C(P,Q)$がcohomologically bounded aboveなら、
+$\HH^*(\mathcal C)$もbounded aboveである。
+\end{lemma}
+\begin{proof}
+smoothnessにより、対角bimoduleは有限個のrepresentable
+$\mathcal C^{\mathrm e}$-moduleから、有限回のcone、shift、有限直和、直和因子で構成される。
+$\operatorname{RHom}_{\mathcal C^{\mathrm e}}(-,\mathcal C_\Delta)$を適用すると、
+$CC^*(\mathcal C)$は有限個の射複体$\mathcal C(P_i,Q_i)$から同じ有限操作で構成される。
+これら有限個の上界と有限個のshiftの最大値を取れば、Hochschild cohomologyの上界を得る。
+\end{proof}
+
+本研究では全ての$j\ge6$について
+$\dim\HH^j(\mathcal A)=q-2=b_2(E)\ge1$である。
+最後の不等式は豊富類$h$が$h^2>0$を満たすことから従う。
+従って全ての射複体が上有界であるsmall dg Morita模型さえ存在しない。
+この証明は、最初から有限split-generatorを選ぶ必要がない。
+
+\subsection{一次での不可避性とramified familyの違い}
+
+以下は、全形式像について強すぎる結論を出さないための例である。
+体の標数を零とし、$A=T_{\mathbf k}(\mathbf k v)$、$|v|=1$、$d=0$とする。
+free tensor algebraには
+\[
+ 0\longrightarrow A\otimes\mathbf k v\otimes A
+ \longrightarrow A\otimes A\longrightarrow A\longrightarrow0
+\]
+という有限自由bimodule resolutionがあるので、$A$はsmoothである。
+$v^2$はgraded-centralであり、$\chi([v^2])=v^2$だから
+$[v^2]\in\HH^2(A)$は非冪零である。
+
+$A[[t]]$上で、積を固定し、微分零、曲率$-t^2v^2$とする。
+これはcurved dg恒等式を満たす。
+$b=tv$によるconnectionの変更を行うと
+\[
+ c^b=-t^2v^2+db+b^2=0,
+ \qquad d^b=t[v,-],\qquad (d^b)^2=t^2[v^2,-]=0
+\]
+となり、uncurved dg familyが得られる。
+その一次変形はinner derivationであり、全Hochschild cohomologyでは零である。
+他方、full curved moduliにおける最初の非零係数は二次の$-[v^2]$である。
+したがって、nonzero meridian tangentをuncurved化できないという定理は、
+$t\mapsto t^2$のようなramificationを伴うfamilyを一般に排除するものではない。
+
+\subsection{既存のcurvature解消定理の適用範囲}
+
+Lowen--Van den Bergh \cite[Theorem~5.4(2)]{LowenVdB15}は、
+一次曲率のcharacteristic像が各対象の自己準同型環で冪零である場合に、
+formal curved familyをtorsion Moritaの意味でuncurvedに実現する。
+cohomologically bounded aboveであることはその十分条件であり、
+同論文Corollary~1.2および有限次数版Theorem~5.6にも現れる。
+本研究のmeridian方向では、任意のsplit-generatorにおけるcharacteristic像が非冪零なので、
+この十分条件を利用できない。
+これは文献の結果の弱さではなく、対象の変形問題が持つ具体的な差である。
+
+Lehmann--Lowen \cite{LehmannLowen24}のfiltered derived categoryは
+有限次数のcurved dg変形を扱う別の枠組みである。
+それを本研究の全arityの$A_\infty$変形やrelative wrapped圏と同一視するには、
+対応する模型、基底変換、対象および関手の比較が必要である。
+全Hochschild MCの存在だけからこれらを同定しない。
+
+\section{相対compact圏を用いた具体的な幾何試験}
+\label{sec:v13-notes-geometric}
+
+\subsection{既存構成の適用範囲を固定する}
+一本の滑らかなample因子$E$を持つstrict Calabi--Yau三次元多様体では、
+Perutz--Sheridan \cite{PSRel}のrelative Fukaya圏が実際に適用できる。
+必要なconeは$\mathsf N=\Q_{\geq0}E$であり、
+正の$E$の倍数がampleな内点、$0=-K_X$がconeの元となる。
+後者には内点性を課さない。
+従って係数環は$\Z[[q]]$である。
+対象を全体の体積形式に関してgradedにすると$|q|=0$となる。
+
+同論文Definition~56はpolygon countそのものを与え、
+Lemma~54、Proposition~5、Proposition~92がそれぞれ関係式に必要なcompactness、
+$q=0$の同定、補助選択からの独立性を与える。
+\S1.6で当時別稿に委ねられたのは、追加のopen--closed・接続・generationの性質であり、
+圏の構成そのものではない。
+その後、Sheridan \cite{SheridanBig25v13}がbig relative圏とopen--closed写像、
+split-generation criterionを構成し、
+Ganatra--Sheridan \cite{GanatraSheridanVSHS25v13}がcyclic open--closedの
+pairingと接続に関する比較を証明している。
+これらを未構成の基礎事項として再び課題に挙げない。
+一方、その主定理のNovikov基底・bounding対象・coefficient条件を、
+special fibre $q=0$のwrapped圏へ無条件に移すこともしない。
+論文Iでこの特殊化と、その一次係数
+$\kappa_{\rm rel}=[\mu_1]$のarity-zero評価を整理した。
+一般の補集合では、この類のwrapped側への延長には追加の比較が必要である。
+複素Fermat五次では全Hochschild restrictionの擬同型により抽象的延長が得られ、
+相対KSの非零性も確定する（節\ref{v15:notes-relative}）。
+実際の球面系を用いると全small relative Novikov圏の比較へ進め、
+自然な$q$と鏡の多項式座標の関係も決まる（節\ref{v16:notes-full-relative}）。
+幾何的なwrapped関手、固定したsigned矢印の比較、および整数係数でのHMSは別に残る。
+
+\subsection{Fermat五次のcompact試験圏}
+Fermat五次の座標hyperplane補集合
+$\sum_{i=1}^4x_i^5=-1$について、$256$個のvanishing $S^3$を選ぶ。
+整数係数の相対polygon countをこのfull compact部分圏へ制限する。
+各対象の$HF^2=0$が、curvatureの各$q$係数を順に消すための必要なexactnessを与える。
+固定$q$次数で挿入数は有限なので、この過程は整数係数で完結する。
+さらに$H^*(S^3;\Z)$が自由で次数$0,3$にしかないことから、
+twisted self-cohomologyとその単位を保てる。
+これで実際の非曲率な$\Z[[q]]$族が得られ、$5$を含む任意の標数へ還元できる。
+
+この構成を別の対象系で再利用するときは、次の再帰を用いる。
+$C_i=CF^*(L_i,L_i;\Z)$、$d_i=\mu_0^1$とし、
+$b_i^{(<N)}=\sum_{1\leq j<N}q^j b_{i,j}$が$q^N$を法として解であるとする。
+\[
+ o_{i,N}=[q^N]\sum_{k\geq0}
+       \mu^k(q)(b_i^{(<N)},\ldots,b_i^{(<N)})\in C_i^2
+\]
+と置くと、曲率付き関係式から$d_i o_{i,N}=0$となる。
+$H^2(C_i)=0$なら
+\[
+ d_i b_{i,N}=-o_{i,N}
+\]
+を解くことで一段進める。
+この議論は固定familyの曲率を消しており、family自体を別のHochschild方向へ変更していない。
+
+Perutz--Sheridanのbounding-cochain圏ではc-unitalityも必要なので、
+MC方程式を解いただけでは確認を終えない。
+球面の場合は有界自由整数複体$C_i$を$H^*(S^3;\Z)$へ収縮し、
+$q$-進perturbationを移す。
+小模型に次数$1$の微分を置く余地がないため、
+\[
+ H^*((C_i[[q]])^{b_i})
+   =\Z[[q]]\cdot e_0\oplus\Z[[q]]\cdot v_i,
+ \qquad |e_0|=0,\quad|v_i|=3
+\]
+となる。零次単位のliftについて$e_0^2=c(q)e_0$、$c(0)=1$と書けば、
+$e=c(q)^{-1}e_0$は冪等元である。
+その次数$3$への作用は零次で恒等な冪等作用なので恒等となり、$e$が単位を与える。
+整数係数の収縮と選んだ$b_i$をそのまま還元できる点が、有限標数にも使える理由である。
+
+これはfull compact対象間の高次積をexplicitに計算したという意味ではない。
+Fukaya--Seidel圏のdirected化とも異なる。
+複素係数の相対KSの非零性は既存のsmooth-divisor判定を適用して得られる。
+実際の球面系の総Yoneda代数と代数的生成族を使えば、
+全small relative Novikov圏のHMSを構成できる（節\ref{v16:notes-full-relative}）。
+次に計算すべきなのは指定した基底・orientationでの相対高次積の係数と、
+wrapped側での幾何的なrestriction比較である。
+同じsphere系について$HF^2=0$だけを再検算しても、この比較は進まない。
+
+\subsection{新しい文献によって解消された範囲}
+big relative圏はbulk変数にdivided powersを用いる。
+本ノートの整数係数のsphere族はbulk変数を零にしたsmall relative圏であり、
+その整数性をbig理論の全演算へ自動的に拡張しない。
+cyclic open--closed比較はcompact relative圏と閉多様体のquantum cohomologyを結ぶ。
+これだけではwrapped $q=0$側のcyclic-meridianとの比較は従わない。
+一方、五次では実際の球面系の一般ファイバーがhomologically smoothとなるため、
+同論文の自動生成定理を適用できる。
+従って全small relative Novikov圏について幾何的cyclic open--closed写像が同型となり、
+鏡とのmixed・cyclic・接続比較を与える（節\ref{v16:notes-full-relative}）。
+
+Rabah \cite[Theorem~1.2]{Rabah26v13}は、
+BEASのcompactification MCをclosed--openで移したcurved wrapped変形の
+compact対象部分圏と、相対Fukaya圏のfiltered quasi-equivalenceを証明するpreprintを公表している。
+参照する版は2026年9月9日のv2である。
+ただしDefinition~2.1と\S4.2.2で正の単調性
+$[\omega]=2\kappa c_1(M)$、$\kappa>0$を課している。
+strict Calabi--Yauの場合は$[\omega]=0$となってしまうので、この仮定を満たさない。
+序文の反標準係数がnonnegativeと書かれていても、
+その係数を零にしてCalabi--Yauへ適用することはできない。
+
+従って最新の文献を踏まえた課題は、既に扱われた正の単調設定の比較を繰り返すことでなく、
+Calabi--Yau設定でのwrapped MCと上の整数相対compact圏を結ぶことである。
+BEAS \cite[\S1.2]{BEASMC}のlog PSSによる一次項の同定は、
+同論文ではbubblingを制御する条件下で期待される比較として記されている点も維持する。
+
+\subsection{cyclic方向の判定量}
+wrapped側の類$\alpha$を得た後に必要な追加計算は、
+\[
+ \mathfrak p_\sigma(\alpha)\in
+ HP_1/\rho(uHC^-_3)
+\]
+である。$D_\sigma\alpha$を$HC^-_1$へ持ち上げて周期化し、
+CY cycleのスカラー方向を商にすればwell-definedになる。
+この写像の核はちょうど$L_{\rm cyc}$である。
+幾何的定数部分$H^2(U)$から商への写像は同型なので、
+任意のmeridian liftからその定数補正を一意に取り除ける。
+具体的には$J=\rho(uHC^-_3)$として
+\[
+ 0\longrightarrow L_{\rm cyc}\longrightarrow HH^2
+ \xrightarrow{\mathfrak p_\sigma}HP_1/J\longrightarrow0,
+ \qquad
+ \alpha_{\rm cyc}=\alpha-
+   (\mathfrak p_\sigma|_{H^2(U)})^{-1}\mathfrak p_\sigma(\alpha).
+\]
+$\sigma$の定数倍は写像全体の定数倍になるので、この補正結果を変えない。
+この計算には、compact相対圏の類をwrapped側へ持ち上げたという入力が先に必要である。
+
+Fermat五次では$b_2X=1$で商が零となり、
+非零のwrapped一次類なら自動的に$L_{\rm cyc}$を張る。
+五次では全Hochschild複体のrestriction擬同型が既知であるため、抽象的なwrapped延長は可能である。
+相対一次類は非零なのでこの直線を張る。
+自然な相対変数と多項式座標は節\ref{v16:notes-period}で正規化する。
+固定した幾何的矢印・整数CY格子との整合と、wrapped側の幾何的な実現は別に残る。
+主二例では$b_2X=3$で商が二次元となり、このperiod判定が追加で必要になる。
+
+\section{五次鏡の整数Koszul模型と再計算手順}
+\label{sec:v13-integral-mirror-core}
+本節はFermat五次の鏡について、係数変更と対象障害を再計算するための入力を固定する。
+証明の詳細は論文Iの「五次鏡の整数Koszul模型と対象の一次障害」を参照する。
+以下の整数計算は標数五を含む任意の可換環$B$で成立する。
+全鏡圏のHochschild計算や整数HMSとは区別して用いる。
+
+\subsection{格子・grading・微分の入力}
+character格子とポテンシャルを
+\[
+ L=\frac{\bigoplus_{i=0}^{4}\Z e_i}
+ {\langle5e_i-\sum_{j=0}^{4}e_j:1\leq i\leq4\rangle},\qquad
+ \chi=\sum_{i=0}^{4}e_i,\qquad
+ W_0=\sum_{i=1}^{4}x_i^5+x_0x_1x_2x_3x_4
+\]
+とする。$t_i=e_i-e_0$を用いると
+$L=\Z e_0\oplus T$、$T=(\Z/5)^4/\langle(1,1,1,1)\rangle$、$\chi=5e_0$である。
+$\Gamma_B=D_B(L)$の有限部分は$\mu_5^3$という対角化可能群スキームである。
+不変部分は$T$次数零の直和因子なので、係数変更と可換し完全である。
+標数五でも平均化や五の逆元を必要としない。
+
+$\widetilde L=(L\oplus\Z\alpha)/(2\alpha-\chi)=\Z g\oplus T$とし、
+$\alpha$を奇、$L$を偶とする。$e_0=2g$、$\alpha=5g$である。
+$S_B=B[x_0,\ldots,x_4]$、$|x_i|=e_i$として
+\[
+ \begin{aligned}
+ K_B&=S_B\otimes\Lambda(\vartheta_1,\ldots,\vartheta_4),
+       &|\vartheta_i|&=e_i-\alpha,\quad |\iota_i|=\alpha-e_i,\\
+ \delta&=\sum_{i=1}^{4}(x_i\iota_i+w_i\vartheta_i),
+       &w_1&=x_1^4+x_0x_2x_3x_4,\quad w_i=x_i^4\ (i>1).
+ \end{aligned}
+\]
+$\iota_i$は外積に双対な収縮である。Clifford関係から
+$\delta^2=W_0\operatorname{id}$を得る。偶奇rankはそれぞれ八である。
+twistを$K(\lambda)_\gamma=K_{\gamma+\lambda}$と固定すると
+\[
+ \operatorname{hom}^{n}(K_B(\lambda),K_B(\mu))
+  =\operatorname{End}_{S_B}(K_B)_{n\alpha+\mu-\lambda},\qquad
+ d=[\delta,-],\qquad [2]=(\chi).
+\]
+
+\subsection{整数収縮と全自己Homの抽出}
+$a_{ii}=x_i^3$、$a_{12}=x_0x_3x_4$、残りを零とし、
+$\eta_i=\iota_i-\sum_j a_{ij}\vartheta_j$と置く。
+$d\vartheta_i=x_i$、$d\eta_i=0$となり、$\vartheta^I\eta^J$は三角変数変更による基底である。
+従ってendomorphism複体は四変数Koszul複体の十六個の直和に書き直せる。
+一変数の収縮
+\[
+ h(f(x))=\frac{f(x)-f(0)}{x}\vartheta,\qquad h(f\vartheta)=0
+\]
+を順序付きでテンソルすれば、任意の$B$へ移せる整数収縮を得る。
+$\eta_i\eta_j+\eta_j\eta_i=-a_{ij}-a_{ji}$、$\eta_i^2=-a_{ii}$はコホモロジーで消えるので
+\[
+ H\operatorname{End}_{S_B}(K_B)
+   =B[x_0]\otimes\Lambda(\eta_1,\ldots,\eta_4),\qquad |\eta_i|=\alpha-e_i.
+\]
+平方の式は標数二でも必要である。この収縮は複体についての構成であり、
+dg代数をそのコホモロジー代数で置き換えてよいという形式性の主張ではない。
+
+自己Homを得るには$x_0^a\eta^I$のcharacterを$n\alpha$に合わせる。
+$T$成分が零となるのは$I=\varnothing$または$I=\{1,2,3,4\}$だけであり、
+自由成分の式は$2a+3|I|=5n$となる。
+前者は$n=2k,a=5k$、後者は$n=2k,a=5k-6$で、常に$a\geq0$を課す。
+これで有限次数の試行に頼らず、全次数について
+\[
+ H^*\operatorname{hom}(K_B,K_B)=B[z,v]/(v^2),\qquad
+ z=[x_0^5],\quad |z|=2,\quad
+ v=[x_0^4\eta_1\eta_2\eta_3\eta_4],\quad |v|=4
+\]
+を得る。特に奇数次数はすべて零、$H^1=0$、$H^2=Bz$である。
+
+\subsection{有限対象の計算模型と持上げ判定}
+$L/\Z\chi$の位数は$625$である。代表系$\mathcal R$を固定し、
+$K_{\Z}(\lambda)$、$\lambda\in\mathcal R$を対象とする全dg部分圏を
+$\mathcal G_{\Z}$とする。Homは上のweight成分、積は行列積で指定される。
+代表系の変更は偶数shiftに対応する。
+整数収縮により各Homは$K$-flatであり、
+$i(1)=\operatorname{id}$、$p(\operatorname{id})=1$、$h(\operatorname{id})=0$なので
+単位を除いた自己Homも$K$-flatである。従って
+\[
+ \mathcal G_{\Z}\otimes^{\mathbb L}_{\Z}B\simeq\mathcal G_B,
+ \qquad
+ C_*(\mathcal G_{\Z})\otimes^{\mathbb L}_{\Z}B\simeq C_*(\mathcal G_B).
+\]
+後者は通常のnormalized Hochschild mixed complexの比較である。
+bar長で濾過し、Homのテンソル積・合成・巡回和を整数係数で計算する。
+負cyclicの無限積completionとの可換性は別に検証しなければならない。
+
+$W_t=W_0+t x_0^5$に対し、元の全matrix factorization圏のHomと積を保ち、
+各対象に曲率$-t x_0^5\operatorname{id}$を置けば、厳密なcurved族を得る。
+そのHochschild類は$K_B$で$-z\neq0$に評価される。
+固定対象の持上げ方程式と障害は
+\[
+ -t z+d b+b^2=0,\qquad H^1=0,\qquad H^2=Bz
+\]
+に集約される。非零の$f(q)=a_Nq^N+\cdots$へ基底変更しても、
+$N$未満の項を$1+q^jh_j$の共役で順次消した後、$d b_N=a_Nz$に矛盾する。
+$a_N$が零因子でも、$Bz$が自由なので同じである。
+
+$\C$上の任意の局所Artin基底$(A,\mathfrak m)$でも、$t\mapsto s\in\mathfrak m$とすると、
+固定graded自由加群上の$K_{\C}$の持上げは$s=0$の場合に限る。
+証明は$s$の最初の非零$\mathfrak m$進次数$N$を取り、
+$H^1=0$と共役$1+h_j$で低次を消し、
+$\C z\otimes(\mathfrak m^N/\mathfrak m^{N+1})$で$\bar s z\neq0$を見る。
+従ってこの固定対象の持上げ可能な部分関手は形式円板の閉原点である。
+任意のMorita模型における非曲率変形の不存在は、この結論に含まれない。
+
+既知の複素HMSと$\HH^2$の一次元性を用いると、上の非零曲率類はcyclic meridian直線を張る。
+全curved変形の古典的形式円板については、この族が非標準的な座標を与える。
+有限対象模型の生成は、整数と全ての体について論文IIIで証明した。
+通常の整数鎖比較から$\HH_{-1}=\Z^{53}$を含む全次数の群が決まる
+（節\ref{v17:notes-ordinary-hh}）。
+実際のConnes写像についても$\coker B=\Z\oplus\Z/5$が得られた
+（節\ref{v18:notes-connes}）。整数wrapped HMSと高次mixed比較は未解決である。
+複素係数では、実際の球面系から全small relative Novikov圏のHMSと
+幾何的cyclic比較が得られ、自然な座標もperiodで正規化される
+（節\ref{v16:notes-full-relative}）。
+固定したsigned polygon係数と整数格子の整合、幾何的wrapped比較は別途必要である。
+これらを、既に整備された相対Fukaya圏の基礎論の未完成と混同しない。
+続く項では高次積の保持と、既存の算術HMSから一境界模型へ移る際の係数環の問題を説明する。
+
+\subsection{五重積に残る整数係数}
+Koszul模型のコホモロジー代数だけを取り、全高次積を捨てることはできない。
+一変数の模型を
+\[
+ E=\operatorname{End}_{B[x]}\Lambda(\vartheta),\qquad
+ \delta=x\iota+x^4\vartheta,
+ \qquad\eta=\iota-x^3\vartheta
+\]
+とする。$d\eta=0$、$\eta^2=-x^3$、$\eta\vartheta+\vartheta\eta=1$である。
+次数を合わせた形式変数$s$について
+\[
+ b(s)=s\eta+s^2x^2\vartheta-s^3x\vartheta+s^4\vartheta
+\]
+と置けば、整数恒等式
+\begin{equation}\label{eq:v13-fivefold-obstruction}
+ d b(s)+b(s)^2=s^5\operatorname{id}
+\end{equation}
+を得る。実際、これは
+\[
+ (x+s)(x^4-sx^3+s^2x^2-s^3x+s^4)=x^5+s^5
+\]
+と同じ恒等式である。従って$[\eta]$の二重・三重・四重積を消した後の
+五重Massey障害は単位である。重みを保つ中間の閉補正は該当する重みに
+コホモロジーを持たないので、この障害を零にする自由度はない。
+これは標数五でも非零であり、$5x^4=0$となることとは別の情報である。
+四変数模型を$x_0=0$へ制限した各一変数因子に、この表示を適用できる。
+分母を必要としない高次積の保持が、整数鏡模型の計算に必要となる。
+
+\subsection{算術HMSの適用範囲と完備化の問題}
+Ganatra--Hanlon--Hicks--Pomerleano--Sheridan
+\cite[Theorem~C, \S\S1.3--1.6, 3.4]{GHHPS25V13}は、整数係数の相対Fukaya圏と
+matrix factorizationの変形を比較する。arXiv v3の定理Cでは、
+star分割の単体体積の最小公倍数を標数が割らない条件の下で、
+Novikov体上のcompact CYのHMSを得る。
+同版に記された相対Fukaya圏の基礎的構造に関する留保は、後続の
+Ganatra--Sheridan \cite[序論]{GanatraSheridanVSHS25v13}およびそこで引用される構成により解消されている。
+したがって現在の障害を、すでに整備された基礎論の未完成に帰してはならない。
+通常の五次三次元多様体に対応する
+\[
+ \Delta=\operatorname{conv}(e_1,e_2,e_3,e_4,-e_1-e_2-e_3-e_4)
+\]
+では、原点と各facetの頂点からなる五つの四単体の行列式の絶対値はすべて一である。
+従ってこの標数条件は五を除外しない。
+同論文の入力は全トーリックSNC境界に関する形式変形であり、
+滑らかな一枚の超平面境界の補集合に対する整数wrapped HMSへ移すには追加比較が必要である。
+
+ここには単なる記号上のspecializationでは解決しない点がある。
+トーリック側の多項式を
+\[
+ W_{\boldsymbol r}=-x_0x_1x_2x_3x_4+\sum_{i=0}^{4}r_i x_i^5
+\]
+とすれば、形式的には$r_0=t$、$r_i=1$（$i>0$）を入れたい。
+本稿の積の符号に合わせる際には、$x_0\mapsto-x_0$と$t$の符号変更も行う。
+しかし非零環$B$について、単位的環準同型
+\[
+ B[[r_0,r_1,r_2,r_3,r_4]]\longrightarrow B[[t]],\qquad r_i\longmapsto1\ (i>0)
+\]
+は存在しない。$1-r_i$は定義域で逆元$\sum_{n\geq0}r_i^n$を持つのに、像は零となるからである。
+単に$r_i$を逆元にするだけでも、この問題は解消しない。
+従って既存の算術HMSからこの一境界模型へ進むには、
+適切に代数化した族、完備化を変えた係数環、または幾何学的な境界除去・局所化関手を構成し、
+その比較を証明する必要がある。
+
+\subsection{sector公式と通常の臨界軌跡を移植しない}
+標数零のidentity-sector Jacobi計算を同じ整数行列だけで延長すると、
+character $\chi$の部分には$\Z x_0^5\oplus(\Z/5)^4$が現れる。
+具体的に、多項式側の基底を$x_0^5,x_1^5,\ldots,x_4^5,x_0x_1x_2x_3x_4$とすると、
+Euler型生成元$x_i\partial_{x_i}W_0$の像は
+$x_0x_1x_2x_3x_4$と$5x_i^5+x_0x_1x_2x_3x_4$である。
+しかしこの有限余核を、標数五の全同変Hochschild群と同一視してはならない。
+非\'{e}tale群スキームに対し、標数零の群元ごとのsector分解はそのまま使えないからである。
+同様に、通常の多項式$W_0$の臨界軌跡が標数五で増大するだけでは、
+同変matrix factorization圏の生成失敗やHMSの不存在は従わない。
+本節の計算対象は、群元sectorの類推ではなく、明示したgraded Hom複体とそのbar複体である。
+
+
+\section{整数生成・非曲率変形・相対比較の辞書}
+\label{sec:v14-notes}
+\subsection{二座標chartと生成集合の縮約}
+論文III\cite{IntegralMirrorIII}は、$B$をNoetherかつ有限大域次元とするとき、
+$K$の全character twistが$\operatorname{MF}_{L}(B[x_0,\ldots,x_4],W_0)$の冪等完備化をsplit-generateすることを示す。
+整数と全ての体を含むが、特異な任意の係数環の全MF圏については主張しない。
+Hom複体と通常のmixed complexの係数変更は、対象を固定すれば任意係数で成立する。
+
+本質的な局所式は、$x_1,x_2$を可逆にしたchartで
+\[
+ u=(x_2/x_1)^5,\quad a=x_0x_2/x_1^2,\quad
+ b=x_3/x_1,\quad c=x_4/x_1,\qquad
+ W_0/x_1^5=1+u+b^5+c^5+abc
+\]
+となることである。$u$は残る$\mu_5^2$に不変であり、$\partial_u W=1$である。
+$y_2^5=u$による$\mu_5$-torsorのfppf降下を使うため、標数五でも有効である。
+通常のJacobian locusの増大だけを見て、fine gradingを保つMFの生成を否定してはいけない。
+
+$R=B[x_0,\ldots,x_4]/(W_0)$、$A=R/(x_1,\ldots,x_4)$とする。
+$R/(x_j:j\ne i,\ 1\leq j\leq4)$はperfectであり、
+五つの連続した$A$-twistをsubquotientとして持つ。
+従って一つの座標方向につき五個から四個へ縮約でき、
+\[
+ \left\{K\!\left(-\sum_{i=1}^4 a_i e_i\right):0\leq a_i\leq3\right\}
+\]
+の$256$個で足りる。最小個数は主張しない。
+変形の行列式にはtorsion群上で閉じた$125$個または$625$個の集合が便利であり、
+小さい生成集合と変形に適した集合は同じである必要がない。
+
+\subsection{非曲率なMorita変形の像を指定する}
+\label{v15:notes-image}
+係数を$\C$とし、$\mathcal A_0=\MF^\pi_{\Gamma_\C}(W_0)$とする。
+通常の次数零の局所Artin $\C$代数$R$上では、全curved古典変形は
+$W_0+f x_0^5$、$f\in\mathfrak m_R$で分類される。
+smooth dg Morita模型の非曲率な変形からこの円板への像を取り、
+全ての模型にわたる和集合を$\mathcal I(R)$と書く。
+模型の特殊ファイバーは固定するが、Hom cohomologyの平坦性は要求しない。
+論文III\cite{IntegralMirrorIII}で得られる正確な像は
+\begin{equation}\label{v15:notes-exact-image}
+ \mathcal I(R)=\mathfrak m_R^2
+\end{equation}
+である。
+
+必要性は、節\ref{sec:v13-notes-curvature}のsmooth characteristic写像と
+meridianの非冪零性による一次の排除を$R/\mathfrak m_R^2$へ適用する。
+十分性は有限Clifford作用で直接確認できる。
+$f=\sum_{i=1}^d a_i b_i$、$a_i,b_i\in\mathfrak m_R$と書き、
+生成対象$G$の$2^d$個のshiftの直和
+$E_d=G\otimes\Lambda(\C^d)$を取る。
+外積作用素$\theta_i$の次数を$-1$、収縮$\iota_i$の次数を$1$として
+\[
+ \beta=\sum_i a_i\iota_i+\sum_i b_i z\theta_i,
+ \qquad z=x_0^5\operatorname{id}
+\]
+と置く。テンソル積のKoszul符号の下で
+$[D,\beta]=0$、$\beta^2=fz$となり、
+$(D+\beta)^2=W_0+fz$である。
+$\End(E_d)$の微分を$[D+\beta,-]$にすると、実際の非曲率dg変形を得る。
+これは曲率$-fz$を$\beta$で消したものであるから、全curved円板への像は$f$である。
+構成自体は任意の可換係数環で成立し、$2$や$5$による除算を使わない。
+ただし全curved円板による分類と式\eqref{v15:notes-exact-image}は、ここでは複素係数の結論である。
+二方向coneによる一般的な非曲率化は\cite{LowenVdB15}に属し、
+本例では既知の一次障害と合わせて像の範囲が決まる。
+
+関手$R\mapsto\mathfrak m_R^2$の接空間は零だが、
+$R=\C[q]/(q^3)$上では$q^2$を含む。
+従ってこれは完全Noether局所環でpro-representされず、形式円板の閉形式部分スキームでもない。
+実際、接空間零の完全Noether局所環はNakayamaの補題によって$\C$になる。
+「非曲率な像の一次部分が零」を「像全体が一点」と読み替えてはいけない。
+
+\subsection{分岐の下界は対象の範囲と共に記す}
+曲率族は$\mu^0=-t z$である。
+次の表で固定対象とは、graded加群と特殊ファイバーの微分を固定する意味である。
+\begin{center}\small
+\begin{tabular}{p{.29\linewidth}p{.24\linewidth}p{.36\linewidth}}
+\toprule
+対象または模型 & 持上げの次数 & 結論の範囲\\
+\midrule
+単一の$K(\lambda)$ & 非零形式基底変更でも不可 &
+$H^1=0$, $H^2=Bz$による固定対象の障害\\
+奇shiftのない有限twist直和 & 少なくとも$4$ &
+$125$または$625$個の直和で$t=-q^4$を実現\\
+$G\oplus G[1]$ & $t=q^2$ &
+この倍化blockだけは一般ファイバーで可縮\\
+倍化blockと全$M_{q^2}$-twist & $t=q^2$ &
+特殊・一般ファイバーの双方で全圏を生成\\
+proper五対象$P_j$ & 分岐なし &
+自己$H^2=0$、五重積が非零KSを検出\\
+\bottomrule
+\end{tabular}
+\end{center}
+一般ファイバーが非零、さらに全圏を生成することを要求しても、
+smooth Morita模型を動かしHom cohomologyの平坦性を課さない複素係数の問題では、
+最小分岐指数は正確に二である。
+下界は式\eqref{v15:notes-exact-image}、上界は次の明示式による。
+\[
+ D^{\rm dbl}_{q^2}=
+ \begin{pmatrix}D&q\\qz&-D\end{pmatrix},\qquad
+ c=\begin{pmatrix}0&0\\1&0\end{pmatrix},\qquad
+ [D^{\rm dbl}_{q^2},c]=q\operatorname{id}.
+\]
+従って倍化block自身は$q$を反転すると可縮である。
+しかし全characterの原点Koszul対象
+$N_t=\bigoplus_{\lambda\in\mathcal R}M_t(\lambda)$を加えれば、
+特殊ファイバーは$G$を含み、一般ファイバーは$N_{q^2}$と同値になる。
+後者の生成は次項の独立な原点生成定理を用いる。
+この構成は、相対全MF圏の生成やcohomologyの平坦性を証明するものではない。
+
+\subsection{四次族の正規化と全標数の一般生成}
+\label{v15:notes-generic}
+同時Massey potentialは
+\[
+ F(\boldsymbol u)=\sum_{i=1}^4u_i^5-u_1u_2u_3u_4
+\]
+である。整数係数の式
+\[
+ h=1+q(3+h^5),\qquad
+ (u_1,u_2,u_3,u_4)=(q,q,q,qh)
+\]
+は$h\in1+q\Z[[q]]$を一意に決め、正確に$F(\boldsymbol u)=-q^4$となる。
+逐次係数を決めるため除算はなく、標数二、五でも成立する。
+全係数が$(x_0,\ldots,x_4)$に属することから一般ファイバーの非零性が従うが、
+全$625$-twistを取る場合には、さらに全圏の生成まで得られる。
+
+正確には、$B$がNoetherかつ有限大域次元で、
+\[
+ t\in B^\times,\qquad \Delta_t=1+5^5t\in B^\times
+\]
+ならば、原点安定化$M_t$の全$625$-twistが
+$\MF^\pi_{\Gamma_B}(W_t)$をsplit-generateする\cite{IntegralMirrorIII}。
+証明では、torsion character群$T\cong(\Z/5)^3$に対する
+$G=D(T)=\mu_5^3$を三次元torusへ埋め込み、滑らかなatlas上で
+\[
+ \begin{split}
+ F={}&v_1a_1^5+v_2a_2^5+v_3a_3^5+(v_1v_2v_3)^{-1}a_4^5\\
+     &+a_0a_1a_2a_3a_4+t a_0^5
+ \end{split}
+\]
+を用いる。$v_i$方向も含む全偏微分を零とすると、原点の外では
+$\Delta_t=0$が必要となる。このため各座標非零chartのMFは可縮であり、
+原点支持へのKoszul dévissageで生成を得る。
+これはtorsorのfppf降下とweight成分の抽出を使う議論であり、
+非エタールな$G$を定数有限群へ置き換えたり$1/125$で平均化したりしない。
+
+四次族の$125$-blockを$E_{T,\boldsymbol u}$と書く。
+これはグラフ加群$B[T][x_0]$、$x_i=-u_i x_0z_i$の安定化である。
+$x_0$のconeは
+\[
+ \operatorname{Cone}\bigl(x_0:E_{T,\boldsymbol u}(-e_0)
+                 \longrightarrow E_{T,\boldsymbol u}\bigr)
+ \simeq\bigoplus_{\lambda\in T}M_t(\lambda)
+\]
+となる。
+五つの$e_0$-translateを合わせた$625$-blockは、$5e_0=\chi$と
+$[2]=(\chi)$により$e_0$のtwistに閉じたthick部分圏を生成する。
+従って上の原点生成定理を適用できる。
+$k((q))$では$t=-q^4$と$1-5^5q^4$が単元なので、任意の体$k$について全生成が成立する。
+
+一方、$u_i$も可逆なときの$125$-block単独は、fine graded Orlov window零で
+$[\{W_t=0\}/G]$（$\{W_t=0\}\subset\Pp^4$）のfree quotient chartにある一点の層に対応する。
+通常のwindow構成\cite[Theorems~2.5, 3.10, 3.11; Remark~2.6]{Orlov05v15}を
+$T$-degreeごとに行うことで、このfine graded版を得る。
+その自己dg代数は三つの次数一生成元の外積代数で、自己$\Ext$次元は$1,3,3,1$である。
+標数五ではグラフは非還元な長さ$125$のtorsorであって、$125$個の点の集合ではない。
+この一点の対象だけでは全圏を生成しない。
+grade shiftの幾何的像を線束によるtensorと同一視しないことが、
+$625$-blockの全生成との両立を理解する鍵になる。
+
+\subsection{微分で検出するtorsionと全標数の非平坦性}
+\label{v15:notes-nonflat}
+固定した有限graded自由加群上で
+$D(q)^2=(W_0+f(q)x_0^5)\operatorname{id}$、$0\ne f\in qk[[q]]$とする。
+標数零で特殊ファイバーの$[z_0]$が非零なら、$e=\operatorname{ord}_q f\ge2$であり、
+\begin{equation}\label{v15:notes-derivative}
+ d_q(\partial_qD)=f'(q)z_q,\qquad
+ 0\ne[z_q]\in H^2\End(E_q),\qquad q^{e-1}[z_q]=0
+\end{equation}
+となる。第一式は$D(q)^2$を微分すれば得られる。
+$z_q$が境界なら$q=0$への還元でも境界になるため非零であり、
+$f'(q)$が$q^{e-1}$の単元倍であることが最後の式を与える。
+これはtorsion指数の上界であり、正確な長さを主張していない。
+ただし後述する四次分岐族では、任意の係数環で全ての正の冪について
+$\operatorname{Ann}([z_q^n])=(q^3)$と正確に計算できる
+（節\ref{v16:notes-torsion-dictionary}）。
+
+特殊ファイバーが全MF圏をsplit-generateすれば、$[z_0]\ne0$は自動的である。
+実際、$z$のある冪で消える対象は有限coneと直和因子に閉じる。
+生成対象上で$z$が冪零なら$K$上でも冪零になるが、
+$H^*\End(K)\supset k[z]$に矛盾する。
+同じ理由により、その生成対象の自己cohomologyには全ての$z^r$が非零で残る。
+
+さらに、同じ固定MF族のcohomologyが全次数で平坦となることは、任意の標数で不可能である。
+原点$M_t$の全Homは五変数Koszul収縮によって有限次元の外積代数のweight成分となり、
+一般生成と合わせると一般ファイバーの全MF圏はproperである。
+従って$A=\End(E_q)$について$H^n(A)[q^{-1}]=0$ for $n\gg0$である。
+各$A^n$は$k[[q]]$上有限自由なので、もし全$H^n(A)$が平坦なら、
+高次数では$H^n(A)=0$であり、普遍係数完全列
+\[
+ 0\longrightarrow H^n(A)/qH^n(A)
+ \longrightarrow H^n(A\otimes k)
+ \longrightarrow H^{n+1}(A)[q]\longrightarrow0
+\]
+から特殊ファイバーの高次数自己cohomologyも消える。
+これは全ての$z^r$の非零性に反する。
+従って少なくとも一つの次数に非零$q$-torsionがある。
+この証明は$f'(q)=0$となる正標数の族も扱うが、
+その場合には式\eqref{v15:notes-derivative}の特定の次数二classの結論を付け加えない。
+
+\subsection{五重積と相対KSの確定した非零性}
+\label{v15:notes-relative}
+全変数のKoszul安定化$M_t$の自己Homは
+$B[[t]]\oplus B[[t]][-3]$であり、$P_j=M_t(-j e_0)$、$0\le j\le4$を取る。
+前向きの矢印の次数は$1,1,1,1,-1$である。
+五入力の次数の和が$3$で$\mu^5$の次数が$-3$となることを保つ。
+一変数部分で$\eta=\iota-tx^3\vartheta$と置くと
+\[
+ b(s)=s\eta+t s^2x^2\vartheta-t s^3x\vartheta+t s^4\vartheta,
+ \qquad db(s)+b(s)^2=t s^5\operatorname{id}
+\]
+であり、整数係数$1$の五重積を得る。
+五対象部分圏の次数は、この恒等係数がHochschild coboundary上で零となることも与える。
+従ってこれは全curved KSを検出するが、全mixed complexの計算ではない。
+
+複素Fermat五次では、\cite[Theorem~6.2]{LU22V13}と
+\cite[Theorem~4.6]{KellerV14}により
+\[
+ CC^\bullet(\W)[1]\longrightarrow CC^\bullet(\mathcal S_{256})[1]
+\]
+は全Hochschild複体の擬同型である。
+相対compact族のfull curved変形類は抽象的なwrapped変形へ延長される。
+さらにSheridanのsmooth-divisor判定
+\cite[Lemma~6.4, Corollary~6.5]{SheridanVersality20v15}と、
+実際の相対圏の一次類の確認\cite[\S9.4]{PSRel}から
+\[
+ \kappa_{\rm rel}=\operatorname{CO}_{\mathcal S}
+       \operatorname{PSS}_{\log}(z_E)\ne0
+\]
+となる。ここでは$c_1(X_5)=0$、境界が滑らか、$H^2(U_5;\C)=0$であり、
+正の巻数一の類が非零である。
+wrapped closed--open同型\cite[Theorem~6.3]{LU22V13}と上のrestrictionが、その非零性をcompact側へ移す。
+\cite[Remark~1.26]{SheridanVersality20v15}は幾何的判定の解析的証明をsketchと明記している。
+ここではその公刊判定を外部入力として適用しており、独立な解析的完全証明を与えてはいない。
+
+零次HMSで輸送した$P_j$を相対的に持ち上げ、五重積の恒等係数を$\tau(q)$と書くと
+\[
+ \tau(q)=cq+O(q^2),\qquad c\in\C^*.
+\]
+従って非零性の検出自体は未解決課題ではない。
+全curved古典変形の普遍性により、鏡との比較には
+\[
+ t=\psi(q),\qquad \psi(q)\in q\C[[q]],\qquad\psi'(0)\ne0
+\]
+という形式座標同型を選べる。
+自然な幾何的変数$q$については、さらにperiod比較を用いて
+$Q(-\psi(q))=q$と正規化できる（節\ref{v16:notes-period}）。
+指定したorientationと矢印に対する数値$c$、整数単元性、
+標数五での幾何的非零性は、この複素係数の議論からは従わない。
+
+\subsection{proper対象系の非曲率・cyclic比較}
+\label{v15:notes-cyclic-comparison}
+全$625$個の$M_0$-twistからなるproper圏を$\mathcal Q_0$とし、
+零次HMSでcompact/perfect側へ輸送する。
+各対象の自己$\Ext^1$と$\Ext^2$の消滅は、Artin段階での持上げと相対的な一意性を与える。
+ただし、これだけでは$q$進完備な対象が通常の有限perfect対象になるとはいえない。
+有限perfect性は、Lekili--Uedaの代数的全族上の生成対象から有限のcone・retractで作り、
+実際の球面系の相対同値で輸送することで確保する
+（補題\ref{v16:notes-finite-effectivity}）。
+そのfull部分圏を$\mathcal Q^A_q$、鏡の全$M_t$-twistの圏を$\mathcal Q^B_t$とすると、
+\begin{equation}\label{v15:notes-proper-equivalence}
+ \Perf(\mathcal Q^A_q)\simeq\Perf(\mathcal Q^B_{\psi(q)})
+\end{equation}
+という$q$進完備な$\C[[q]]$線型Morita同値が存在する\cite{IntegralMirrorIII}。
+この同値には、実際の球面系の総最小模型が次数$0,3$だけを持つことを使う。
+曲率と微分はその次数から零となり、curved比較関手の零入力成分も次数一の消滅により零となる。
+零次で可逆な線形成分は$q$進に可逆であり、通常の非曲率$A_\infty$同値を得る。
+その有限perfect包絡内で上の対象系を輸送すれば式\eqref{v15:notes-proper-equivalence}となる。
+
+この同値はmixed complex、negative cyclic、periodic cyclicにも及び、
+Getzler--Gauss--Manin接続と整合する。
+$R_N=\C[q]/(q^{N+1})$、$C_N=C_*(\mathcal Q\otimes R_N)$として、完備化は
+\[
+ \mathbf R\!\varprojlim_N C_N,\qquad
+ \mathbf R\!\varprojlim_N(C_N[[u]],b+uB),\qquad
+ \mathbf R\!\varprojlim_N(C_N((u)),b+uB)
+\]
+を意味する。
+\cite[Lemma~3.26, Theorem~3.32, Corollary~4.13]{SheridanFormulae20v15}の
+bar写像と自然性を用いると、cohomology上で
+\[
+ F_*\nabla^A_{\partial_q}
+       =(\psi^*\nabla^B)_{\partial_q}F_*
+\]
+となる。$\nabla^B_{\partial_t}=\partial_t+A_B(t,u)$なら、
+引戻し接続は$\partial_q+\psi'(q)A_B(\psi(q),u)$である。
+ここで接続は通常の$u^{-1}$極を許し、negative cyclic格子を保つ作用素を意味しない。
+形式基底では$\partial_q$がfiltrationを一段下げる連続作用素であることを用いて、
+有限入力の鎖ホモトピー恒等式を完備化する。
+任意の係数変更と無限積・周期局所化が交換するとの主張は含まない。
+
+$K=\C((q))$上では原点生成により、式\eqref{v15:notes-proper-equivalence}の右辺は
+全fine MF圏に達する。
+実際の球面系に自動生成定理を適用すると、左辺も全small relative Novikov圏に達する
+（定理\ref{v16:notes-full-relative-theorem}）。
+別に構成された絶対Fukaya圏との比較は、この結論に含まれない。
+特殊ファイバーの$\mathcal Q_0$はproper compact模型であって、wrapped圏のsmooth Morita模型ではない。
+その非曲率族の一次類が非零であることは、式\eqref{v15:notes-exact-image}と矛盾しない。
+幾何的cyclic open--closed写像と自然な座標は節\ref{v16:notes-full-relative}で扱う。
+固定した幾何的矢印、整数CY類と整数格子の整合は残る比較問題である。
+
+\subsection{proper五対象圏で実際に計算できる整数mixed成分}
+\label{v15:notes-proper-mixed}
+五対象の特殊ファイバー$\mathcal P_0$は、整数係数でstrictly unitalにformalである。
+論文IIIの証明では、ポテンシャルを
+$\sum_{i=1}^4 r_i x_i^5+u x_0x_1x_2x_3x_4$として多項式環
+$\Z[r_1,\ldots,r_4,u]$上のKoszul収縮を用いる。
+各arityで移送された演算の係数は非負指数の多項式であり、補助weightを保つ。
+非単位の三種類の射を$\eta_0,\eta_{1234},\eta_{01234}$とすると、
+高次積の候補係数$u^m\prod_i r_i^{f_i}$のweightから
+$f_1=\cdots=f_4=f$および
+\[
+ k=3m+12f+2,\qquad k\le2m+5f+2
+\]
+を得る。$m,f\ge0$より$k=2$しか残らない。
+したがって$\mu^k=0$ for $k\ge3$となる。
+この構成は多項式係数上なので$r_i=u=1$への特殊化は合法であり、
+形式冪級数の変数を収束を確かめずに$1$へ代入しているのではない。
+同じ整数模型を任意の可換環へ係数変更でき、標数二、五も含む。
+
+前向きの射$a_i$の次数は$1,1,1,1,-1$、逆向きの射$b_i$は$2,2,2,2,4$であり、
+$a_i b_i=\nu_i$、$b_i a_i=\nu_{i+1}$、$|\nu_i|=3$である。
+$a,b,\nu$にそれぞれbidegree $(1,0),(0,1),(1,1)$を付ける。
+通常のmixed complexはこのbidegreeで直和分解する。
+$(1,1)$成分のHochschild群は次数$-3,-2,-1$で
+\[
+ \Z\xrightarrow{\ B\ }\Z^2\xrightarrow{\ B\ }\Z,
+ \qquad 1\longmapsto(1,0),\quad(s,t)\longmapsto t
+\]
+である。この成分には$5$-torsionはない。
+
+一方、純粋な$a$のbidegree $(5r,0)$、$r\ge1$では、
+正規化bar複体の二つの群がそれぞれ$\Z^5$であり、
+微分が$1-\tau$、Connesが$rN_5$となる。
+ここで$\tau$は五つの始点を巡回させ、$N_5=1+\tau+\cdots+\tau^4$である。
+全$a_i$が奇次数なのでsuspended degreeは偶数であり、rotationに余分な符号はない。
+長さ$5r$のrotationは五つの始点を$r$回ずつ通るため係数$r$が生じる。
+ホモロジー上では
+\[
+ B:\HH_{2r-1}(\mathcal P_0)_{(5r,0)}\cong\Z
+     \longrightarrow\HH_{2r}(\mathcal P_0)_{(5r,0)}\cong\Z
+\]
+が$r$倍であり、全Connes余核には$\Z/r\Z$が直和因子として現れる。
+$r=5$で得るのは$\HH_9\to\HH_{10}$の$5$-torsionである。
+これはproper五対象圏の実際の計算であるが、全MF圏の$\HH_{-1}$の計算ではない。
+節\ref{v15:sec-norm-lattice}の有限norm模型も含め、
+全MFへの整数比較写像をまだ構成していないことを区別する。
+
+
+\section{実際の球面から全相対HMSと自然座標へ進む手順}
+\label{v16:notes-full-relative}
+
+本節では$X$をFermat五次三次元多様体、$E$を標準の滑らかな超平面切断とする。
+係数は$\C$、$R=\C[[q]]$、$K=\C((q))$であり、
+$q$の指数は$E$との交点数である。
+$[\omega]=[E]$と正規化すれば、$R,K$は
+\cite[\S1.2]{GanatraSheridanVSHS25v13}のsmall Novikov係数となる。
+節\ref{v15:notes-relative}の$\psi'(0)\ne0$とfull curved比較を入力とする。
+以下は論文III\cite{IntegralMirrorIII}の全証明を再利用するための要点である。
+
+\subsection{全族上の有限表示でperfect性を確保する}
+
+$C_4$を四頂点の有向$A_4$ quiverのpath algebraとし、
+\[
+ A=C_4^{\otimes4}\oplus(C_4^{\otimes4})^\vee[-3]
+\]
+を次数三のtrivial extensionとする。$A$の非零次数は$0,3$だけである。
+Lekili--Ueda \cite[Theorem~4.1、式(4.11)の直前、\S8]{LU22V13}は
+\[
+ W_{u_1,u_5}=\sum_{i=1}^4x_i^5
+       +u_1x_0x_1x_2x_3x_4+u_5x_0^5
+\]
+の代数的全族上でperfect生成対象$\mathcal S$を構成し、
+その総Yoneda代数を$A\otimes\C[u_1,u_5]$上の最小模型$\mathcal A$として記述する。
+また実際の$256$個の消滅球面の総Yoneda代数を$\mathcal A_{(1,0)}$と比較する。
+個々の球面を特定の原点stabilizationと同定する必要はない。
+
+\begin{lemma}[有限perfect比較を作る手順]
+\label{v16:notes-finite-effectivity}
+上の球面系に正付値のbounding cochainを付けたfull相対部分圏を$\mathcal S_R$とする。
+通常の非曲率$A_\infty$同値
+\[
+ \End_{\mathcal S_R}\Bigl(\bigoplus_i(S_i,b_i)\Bigr)
+       \simeq\mathcal A_{(1,\psi(q))}
+\]
+を選べる。従って通常の有限perfect包絡が同値になる。
+全$M_t(\lambda)$の相対A側対応物も、その有限perfect包絡内に選べる。
+\end{lemma}
+\begin{proof}
+球面のFloer複体の$q=0$での収縮に$q$進homological perturbationを施す。
+総最小模型は$A\otimes R$上にあり、次数二の曲率も次数一の微分も零となる。
+元のFloer模型への準同型の零入力項は、実際の球面上のbounding cochainを与える。
+両側のfull curved変形を普遍円板で比較すると、比較関手の零入力項は
+$qA^1[[q]]=0$に属するため零である。
+線形成分は$q=0$で可逆な有限自由加群上の行列なので可逆であり、
+通常の非曲率同値を得る。
+
+さらにLUの生成証明では、ambient exceptional対象の制限を
+$\mathcal S$から有限のshift、cone、retractで作る。
+原点stabilizationのOrlov像も有限mutationと制限で記述される
+\cite[式(4.8)--(4.10)]{LU22V13}。
+character twistを保った同じ表示を$u_1=1,u_5=\psi(q)$へ引き戻し、
+上の同値で輸送すれば各$M_t(\lambda)$の有限perfect対応物となる。
+\end{proof}
+
+この手順では、$\Ext^2=0$によるArtin持上げと、
+通常のperfect対象としての有限表示を分けて確認する。
+特殊ファイバーがperfectである$q$進完備加群がすべて有限perfectになる、
+という非connectiveな導来中山補題は使わない。
+また、一般の完備twisted complexを$q$反転後に有限perfectとみなす操作も不要である。
+
+\subsection{smoothな有限部分圏からの自動生成}
+
+\begin{theorem}[全small relative Novikov圏のHMS]
+\label{v16:notes-full-relative-theorem}
+$\mathcal F_K=\mathcal F^{\rm sm}(X,E;K)^{\rm bc}$とする。
+実際の球面部分圏$\mathcal S_K$は$\mathcal F_K$をsplit-generateし、
+\begin{equation}\label{v16:notes-full-hms}
+ D^\pi\mathcal F_K\simeq\Perf(Y_{\psi(q)}),\qquad
+ Y_t=[\{W_t=0\}\subset\Pp^4\,/\,\mu_5^3]
+\end{equation}
+となる。small closed--openとopen--closed写像も同型である。
+\end{theorem}
+\begin{proof}
+$K$上では$t=\psi(q)$と$\Delta_t=1+5^5t$が単元なので、
+通常のJacobian計算より$\{W_t=0\}$は滑らかな射影五次超曲面である。
+標数零では$\mu_5^3$は有限\'etaleであり、$Y_t$はsmooth proper tame DM stackとなる。
+そのperfect圏はsmoothかつproperである。
+LUの生成証明で用いる有限表示を係数変更すると、
+$\mathcal S_{(1,\psi(q))}$はこの全圏を生成する。
+補題\ref{v16:notes-finite-effectivity}により$\mathcal S_K$もhomologically smoothである。
+
+各$(S_i,b_i)$はsmall relative圏の実際の対象であり、
+$X$は連結、整数graded、$c_1(X)=0$でsemipositiveである。
+従って\cite[Theorem~1.12]{GanatraSheridanVSHS25v13}をこのfull部分圏へ適用できる。
+同定理の自動生成とOC/CO同型性が結論を与える。
+\end{proof}
+
+\cite[Lemma~1.14, Theorems~1.15--1.17]{GanatraSheridanVSHS25v13}により、
+幾何的negative cyclic open--closed写像も
+\begin{equation}\label{v16:notes-cyclic-oc}
+ HC^-_*(\mathcal F_K)[-3]\xrightarrow{\ \sim\ }QH^*(X;K)[[u]]
+\end{equation}
+となり、pairingとGetzler--Gauss--Manin／Dubrovin接続を保つ。
+式\eqref{v16:notes-full-hms}と
+\cite[Theorem~3.32, Corollary~4.13]{SheridanFormulae20v15}の自然性を合成すれば、
+B側のcategorical VSHSとの比較になる。
+接続自体は$u^{-1}$極を許し、$u\nabla$がnegative cyclic格子を保つ。
+big relative圏のsmall bounding cochain版でも対応する
+\emph{filtered} negative cyclic比較が成立する。
+bulk曲率がある場合に通常の非filtered複体へ置き換えない。
+
+全生成を結論するのは$q$を反転した後である。
+$R$上の全生成、別構成の絶対Fukaya圏との比較、整数HMS、
+標数五の幾何的HMSは式\eqref{v16:notes-full-hms}に含まれない。
+proper特殊ファイバーの非曲率変形と、smooth wrapped Morita模型の非曲率変形の像
+$\mathfrak m_R^2$も異なる変形問題である。
+
+\subsection{古典的periodへ移す際の二つの確認}
+\label{v16:notes-period}
+
+categorical VSHSから通常のperiodへ進む際には、quotient stackとvarietyを区別する。
+$S=\Spec\C[t,t^{-1},\Delta_t^{-1}]$とし、$Z_S=\{W_t=0\}$を取る。
+これは滑らかな四次元全空間であり、群作用はresidue三形式と基底の$dt$を保存する。
+relative $G$-Hilbert schemeの自由軌道を含む成分を$\widetilde Y_S$とする。
+\cite[Theorems~1.1--1.2]{BKR01v16}の適用では次の点を確認する。
+
+第一に、$G$-clusterの不変部分は$1$で生成されるrank一の加群である。
+従って不変な基底関数$t$はcluster上でスカラーとなり、
+Hilbert functorは各$t$-fiberの$G$-Hilbert functorへ制限される。
+全空間の主成分のfiberは、fiberwise $G$-Hilbert schemeの閉部分schemeである。
+三次元のBKR次元評価はそのfiber productの次元を高々$4$とし、
+基底の一次元を加えると
+\[
+ \dim(\widetilde Y_S\times_{Z_S/G}\widetilde Y_S)\le5
+       =\dim Z_S+1
+\]
+となる。四次元全空間にBKR Theorem~1.1を適用でき、
+普遍clusterのkernelから$S$線型のMorita同値を得る。
+一般点へ平坦に引き戻し、必要なら$S$を縮めることで、
+滑らかな射影crepant resolution $\widetilde Y_t$を使える。
+
+第二に、Tuの比較定理は滑らかな射影\emph{variety}に対するものである
+\cite[Theorem~0.1, Remark~0.3]{Tu24v16}。
+これを$\widetilde Y_S$へ適用し、$c_1=0$によって二種類のTodd補正を一致させる。
+その相対HKR写像とTodd類は代数的であり、
+解析的germ上で確認されたpairing・接続の恒等式は代数的な写像の恒等式となる。
+従って任意の形式級数$\psi$へ直接解析的な定理を適用する必要はなく、
+先に$\C(t)$上で比較し、その後$t\mapsto\psi(q)$で平坦に引き戻せばよい。
+これで式\eqref{v16:notes-cyclic-oc}は古典的B-model VSHSへ接続される。
+
+\subsection{一つの定数を一次曲線数で決める}
+
+基底座標を$z=-t$、$c_n=(5n)!/(n!)^5$、$H_n=\sum_{j=1}^n1/j$と置く。
+ここで$z$は中心endomorphism $x_0^5$とは別の記号である。
+\begin{align*}
+ F_0(z)&=\sum_{n\ge0}c_nz^n,&
+ G_1(z)&=5\sum_{n\ge1}c_n(H_{5n}-H_n)z^n,\\
+ Q(z)&=z\exp\bigl(G_1(z)/F_0(z)\bigr).&&
+\end{align*}
+これらのFrobenius解は
+\[
+ [\theta^4-5z(5\theta+1)(5\theta+2)(5\theta+3)(5\theta+4)]F=0,
+ \qquad\theta=z\partial_z
+\]
+を満たす。符号$z=-t$は、$W_t$を積$x_0x_1x_2x_3x_4$で割った
+五つの非定数Laurent単項式の積が$t$となることから確認できる。
+$1/(1+\sum a_i)$の定数項は$c_n(-t)^n$であり、
+形式変数を$1$へ代入する議論を要しない。
+
+式\eqref{v16:notes-cyclic-oc}と古典的比較に
+\cite[\S2.5, Lemma~23, Theorem~32]{GPS15v16}のcanonical-coordinateの一意性を適用すると、
+$Q(-\psi(q))=a q$、$a\in\C^*$となる。
+この段階では乗法定数をまだ固定していない。
+$H=[E]$によるclassical Yukawaの値$\int_XH^3=5$を使い、
+B側を同じ先頭係数に正規化すると
+\[
+ K_B(Q)=\frac{5}{F_0(z)^2(1-3125z)}
+      \left(\frac{d\log z}{d\log Q}\right)^3
+      =5+2875Q+O(Q^2).
+\]
+一方、A側の次数一係数は
+\[
+ N_1=\int_{\Gr(2,5)}c_6(\operatorname{Sym}^5S^*)
+   =[a^4b^3](a-b)\prod_{j=0}^5((5-j)a+jb)=2875.
+\]
+線の$E$との交点数が一なので、この項の重みは$q$である。
+Yukawaの比較から$2875a=2875$となり、$a=1$を得る。
+従って自然な交点変数に対して
+\begin{equation}\label{v16:notes-normalized-coordinate}
+ \begin{gathered}
+ Q(-\psi(q))=q,\\
+ \psi(q)=-q+770q^2-171525q^3+81623000q^4+O(q^5)
+ \end{gathered}
+\end{equation}
+が成立する。period係数と一次曲線数の詳細な検算は論文IIIに置く。
+この正規化は自然な$q$と指定した多項式の$t$を結ぶものであり、
+固定した幾何的矢印とorientationの五重積係数$\tau'(0)$を直接数えたという意味ではない。
+整数周期格子との整合も、この複素VSHSの議論とは別の課題である。
+
+\section{四次分岐族のexact torsionと全Homの辞書}
+\label{v16:notes-torsion-dictionary}
+
+本節は論文III\cite{IntegralMirrorIII}の有限模型を使う際の辞書である。
+$B$を任意の可換環、$R=B[[q]]$、$x=x_0$とし、
+\[
+ u_1=u_2=u_3=q,\qquad u_4=qh,\qquad h=1+q(3+h^5)
+\]
+を選ぶ。すると$\sum_i u_i^5-\prod_i u_i=-q^4$である。
+$E_{T,q}$を$125$個のtorsion twistのblock、
+$E_{\mathcal R,q}=\bigoplus_{r=0}^4E_{T,q}(re_0)$を$625$-blockとし、
+$z=x^5\operatorname{id}$、$|z|=2$と書く。
+
+\subsection{すべての正の冪の正確なannihilator}
+
+どちらのblockについても
+\begin{equation}\label{v16:notes-ann-all-powers}
+ \operatorname{Ann}_R([z^n])=(q^3)\quad(n\ge1),\qquad
+ R[Z]/(q^3Z)\lhook\joinrel\longrightarrow H^*\End_\Gamma(E_q),
+ \quad |Z|=2
+\end{equation}
+となる。これは単なる$q^3$による消滅上界より強い。
+上界には多変数族を$u_4$で微分した恒等式
+\[
+ d(\partial_{u_4}D|_{\rm curve})
+       =q^3(5qh^4-1)\,z
+\]
+を使う。括弧の中は任意の$B$で単元である。
+下界には、もし$da=c(q)z^n$ならdual number $\epsilon$に対して
+\[
+ (D_q+\epsilon qa)^2
+       =W_0-q^4x^5+\epsilon q c(q)x^{5n}
+\]
+となることを使う。同じparityの有限Koszul blockに対する四次の下界から
+$qc(q)\in(q^4)$となり、$c(q)\in(q^3)$を得る。
+また全座標を零にすると微分の全成分が消えるため、係数環$R$自体はcohomologyへ単射する。
+これが式\eqref{v16:notes-ann-all-powers}の多項式環表示を与える。
+いずれの方向にも$1/5$や標数零の微分による除算はない。
+
+\subsection{有限収縮とweightから読む全次数}
+
+target Koszul複体からグラフ加群へのaugmentationを用いると、
+大きなendomorphism複体を有限の小複体へ移せる。
+その収縮$h_0$はtarget wedge次数を一つ上げ、perturbation $\delta$はそれを下げないので、
+\[
+ (h_0\delta)^5=0
+\]
+となる。従ってHPLの和は有限であり、無限級数の収束や分母に依存しない。
+これは\emph{複体として}の擬同型であって、積を保つdg代数のformalityではない。
+$T$-characterの抽出は直和の次数成分を取る操作であり、群作用の平均化を使わない。
+
+小複体の巡回変数を$p_1,p_2,p_3$、$p_i^5=1$とすると、
+四次曲線上の微分は単元による基底変更後に
+\[
+ qx\sum_{i=1}^3(1-p_i)\zeta_i\wedge
+       +q^3x^4\iota_4
+\]
+となる。$1-p$の整数Smith形$\operatorname{diag}(1,1,1,1,0)$と、
+平方零作用素による変換$1-q^2x^3\iota_1\iota_4$を使えば、
+全cohomologyを次のfree-character-gradedな$R[x]$加群へ分解できる：
+\begin{equation}\label{v16:notes-Hom-module}
+ \mathcal H=
+ \frac{R[x]}{(q^3x^4)}\otimes_R\Lambda_R(R^3)
+ \ \oplus\
+ \left(\frac{R[x]}{(qx)}\eta\otimes_R\Lambda_R(R^3)\right)^{\oplus124}.
+\end{equation}
+$x$のweightは$2g$、$\eta$と三つの外積生成元のweightは$3g$であり、
+\[
+ H^n\Hom_\Gamma(E_{T,q}(re_0),E_{T,q}(se_0))
+       =\mathcal H_{(5n+2(s-r))g}.
+\]
+式\eqref{v16:notes-Hom-module}は非標準的な加群同型であり、積の同型を主張しない。
+
+$H^n\End=R^{b_n}\oplus(R/(q))^{a_n}\oplus(R/(q^3))^{c_n}$と書くと、
+全ての整数次数は次の表で尽くされる。
+\begin{center}
+\begin{tabular}{c|rrr|rrr}
+ &\multicolumn{3}{c|}{$E_{T,q}$}&\multicolumn{3}{c}{$E_{\mathcal R,q}$}\\
+ $n$&$b_n$&$a_n$&$c_n$&$b_n$&$a_n$&$c_n$\\\hline
+ $n\le-2$&0&0&0&0&0&0\\
+ $-1$&0&0&0&127&0&0\\
+ $0$&1&0&0&767&372&1\\
+ $1$&3&124&0&1666&2976&9\\
+ $2$&3&372&1&1666&7812&37\\
+ $3$&1&496&3&767&11284&76\\
+ $4$&0&496&4&127&12276&97\\
+ $n\ge5$&0&496&4&0&12400&100
+\end{tabular}
+\end{center}
+一般ファイバーの自己$\Ext$は$B[[q]][q^{-1}]$上自由で、
+$E_T$の各次数のrankは$1,3,3,1$、$E_{\mathcal R}$の総rankは$5120$である
+（$B$が体なら$B((q))$上の次元）。
+$R/(q^2)$という直和項はないが、$R/(q^3)$内にはannihilatorが$(q^2)$の元もある。
+この表は全MF圏のHochschild計算や、全ての相対対象の分類ではない。
+
+原点twistの$625$から$256$への縮約は、別の有限生成操作として併用できる。
+各$i=1,\ldots,4$について、他の四変数を零にした
+$B[x_i]/(x_i^5)$は$R_t=B[x_0,\ldots,x_4]/(W_t)$上perfectである。
+その$x_i$-進五段階filtrationは五つの原点twistを結ぶので、
+五つのdigitのうち四つから残り一つを生成する。
+これを四方向で繰り返すと$0\le a_i\le3$の$256$個で全$625$twistを生成する。
+この縮約は全パラメータで成立し、一般全MF圏の生成には別途$t\Delta_t$の可逆性と
+基底に関する既述の仮定を用いる。個々のsphereとの対応を新たに主張するものではない。
+
+\section{四つの\texorpdfstring{$A_4$}{A4}格子と整数cyclic norm}
+\label{v15:sec-norm-lattice}
+
+本節は、整数mixed complexの全計算に向けた有限格子の計算を記録する。
+$256$次元の具体的な整数行列から、階数$52$と一つの$5$-torsionを得る。
+全matrix factorization圏の整数Connes作用素は、まだ同定されていない。
+一方、この数値を持つ二次数mixed模型を全複体のmixed直和因子とする方法は、
+節\ref{v16:notes-no-retract}の三次微分により排除される。
+以下の$C_5$は補助的な整数格子の巡回作用を表す記号であり、
+元の対角化可能群スキーム$\Gamma_\Z=D(L)$を定数有限群へ置き換えるものではない。
+
+\subsection{augmentation格子とSmith標準形}
+
+$C_5=\langle g\mid g^5=1\rangle$とし、
+\[
+ I=\ker\bigl(\Z[C_5]\xrightarrow{\mathrm{aug}}\Z\bigr),
+ \qquad M=I^{\otimes4}
+\]
+に対角$C_5$作用を入れる。
+$I$は階数四の$A_4$根格子
+$\{(a_0,\ldots,a_4)\in\Z^5:\sum_i a_i=0\}$と同一視でき、
+$g$は五つの座標の巡回置換として作用する。
+従って$M$の階数は$4^4=256$である。
+以下、$T=g|_M$、$N=1+T+T^2+T^3+T^4$と書く。
+
+\begin{proposition}[整数normの唯一の非単元因子]
+\label{v15:prop-norm-smith}
+coinvariant格子とinvariant格子はともに自由階数$52$であり、
+\[
+ M_{C_5}=M/(T-1)M\cong\Z^{52},\qquad
+ M^{C_5}=\ker(T-1)\cong\Z^{52}.
+\]
+normが誘導する写像は完全列
+\begin{equation}
+\label{v15:eq-norm-exact}
+ 0\longrightarrow M_{C_5}
+ \xrightarrow{\;N\;}M^{C_5}
+ \longrightarrow\Z/5\Z\longrightarrow0
+\end{equation}
+を与える。
+従ってこの階数$52$の写像のSmith標準形は
+$\operatorname{diag}(1^{51},5)$である。
+$M$全体での二つの行列のSmith標準形は
+\[
+ T-1:\ \operatorname{diag}(1^{204},0^{52}),\qquad
+ N:\ \operatorname{diag}(1^{51},5,0^{204})
+\]
+となる。
+\end{proposition}
+
+\begin{proof}
+augmentation完全列
+\[
+ 0\longrightarrow I\longrightarrow\Z[C_5]\longrightarrow\Z\longrightarrow0
+\]
+を、任意の$\Z$上自由な$C_5$加群$V$とテンソルする。
+中項$\Z[C_5]\otimes_\Z V$の作用を対角作用とすると、
+\[
+ g^j\otimes v\longmapsto g^j\otimes g^{-j}v
+\]
+により、第一因子だけに$C_5$が作用する自由$\Z[C_5]$加群へ同型となる。
+従って完全な周期的cyclic resolutionに関するTateコホモロジーは中項で消える。
+長完全列は
+\[
+ \widehat H^n(C_5,I\otimes V)
+ \cong\widehat H^{n-1}(C_5,V)
+\]
+を与える。これを四回用いれば
+\[
+ \widehat H^0(C_5,M)
+   \cong\widehat H^{-4}(C_5,\Z)=\Z/5\Z,
+ \qquad
+ \widehat H^{-1}(C_5,M)
+   \cong\widehat H^{-5}(C_5,\Z)=0
+\]
+となる。
+最後の等式は、trivial加群$\Z$の周期的複体の交互の微分が$0$と$5$であることから直接従う。
+一般の$M$について二つのTate群の定義は
+\[
+ \widehat H^0(C_5,M)=M^{C_5}/NM,
+ \qquad
+ \widehat H^{-1}(C_5,M)=\ker N/(T-1)M
+\]
+である。従ってnormがcoinvariantからinvariantへ単射を誘導し、
+その余核が$\Z/5\Z$になる。
+$M^{C_5}$は自由アーベル群の部分群であるため自由であり、
+それに単射する$M_{C_5}$も自由である。
+
+階数だけは$\Q$上で計算してよい。
+非自明な$g^j$の$I\otimes\Q$上のtraceは$-1$であり、
+$M\otimes\Q$上のtraceは$(-1)^4=1$となる。
+従って固有値$1$の重複度は
+\[
+ \frac{256+4\cdot1}{5}=52.
+\]
+ここで$1/5$を使うのは有理数上の階数計算だけであり、
+整数格子の分裂や標数$5$の作用の平均化には用いていない。
+
+完全列\eqref{v15:eq-norm-exact}は最初のSmith表示を与える。
+$M^{C_5}$は$T-1$の核なので$M$の原始部分格子であり、
+これから$M$全体での$N$の表示も従う。
+また$M/(T-1)M$が自由であることから、$T-1$の非零Smith因子はすべて$1$である。
+\end{proof}
+
+\subsection{目標値を持つ明示的な有限mixed complex}
+
+\begin{proposition}[数値目標を実現する有限複体]
+\label{v15:prop-candidate-mixed}
+Hochschild次数$-2,-1$のみに置いた自由アーベル群
+\[
+ C_{-2}=M,\qquad C_{-1}=M\oplus\Z
+\]
+に対して
+\[
+ b(m,a)=(T-1)m,\qquad B(m)=(Nm,0)
+\]
+と定め、それ以外の$b,B$を零とする。
+これは有限自由mixed complexであり、
+\[
+ H_{-2}(C)=\Z^{52},\qquad H_{-1}(C)=\Z^{53},
+ \qquad \operatorname{coker}(B:H_{-2}(C)\to H_{-1}(C))
+      =\Z\oplus\Z/5\Z
+\]
+を満たす。
+\end{proposition}
+
+\begin{proof}
+$(T-1)N=N(T-1)=T^5-1=0$なので$bB+Bb=0$である。
+$b^2=B^2=0$は次数から従う。
+ホモロジーはそれぞれ$M_{C_5}$と$M^{C_5}\oplus\Z$であり、
+誘導される$B$はnormと零写像の直和である。
+命題\ref{v15:prop-norm-smith}を適用する。
+\end{proof}
+
+\begin{remark}[数値模型とmixed比較を区別する]
+\label{v15:rem-candidate-not-identification}
+命題\ref{v15:prop-candidate-mixed}は、目標値を持つ明示的な有限複体を与える。
+この複体と$\mathcal G_\Z$のHochschild mixed complexの低次数部分の間に
+擬同型を構成したわけではない。
+$A_4$の四重テンソルと$256$対象という個数の一致も、その比較を代替しない。
+特に、$x_0x_1x_2x_3x_4$が生む高次積を捨ててtensor algebraや形式的な
+cyclic completionへ置き換えることは許されない。
+さらに、この二次数模型への低次数同型を誘導するmixed射影は存在しない
+（命題\ref{v16:notes-no-norm-projection}）。
+今後の整数模型は、高次積だけでなく既知の非零三次cyclic微分を保つ必要がある。
+逆向きの比較射や、より多くの次数を持つ有限模型は、この排除の対象ではない。
+\end{remark}
+
+\begin{corollary}[標数$5$でのnormの階数]
+\label{v15:cor-norm-mod-five}
+$k$を標数$5$の体とする。
+$T-1$と$N$を$M\otimes k$上で考えると
+\[
+ \operatorname{rank}_k(T-1)=204,
+ \qquad\operatorname{rank}_kN=51.
+\]
+命題\ref{v15:prop-candidate-mixed}の有限複体では、
+$H_{-2}=k^{52}$、$H_{-1}=k^{53}$、$B$の階数は$51$であり、
+$\ker B\cong k$、$\operatorname{coker}B\cong k^2$となる。
+標数が$5$でない体では同じ$B$の階数は$52$である。
+\end{corollary}
+
+\begin{proof}
+整数Smith標準形を係数変更すればよい。
+$T-1$の非零Smith因子はすべて$1$なので、その核と余核の自由階数は変わらない。
+normの一つの因子$5$だけが標数$5$で消える。
+\end{proof}
+
+\subsection{厳密な行列検証と文献上の位置}
+
+$I$は$\Z[t]/(1+t+t^2+t^3+t^4)$と同型であり、
+$t$の作用を基底$1,t,t^2,t^3$で表す行列は
+\[
+ C=\begin{pmatrix}
+ 0&0&0&-1\\
+ 1&0&0&-1\\
+ 0&1&0&-1\\
+ 0&0&1&-1
+ \end{pmatrix}.
+\]
+従って$T=C^{\otimes4}$である。
+同梱コード\texttt{verify\_integral\_mixed.py}は、
+$256\times256$の整数行列$T-1$と$N$を構成し、
+整数の行・列交換、符号変更、単元pivotによる基本変形を行う。
+$T-1$は$204$個の単元pivotの後に零行列となる。
+$N$は$51$個の単元pivotの後に階数一の行列となり、
+全残余成分の最大公約数は$5$である。
+残余の階数一は、全ての二次小行列式の消滅を整数の積の等式として確認する。
+この検証は浮動小数点近似や有限体上の階数だけに基づくものではない。
+
+quiverによる比較の出発点として、Lekili--Uedaは
+$A_n$ path algebraのテンソル積と、そのtrivial extensionの関係を記述する
+\cite[\S1.4, \S4, \S8]{LU22V13}。
+その記述自体が、コホモロジー代数だけでは実際の$A_\infty$構造の情報が失われることを強調している。
+通常のCalabi--Yau completionについてはKellerの構成と訂正
+\cite{KellerCYV16,KellerCYErrV16}を用いる。
+節\ref{v16:notes-no-keller}ではその長さ一のmixed模型を使い、
+この形の模型を全MF圏から排除する。
+一方、Walkerの曲率付き代数に関する定理は、
+regular excellent基底上の通常Hochschild複体を支持付きtwisted de Rham複体へ関連付けるが、
+Connes作用素との自然な比較は$\Q$-algebraの仮定付きである。\footnote{
+\emph{On the Hochschild homology of curved algebras}, arXiv:2408.13334v1
+（HTML本文の著者表示はMark E.~Walker、付録と定理はBenjamin Briggsによる。
+abstractページの著者表示とは差がある）,
+Theorem~1.1, Corollary~7.5, Theorem~7.10,
+\url{https://arxiv.org/html/2408.13334v1}。}
+非エタールな対角化可能群スキームを含む本設定の整数Connes計算を、
+その定理から直接導くことはできない。
+
+\subsection{三次微分が二次数mixed射影を排除する}
+\label{v16:notes-no-retract}
+
+以下では通常のmixed複体を使い、homological次数で
+$|b|=-1,|B|=1,|u|=-2$とする。
+$C_\Z=C_*^{\rm ord}(\mathcal G_\Z)$を全MF圏の複体、
+$F_\Z$を命題\ref{v15:prop-candidate-mixed}の二次数norm模型とする。
+無限の完備化を避け、有限商$C[u]/(u^4)$の$u$-進スペクトル系列を使う。
+$E_1=\HH$、$d_1=B$という番号付けで
+\[
+ d_r:E_r^{p,j}\longrightarrow E_r^{p+r,j+2r-1}.
+\]
+最右列$p=3$には外向きの$d_1$がないので、
+$E_2^{3,j}=\coker(B:\HH_{j-1}\to\HH_j)$である。
+mixed導来圏の射を擬同型のroofで表せば、この有限スペクトル系列の自然性は導来射にも成立する。
+
+全複素mixed計算から、次の非零微分が既知である：
+\[
+ z_2=s\tau\in\HH_{-6},\qquad x_2=s^2\in\HH_{-1},
+ \qquad d_2=0,\qquad d_3[z_2]=c\,u^3[x_2],\quad c\in\C^*.
+\]
+ここで$\dim\HH_{-2}=52,\dim\HH_{-1}=53$であり、
+$[x_2]$は一次元の$E_3^{3,-1}$を生成する。
+この入力の導出は論文I、整数比較への適用の全証明は論文IIIに置く。
+係数$c$の整数正規化は使わない。
+
+\begin{proposition}[norm模型への低次数mixed射影は存在しない]
+\label{v16:notes-no-norm-projection}
+任意のmixed導来射$p:C_\C\to F_\C$は$E_3^{3,-1}$に零写像を誘導する。
+従って$p$は$\HH_{-2},\HH_{-1}$の両方で同型にはならず、
+$F_\Z$は$C_\Z$のmixed導来直和因子ではない。
+\end{proposition}
+\begin{proof}
+$F_\C$には$\HH_{-6}$がないので、自然性から
+\[
+ c\,u^3p_*[x_2]=p_*d_3[z_2]=d_3p_*[z_2]=0.
+\]
+これが最右列の零写像を与える。
+一方、低い二次数で同型なら$B$の余核でも同型であり、
+$d_2=0$から$E_3^{3,-1}$でも同型となるため矛盾する。
+整数retractionがあれば$\C$へflat base changeして複素retractionを得る。
+その射影は次元$52,53$の等次元空間への全射なので同型となり、同じ矛盾を生む。
+\end{proof}
+
+この排除は、逆向きの射$F_\Z\to C_\Z$が低次数で同型になる可能性を否定しない。
+ただしその射にはmixed左逆が存在しない。
+余分な$\Z$を除いたnorm対や、非零$d_3$を持つより大きな有限模型も排除していない。
+Smith標準形や標数五での階数はすべて保持される。
+
+\paragraph{再利用できる六生成元模型.}
+次数$-6,-5,-4,-3,-2,-1$の自由整数基底を
+$z,t_1,y_1,t_2,y_2,x$とし、
+\[
+ b(y_1)=t_1,\quad b(y_2)=t_2,\qquad
+ B(z)=t_1,\quad B(y_1)=t_2,\quad B(y_2)=x
+\]
+以外を零とする。これはstrict mixed複体であり、
+$b$-homologyは$\Z z\oplus\Z x$である。
+\[
+ (b+uB)(z-u y_1+u^2y_2)=u^3x
+\]
+により$d_1=d_2=0$だが$d_3[z]=u^3[x]$となる。
+二次数norm模型に不足する情報を最小限の鎖で可視化できる。
+この六生成元模型自体を全MF圏の整数直和因子と同定したわけではない。
+
+\subsection{通常のKeller completionを候補から外す}
+\label{v16:notes-no-keller}
+
+$A_k=(kQ)^{\otimes4}$、$Q=(0\to1\to2\to3)$とする。
+任意の可換環$k$上で
+\[
+ \HH_j(A_k)=
+ \begin{cases}k^{256}&j=0,\\0&j\ne0,\end{cases}
+ \qquad
+ \HH^j(A_k)=
+ \begin{cases}k&j=0,\\0&j\ne0\end{cases}
+\]
+である。前者はsplit separableな頂点環$k^{256}$に相対的なbar複体に
+正の長さのcyclic pathがないことから従う。
+後者は整数二項複体
+\[
+ (k^4\longrightarrow k^3)^{\otimes4},\qquad
+ (a_0,a_1,a_2,a_3)\longmapsto
+       (a_1-a_0,a_2-a_1,a_3-a_2)
+\]
+の明示的収縮から従う。同じ有限bimodule分解は$A_k$のsmooth性も与える。
+ここでも有限群の平均化は使わない。
+
+$\Theta_A=\operatorname{RHom}_{A^e}(A,A^e)$とし、通常のtensor dg completion
+$\Pi_n(A)=T_A(\Theta_A[n-1])$について、
+Kellerのreduced small mixed模型
+\cite[Theorem~1.1の証明]{KellerCYErrV16}の長さ一部分を使う。
+traceのbalancingによりHochschild commutatorは零となり、
+cyclic cutは一つなのでConnes写像は$\pm1$となる。
+この二つのtraceはperfect dualityで
+$\operatorname{RHom}_{A^e}(A,A)[n-1]$に同定される。
+従って非零なsmooth基底の単位は
+$\HH_{n-1}(\Pi_n(A))$の非零類を与え、その$B$像も非零である。
+特に上の$A_k$、$n=3$では
+\[
+ k\quad(\text{次数 }2)\xrightarrow{\ B=\pm1\ }
+ k\quad(\text{次数 }3)
+\]
+という長さ一直和因子を持つ。
+
+一方、全複素MF圏では$\HH_2\simeq\HH^1\simeq\SH^1(U)=0$である。
+従って非零なsmooth基底の通常の非変形$3$-CY completionは、そのMorita模型にならない。
+$A_k$の場合には変形パラメータも
+$c\in\HH_1(A_k)=0$なので
+\cite[\S5.1]{KellerCYV16}の通常の変形completionをすべて排除できる。
+境界で与えられる変形はtensor生成元の有限な平行移動で非変形へ戻せる。
+整数模型があれば複素化して矛盾するため、同じ形の整数模型も存在しない。
+この議論はexact CYという語だけから$\HH_2\ne0$を推論せず、
+通常のsmall mixed模型の長さ一成分を使う。
+tensor長さの無限積completion、連続・第二種理論、
+または本来の高次$A_\infty$積を持つquiver模型まで排除するものではない。
+
+従って整数計算の次の模型は、既知の非零$d_3$と全高次積を保つ必要がある。
+さらに節\ref{v17:notes-thom}の整数$d_2$と原始格子も比較条件に加わる。
+通常群$\Z^{52},\Z^{53}$は節\ref{v17:notes-ordinary-hh}の整数鎖比較から確定した。
+Connes余核$\Z\oplus\Z/5$と高次作用を全圏の計算へ移すには、
+この鎖比較をcyclic構造へ精密化する必要がある。
+
+\section{自然鏡座標の整数化と標数五への還元}
+\label{v17:notes-arithmetic}
+
+節\ref{v16:notes-period}の$Q(-\psi(q))=q$は、幾何的な$q$を固定した等式である。
+これに既知の整数性を適用すると、同じ座標を整数上で扱える。
+$z=-t$を基底座標、$\zeta=x_0^5$を中心endomorphismとして区別する。
+Krattenthaler--Rivoal\cite[Corollary~1, Remark~(a)]{KR10v17}によれば
+\[
+ \mathcal H(z)=\exp\!\left(\frac{G_1(z)}{10F_0(z)}\right)\in1+z\Z[[z]],
+ \qquad Q(z)=z\mathcal H(z)^{10}.
+\]
+$P=Q^{-1}$、$\mathcal V(q)=\mathcal H(P(q))^{-1}$と置くと
+\begin{equation}\label{v17:notes-integral-coordinate}
+ P(q)=q\mathcal V(q)^{10},\qquad
+ \psi(q)=-q\mathcal V(q)^{10},\qquad
+ \mathcal V\in1+q\Z[[q]].
+\end{equation}
+一次係数が単元なので合成逆も整数係数であり、
+$\Z[[t]]\cong\Z[[q]]$は任意の係数環へ変更できる。
+これは明示的な形式基底の同型である。
+整数HMS、整数period格子、整数変形空間の普遍性は別の比較である。
+
+\subsection{還元する順序とFrobeniusの射程}
+
+標数五では
+\begin{align}
+ \overline Q(z)&=z\,\overline{\mathcal H}(z^5)^2
+               =z-z^6+3z^{11}+O(z^{16}),\\
+ \overline\psi(q)&=-q\,\overline{\mathcal V}(q^5)^2
+               =-q-q^6+2q^{11}+O(q^{16}).
+ \label{v17:notes-char5-coordinate}
+\end{align}
+非零係数の次数は$1\bmod5$で、最初の非線形項は$q^6$である。
+$\overline\psi'(0)=-1$は単元なので非分岐性は保たれるが、
+$q\overline\psi'=\overline\psi$、$d\log(-\overline\psi)=d\log q$となる。
+任意の$A\in1+q\mathbf F_5[[q]]$について$-qA(q^5)$も同じ対数微分を持つため、
+標数零のcanonical-coordinate一意性をそのまま五へ移すことはできない。
+
+periodを先に還元する操作には、さらに分母の障害がある。
+$c_n=(5n)!/(n!)^5$、$s_5(n)$を五進数字和とすると
+\begin{equation}\label{v17:notes-period-denominator}
+ v_5(c_n)=s_5(n),\qquad
+ v_5\bigl([z^{5^r}]G_1\bigr)=1-r\quad(r\ge0).
+\end{equation}
+前者はLegendreの公式、後者は区間$5^r<j\le5^{r+1}$に含まれる
+$5^{r+1}$の倍数がただ一つであることから従う。
+従って$\overline F_0=1$である一方、$G_1$は固定した五の冪でも整数化できない。
+最初の非整数係数は次数$25$、付値$-1$である。
+Picard--Fuchs作用素も標数五では$\theta^4$へ退化する。
+式\eqref{v17:notes-char5-coordinate}は、整数性を証明した座標を還元した結果である。
+
+$\mathcal H(z^p)/\mathcal H(z)^p\in1+pz\Z_p[[z]]$の第十冪を取ると
+\[
+ \frac{Q(z^p)}{Q(z)^p}\in1+p^{1+v_p(10)}z\Z_p[[z]]
+\]
+を得る。Dworkの整数性基準\cite[Lemmas~9--10]{KR10v17}による対応する式は
+\[
+ F_0(z)G_1(z^p)-pF_0(z^p)G_1(z)\in10p\,z\Z_p[[z]]
+\]
+である。自然変数の$q\mapsto q^p$を共役した
+$\Phi_p(t)=\psi(Q(-t)^p)$は形式基底のFrobenius liftとなり、
+\[
+ \Phi_5(t)\equiv t^5\pmod{25},\qquad
+ \Phi_5(t)=t^5-3850t^6+\cdots.
+\]
+全次数の合同は整数逆級数の合成から従い、最後の係数は$25$が最良であることを示す。
+crystalline Frobeniusとの同定をこの形式計算だけから推論しない。
+
+\subsection{四次族の自然座標と整数曲率}
+
+四次族のsource変数を$s$と書けば、$t=-s^4$の自然座標は
+\[
+ q_{\rm nat}=Q(s^4)=s^4\mathcal H(s^4)^{10}.
+\]
+任意の$B$に対する$B[[q_{\rm nat}]]\to B[[s]]$は有限自由rank四であり、
+\[
+ \widehat\Omega^1_{B[[s]]/B[[q_{\rm nat}]]}
+   =B[[s]]/(4s^3)\,ds.
+\]
+従って$2$が可逆ならKähler differentは$(s^3)$となり、
+式\eqref{v16:notes-ann-all-powers}の全正冪のannihilatorと一致する。
+標数五ではtameな四次拡大で、
+$q_{\rm nat}=s^4-s^{24}+3s^{44}+\cdots$。
+標数二では$q_{\rm nat}=\overline Q(s)^4$でdifferentは零となるが、
+中心torsionのannihilatorは依然$(s^3)$である。
+
+source変数だけで$q_{\rm nat}=r(s)^4$へ直す標数零の級数は
+$r=s+(385/2)s^5+\cdots$であり、$\Z$や$\Z_2$上には存在しない。
+$\Z[1/2]$上では一意に存在する。
+一方、自然な全曲率族では
+\[
+ \mu^0=-\psi(q)\zeta=q\mathcal V(q)^{10}\zeta
+\]
+なので、固定Koszul対象の一次障害は全ての非零係数環で$+\zeta$のままである。
+標数五でのこの非零性は$B$側の明示的整数計算であり、
+幾何的な整数relative KSの同定ではない。
+
+\section{原始偏極の整数最小Thom模型}
+\label{v17:notes-thom}
+
+ここではcohomological次数で$|u|=2$とする。
+$E$は閉じた連結複素曲面、$H_1(E;\Z)=0$、
+$L=H^2(E;\Z)$、$h\in L$は原始的、$d=h^2>0$、$b=\operatorname{rank}L\ge3$と仮定する。
+巻数$j\ge1$の局所Thom模型は
+\[
+ \mathcal K_j=\bigl(H^*(E;\Z)[u]\oplus\theta H^*(E;\Z)[u],
+          \ d(\theta a)=(h-ju)a\bigr).
+\]
+本節の比較対象はこの局所Borel複体であり、全Hochschild複体への同定は付加しない。
+
+\subsection{分母を使わない基底と二次・三次微分}
+
+$\ell(v)=(h,v)$に対して
+\[
+ \ell(a)=1,\quad \ell(k_i)=0,\quad h=da+k_1
+\]
+を満たす整数基底を選べる。
+実際$L=\Z a_0\oplus\ker\ell$、$h=da_0+t e_1$とし、
+$\gcd(d,t)=1$を用いて$a=a_0+e_2$とすれば
+$h-da=t e_1-d e_2$が原始的になる。
+ここに$b\ge3$を使う。
+
+$\omega$を$H^4(E;\Z)$の生成元とし、
+$x=1,v=a,k=\theta k_1+ju\theta1,z=\theta\omega+ju\theta a$と置く。
+$H'=h-ju$、$\Omega'=\omega-ju a$により
+$(\theta1,H')$と$(\theta a,\Omega')$は二組の可縮直和因子になる。
+残りは次数$0,2,3,5$の$x,v,k,z$と$b-2$組の一次対で、
+\begin{equation}\label{v17:notes-thom-differential}
+ Dk=jd\,uv-j^2u^2x,\qquad Dz=-j^2u^2v,\qquad
+ Dp_i=-juv_i.
+\end{equation}
+逆変換も整数多項式なので、係数変更と両立し、収束や平均化を使わない。
+完全証明は論文Iに置く。
+
+$E_1=H^*(S(L);\Z)[u]$、$d_r$が$u$冪を$r$増やす番号付けを用いる。
+$g=\gcd(d,j)$とすると
+\begin{equation}\label{v17:notes-thom-transgression}
+ d_2[z]=-j^2u^2[v],\qquad
+ \operatorname{ord}(d_2[z])=\frac d g,\qquad
+ d_3[(d/g)z]=-\frac{j^3}{g}u^3[x].
+\end{equation}
+$E_2$で$uv$が生成する群は$\Z/(jd)$である。
+二次まで閉じる整数代表は
+\[
+ (d/g)z+(j/g)uk
+\]
+で、その微分が式\eqref{v17:notes-thom-transgression}の三次項となる。
+有理係数の元の$z$での係数$-j^3/d$を、そのまま整数係数として使わない。
+五次の$d=5,j=2$では$d_2z$の位数は五、$d_3[5z]=-8u^3x$である。
+
+\subsection{標数で変わる微分と端の列}
+
+$k=\mathbf F_p$とする。式\eqref{v17:notes-thom-differential}から次を読む。
+\begin{enumerate}
+ \item $p\mid j$なら全微分は零で、$H^*(S(L);k)[u]$が残る。
+ \item $p\nmid j$かつ$p\mid d$なら、$d_2k=-j^2u^2x$と
+ $d_2z=-j^2u^2v$が非零。四生成元部分のcohomologyは
+ $(k[u]/u^2)x\oplus(k[u]/u^2)v$である。
+ \item $p\nmid jd$なら$v'=v-(j/d)ux$と
+ $z'=z+(j/d)uk$により微分は一次対と三次対に分かれ、
+ $(k[u]/u^3)x\oplus(k[u]/u)v'$を得る。
+\end{enumerate}
+後二者にはさらに$b-2$個の$(k[u]/u)v_i$を足す。
+$u$を反転するとこれらは零になるが、反転前には$v'$の$u=0$の端が残る。
+従って一次対を周期化と同じ意味で消してはいけない。
+
+整数の$E_\infty$のgraded piecesから実cohomologyの直和分解を推測することも避ける。
+$j=1$では根gerbeは$E$でtorsion-freeだが、$E_2$の$uv$には$\Z/d$が現れ、
+filtrationのextensionにより自由部分へ吸収される。
+有限商$u^{N+1}=0$では最終列に奇数kernelも現れうる。
+無限Borel模型のcohomologyを単に打ち切る操作とは区別する。
+
+\section{normと高次接続を持つ有限mixed拡張}
+\label{v17:notes-packet}
+
+再びhomological次数$|b|=-1,|B|=1,|u|=-2$を用いる。
+$V=\Z^{52}$と置く。以下はordinary mixed複体のうち、freeなHochschild群が
+\[
+ H_{-6}=\Z z,\qquad H_{-2}=A=\Z^{52},\qquad
+ H_{-1}=W=V\oplus\Z x
+\]
+だけにあるという限定された問題である。
+全MF圏は他の次数と巻数を持つため、この仮定を満たすとは主張しない。
+Connes写像を$\beta=\operatorname{diag}(1^{51},5):A\to V\subset W$と固定し、
+$G=\coker\beta=\Z x\oplus(\Z/5)e$とする。
+
+\subsection{整数の高次接続を一つの類で記録する}
+
+このmarked問題のordinary mixed導来同型類は
+\begin{equation}\label{v17:notes-kappa}
+ \kappa\in G
+\end{equation}
+で分類される。
+$b$-complexを自由homologyへ整数収縮し、
+$\Z[\epsilon]/(\epsilon^2)$、$|\epsilon|=1$のbar加群へ移すと、
+次数から残る高次作用は$\delta_1=\beta$と$\delta_3=\kappa$だけである。
+誘導されるnegative cyclic微分は$u\beta+u^3\kappa$。
+高次module同型の$u^2$成分が$\kappa$を$\beta A$だけ変える。
+通常の直和bar strictificationによってordinary mixed導来類を復元する。
+この整数移送は自由homologyへのsplit収縮と各bar長で有限な和を使い、
+体上の最小模型定理を無条件に整数へ適用していない
+（背景として\cite[Sections~4, 8]{KellerAInfinityV17}）。
+
+鎖による定義も有用である。
+$b y_1=Bz$、$b y_2=B y_1$を解けば
+\[
+ \kappa=[B y_2]\bmod B H_{-2},\qquad
+ (b+uB)(z-u y_1+u^2y_2)=u^3B y_2.
+\]
+従ってtorsion成分も含む整数$d_3$を記録する。
+$\kappa=(m,\bar a)$の有限strict模型は、norm対に
+$b y_1=t_1,b y_2=t_2$と
+\[
+ Bz=t_1,\quad B y_1=t_2,\quad B y_2=ae+mx
+\]
+を加えて得られる。
+そのnorm部分$J$と六生成元商$K_m$のextension群は
+\[
+ \Ext^1_{\rm mixed}(K_m,J)
+ =\frac{V}{\beta A+mV}\cong\Z/\gcd(5,m).
+\]
+$5\mid m$なら、torsion方向への結合は実際に非splitなextensionを与える。
+
+markingを外すと$m=|m|\ge0$を取り、
+$5\nmid m$なら一種類、$5\mid m$なら$a=0,1$の二種類である。
+ここでは単元norm対を残して、$\mathbf F_5^\times$の全ての作用を
+整数の基底変換へ持ち上げる必要がある。
+
+\subsection{同じHHとConnesを持つ複体の区別}
+
+$m\ne0$として$T_{m,a}=G/\langle(m,\bar a)\rangle$と置くと
+\[
+ \begin{array}{c|c}
+ \text{次数}&HC^-\\ \hline
+ -1&\Z^{53}\\
+ -3,-5&G\\
+ -1-2r,\ r\ge3&T_{m,a}
+ \end{array}
+\]
+で、偶数次数は零である。
+$\delta=\gcd(5,a,m)$なら
+$T_{m,a}\cong\Z/\delta\oplus\Z/(5|m|/\delta)$。
+例えば$(m,a)=(5,0)$と$(5,1)$は同じHHとConnes余核を持つが、
+安定した奇数cyclic群がそれぞれ$\Z/5\oplus\Z/5$と$\Z/25$になる。
+$m=0$では偶数列に$\Z$も残り、奇数安定群は$\bar a=0$なら
+$\Z\oplus\Z/5$、$\bar a\ne0$なら$\Z$となる。
+
+有限$u^4$商には、これらとは別に最終列の端の類がある。
+例えば次数$-8$には$\Z^{53}$、次数$-10,-12$には$\Z$が現れる。
+負のcyclic群を先に計算してから$u^4$で割る操作ではこの情報を失う。
+
+\subsection{局所Thom模型への比較が要求する格子}
+
+本節の有限support模型には整数$d_2$がない。
+一方、式\eqref{v17:notes-thom-transgression}には一般に非零$d_2$がある。
+従って有限模型から局所Thom模型へ写すとき、頂点類を原始$z$へ送れない場合があり、
+少なくとも$(d/g)\Z z$へ着地する必要がある。
+
+$d=5,j=2$で、有限模型の$z$を幾何的$5z$へ、
+$x$を原始的な幾何的$x$へ写すなら$m=\pm8$が必要である。
+逆向きに両方の原始類を保つ射は$5m=\pm8$を要求し、整数上不可能となる。
+これは指定した類が該当頁まで生き残る比較に対する制約であり、
+低い二つのHH次数だけを同定する全ての射を排除する主張ではない。
+全圏では、中間次数、巻数、格子を保つ実際のmixed subquotientまたは比較射が必要である。
+
+\section{全character-cover圏の通常HHとcyclic精密化}
+\label{v17:notes-ordinary-hh}
+
+\subsection{全次数の整数鎖模型}
+
+$\mathcal C_\Z=\Perf(\mathcal G_\Z)$とする。
+整数生成定理により、これは$W_0$の全fine graded MF圏である。
+節\ref{v15:sec-norm-lattice}の$M=I^{\otimes4}$を使い、
+$T_0=T^{-1}$を四因子の同時逆巡回作用とする。
+通常Hochschild鎖には整数鎖同値
+\begin{equation}
+\label{v17:notes-ordinary-model}
+ C_*^{\rm ord}(\mathcal C_\Z)
+ \simeq
+ \bigl(M[z]e\oplus M[z]f,\ b f=z(1-T_0)e\bigr)
+ \oplus\Z[z]w\oplus\Z[z]v
+\end{equation}
+がある。ここでhomological次数は
+\[
+ |z|=-2,\qquad |e|=0,\quad |f|=-1,\quad |w|=3,\quad |v|=-4.
+\]
+この$z$はHochschild鎖の多項式変数であり、
+endomorphismとして次数二の中心元やperiod座標とは区別する。
+式\eqref{v17:notes-ordinary-model}は積・Connes作用素・mixed formalityを含む主張ではない。
+
+normの整数計算から$M^{T_0},M_{T_0}$はともに自由階数$52$であり、
+全ての通常HH群は次の通りである。
+\begin{center}
+\begin{tabular}{c|cccccccc}
+$j$&$\ge4$&$3$&$2$&$1$&$0$&$-1$&$-2$&$\le-3$\\
+\hline
+$\HH_j(\mathcal C_\Z)$
+ &$0$&$\Z$&$0$&$\Z$&$\Z^{256}$&$\Z^{53}$&$\Z^{52}$&$\Z^{53}$
+\end{tabular}
+\end{center}
+例えば負の奇数次数では$f$から$M^{T_0}$、$w$から$\Z$が寄与する。
+次数$-2$には$M_{T_0}$だけがあり、
+$-4$以下の偶数次数ではさらに$v$のtowerが加わる。
+
+この模型は次数ごとに有限自由で、ホモロジーも自由である。
+従って任意の可換環$B$について、整数圏の導来係数変更
+$\mathcal C_\Z\otimes_\Z^{\mathbb L}B$のHHは同じ表の$\Z$を$B$に置き換えて得られる。
+$B$が体なら、標数五を含めて生成定理により全fine MF圏の結果になる。
+任意の特異な$B$上の全MF圏までこの同定を拡張したとは主張しない。
+
+\subsection{通常鎖比較を成立させる有限性}
+
+証明の再利用に必要な三つの段階を分ける。
+\begin{enumerate}
+ \item \textbf{実際のordinary diagonalを表現する。}
+ $L/\Z\chi$の$625$頂点を持つcharacter-cover代数を用いる。
+ 頂点環は$\Z^{625}$であり、separabilityは直交冪等元で与えられる。
+ $W(x)-W(y)$のpair圏は二つの軸の積上に支持され、
+ 外積生成対象で生成される。
+ 五変数の有限curved Koszul diagonalは、このpair圏上の通常diagonal加群を表現する。
+ targetの外積次数を上げるHom収縮の有限摂動とco-Yonedaによって、
+ ordinary derived tensorとしてのHHをその有限traceへ移す。
+ この段階が圏論的な比較であり、行列の検算だけで代替しない。
+
+ \item \textbf{ordinary直和上で整数収縮する。}
+ 四つのFermat方向の$1-P_i,N_i$の交互複体を整数上で収縮する。
+ 残る混合項は$2a_0+\mathbf1_{0\in I}$を真に上げる。
+ fine gradingから各homological次数でこの量が有界となり、
+ 摂動級数は各鎖で有限である。type IIや無限積completionへの変更を使わない。
+
+ \item \textbf{移送公式を代数的に証明し、全生成元でも検算する。}
+ 収縮後は$\Z[z]$上自由階数$520$の模型となる。
+ 代表の型ごとに摂動の反復公式を明示し、高次移送の消滅を代数的に証明する。
+ 三つの単元対を消すと式\eqref{v17:notes-ordinary-model}を得る。
+ これとは別に、全$520$生成元について微分と停止条件を整数で検算する。
+ 各演算の$\Z[z]$線型性により、この有限検算は全冪を覆い、
+ 有限のhomological次数だけを標本抽出するものではない。
+\end{enumerate}
+この比較では$[2]=\chi$と全characterを保ち、標数五でも平均化しない。
+全証明と有限証明書の定式化は論文III\cite{IntegralMirrorIII}に置く。
+
+\section{整数Connes作用を決める制限関手と残る高次比較}
+\label{v18:notes-connes}
+
+全fine五次MF圏の整数ordinary HH計算に続き、論文IIIでは
+実際のConnes作用素の低次数成分を決定した。
+$M=I(C_5)^{\otimes4}$、$T=(p^{-1})^{\otimes4}$、
+$N=1+T+\cdots+T^4$とすると
+\[
+ B:M_T\longrightarrow M^T\oplus\Z,\qquad[m]\longmapsto(Nm,0)
+\]
+であり、$\ker B=0$、$\coker B=\Z\oplus\Z/5$となる。
+同じ議論はbroad部分群$E_n=\{[z^ne(m)]\}\subset HH_{-2n}$について
+\[
+ B[z^ne(m)]=n[z^{n-1}f(Nm)],\qquad n\ge1
+\]
+を与える。この制限写像のSmith因子は$(n^{51},5n)$である。
+$n\ge2$では全$HH_{-2n}$に追加の$v$成分があるため、
+このbroad部分の計算だけでは、その次数の全Connes行列は決まらない。
+残余$v$成分の零性は節\ref{v19:notes-residual}の別の論証で得られる。
+一方、$nN$の像は$f$格子の有限指数部分格子なので、$B^2=0$とtargetの自由性から
+全$f$ tower上で$B=0$となる。総character normを使えば写像$B:HH_0\to HH_1$の零性も従う。
+
+\subsection{再利用できる三段階の方法}
+
+\begin{enumerate}
+\item \textbf{ordinary模型の自然性を関手に沿って証明する。}
+正の四座標を零にする曲率付き代数写像$A\to A_0$は、
+生成対象$K$の全twistを微分零の有限projective対象へ送る。
+したがって全圏から$\Perf(A_0)$へのdg関手を得る。
+有限対角の比較写像はnormal座標とnormal外積生成元を零にし、
+augmentationと可換する。
+右対角と左対角の自然変換をordinary derived coendへ入れ、
+co-Yonedaによって、この有限traceの射が実際の$HH$関手写像であると確認する。
+鎖模型間の式だけを作り、圏の関手と一致すると仮定してはならない。
+
+\item \textbf{検出先ではcyclic cutsを直接数える。}
+$A_0$は$125$個の長さ五の有向cycleのpath algebraである。
+頂点環はsplit separableであり、その長さ一の相対対角resolutionを使える。
+$x_0^{5n}$の$5n$個のcyclic cutは五つの頂点を各$n$回通るので、
+Connesは$nN$となる。整数除算、根の選択、平均化は現れない。
+
+\item \textbf{検出関手のkernelを文字作用で処理する。}
+制限関手は追加の$w$成分を零へ送るため、それだけでは元の$B$を決めない。
+摂動後の文字作用$p'P_i i'$を調べ、奇数群が
+$z^{n-1}f(M^T)\oplus\Z z^{n+1}w$として整数equivariantに分裂すると示す。
+$M_T$には自明文字への整数写像がないため、$B$の$w$成分は零となる。
+残る$M^T\to\Z[H]^T$は単射であり、自然性の正方形から$B=nN$が従う。
+\end{enumerate}
+
+この方法は、ordinary対角の比較を円周作用全体へ持ち上げることなく、
+特定のConnes成分を実際のdg関手で検出する方法である。
+別の確認として、有理固定軸HKRにおける
+$d(x_0^{5n})=5n x_0^{5n-1}dx_0$を同じ格子で規格化することもできる。
+targetが自由なら有理化は整数写像を忠実に検出するが、
+torsionを持つ次頁にはこの原理をそのまま使えない。
+
+\subsection{標数五と次の具体的な対象}
+
+整数HHの自由性とConnesの自然性から、標数五では
+\[
+ \operatorname{rank}(B:HH_{-2}\to HH_{-1})=51,\qquad
+ \dim\ker B=1,\quad\dim\coker B=2
+\]
+である。標数五でない体ではrankは$52$、kernelは零である。
+これは有理Fourier分解を標数五へ還元して得た結果ではない。
+整数上の関手と写像を先に決定した結果である。
+
+残余$v,w$の作用と整数文字格子も次節以降で確定する。
+位数五に集中する二次係数のうち、五と互いに素な巻数での非消滅と
+原始三次作用の自由成分は、節\ref{v20:notes-primitive-finite}で決定する。
+残るのは固定した生成元に対する係数の具体値、五の倍数の巻数での零・非零、
+三次作用の残余torsion、および次数 $-5$ 以下の奇数負巡回群の拡張である。
+偶数群と $HC^-_{-3}$ までの奇数群は第\ref{notes:v21-cyclic-and-characters}節で確定する。
+actualな有限mixed次数窓は構成できるが、局所Thom模型と比較するには、
+その中の指定した巻数とprimitiveな生成元を保つpacketをさらに構成する必要がある。
+低次数のConnes余核が同じというだけでは、
+整数HMS、全mixed比較、あるいは二次数norm模型へのmixed射影は得られない。
+
+\section{全spectral sequenceでも失われる整数拡張}
+\label{v18:notes-hidden-extension}
+
+論文Iで次の有限比較問題を扱う。
+cohomological次数$0,2,3,5$の自由な生成元を$x,q,k,z$とし、$|u|=2$、
+\[
+ Dk=auq+bu^2x,\qquad Dz=cu^2q+eu^3x,
+ \qquad a>0
+\]
+と置く。$u=0$で恒等写像となる斉次多項式同型について、
+完全不変量は
+\[
+ (b\bmod a,\ c\bmod a,\ \Delta=ae-bc)
+\]
+である。基底変更$q'=q+tux$、$z'=z+suk$で直接証明でき、
+三つの可縮対を加えることで十生成元のstrict mixed complexとして実現できる。
+最小模型の多項式同型からstrict代表のmixed導来同値への持上げも、
+明示したsemifree外積代数加群で与えられる。
+さらに有界有限自由なcohomologyに限定すれば、
+負巡回関手の導来写像比較を整数で証明でき、同じ不変量が
+markedなordinary mixed導来型の必要十分分類を与える。
+無限towerを持つ任意のmixed complexへの主張ではない。
+
+\subsection{保存すべき反例}
+
+任意の素数$p$について
+\[
+ (a,b,c,e)=(p^2,p,p,0),\qquad(p^2,0,p,-1)
+\]
+の二模型は、$u=0$の端を含めた全整数spectral sequenceが一致する。
+非零微分は共通に
+\[
+ d_1k=p^2uq,\qquad d_2z=pu^2q,\qquad d_3(pz)=-pu^3x
+\]
+である。しかし安定偶数次数の巡回群はそれぞれ
+$(\Z/p)^2$と$\Z/p^2$である。
+次数四でも$\Z\oplus\Z/p$と$\Z\oplus\Z/p^2$に分かれる。
+$b\bmod a$は$d_1$で消える$k$の二次作用なので、
+survivor上の微分としては残らず、filtrationの拡張を変える。
+
+したがって高次微分の比較を終えた後も、整数鎖写像の構成が必要である。
+群の階数、全$d_r$、さらには全$E_\infty$の一致をもって比較の完成とはしない。
+反例を標数$p$へ還元すると、periodic理論の各parity次元も$2$と$1$へ分かれる。
+
+\subsection{局所Thom模型に使う有限判定}
+
+四生成元部分の局所Thom模型は
+$a=jd$、$b=c=-j^2$、$e=0$である。
+同じmarkingと$Bk=jdq$を持つ候補の多項式同型条件は
+\[
+ b\equiv c\equiv-j^2\pmod{jd},\qquad jd\,e-bc=-j^4
+\]
+である。該当するmixed subquotientを構成した後には、
+この有限条件から明示的な同型を作れる。
+三次数norm packetへ四次数局所Thom模型を無条件に置換してはならない。
+
+
+\section{整数円周作用を決める格子・自然性・有限模型}
+\label{v19:notes-residual}
+
+本節は、論文III「残余 tower の消滅と全次数の整数 Connes 作用」
+「恒等元成分の明示的な高次巡回模型」
+「整数 $E_2$ 格子と二次微分の位数五制約」、および論文I
+「有限自由cohomologyを持つmixed complexの導来比較と四次切断」
+から、他の比較問題にも使える方法と適用条件を取り出す。
+五次鏡では $M=I(C_5)^{\otimes4}$、$T=(p^{-1})^{\otimes4}$、
+$N=1+T+\cdots+T^4$、$z=x_0^5$ と置くと、actual な整数 Connes 作用は
+\[
+ B[z^ne(m)]=n[z^{n-1}f(Nm)]\quad(n\ge1)
+\]
+だけが非零であり、$\HH_0$、全 $f$ 成分、全 $v,w$ tower では零となる。
+この全次数の一次作用と、なお残る整数高次作用を区別することが出発点である。
+
+\subsection{原始的な文字格子と torsionfree 降下}
+
+整数の縮約を取っただけでは、その直和分解が character twist と可換するとは限らない。
+通常複体の SDR を $(i,p,h)$、摂動後を $(i',p',h')$ とすると、
+homology の実際の文字作用は $p'P_i i'$ で求める。
+五次の場合には有限の外積支持計算から、この作用は broad 部分で通常の
+augmentation-ideal 作用、残余 $v,w$ では恒等作用となる。
+従って残余の不変格子は $\Z z^nv$、$\Z z^nw$ そのもので、
+既存の普通の Hochschild 格子の原始的な直和因子である。
+その証明は $i'$ や $p'$ 自体の equivariance を要求しない。
+また、この直和因子が circle-equivariant な直和因子であるとは限らない。
+
+有理化は、格子を捨てずに零性を検出するために使える。
+一般に $f:A\to L$ の target $L$ が整数 torsionfree なら、
+$f\otimes\overline{\Q}=0$ から $f=0$ が従う。
+必要なのは target の torsionfree 性であり、
+有理基底を整数の原始基底と同じ正規化で同一視することではない。
+五次の全 ordinary HH は整数自由なので、この原理を全次数で適用できる。
+
+具体的には、$\frac1{625}\sum_{h\in H}h$ による射影を
+$\overline{\Q}$ 上だけで使い、identity sector の form homology を計算する。
+その関連次数が一次元で、非零生成類 $\alpha_n,\omega_n$ に対して
+$d\alpha_n=dW\wedge\beta_n$、$d\omega_n=0$ と示せれば、
+その空間全体に誘導される $d$ は零である。
+character 分解と互換な mixed HKR から actual $B$ の零性を検出できるので、
+有限 Koszul 基底と HKR 基底の factorial 規格化は不要となる。
+ただし、$\alpha_n$ が単なる cycle であるだけでは足りず、
+非零で空間を生成することを別に証明する必要がある。
+
+整数で使う自然性には、actual functorial map の同定が必要である。
+固定軸関手 $F$ の trace が normal 座標と外積生成元を零にする写像であることを、
+対角の augmentation と co-Yoneda の自然性から確認する。
+$i'(v)$ の全項が normal 外積を含むため $F_*[z^nv]=0$ となり、
+対象 broad 格子の単射 $M^T\hookrightarrow\Z[H]^T$ から
+$B[z^nv]$ の broad 成分を整数で排除できる。
+閉じた写像であることだけを示した任意の ordinary 模型の写像では、
+この自然性の議論を代用できない。
+
+\subsection{明示的な lift から高次作用を読む}
+
+微分を $D=b+uB$、$|u|=-2$ とする。
+$b$-cycle $a$ に対し $Ba=b\beta$ を解ければ、
+$a-u\beta$ の $D$ は $-u^2B\beta$ から始まる。
+この境界方程式を順に解き、解けなくなった最初の係数を homology に射影すると、
+対応する高次微分を得る。一次作用 $B$ が homology 上で零であっても、
+この手続の三段目以降が零になるとは限らない。
+
+五次の identity 成分では、明示的な四形式
+$\alpha_n,\beta_n,\gamma_n,\eta_n$ によって
+$\widetilde\alpha_n=\alpha_n-u\beta_n+u^2\gamma_n-u^3\eta_n$
+を構成できる。形式基底を
+$\omega_j=625x_0^{5j}dx_0\cdots dx_4$、
+$|\omega_j|=3-2j$、$|\xi_j|=-2j-2$ とすると、完全な式は
+\[
+ D\omega_j=0,\qquad
+ D\xi_j=-\frac{j^3}{5}u^3\omega_j
+       -\left(\prod_{r=1}^4(5j-r)\right)u^4\omega_{j-1}
+       \quad(j\ge1)
+\]
+となる。これが鎖模型全体を与える理由は、$u=0$ での写像が
+identity ordinary homology の全基底を非零基底へ写すことである。
+各 $u^N$ 商で有限 filtration の比較を行い、完備化へ移れば擬同型を得る。
+本例の fine form 複体は鎖次数が上に $3$ で有界であり、
+各全次数で現れる $u$ 冪も有限なので、完成による追加の極限問題はない。
+
+ここで $R_j=\prod_{r=1}^4(5j-r)$ とすると、
+$\omega'_j=\omega_j+(5R_j/j^3)u\omega_{j-1}$ という
+有理の三角基底変更で $D\xi_j=-(j^3/5)u^3\omega'_j$ となる。
+従って $d_2=0$、各関連次数の $d_3\ne0$ であり、
+表示された $u^4$ 項は独立な非零 $d_4$ を意味しない。
+明示 lift の係数と spectral sequence の微分は、このように区別する。
+
+actual mixed 比較は代数閉・標数零の体上で適用条件を満たす HKR を使い、
+有理の零性・非零性は忠実平坦性で降下する。
+fine 次数を保持する period 変数 $t^{\pm1}$ を使う場合、
+bar と微分形式は period 基底に相対的に取り、$d(t)=0$ とする。
+絶対微分の $dt$ を加えることや、ordinary Hochschild 複体を
+second-kind Hochschild 複体へ無条件に交換することは含まない。
+この形式模型だけでは、係数 $j^3/5$ を整数 Hochschild 格子の係数とは同定できない。
+節\ref{v20:notes-primitive-finite}では別に構成したactualな忘却関手を用いて
+必要な原始類の規格化を証明する。その追加の比較により三次作用の自由成分は決まるが、
+形式模型全体を整数mixed模型と同一視するものではない。
+
+\subsection{負巡回の左端と canonical な位数五の検出核}
+
+負巡回 filtration を $p\ge0$ とし、
+$E_1^{p,h}=u^p\HH_h$、全次数を $h-2p$ とする。
+このとき $d_r$ の行き先は $(p+r,h+2r-1)$ であり、
+\[
+ E_2^{0,h}=\ker B_h,\qquad
+ E_2^{p,h}=u^p(\ker B_h/\operatorname{im}B_{h-1})\quad(p\ge1).
+\]
+左端には前の列がないため、全ての列を $H(\HH,B)$ として扱えない。
+特に $\Lambda=M^T$、$Q_j=\Lambda/(jNM_T)$ と置けば、
+次数 $1-2j$ の broad 格子は左端では $\Lambda$、正の列では
+\[
+ Q_j\cong(\Z/j)^{51}\oplus\Z/(5j)
+\]
+である。負巡回と $u$ を可逆化した模型では、この端の差が残る。
+
+固定軸の不変格子を $\widetilde\Lambda=\Z[H]^T$ とする。
+$M\subset\Z[H]$ が整数直和因子なので
+$\widetilde\Lambda/\Lambda\hookrightarrow\Z[H]/M$ は torsionfree であり、
+$\Lambda\subset\widetilde\Lambda$ は原始的である。
+従って axis 制限の $E_2$ 上の核は
+\[
+ K_j=\ker\left(Q_j\longrightarrow
+              \widetilde\Lambda/j\widetilde\Lambda\right)
+     =j\Lambda/(jNM_T)\cong\Lambda/NM_T\cong\Z/5.
+\]
+$\Lambda/NM_T$から$K_j$への同型は$[a]\mapsto[ja]$であり、
+$K_j$は任意のSmith基底の選択に依らない。
+この核は、$j$ に含まれる全ての素数の torsion のうち
+axis 関手が検出できない部分を正確に指定する。
+
+有理 $d_2$ の零性と、残余 $v$ の axis 像零を組み合わせると、
+整数の非零 $d_2$ が起こり得るのは
+\[
+ d_2(u^p z^{j-1}v)\in u^{p+2}K_j,
+ \qquad p\ge0,\ j\ge1
+\]
+だけであり、全次数で $5d_2=0$ を得る。
+これは単なる五 primary 性より強い、指数五の制約である。
+一方、有理零性から $d_2=0$ とは結論できない。
+この段階の target は ordinary HH と異なり、実際に整数 torsion を持つからである。
+左端から出る写像にもこの制約を使えるのは、target が $p+2\ge2$ にあるためである。
+
+\subsection{有界有限自由対象の負巡回比較と $u^4$ 判定}
+
+この段落では cohomological 規約
+$|d|=1$、$|B|=-1$、$|u|=2$ を用いる。
+$\Lambda_\epsilon=\Z[\epsilon]/(\epsilon^2)$、$|\epsilon|=-1$ とすると、
+strict mixed complex は dg $\Lambda_\epsilon$ 加群である。
+通常 cohomology $H$ が有限個の次数に支持された有限自由整数群なら、
+整数 SDR から
+\[
+ M=(H[u],D),\qquad D=\sum_{s\ge1}u^s\delta_s,
+ \qquad |\delta_s|=1-2s
+\]
+という有限な最小模型を作れる。
+この仮定の下で actual な負巡回関手は ordinary mixed 導来写像を検出し、
+対象の full subcategory 上で充満忠実である。
+証明では、整数 semifree 解消からの写像と
+$\Hom_{\Z[u]}(M,\operatorname{NC}(C'))$ を係数ごとに同定する。
+任意の完成関手に同じ検出性があると仮定しているわけではない。
+
+$H$ の marking を保つ導来同型は、$F\bmod u=1_H$、
+$D'F=FD$ を満たす多項式同型 $F$ と同値である。
+$H$ の支持幅を $w$ とすれば、
+\[
+ N=1+\left\lfloor\frac{w+1}{2}\right\rfloor
+\]
+に対する $u^N$ 切断の marked な鎖同型で判定できる。
+必要な情報は微分・$u$ 作用・$u=0$ の marking であり、
+切断の cohomology 群だけ、または全 spectral sequence の一覧だけではない。
+
+四生成元を $x,q,k,\zeta$、次数を $0,2,3,5$、一次作用を $Bk=aq$、$a>0$ とすると、
+\[
+ Dk=auq+bu^2x,\qquad D\zeta=cu^2q+eu^3x,
+ \qquad Dx=Dq=0
+\]
+であり、marked ordinary mixed 型の完全不変量は
+\[
+ (b\bmod a,\ c\bmod a,\ ae-bc).
+\]
+支持幅が五なので $u^4$ で十分となる。
+局所 Thom 型 $M(jd,-j^2,-j^2,0)$ との marked な比較は
+\[
+ b\equiv c\equiv-j^2\pmod{jd},\qquad jd\,e-bc=-j^4
+\]
+と同値である。
+
+この有限判定を使うには、比較する四生成元対象を実際の mixed 対象として構成しておく。
+全 MF 圏の HH から四つの群を抜き出す操作だけでは、
+mixed 部分商または mixed 直和因子の存在は得られない。
+また全 MF の HH は無限 tower を持つので、上の有界有限自由性を満たさない。
+全次数で各群が自由であることと、有限対象に対する導来検出定理の仮定は別である。
+節\ref{v20:notes-primitive-finite}で構成するactualな有限次数窓には、
+この $u^4$ の必要十分判定を適用できる。
+ただし、窓の存在と四生成元packetの存在は別であり、
+高次鎖係数を決めて指定した通常射影の持上げを検証する段階が残る。
+
+
+\section{原始格子の規格化から整数高次作用を検出する方法}
+\label{v20:notes-primitive-finite}
+
+この節の目的は、有理計算・原始整数格子・actualな有限mixed対象を
+一つの比較に用いる際の手順を残すことである。
+五次で新たに決定できるのは、五と互いに素な巻数での二次作用の非消滅と、
+原始格子に対する三次作用の自由成分である。
+全整数mixed型、巻数ごとの直和分解、整数HMSの完成は含まない。
+
+\subsection{最高二外積次数ではfactorialの差を消せる}
+
+$R=\Q[t,t^{-1}]$、$|t|_{\rm coh}=2$、$S_R=R[x_0,\ldots,x_4]$ と置く。
+有限character coverの準同型
+\[
+ A_\Q\longrightarrow B=\operatorname{Mat}_H(S_R),\qquad
+ f\in e_\mu A^{2n}e_\lambda\longmapsto ft^nE_{\mu\lambda}
+\]
+は曲率$W$を$tW$に写す。有限projective加群の係数拡大とmatrix Moritaを用い、
+続いて絶対$\Q$相対Hochschild鎖から$R$相対鎖への標準写像を取ると、
+実際のmixed写像が得られる。相対化により$d(t)=0$であり、$dt$を追加しない。
+
+この写像をordinary小模型上で計算するには、単に微分と可換する写像を選ぶだけでは足りない。
+$P_A,P_B$を有限対角とし、
+\[
+ X=B_R^e\otimes_{(A_\Q)^e}P_A
+\]
+のaugmentationを$P_B$へ持ち上げる。
+有限Koszul SDRによって
+$\Hom(X,P_B)\to\Hom(X,B)$が擬同型なので、このliftはhomotopyまで一意である。
+各頂点から外積cellの終点へのmatrix unitを使う明示liftはaugmentationを保つ。
+したがってco-Yonedaの自然性により、これがactualなHochschild写像を表す。
+traceを取ると各閉路のmatrix unitは$1$に写り、係数は
+$\Q[H]\to\Q$のaugmentationとなる。
+閉路に沿うperiod指数はtelescopingで頂点の代表に依らなくなる。
+
+可換targetでのみWalkerのmixed比較を適用する
+\cite[Proposition~7.2, Definition~7.7, (7.9), Theorem~7.10]{WalkerCurvedV20}。
+規約は$b=t\,dW\wedge$、$B=d_{S_R/R}$に固定する。
+二側barの通常微分を
+$d_{\rm bar}(1[x_i]1)=x_i\otimes1-1\otimes x_i$、
+曲率挿入を$\delta_{\rm bar}(1[]1)=1[tW]1$とすれば、
+二乗は$t(W_L-W_R)$となり、Koszul対角の規約と一致する。
+trace後の$B(a)=1[a]$はHKRで$da$に写り、既知の正符号の$nN$とも一致する。
+Walkerの上記比較はこの$+dw$と$B=d$の規約であり、$u$の反転は行わない。
+Koszul対角からcompleted curved barへの比較を
+$F=\sum_{r\ge0}F_r$とし、$F_0$を通常のantisymmetrizationに選べる。
+曲率補正$F_r$は外積長$k$をbar長$k+2r$へ送る。
+その帰納方程式は
+\[
+ d_{\rm bar}F_r-F_rd_P=F_{r-1}\delta_P-\delta_{\rm bar}F_{r-1}.
+\]
+両辺の曲率が同じなので右辺は閉じており、未摂動のHom複体の正のresolution次数は
+負のExtに当たって零である。従って補正を斉次に構成できる。
+bar長に関する完備化では各長さへの寄与は有限である。
+
+五変数では外積長四・五からの全補正がbar長六以上になり、
+相対HKRの$\Omega^{>5}_{S_R/R}=0$によって消える。
+先頭項の$k!$とHKRの$1/k!$は相殺する。
+同じ議論は$d$変数の最高二外積次数$d-1,d$に再利用できる。
+ただし、それより低い外積次数を含む代表元には追加の確認が必要である。
+五次の$v$に含まれる外積長二の項は、有限対角のmatrix traceを取った時点で
+係数$a_3-a_4$のaugmentationが零となり、厳密に消える。
+bar補正へ送った後にも消えると仮定するのではなく、この順序で処理する。
+
+\subsection{有理係数の分母が二次作用の非消滅を強制する}
+
+$V_j=z^{j-1}v$、$W_j=z^jw$と書く（$j\ge1$）。
+上のactualな比較によって原始なordinary整数類の像は
+\[
+ V_j\longmapsto t^{j+3}\alpha_{j-1},\qquad
+ W_j\longmapsto625t^{j+1}x_0^{5j}\Omega
+\]
+と決まる。四形式のliftに戻すperiod因子は順に
+$t^{j+3},t^{j+2},t^{j+1},t^j$であり、その三次項は
+$-125j^3u^3t^{j+1}x_0^{5j}\Omega$である。
+従って原始類に対する有理三次係数は$-j^3/5$である。
+
+$\kappa\in\Lambda/NM_T\cong\Z/5$を固定して
+\[
+ d_2(V_j)=c_ju^2\iota_j(\kappa),\qquad
+ \lambda_j=\begin{cases}1,&c_j=0,\\5,&c_j\ne0\end{cases}
+\]
+と置く。二次作用の像は$K_j$に入り、$V_j$への二次流入はないので
+\[
+ E_3^{p,-2j-2}=u^p\lambda_j\Z V_j,
+ \qquad
+ \operatorname{pr}_{W_j}d_3(u^p\lambda_jV_j)
+ =-\frac{\lambda_jj^3}{5}u^{p+3}W_j.
+\]
+$W_j$は整数の原始直和因子だから右の係数は整数でなければならない。
+この単純な整除条件が
+\[
+ 5\nmid j\quad\Longrightarrow\quad
+ \lambda_j=5,\qquad c_j\in(\Z/5)^\times
+\]
+を強制する。特に$d_2$は非零であり、巻数一では標的にtorsionがなく
+\[
+ d_3(5u^pv)=-u^{p+3}zw
+\]
+を完全に決定できる。
+これは有理化だけでtorsion写像を検出したという主張ではない。
+actualなprimitive markingと、整数の次頁sourceが取り得る二つの格子を
+有理係数に合わせて検証した結果である。
+
+$j\ge2$の残る三次torsionはaxis自然性により
+\[
+ d_3(\lambda_jV_j)
+ =u^3\left(-\frac{\lambda_jj^3}{5}W_j+\tau_j\right),\qquad
+ \tau_j\in K_{j-1}/(c_{j-1}K_{j-1})
+\]
+に限られる。ここで$cK$は$c$倍写像の像を表す。
+$5\nmid(j-1)$なら直前の二次作用が$K_{j-1}$全体を消すので$\tau_j=0$となる。
+結果は次のように分かれる。
+\begin{center}
+\begin{tabular}{c|c|c}
+巻数 & 三次source & 三次作用の未決定部分\\\hline
+$j=1$ & $5\Z V_1$ & なし：$d_3(5V_1)=-u^3W_1$\\
+$j\equiv2,3,4\pmod5$ & $5\Z V_j$ & なし：$d_3(5V_j)=-j^3u^3W_j$\\
+$j\equiv0\pmod5$ & $\lambda_j\Z V_j$ & $\lambda_j\in\{1,5\}$\\
+$j\equiv1\pmod5,\ j>1$ & $5\Z V_j$ & 上の位数五の$\tau_j$
+\end{tabular}
+\end{center}
+五の倍数の行でも、sourceを固定すれば三次作用は
+$-(\lambda_jj^3/5)u^3W_j$全体である。
+五と互いに素な$j$における$c_j$の具体的な単元値は、固定した$\kappa$に対してなお未決定である。
+局所Thomの予測$c_j=-j\bmod5$を、この非消滅から代入することはできない。
+
+また$5\nmid j$のとき、二次作用を受けた正の奇数列は
+\[
+ (E_3^{p,1-2j})_{\rm broad}
+ =u^p Q_j/K_j\cong u^p\Lambda/j\Lambda
+ \cong u^p(\Z/j)^{52}\qquad(p\ge2)
+\]
+となる。$p=1$には入ってくる$d_2$がなく$uQ_j$が残り、
+$p=0$は元のfree broad格子である。端の二列を一律に商にしない。
+
+\subsection{actualな有限mixed次数窓を先に作る}
+
+$C=(C_*,b,B)$の下端good truncationは、次数$a$で$\ker b$を取り、
+その下を零にするstrict mixed部分複体$L_aC$である。
+上端truncationは次数$b_0$で$D_{b_0}/bD_{b_0+1}$を取り、
+その上を零、上端の$B$を零とするstrict mixed商$U_{b_0}D$である。
+$bB=-Bb$により両操作は定義でき、
+\[
+ C[a,b_0]=U_{b_0}L_aC,\qquad
+ C\longleftarrow L_aC\longrightarrow C[a,b_0]
+\]
+はactualなordinary mixed導来部分商となる。
+通常homologyは区間$[a,b_0]$内の$H_*(C)$と同じである。
+鎖群自体の自由性を要求せず、必要ならsemifree解消の後に整数SDRを取る。
+
+五次では
+\[
+ C_j=C[-2j-2,3-2j]
+\]
+という幅五の窓を使える。通常homologyのrankは
+\begin{center}
+\begin{tabular}{c|c|c}
+$j$ & 下から六次数のrank & 全rank\\\hline
+$1$ & $(53,53,52,53,256,1)$ & $468$\\
+$2$ & $(53,53,53,53,52,53)$ & $317$\\
+$j\ge3$ & $(53,53,53,53,53,53)$ & $318$
+\end{tabular}
+\end{center}
+一次作用は窓内の$(j+1)N,jN,(j-1)N$であり、最後は$j\ge2$で現れる。
+この窓は$V_j$をsourceとする$d_2,d_3$と、そのsource・target格子を保つ。
+証明では窓外からsourceへ入る低次微分、targetから窓外へ出る低次微分が
+既知の全$B$と$d_2$の支持制約によって零であることを使う。
+任意の窓が任意の高次微分を保存するとは主張しない。
+
+有限自由homologyの支持幅が五なので、marked mixed導来型は$u^4$鎖切断で検出できる。
+$d_2$だけなら幅三の窓$C[-2j-2,1-2j]$、$u^3$切断で十分であり、
+そのhomologyのrankは$j=1$で$211$、$j\ge2$で$212$である。
+ただし、これらはactualな鎖係数を得るための有限対象であり、
+既存のordinary小模型へ未構成のmixed作用を追加する許可ではない。
+
+\subsection{二次係数に必要な五進精度と鎖lift}
+
+$r=\nu_5(j)$とする。Smith基底で
+$Q_j=(\Z/j)^{51}\oplus\Z/(5j)$と書くと、$K_j$は最後の因子の$j$倍部分群である。
+従って
+\[
+ K_j\longrightarrow Q_j\otimes\Z/5^m
+\]
+は$m\le r$で零、$m\ge r+1$で単射である。
+この ordinary 標的への係数変更における最小の検出係数環は
+$\Z/5^{\nu_5(j)+1}$となる。
+ordinary HHが整数自由なので$E_1$は係数変更でき、正の奇数targetの$E_2$は
+既知の$jN$のcokernelの係数変更である。
+追加のTorによる偶数側のkernelを、この指定したtargetの計算と混同しない。
+
+actual bar上で$V_j$の整数cycle代表を$a_j$とし、
+$b\beta_j=-Ba_j$を解けば
+\[
+ (b+uB)(a_j+u\beta_j)=u^2B\beta_j
+\]
+である。ordinary比較を通した$[B\beta_j]$のbroad成分を$t_j\in\Lambda$とすると、
+その商類が$K_j$に入ることから$t_j\in j\Lambda$となる。
+$N$のSmith基底の最後の座標を$\ell:\Lambda\to\Z$とすれば、向きを固定して
+\[
+ c_j=\frac{\ell(t_j)}{j}\pmod5
+\]
+と抽出できる。$j=5^rj'$、$5\nmid j'$なら、最小精度上の式は
+\[
+ c_j=(j')^{-1}\frac{\ell(t_j)}{5^r}\pmod5.
+\]
+ここで割算は$5^r(\Z/5^{r+1})\cong\mathbb F_5$という同型を意味する。
+$\beta_j$の変更は$jNM_T$の元を加えるので係数は変わらない。
+
+したがって$j=1,2,3,4$で残る単元値は$\mathbb F_5$で検出できる。
+二次作用の零・非零自体が初めて未決定となる$j=5$を、
+この ordinary 標的だけから判定するには$\Z/25$が必要である。
+$j=5$の$\mathbb F_5$上の像は、整数$c_5$が非零でも零となる。
+この精度不足を零性の証明と取り違えないことが、次の計算の最も基本的な条件となる。
+
+\subsection{四生成元への縮約に残る対称性と射影条件}
+
+幅五の窓から通常homologyの四原始直線を選ぶことはできるが、
+それだけではmixed直和因子にはならない。
+全character群$H=(C_5)^4$に関してequivariantな四生成元分裂は存在しない。
+異なる四次数に各rank一を持つ整数表現への奇数位数の$H$の作用は自明である一方、
+全圏の不変格子は$V,W$のtowerに限られ、その上の$B$は零だからである。
+特に非零の$Bk=5jq$を持つ四生成元模型とは両立しない。
+
+$V_j,W_j$ を含み非零の broad 一次作用を持つ equivariant packet の
+通常 homology の全 rank は少なくとも $106$ である。
+これは rank $52$ の source・target 格子それぞれの整数不可分性による。
+後の第\ref{notes:v21-cyclic-and-characters}節で、その証明原理と全 Thom 模型への意味を整理する。
+rank 十の同変直和因子は排除されるが、非 equivariant な直和因子や一般の導来部分商は別問題である。
+
+指定した通常射影のmixed持上げは有限の整数線形方程式で判定できる。
+この段落ではcohomological規約$|u|=2$を用い、支持を$[0,5]$にshiftする。
+actualな最小模型を
+\[
+ D=u\delta_1+u^2\delta_2+u^3\delta_3,\qquad |\delta_r|=1-2r
+\]
+とし、通常homology上の整数射影$P^2=P$を固定する。
+$F=P+uF_1+u^2F_2$、$|F_r|=-2r$について必要十分条件は
+\[
+\begin{aligned}
+ [\delta_1,P]&=0,\\
+ [\delta_2,P]+[\delta_1,F_1]&=0,\\
+ [\delta_3,P]+[\delta_2,F_1]+[\delta_1,F_2]&=0.
+\end{aligned}
+\]
+$P,F_1,F_2$は偶次数なので、ここでの括弧は通常の交換子である。
+$F^2=F$という追加の二次方程式は不要である。
+実際、$T=F^2-F$は次数を少なくとも二つ下げるので$T^3=0$となり、
+\[
+ E=6F^5-15F^4+10F^3
+\]
+は整数の鎖射影で$E\bmod u=P$を満たす。
+$K=EP+(1-E)(1-P)$は$u=0$で恒等、逆が有限な整数多項式となるため、
+$K^{-1}DK$は$P$と可換し、所望のmixed導来直和分解を与える。
+
+この判定に代入する$\delta_2,\delta_3$はactualな窓から転送された鎖係数である。
+spectral sequenceの$d_2,d_3$だけでは足りない。
+射影が得られた後に初めて、四次数の不変量
+$(b\bmod a,c\bmod a,ae-bc)$とThom比較条件を適用できる。
+指定した$P$の持上げが失敗しても、別のmarkingや全ての導来部分商の不存在を意味しない。
+
+
+\begingroup\small
+\section{整数巡回拡張と文字格子から得られる比較の原理}
+\label{notes:v21-cyclic-and-characters}
+
+この節は、整数二次係数の数値を未決定のまま扱える構造を整理する。
+詳細な証明は論文IIIの「整数巡回スペクトル系列の退化」、
+「二次作用の相補係数」、「文字格子の不可分性」、
+「文字作用の高次整合性」の各節に置く。
+以下ではホモロジー次数と $|u|=-2$ を用いる。
+
+\subsection{非零の自由三次成分から全高次微分を止める}
+
+全圏の ordinary homology は上に有界である。
+二次微分の後に残る負の偶数次数は $\lambda_j\Z V_j$ だけであり、
+その三次微分は原始な自由 target $W_j$ に非零係数
+$-\lambda_jj^3/5$ で写る。
+従って三次微分の kernel は零である。
+全ての奇数 source の三次微分は、自由 target と有理 mixed 比較から零となる。
+この段階で偶数 Hochschild 次数に残るのは $h=0$ の $M$ だけである。
+
+以後の微分の消滅には、単なる次数差だけでは足りない。
+負の奇数 source から $M$ への矢印は、次数だけなら存在し得る。
+しかし、有理化した source は $u$-torsion であり、$M$ 上の $u$ は単射である。
+$u$ 線形性が有理微分を消し、整数自由 target が整数微分も消す。
+この二段階の議論で $E_4=E_\infty$ を得る。
+上端三の strict good truncation によって各全次数の列数を有限にすれば、
+強収束についても完備化の曖昧さを残さない。
+
+結果として、整数上で
+\[
+ HC^-_{2k}=0\ (k>0),\qquad HC^-_{-2k}\cong u^kM\ (k\ge0),
+ \qquad HP_{2k}\cong M\ (k\in\Z)
+\]
+が確定する。$M$ の rank は $256$ であり、ここには filtration extension がない。
+奇数自由階数は次数 $3,1,-1,-3,-5,\ldots$ に対して
+$1,2,55,56,56,\ldots$ である。
+
+\subsection{分母は二つの整数二次係数の積を決める}
+
+$P=M_T$、$A=M^T$ とし、$N:P\to A$ の最後の原始 Smith 対を
+$Nk_*=5q_*$ と固定する。
+$\kappa=[q_*]$ を使って $d_2(V_j)=c_ju^2\iota_j\kappa$ と書く。
+別の二次係数を
+\[
+ \beta_j=\operatorname{pr}_{W_j}\delta_2(e_j(k_*))\bmod5
+\]
+と定める。これは ordinary marking を固定した最小模型の選択に依存しない。
+実際、marked 基底変更 $1+uF_1+\cdots$ による係数の変化は
+$5j$ の倍数である。
+
+有理二次 lift の Smith 最終座標にだけ $1/5$ が現れるため、
+原始三次係数の等式から
+\[
+ \beta_jc_j\equiv j^3\pmod5
+\]
+を得る。$5\nmid j$ では、二つの二次係数の一方を決めれば他方も決まる。
+$5\mid j$ では積の零性しか分からない。
+局所 Thom の候補 $c_j=-j$、$\beta_j=-j^2$ をこの積関係だけから
+個別に結論してはならない。
+
+\subsection{associated graded の torsion が自由格子に吸収される}
+
+全次数 $-3$ の actual negative cyclic complex で残る境界は
+\[
+ P\longrightarrow A\oplus\Z^2,\qquad
+ k\longmapsto(Nk,b_1(k),\gamma_1(k))
+\]
+という行列である。他に自由 rank $54$ の成分がある。
+Smith の単位列を消すと、上の余核は
+\[
+ \Z^3/\Z(5,b_1(k_*),\gamma_1(k_*))
+\]
+になる。$\beta_1c_1=1$ なのでこの一列は primitive であり、余核は $\Z^2$。
+従って
+\[
+ HC^-_{-3}\cong\Z^{56}
+\]
+である。ところが $E_\infty^{1,-1}\cong Q_1\cong\Z/5$ は消えない。
+この有限商は実際の filtration の自由格子との非分裂拡張に吸収される。
+toy 模型だけでなく、研究対象の全 fine graded 圏自身にこの現象が現れる。
+
+一般の奇数全次数 $3-2k$ ($k\ge3$) では、各 associated graded の
+有限部分の位数の積は
+\[
+ 5(k-2)^{52}((k-3)!)^{55}
+\]
+となる。未知の $\lambda_j$ が隣り合う因子間で相殺するため、
+この数は未知係数の零・非零に依存しない。
+それでも実際の群の torsion 位数は別問題であり、$k=3$ がその最初の反例である。
+
+\subsection{整数 character 格子の局所性は分裂を阻む}
+
+素数 $p$ と偶数 $r\ge2$ に対し、$I=I(C_p)$ の外部 tensor 積を取り、
+$T=(p_1\cdots p_r)^{-1}$ とする。
+\[
+ (I^{\otimes r})_T\cong
+ \frac{\Z[p_1,\ldots,p_r]}
+ {(1+p_i+\cdots+p_i^{p-1},\ p_1\cdots p_r-1)}.
+\]
+右辺は有限自由な cyclic 群環加群であるため、その同変自己準同型環は右辺自身である。
+mod $p$ で $y_i=p_i-1$ と置けば、これは $y_i$ が冪零な局所環になる。
+idempotent を mod $p$ で判定し $p$ 進分離性を使えば、
+整数上および $p$ 局所上の非自明な直和分裂がないことが分かる。
+双対の invariant 格子も同じ性質を持つ。
+
+五次の $P,A$ の rank はそれぞれ $52$ である。
+$P\oplus\Z$ または $A\oplus\Z$ では、自明文字との Hom が両方向で零なので、
+同変射影が自明部分と broad 部分を混ぜることもできない。
+従って非零な $jN$ を含む同変 mixed 直和因子は、その両側の $52$ 次元格子を
+丸ごと保持する必要がある。
+$V_j,W_j$ を加えると必要な通常 rank は少なくとも $106$ となる。
+$5\nmid j$ なら二次・三次微分の自然性から、$V_j,W_j$ の一方を保持するだけで
+この全体が強制される。
+さらに $\tau_j\ne0$ なら隣の norm 対も必要になり、rank は少なくとも $210$ となる。
+特にその場合、従来の四つの次数だけに支持を持つ同変 packet は存在しない。
+
+この議論は integral equivariant projector に対する障害である。
+有理固有空間の分裂、非同変な直和因子、一般の導来部分商を同時に排除するものではない。
+rank $106$ の下界に達する actual mixed 直和因子の存在も未証明である。
+
+\subsection{文字作用の一次補正を使う別の mod 五検出器}
+
+ノルムの短完全列
+\[
+ 0\longrightarrow P\xrightarrow{N}A\longrightarrow\Z/5\longrightarrow0
+\]
+は、生成元 $\kappa$ から非零類
+$\eta\in H^1(H,P)$ を定める。
+具体的には lift $\widetilde\kappa\in A$ に対し
+$Na_g=(g-1)\widetilde\kappa$ を解き、$\eta=[a_g]$ とする。
+論文IIIの計算により
+\[
+ H^1(H,P)\cong(\Z/5)^2,\qquad H^1(H,A)\cong\Z/5.
+\]
+$jN$ に対する接続写像も $\iota_j\kappa$ を同じ $\eta$ へ送る。
+
+ordinary homology 上の最小模型では、文字作用を
+$F_g=g_0+ug_1+\cdots$ と書く必要がある。
+$\delta_2(V_j)$ の broad 成分を $t_j$、$g_1(V_j)$ の broad 成分を $s_g$ とすると
+\[
+ (g-1)t_j=jNs_g,\qquad [s_g]=c_j\eta.
+\]
+$c_j\ne0$ の場合、ordinary 作用 $g_0$ を補正なしの厳密な mixed 作用として
+用いる最小模型は存在しない。従って整数の同変 SDR を仮定した小模型化は使えない。
+非同変に縮約した後に文字作用の補正を転送する必要がある。
+
+$H^1(H,P)$ は五で消えるため、係数変更
+$H^1(H,P)\to H^1(H,P/5P)$ は単射である。
+従って actual な整数 $g_1$ の情報を保てば、$j=5$ でも $s_g\bmod5$ から
+$c_5\eta$ を検出できる。
+これは ordinary $d_2$ の target だけを mod 五にする方法ではない。
+後者では引き続き mod $25$ が最小精度である。
+actual な $g_1$ は未構成なので、この新しい検出器だけで $c_5$ を計算済みとしない。
+
+整数 SDR $bh+hb=1-ip$ と actual な文字鎖写像 $G$ が得られれば、
+HPL による一次補正は
+\[
+ g_1=-pBhGi-pGhBi
+\]
+である。$\delta_2=-pBhBi$ に比べ、こちらは各項で $B$ を一回だけ使う。
+これが具体計算を簡単にするかは、bar と有限対角の actual 比較の構成に依存する。
+
+\subsection{Fermat 曲面格子への橋で保つべき区別}
+
+Gvirtz--Skorobogatovの公表された記述\cite[Lemma~2.1]{GS2022v21}により、
+五次 Fermat 曲面の $h^\perp$ は $P$ と同じ群環表示を持ち、
+$A\cong P^\vee$ は $H^2(E;\Z)/\Z h$ に対応する。
+さらに、同論文 Proposition~2.4 の交叉公式を用いれば、$N$ と原始交叉写像の
+整数同定も明示できる。$R=\Z[t]/\Phi_5(t)\cong I(C_5)$ を $1\mapsto t-1$ で表示し、
+$\varphi(0)=1$, $\varphi(1)=-1$, 他は零として
+$\beta(t^a,t^b)=\varphi(a-b)$ と置く。
+その行列は対角が全て一の下三角行列であり、$\beta_M=\beta^{\otimes4}$ は
+$H$-不変な完全 pairing である。
+\[
+ \Theta:A\xrightarrow{\sim}P^\vee,\qquad
+ \Theta(a)([y])=-\beta_M(a,y)
+\]
+とすれば、Pham marking $\psi:P\cong h^\perp$ の下で
+\[
+ -\beta_M(Nx,y)=\langle\psi(x),\psi(y)\rangle
+\]
+が成り立つ。実際、群環の生成元 $x=t_1^at_2^bt_3^c$ と $y=1$ に対する
+左辺は $-\varphi(a)\varphi(b)\varphi(c)-\varphi(-a)\varphi(-b)\varphi(-c)$ であり、
+これは公表された交叉公式と一致する。
+unimodularity による $H^2(E;\Z)/\Z h\cong(h^\perp)^\vee$ を通じて
+target の marking $\chi$ を定めると、$\chi N=i\psi$ を得る。
+従って ordinary norm 対と交叉格子対の整数同定は完了している。
+
+残るのは、この明示的 $\Theta$ が actual な巡回 pairing と一致すること、
+残余 $V_j,W_j$ の marking と高次作用も保存することを示し、
+全 rank $106=2b_2(E)$ の Thom mixed 模型へ比較を延ばす問題である。
+この矢印の同定だけでは、固定した $\kappa$ に関する $c_j$ の値は決まらない。
+この橋は $H$-同変であり、座標置換群 $S_4$ の幾何的作用と
+高次整合性を保つ比較は別に構成する必要がある。
+
+Fermat 格子の古い記述には訂正がある。
+surface case は同文献の Remark~2.2、一般の整理は
+Looijenga の新しい論文\cite[Introduction, Sections~1,4]{Looijenga2026v21}を参照する。
+特に primitive homology の kernel と primitive cohomology の quotient を区別する。
+後者の Corollary~4.2 末尾の kernel に関する句は Section~1 の単射性と整合しないため、
+この句を本研究の証明入力として使用していない。
+本節の不可分性と群コホモロジーは上の代数的直接証明によって確保する。
+
+
+\section{全broad因子・最初のtorsion・有限bar比較の利用法}
+五を可逆にした係数では、mixed導来圏上のcharacter冪等元が
+全broad因子を分離する。そのactualな固定軸関手による比較、
+各巻数の $B=jN$、全broad負巡回群は論文III\cite[全broad mixed因子の節]{IntegralMirrorIII}
+に証明を置く。整数上のrank $106$ 下界や五進接着と矛盾しない。
+
+ordinary markingを固定した転送のSchur補元から
+\[
+ \det\begin{pmatrix}jN&b_j\\a_j&e_j\end{pmatrix}=-j^{55}
+\]
+を得る。この式とactualな有限整数行列を使うと、任意の素数$\ell$について
+torsionが初めて現れる次数は$-2\ell-1$である。
+$\ell\ne5$では局所群は$\Z_{(\ell)}^{56}\oplus(\Z/\ell)^{52}$となる。
+五進側では
+\[
+ HC^-_{-11}\otimes\Z_{(5)}\cong\Z_{(5)}^{56}\oplus T_5,
+ \quad T_5=(\Z/5)^a\oplus(\Z/25)^b,
+ \quad b\in\{0,1\},\quad50\le a+b\le52.
+\]
+証明・仮定は論文III\cite[転送行列式と最初のtorsionの節]{IntegralMirrorIII}に置く。
+精密な$a,b$および$c_5$は未計算である。
+
+actualなordinary-to-II比較はPolishchuk--Positselskiの生成仮定を検証した上で行い、
+completed cyclic barからの転送は
+\[
+ D=d_K+p\Delta i-p\Delta h\Delta i+p\Delta h\Delta h\Delta i,
+ \qquad\Delta=b_W+uB
+\]
+となる。これはbar長五以下の有限データを使う存在定理であり、
+原始markerを保つ具体的なSDRの疎行列計算は残る。
+この有限性を$c_5$の評価結果や、整数HMSそのものと混同しない。
+完全証明は論文III\cite[有限Koszul対角の節]{IntegralMirrorIII}にある。
+
+\section{算術データから決まる範囲と整数mixed実現}
+\label{v21:notes-arithmetic-realization}
+
+整数の二次作用を決めるには、actualな鎖係数、または巻数間を結ぶ追加の自然性が必要である。
+その理由を、既知の全ordinary格子・一次作用・有理三次係数を同時に保つ
+明示的な実現によって示す。以下は非同変な一般mixed complexについての定理であり、
+本研究のMF圏のcharacter関手や固定軸関手を実現した模型についての定理ではない。
+
+\subsection{既知の整数一次作用と有理三次作用が許す全二次係数}
+\label{v21:subsec-arithmetic-sharpness}
+
+次の実現命題は、実際の圏の係数を計算する命題ではない。
+全 ordinary 群、全一次作用、および原始生成元での有理三次係数を
+入力とする算術的制約の正確な限界を述べる。
+特に、ここで作る模型に character 関手、固定軸関手、中心元の
+homotopy calculus、または整数 Thom 比較が実現されるとは主張しない。
+
+\begin{proposition}[算術的非消滅条件の鋭さ]
+\label{v21:prop-arithmetic-sharpness}
+各 $j\ge1$ に $r_j\in\mathbb F_5$ を任意に指定し、
+\[
+ 5\nmid j\quad\Longrightarrow\quad r_j\ne0
+\]
+だけを仮定する。このとき、次の性質を同時に満たす整数 mixed
+complex の marked な極小 $S^1$ 模型が存在する。
+\begin{enumerate}
+\item ordinary 群は対象の全整数 Hochschild 群と同型であり、
+      一次作用は既知の全 Connes 作用と同型である。
+\item 各 $j$ の二次微分は
+      $d_2(V_j)=r_j u^2\iota_j(\kappa)$ である。
+\item $\lambda_j=1$（$r_j=0$）または $5$（$r_j\ne0$）として、
+      $d_3(\lambda_jV_j)=-\lambda_jj^3u^3W_j/5$ である。
+\item 有理係数での marked な全極小模型は、列 $(r_j)_j$ に依存しない。
+\end{enumerate}
+従って、これらの入力だけから $5\mid j$ の二次係数、
+単元の具体値、または異なる巻数間の関係を決定することはできない。
+\end{proposition}
+
+\begin{proof}
+以下では homological 次数を使い、$|u|=-2$ とする。
+$N:M_T\to\Lambda$ の Smith 基底を一度固定して、その対角を
+$(1^{51},5)$ とする。第 $j$ ブロックに生成元
+\[
+\begin{gathered}
+ k_{j,s}\ (|k_{j,s}|=-2j),\quad
+ f_{j,s}\ (|f_{j,s}|=1-2j)\qquad(1\le s\le52),\\
+ |V_j|=-2j-2,\qquad |W_j|=3-2j
+\end{gathered}
+\]
+を置く。$r_j$ の代表を $r\in\{0,1,2,3,4\}$ とする。
+$r\ne0$ なら
+\[
+ b\equiv j^3r^{-1}\pmod5,\qquad
+ e=\frac{br-j^3}{5}
+\]
+となる整数 $b,e$ を選ぶ。
+$r=0$ なら仮定から $5\mid j$ なので、$b=0$、$e=-j^3/5$ とする。
+いずれの場合も
+\begin{equation}
+\label{v21:eq-sharpness-bezout}
+ 5e-br=-j^3
+\end{equation}
+が成り立つ。
+
+極小微分を
+\begin{equation}
+\label{v21:eq-sharpness-D}
+\begin{aligned}
+ D k_{j,s}&=j u f_{j,s} &&(1\le s\le51),\\
+ D k_{j,52}&=5j u f_{j,52}+b u^2W_j,\\
+ D V_j&=jr u^2f_{j,52}+e u^3W_j,\\
+ D f_{j,s}&=DW_j=0
+\end{aligned}
+\end{equation}
+と定める。全ての非零矢印の標的からの微分が零なので $D^2=0$ であり、
+各項の総次数は $-1$ である。一次作用の Smith 型は $(j^{51},5j)$、
+二次微分は $jr[f_{j,52}]$ である。最後の Smith 座標において
+$\iota_j(\kappa)=j[f_{j,52}]$ なので、指定した二次係数を得る。
+また、これらの係数の全 $53\times53$ ブロック行列式は
+\[
+ j^{51}(5je-jrb)=-j^{55}
+\]
+であり、双対二次係数は $\rho_j=b\bmod5$ である。
+従って $r_j\rho_j=j^3\bmod5$ も満たす。
+これらの行列式と双対合同を追加しても、本命題の実現範囲は狭まらない。
+
+$r\ne0$ のとき、三次微分を読む lift は
+\[
+ 5V_j-r u k_{j,52}
+\]
+である。その微分は式 \eqref{v21:eq-sharpness-bezout} によって
+$-j^3u^3W_j$ となる。$r=0$ なら $DV_j=-j^3u^3W_j/5$ である。
+この模型では $W_j$ 以外への三次 torsion 成分は零である。
+
+有理係数で
+\[
+ \widehat f_{j,52}=f_{j,52}+\frac{b}{5j}uW_j,
+ \qquad
+ \widehat V_j=V_j-\frac r5u k_{j,52}
+\]
+と置く。これは $u=0$ で恒等になる可逆三角変換であり、
+\[
+ D k_{j,52}=5ju\widehat f_{j,52},\qquad
+ D\widehat V_j=-\frac{j^3}{5}u^3W_j
+\]
+を与える。従って有理 marked 模型は $(r_j)_j$ に依存しない。
+
+全 $j\ge1$ の直和を取り、さらに次数 $0$ に $\mathbb Z^{256}$、
+次数 $3$ に $\mathbb Z$ を零微分で加える。
+得られる ordinary rank は、$h=3,2,1,0,-1,-2$ に対し
+$1,0,1,256,53,52$、$h\le-3$ に対し $53$ となる。
+全 ordinary 群が自由なので、これは既知の格子と一次作用へ
+Smith 基底を通じて同型にできる。
+
+最後に、この極小 $S^1$ 模型は抽象的なスペクトル系列だけではなく、
+整数上の strict mixed complex に実現できる。
+その明示的構成を次の補題に記す。
+\end{proof}
+
+\begin{lemma}[整数 strict mixed 実現]
+\label{v21:lem-strict-realization}
+$H$ を自由 graded 整数加群とし、
+$D=\sum_{r=1}^m u^r\delta_r$ が総次数 $-1$、$D^2=0$ を満たすとする。
+このとき $(H[[u]],D)$ を極小模型にもつ自由整数 mixed complex が存在する。
+\end{lemma}
+
+\begin{proof}
+$|\epsilon|=1$、$\epsilon^2=0$ とし、
+\[
+ Q=\bigoplus_{n\ge0}\mathbb Z[\epsilon]/(\epsilon^2)\,\sigma_nH,
+ \qquad |\sigma_nx|=|x|+2n
+\]
+と置く。$\sigma_{-1}=0$ と約束し、
+\[
+ b(\sigma_nx)=\epsilon\sigma_{n-1}x
+ -\sum_{r=1}^{\min(m,n)}(-1)^{r-1}\sigma_{n-r}\delta_rx,
+ \qquad b(\epsilon y)=-\epsilon b(y),\qquad B(y)=\epsilon y
+\]
+で定める。$D^2=0$ を係数ごとに用いると $b^2=0$ であり、
+$B^2=bB+Bb=0$ は定義から従う。
+
+ordinary contraction は
+\[
+\begin{gathered}
+ i(x)=\sigma_0x,\qquad
+ p(\sigma_nx)=\begin{cases}x&n=0,\\0&n>0,\end{cases}\\
+ p(\epsilon\sigma_nx)=(-1)^n\delta_{n+1}x,\qquad
+ h(\epsilon\sigma_nx)=\sigma_{n+1}x,\quad h(\sigma_nx)=0
+\end{gathered}
+\]
+で与えられる。ただし $\delta_{n+1}=0$（$n+1>m$）とする。
+直接計算で $pi=1$、$bh+hb=1-ip$、$pbi=0$ を得る。
+$uB$ を $u$-進完備化の中で転送すれば
+\[
+ \sum_{r\ge1}(-1)^{r-1}u^r pB(hB)^{r-1}i
+ =\sum_{r=1}^m u^r\delta_r=D.
+\]
+各 $u$ 次数には有限個の項しか寄与せず、整数の除算はない。
+\end{proof}
+
+\begin{remark}[巻数五での二つの区別不能な有理模型]
+\label{v21:ex-j5-two-models}
+最後の Smith 対だけを表示すると、巻数五で
+\[
+\begin{array}{c|cc}
+ &Dk&DV\\ \hline
+ r_5=0&25uf&-25u^3W\\
+ r_5=1&25uf&5u^2f-25u^3W
+\end{array}
+\]
+となる。両者の ordinary 格子と一次作用は同じであり、有理 marked
+模型も同じである。mod $5$ では表示した両微分がともに零になる。
+一方、mod $25$ では二次項 $5u^2f$ が両者を区別する。
+整数上の $E_3$ source はそれぞれ $\mathbb ZV$ と $5\mathbb ZV$、
+三次微分はそれぞれ $-25u^3W$ と $-125u^3W$ である。
+これは実際の $c_5$ の値についての主張ではない。
+\end{remark}
+
+
+\subsection{実際の係数計算へ戻す際の判定基準}
+
+以上の結果を別の巡回比較に用いるときは、次の三段階を区別する。
+まず、ordinary格子と一次作用を固定すると、normのSmith型から
+二次作用の標的と検出精度が決まる。次に、actualなprimitive比較を使えば、
+有理三次係数の分母から二次作用の非消滅、双対係数の合同、整数行列式が決まる。
+最後に、固定した生成元に対する数値、五の倍数の巻数、残余の三角係数と
+整数拡張を決めるには、実際のmixed鎖写像を評価する必要がある。
+
+五次では四頁退化と全broad因子の$\Z[1/5]$上の比較までが成立する。
+五進側の$c_5$を求める具体的な次の入力は、
+論文III\cite[有限Koszul対角の節、定理 \texttt{v21:thm-actual-finite-bar}]{IntegralMirrorIII}のSDRと原始markerを
+$\Z/25$、$u^3=0$で評価した有限整数行列である。
+三項転送公式の存在、四頁退化、または算術的実現命題のいずれからも、
+その未評価行列の値を補うことはできない。
+
+
+
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\bibitem{LU26} Y.~Lekili and K.~Ueda,
+\emph{Rabinowitz Fukaya categories as cluster categories},
+C. R. Math. \textbf{364} (2026), 563--582.
+Theorem~6, Propositions~7--9, (61)--(80);
+arXiv:2406.15915v2ではTheorem~4.1, Propositions~4.2--4.4.
+\url{https://doi.org/10.5802/crmath.791}.
+\bibitem{GPS24} S.~Ganatra, J.~Pardon and V.~Shende,
+\emph{Sectorial descent for wrapped Fukaya categories},
+J. Amer. Math. Soc. \textbf{37} (2024), 499--635.
+\url{https://arxiv.org/abs/1809.03427}.
+\bibitem{GS23} B.~Gammage and V.~Shende,
+\emph{Homological mirror symmetry at large volume},
+Tunisian J. Math. \textbf{5} (2023), 31--71.
+\url{https://arxiv.org/abs/2104.11129}.
+\bibitem{GGV} S.~Ganatra, Y.~Gao and S.~Venkatesh,
+\emph{Rabinowitz Fukaya categories and the categorical formal punctured neighborhood of infinity},
+arXiv:2212.14863. Corollaries~1.2, 1.4.
+\url{https://arxiv.org/abs/2212.14863}.
+\bibitem{GP20} S.~Ganatra and D.~Pomerleano,
+\emph{Symplectic cohomology rings of affine varieties in the topological limit},
+Geom. Funct. Anal. \textbf{30} (2020), 334--456.
+\S2.4, (2.111)--(2.113), Theorems~4.31, 5.26, Corollary~5.20,
+Theorem~5.30の証明と式(5.38)（arXiv:1811.03609v2の番号）.
+\url{https://arxiv.org/abs/1811.03609}.
+\bibitem{GP21} S.~Ganatra and D.~Pomerleano,
+\emph{A Log PSS morphism with applications to Lagrangian embeddings},
+arXiv:1611.06849v3 (2021).
+Definition~3.19, Definition~3.23, Lemma~4.22,
+Corollary~4.31, Remark~4.32（arXiv版の番号）.
+\url{https://arxiv.org/abs/1611.06849}.
+\bibitem{Gan13} S.~Ganatra,
+\emph{Symplectic cohomology and duality for the wrapped Fukaya category},
+arXiv:1304.7312 (2013). Definition~1.1, Theorem~1.1.
+\url{https://arxiv.org/abs/1304.7312}.
+\bibitem{Ver00} M.~Verbitsky,
+\emph{Holomorphic symplectic geometry and orbifold singularities},
+Asian J. Math. \textbf{4} (2000), 553--563.
+arXiv:math/9903175v3, Theorems~2.5, 2.8, 3.2, 4.1.
+\url{https://arxiv.org/abs/math/9903175}.
+\bibitem{GHHPS24} S.~Ganatra, A.~Hanlon, J.~Hicks, D.~Pomerleano and N.~Sheridan,
+\emph{Homological mirror symmetry for Batyrev mirror pairs},
+arXiv:2406.05272v2 (2024).
+Theorem~B, Remark~1.8, \S4.2, Theorem~4.14.
+\url{https://arxiv.org/abs/2406.05272}.
+\bibitem{BH26} S.~Bai and S.~Haney,
+\emph{On intrinsic homological mirror symmetry for toric degenerations},
+arXiv:2609.21720v1 (2026).
+Theorems~0.2, 0.5, Corollary~0.3.
+\url{https://arxiv.org/abs/2609.21720}.
+\bibitem{Gon26} E.~Goncharov,
+\emph{Mirrors to toric degenerations via intrinsic mirror symmetry},
+arXiv:2608.07381v1 (2026).
+Assumption~6.1, Theorem~6.16, Proposition~6.18,
+Conjectures~6.23, 6.26, 6.28.
+\url{https://arxiv.org/abs/2608.07381}.
+\bibitem{Bla26} K.~Blakey,
+\emph{Ample divisor complements, Floer spectra, and relative Gromov--Witten theory},
+arXiv:2601.08506v2 (2026). Proposition~6.16; Theorems~1.3, 1.6.
+\url{https://arxiv.org/abs/2601.08506}.
+\bibitem{GanCyc} S.~Ganatra,
+\emph{Cyclic homology, $S^1$-equivariant Floer cohomology, and Calabi--Yau structures},
+arXiv:1912.13510v2 (2022).
+\S1.4; \S3.1; Theorem~5, Proposition~7.
+\url{https://arxiv.org/abs/1912.13510}.
+
+
+\bibitem{Kel06} B.~Keller,
+\emph{On differential graded categories},
+arXiv:math/0601185 (2006).
+\S2.1; \S5.3, Theorem~5.2.
+\url{https://arxiv.org/abs/math/0601185}.
+
+
+\bibitem{SeiFukII} P.~Seidel,
+\emph{Fukaya $A_\infty$-structures associated to Lefschetz fibrations. II},
+arXiv:1404.1352v6 (2017). Lemmas~3.5--3.6, (3.35)--(3.37).
+\url{https://arxiv.org/abs/1404.1352}.
+
+
+\bibitem{Sei08} P.~Seidel,
+\emph{A biased view of symplectic cohomology},
+arXiv:0704.2055v6 (2010). Lemma~2.2, \S4b.
+\url{https://arxiv.org/abs/0704.2055}.
+
+
+\bibitem{Del71} P.~Deligne,
+\emph{Th\'eorie de Hodge. II},
+Publ. Math. IH\'ES \textbf{40} (1971), 5--57.
+Th\'eor\`eme~4.1.1(ii).
+\url{https://www.numdam.org/item/PMIHES_1971__40__5_0/}.
+
+
+\bibitem{CDRGG} B.~Chantraine, G.~Dimitroglou Rizell, P.~Ghiggini and R.~Golovko,
+\emph{Geometric generation of the wrapped Fukaya category of Weinstein manifolds and sectors},
+arXiv:1712.09126v4. Theorems~1.1, 1.4, Remark~1.3, \S11.4.
+\url{https://arxiv.org/abs/1712.09126}.
+\bibitem{AK19}
+M.~A. Armenta and B. Keller,
+\emph{Derived invariance of the Tamarkin--Tsygan calculus of an algebra},
+C.~R. Math. Acad. Sci. Paris \textbf{357} (2019), no.~3, 236--240.
+\url{https://doi.org/10.1016/j.crma.2019.01.007}.
+\url{https://arxiv.org/abs/1811.04440}.
+\bibitem{Abouzaid11v9}
+M.~Abouzaid, \emph{A cotangent fibre generates the Fukaya category},
+Adv. Math. \textbf{228} (2011), 894--939.
+\url{https://arxiv.org/abs/1003.4449}.
+\bibitem{BEASL}
+M.~S. Borman, M. El Alami and N. Sheridan,
+\emph{An $L_\infty$ structure on symplectic cohomology},
+arXiv:2408.09163v2 (2024).
+\url{https://arxiv.org/abs/2408.09163}.
+\bibitem{BEASMC}
+M.~S. Borman, M. El Alami and N. Sheridan,
+\emph{Maurer--Cartan elements in symplectic cohomology from compactifications},
+Adv. Math. \textbf{482} (2025), 110633.
+arXiv:2408.09221v3, \S1.1--1.4, Construction A.
+\url{https://arxiv.org/abs/2408.09221}.
+\bibitem{BaiHaine26v9}
+Q.~Bai, P.~J.~Haine, \emph{Localizing invariants of constructible sheaves},
+preprint, version dated February 24, 2026.
+\url{https://arxiv.org/abs/2512.12810}.
+\bibitem{Blanc16v9}
+A.~Blanc, \emph{Topological K-theory of complex noncommutative spaces},
+Compos. Math. \textbf{152} (2016), 489--555.
+\url{https://arxiv.org/abs/1211.7360}.
+\bibitem{BottTu01}
+R.~Bott and L.~W.~Tu,
+\emph{Equivariant characteristic classes in the Cartan model},
+arXiv:math/0102001v2 (2001), especially Sections 1--3.
+\bibitem{GPS24v9}
+S.~Ganatra, J.~Pardon, V.~Shende,
+\emph{Microlocal Morse theory of wrapped Fukaya categories},
+Ann. of Math. \textbf{199} (2024), 943--1042.
+\url{https://arxiv.org/abs/1809.08807}.
+\bibitem{Konovalov21v9}
+A.~Konovalov, \emph{Nilpotent invariance of semi-topological K-theory of
+dg-algebras and the lattice conjecture}, preprint (2021).
+\url{https://arxiv.org/abs/2102.01566}.
+\bibitem{KwonKoert16v9}
+M.~Kwon and O.~van Koert,
+\emph{Brieskorn manifolds in contact topology},
+Bull. Lond. Math. Soc. \textbf{48} (2016), no.~2, 173--241;
+arXiv:1310.0343v3, especially Section~8.3, equation~(34), and Lemma~8.12.
+\bibitem{Men11}
+L.~Menichi,
+\emph{Van Den Bergh isomorphisms in string topology},
+J. Noncommut. Geom. \textbf{5} (2011), no.~1, 69--105.
+\href{https://doi.org/10.4171/JNCG/70}{doi:10.4171/JNCG/70};
+\href{https://arxiv.org/abs/0907.2105}{arXiv:0907.2105}.
+\bibitem{PSRel}
+T. Perutz and N. Sheridan,
+\emph{Constructing the relative Fukaya category},
+J. Symplectic Geom. \textbf{21} (2023), no.~5, 997--1076.
+\url{https://arxiv.org/abs/2203.15482}.
+\bibitem{Zhao19v9}
+J.~Zhao, \emph{Periodic symplectic cohomologies},
+J. Symplectic Geom. \textbf{17} (2019), 1513--1578.
+\url{https://arxiv.org/abs/1405.2084}.
+\bibitem{Tsygan07v12}
+B.~Tsygan,
+\emph{On the Gauss--Manin connection in cyclic homology},
+Methods Funct. Anal. Topology \textbf{13} (2007), no.~1, 83--94;
+\href{https://arxiv.org/abs/math/0701367}{arXiv:math/0701367v1}.
+本稿ではTheorem~1、\S\S1.1--1.2、\S3冒頭を用いる。
+
+\bibitem{dTVdB14v12}
+L.~de Thanhoffer de V\"olcsey and M.~Van den Bergh,
+\emph{Calabi--Yau deformations and negative cyclic homology},
+J. Noncommut. Geom. \textbf{12} (2018), no.~4, 1255--1291,
+\href{https://doi.org/10.4171/JNCG/304}{doi:10.4171/JNCG/304};
+\href{https://arxiv.org/abs/1201.1520v4}{arXiv:1201.1520v4} (2014).
+出版版のTheorem~8.1、Theorem~10.1、Lemmas~10.3--10.4は、
+arXiv版のTheorem~10.1、Theorem~12.1、Lemmas~12.3--12.4に対応する。
+
+\bibitem{DGMS75v12} P.~Deligne, P.~Griffiths, J.~Morgan and D.~Sullivan,
+\emph{Real homotopy theory of K\"ahler manifolds},
+Invent. Math. \textbf{29} (1975), 245--274, \S6.
+\url{https://www.math.stonybrook.edu/~dennis/publications/PDF/DS-pub-0024.pdf}.
+\bibitem{GG16v12} V.~L.~Ginzburg and B.~Z.~G\"urel,
+\emph{Lusternik--Schnirelmann theory and closed Reeb orbits},
+arXiv:1601.03092v3 (2016), Lemma~2.17, Proposition~2.22.
+\url{https://arxiv.org/abs/1601.03092}.
+\bibitem{HatcherVBv12} A.~Hatcher,
+\emph{Vector Bundles and K-Theory}, Version~2.2 (November 2017),
+\S3.2, pp.~88--92; Proposition~3.13はEuler類の性質。
+\url{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}.
+
+\bibitem{Lowen08}
+W.~Lowen,
+Hochschild cohomology, the characteristic morphism and derived deformations,
+\emph{Compos. Math.} \textbf{144} (2008), no.~6, 1557--1580;
+\href{https://arxiv.org/abs/0707.2602}{arXiv:0707.2602}.
+
+\bibitem{LowenVdB15}
+W.~Lowen and M.~Van den Bergh,
+The curvature problem for formal and infinitesimal deformations,
+\href{https://arxiv.org/abs/1505.03698}{arXiv:1505.03698v2} (2015).
+
+\bibitem{KatzarkovKerr13}
+L.~Katzarkov and G.~Kerr,
+Orlov spectra as a filtered cohomology theory,
+\emph{Adv. Math.} \textbf{243} (2013), 232--261;
+\href{https://arxiv.org/abs/1210.1694}{arXiv:1210.1694}.
+
+\bibitem{Chen26}
+Z.~Chen,
+$p$-curvature in non-commutative Hodge theory and the Kontsevich--Soibelman operad,
+\href{https://arxiv.org/abs/2609.26765}{arXiv:2609.26765v1} (2026),
+\S6.2.1.
+
+\bibitem{LehmannLowen24}
+A.~Lehmann and W.~Lowen,
+Filtered derived categories of curved deformations,
+\href{https://arxiv.org/abs/2402.08660}{arXiv:2402.08660v3} (2024).
+
+
+\bibitem{FutakiUedaBPv13}
+M.~Futaki and K.~Ueda,
+\emph{Homological mirror symmetry for Brieskorn--Pham singularities},
+Selecta Math. (N.S.) \textbf{17} (2011), 435--452.
+\url{https://arxiv.org/abs/0912.0316}.
+
+\bibitem{Rabah26v13}
+M.~Rabah,
+\emph{The Relative Fukaya Category as a Closed-Open Deformation},
+arXiv:2607.03234v2, 9 September 2026, Theorem~1.2 and Definition~2.1.
+\url{https://arxiv.org/abs/2607.03234}.
+
+\bibitem{SheridanBig25v13}
+N.~Sheridan,
+\emph{Constructing the big relative Fukaya category, and its open--closed maps},
+arXiv:2511.01656v1 (2025).
+\url{https://arxiv.org/abs/2511.01656}.
+
+\bibitem{GanatraSheridanVSHS25v13}
+S.~Ganatra and N.~Sheridan,
+\emph{The cyclic open--closed map and variations of Hodge structures},
+arXiv:2511.04498v1 (2025).
+\url{https://arxiv.org/abs/2511.04498}.
+\bibitem{AOV08V13} D.~Abramovich, M.~Olsson and A.~Vistoli,
+\emph{Tame stacks in positive characteristic},
+Ann. Inst. Fourier \textbf{58} (2008), 1057--1091.
+Propositions~2.4, 2.7 and Theorem~2.16.
+\url{https://www.numdam.org/item/10.5802/aif.2378.pdf}.
+
+\bibitem{Dyc11V13} T.~Dyckerhoff,
+\emph{Compact generators in categories of matrix factorizations},
+Duke Math. J. \textbf{159} (2011), 223--274.
+\S\S2.3, 5.6; arXiv:0904.4713v5.
+\url{https://arxiv.org/abs/0904.4713}.
+
+\bibitem{GHHPS25V13} S.~Ganatra, A.~Hanlon, J.~Hicks, D.~Pomerleano and N.~Sheridan,
+\emph{Integrality of mirror maps and arithmetic homological mirror symmetry for Greene--Plesser mirrors},
+Adv. Math. \textbf{481} (2025), 110535.
+ここで照合した定理番号はarXiv:2312.01949v3のTheorems~B--C、
+Example~1.4、Remark~1.11、\S3.1、\S3.4。
+\url{https://arxiv.org/abs/2312.01949}.
+
+\bibitem{LU22V13} Y.~Lekili and K.~Ueda,
+\emph{Homological mirror symmetry for Milnor fibers via moduli of $A_\infty$-structures},
+J. Topol. \textbf{15} (2022), 1058--1106.
+Theorems~1.7(i), 4.1, 6.2--6.3、式(4.11)の直前と\S8;
+arXiv:1806.04345v5.
+\url{https://arxiv.org/abs/1806.04345}.
+
+\bibitem{IntegralMirrorIII}
+\emph{五次鏡の整数生成と相対HMS：分岐変形・高次巡回作用・自然座標},
+本研究の別稿（論文III）, 2026年12月12日, 再開稿 v0.1.
+\path{papers/integral-mirror.tex}.
+\bibitem{KellerV14} B.~Keller,
+\emph{Derived invariance of higher structures on the Hochschild complex},
+2003, revised 2018, Sections~4.2--4.3 and Theorem~4.6(b),(c).
+\url{https://webusers.imj-prg.fr/~bernhard.keller/publ/dih.pdf}.
+
+\bibitem{SheridanVersality20v15} N.~Sheridan,
+\emph{Versality of the relative Fukaya category},
+Geom. Topol. \textbf{24} (2020), 747--884.
+Lemma~6.4, Corollary~6.5, Remark~1.26; arXiv:1709.07874v2.
+\url{https://doi.org/10.2140/gt.2020.24.747}.
+
+\bibitem{SheridanFormulae20v15} N.~Sheridan,
+\emph{Formulae in noncommutative Hodge theory},
+J. Homotopy Relat. Struct. \textbf{15} (2020), 249--299.
+Lemma~3.26, Theorem~3.32, Corollary~4.13; arXiv:1510.03795v3.
+\url{https://doi.org/10.1007/s40062-019-00251-2}.
+
+\bibitem{Orlov05v15} D.~Orlov,
+\emph{Derived categories of coherent sheaves and triangulated categories of singularities},
+in \emph{Algebra, Arithmetic, and Geometry}, Progress in Mathematics \textbf{270},
+Birkh\"auser, 2009, 503--531.
+Theorems~2.5, 3.10, 3.11; Remark~2.6; arXiv:math/0503632v3.
+\url{https://arxiv.org/abs/math/0503632}.
+
+\bibitem{GPS15v16} S.~Ganatra, T.~Perutz and N.~Sheridan,
+\emph{Mirror symmetry: from categories to curve counts},
+arXiv:1510.03839v2, \S\S1.3, 2.4--2.6, 3.4; Lemma~23 and Theorem~32.
+\url{https://arxiv.org/abs/1510.03839v2}.
+
+\bibitem{Tu24v16} J.~Tu,
+\emph{A remark on the B-model Comparison of Hodge structures},
+arXiv:2404.13805v1 (2024), Theorem~0.1 and Remark~0.3.
+\url{https://arxiv.org/abs/2404.13805v1}.
+
+\bibitem{BKR01v16} T.~Bridgeland, A.~King and M.~Reid,
+\emph{The McKay correspondence as an equivalence of derived categories},
+J. Amer. Math. Soc. \textbf{14} (2001), 535--554, Theorems~1.1--1.2.
+\url{https://arxiv.org/abs/math/9908027v2}.
+
+\bibitem{KellerCYV16} B.~Keller,
+\emph{Deformed Calabi--Yau completions},
+arXiv:0908.3499v5, \S5.1.
+\url{https://arxiv.org/abs/0908.3499v5}.
+
+\bibitem{KellerCYErrV16} B.~Keller,
+\emph{Erratum to Deformed Calabi--Yau completions},
+arXiv:1809.01126 (2018), Theorem~1.1の証明, pp.~2--3.
+\url{https://arxiv.org/abs/1809.01126}.
+
+\bibitem{KR10v17} C.~Krattenthaler and T.~Rivoal,
+\emph{On the integrality of the Taylor coefficients of mirror maps},
+Duke Math. J. \textbf{151} (2010), 175--218.
+Corollary~1, Remark~(a), Lemmas~9--10; arXiv:0907.2577v2.
+\url{https://arxiv.org/abs/0907.2577}.
+\bibitem{KellerAInfinityV17} B.~Keller,
+\emph{Introduction to $A_\infty$ algebras and modules},
+Homology Homotopy Appl. \textbf{3} (2001), 1--35, Sections~4, 8.
+\url{https://webusers.imj-prg.fr/~bernhard.keller/publ/ioan.pdf}.
+
+\bibitem{WalkerCurvedV20} M.~E.~Walker, with an appendix by B.~Briggs,
+\emph{On the Hochschild homology of curved algebras},
+arXiv:2408.13334v1, Proposition~7.2, Definition~7.7, (7.9), Theorem~7.10.
+\url{https://arxiv.org/html/2408.13334v1}.
+
+\bibitem{GS2022v21} D.~Gvirtz and A.~N.~Skorobogatov,
+\emph{Cohomology and the Brauer groups of diagonal surfaces},
+Duke Math. J. \textbf{171} (2022), 1299--1347.
+Lemma~2.1, Remark~2.2, Proposition~2.4.
+\url{https://doi.org/10.1215/00127094-2021-0029}.
+Accepted manuscript: \url{https://eprints.gla.ac.uk/284299/1/284299.pdf}.
+\bibitem{Looijenga2026v21} E.~Looijenga,
+\emph{Level structures on cyclic covers of $\mathbb P^n$ and the homology of Fermat hypersurfaces},
+arXiv:2602.16599v1 (2026), Introduction, Sections~1,4.
+\url{https://arxiv.org/abs/2602.16599v1}.
+
+
+\bibitem{PPSecondKind} A.~Polishchuk and L.~Positselski,
+\emph{Hochschild (co)homology of the second kind I},
+arXiv:1010.0982v2, \S1.5, Lemma~A; \S2.6; Theorem~3.5.C(a);
+\S4.7, proof of Corollary~A.
+\url{https://arxiv.org/abs/1010.0982v2}.
+\end{thebibliography}
+\endgroup
+
+\end{document}

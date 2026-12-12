@@ -1,0 +1,356 @@
+% !TeX root = ../divisor-complement-hms.tex
+% Current mathematical source, 2026-12-12 / v1.0.
+% Bibliography keys required: GP20, Blakey26, Gan13, CDRGG.
+\section{全次元の退化とコンパクト化のBetti数の復元}
+\label{sec:all-dimensional-log}
+
+本節では複素次元を三に限定しない。
+既知のlogスペクトル系列とその境界単位の持上げを入力とし、
+Stein多様体の位相的次元から、滑らかな豊富因子補集合について
+全次元の退化を導く。さらに、次数付きHochschildコホモロジーの
+有限個の次元から、コンパクト化と境界の全Betti数を復元する。
+積についてはassociated gradedとの分裂を仮定せず、
+次数二の冪零部分とsocleを内在的に記述する。
+
+\subsection{設定と既知の入力}
+
+$X$を複素次元$n\ge2$の滑らかな連結射影多様体とし、
+$K_X\simeq\mathcal O_X$を仮定する。
+$D\subset X$を滑らかな豊富因子とし、
+$U=X\setminus D$に$\mathcal O_X(D)$からの標準Liouville構造を入れる。
+$K_X$の自明化を一つ固定して整数gradingを定める。
+$H^i(X,\mathcal O_X)$の消滅、$D$の原始性、単連結性は仮定しない。
+以下$S=S(N_{D/X})$は法束の単位円周束であり、
+向きを必要としない位相的な主張では$U$のコンパクトcoreの境界と同一視する。
+
+使用するFloer理論の入力は
+Ganatra--Pomerleano \cite[Theorem~4.31]{GP20}の乗法的logスペクトル系列と、
+同論文Theorem~5.30の証明にある式(5.38)である。
+K\"ahler類の係数を$\kappa_D=1$とすると、後者は
+$1\in H^0(S;\mathbb Z)$からのprimitive log PSS元が
+整数係数でclosedであることを与える。
+豊富因子の連結性により、同箇所のstratumの連結性の仮定を満たす。
+また$[\omega]=[D]$を整数類として規格化しているため、
+正の面積を持つ整数二次元類$B$について
+$\omega(B)=[D]\cdot B\ge1$である。
+従ってprimitive vector $1$は同論文Definition~5.23の意味でadmissibleであり、
+primitiveな偏極にもこの単位の議論を適用できる。
+topological pairの仮定や、一点で境界に会う球面の不存在は用いない。
+この元を係数変更することで任意の係数環でも同じ持上げを得る。
+この入力は全log PSS写像の乗法性を主張するものではない。
+
+\begin{lemma}[Stein coreの低次数の境界制限]
+\label{lem:all-dim-boundary-restriction}
+$R$を単位的可換環とする。
+制限写像
+\[
+ r^*:H^a(U;R)\longrightarrow H^a(S;R)
+\]
+は$a\le n-2$で同型、$a=n-1$で単射である。
+また$H^a(U;R)=0$ for $a>n$である。
+\end{lemma}
+
+\begin{proof}
+$U$は滑らかなアフィン$n$次元多様体なので、実次元$n$以下の有限CW複体の
+ホモトピー型を持つ。$V$を境界$S$を持ち$U$とホモトピー同値な
+コンパクトcoreとする。向き付けられた$2n$次元多様体$V$について、
+Poincar\'e--Lefschetz双対性は
+\[
+ H^a(V,S;R)\simeq H_{2n-a}(V;R)
+\]
+を与える。従って$a<n$で左辺は零である。
+対$(V,S)$の長完全列に適用すると、$a\le n-2$では
+$H^a(V,S;R)$と$H^{a+1}(V,S;R)$が共に零なので制限は同型となる。
+$a=n-1$では前者の消滅から単射性を得る。
+絶対コホモロジーの消滅もCW次元の評価による。
+\end{proof}
+
+\begin{theorem}[任意次元・任意係数のlog退化]
+\label{thm:all-dim-log-degeneration}
+上の設定で、$R$を単位的可換環とする。
+因子補空間のlogスペクトル系列は$E_1$で退化し、
+\[
+ \operatorname{gr}_{F}\operatorname{SH}^*(U;R)
+ \simeq H^*(U;R)\oplus
+ \bigoplus_{k\ge1}H^*(S;R)t^k,
+ \qquad |\alpha t^k|=|\alpha|+2k
+\]
+が次数とwinding filtrationを保つ代数同型となる。
+右辺の積はlog積である。
+通常のPSS写像$H^*(U;R)\to\operatorname{SH}^*(U;R)$は単射である。
+\end{theorem}
+
+\begin{proof}
+前述のlogスペクトル系列のwinding零の項は$H^*(U;R)$、
+winding $k\ge1$の項は$H^a(S;R)t^k$で、全次数は$a+2k$である。
+これは$K_X$の自明化によるdiscrepancyが零であることによる。
+微分$d_\ell$は全次数を一つ上げ、windingを$\ell$下げる。
+各全次数に現れるwindingは有限個なので、このfiltrationの収束について
+無限積や$\varprojlim^1$の問題は生じない。
+
+winding一の生成元$\alpha t$、$\alpha\in H^a(S;R)$を考える。
+出る可能性のある微分は
+\[
+ d_1(\alpha t)\in H^{a+3}(U;R)
+\]
+だけである。$a\ge n-2$ならば$a+3>n$なので終域は零である。
+$a\le n-3$ならば補題\ref{lem:all-dim-boundary-restriction}により
+$r^*\beta=\alpha$となる$\beta\in H^a(U;R)$を取れる。
+log積の定義から$\alpha t=\beta\cdot t$である。
+winding零から出る微分はなく、また上述の整数closed liftにより$d_1t=0$である。
+従ってLeibniz則から$d_1(\alpha t)=0$を得る。
+
+$E_1$代数はwinding零とwinding一で生成される。
+実際、$\alpha t^k=(\alpha t)t^{k-1}$である。
+したがって$d_1$は全体で零である。
+$\ell\ge2$ではwinding零・一の生成元からの$d_\ell$の終域が存在しないので、
+頁に関する帰納法とLeibniz則によって全微分が零になる。
+乗法的スペクトル系列の極限が所望のassociated graded同型を与える。
+特にwinding零のedge mapは単射となり、これが通常のPSS写像である。
+\end{proof}
+
+\begin{remark}[主張の範囲と先行研究]
+この定理は整数加群の拡大を分裂させる定理でも、
+全symplectic cup環とlog環の同型を与える定理でもない。
+任意次元でのこれらの強い主張はここでは行わない。
+また$D$の類が豊富な整数類の$m>1$倍である場合の退化は、
+Calabi--Yau条件なしに\cite[Corollaries~1.2, 5.20]{GP20}で既に得られている。
+Blakey \cite[Proposition~6.16]{Blakey26}は滑らかな射影超曲面の
+滑らかな超平面補集合について、追加のFloerスペクトルの設定の下で
+より強いスペクトルの分裂を与えている。
+従って超曲面の特別な場合の退化を新規な結果として数えない。
+本節は一般の滑らかな豊富因子を持つ$K_X\simeq\mathcal O_X$の対を扱うが、
+この一般的帰結と以下の復元命題の初出性については追加の文献照合を要する。
+\end{remark}
+
+\begin{corollary}[全次元における偏極の可除度]
+\label{cor:all-dim-integral-divisibility}
+さらに$H_1(X;\mathbb Z)=0$を仮定し、
+$m=\operatorname{div}([D])$を$H^2(X;\mathbb Z)$における可除度とする。
+このとき
+\[
+ \operatorname{Tors}\operatorname{SH}^2(U;\mathbb Z)\simeq\mathbb Z/m.
+\]
+従って整数次数付きsymplecticコホモロジーは、winding filtrationを忘れても
+$m$を決定する。整数Hochschildコホモロジーへの移送は、
+対応する整数closed--open比較を別途確認した場合に限る。
+\end{corollary}
+
+\begin{proof}
+普遍係数定理と$H_1(X;\mathbb Z)=0$から$H^2(X;\mathbb Z)$は自由である。
+因子のGysin列により
+\[
+ 0\to H^2(X;\mathbb Z)/\mathbb Z[D]\to H^2(U;\mathbb Z)
+ \to\ker\bigl(H^1(D;\mathbb Z)\to H^3(X;\mathbb Z)\bigr)\to0
+\]
+が完全である。$H^1(D;\mathbb Z)$は自由なので最後の項も自由であり、
+従ってこの列は加法的に分裂する。第一項のtorsionは$\mathbb Z/m$である。
+定理\ref{thm:all-dim-log-degeneration}の次数二のfiltrationは
+\[
+ 0\to H^2(U;\mathbb Z)\to\operatorname{SH}^2(U;\mathbb Z)
+ \to H^0(S;\mathbb Z)\to0
+\]
+を与える。最後の項は$\mathbb Z$なのでこの列も加法的に分裂し、
+所望のtorsionが得られる。
+\end{proof}
+
+\subsection{有限個の次数からの全Betti数の復元}
+
+ここから係数体$\mathbf k$の標数は零とし、$b_j$は有理Betti数とする。
+添字が負のBetti数は零と約束する。
+各次数のsymplecticコホモロジーは有限次元である。
+\[
+ s_j=\dim_{\mathbf k}\operatorname{SH}^j(U;\mathbf k),
+ \qquad P_Z(z)=\sum_jb_j(Z)z^j
+\]
+と書く。
+
+\begin{lemma}[補集合と境界のBetti数]
+\label{lem:all-dim-gysin-betti}
+次の公式が成り立つ。
+\begin{align*}
+ b_j(U)&=b_j(X)-b_{j-2}(X) &&(j<n),\\
+ b_n(U)&=b_n(X)-b_{n-2}(X)+b_{n-1}(D)-b_{n-1}(X),\\
+ b_a(S)&=b_a(X)-b_{a-2}(X) &&(a\le n-2),\\
+ b_{n-1}(S)&=b_{n-1}(D)-b_{n-3}(X),\\
+ b_a(S)&=b_{2n-1-a}(S).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+$i:D\hookrightarrow X$とし、$L=[D]\cup-$と置く。
+弱Lefschetzにより$i^*:H^j(X)\to H^j(D)$は$j<n-1$で同型、
+$j=n-1$で単射である。
+$i_*i^*=L$とhard Lefschetzを、補集合のGysin列
+\[
+ \cdots\to H^{j-2}(D)\xrightarrow{i_*}H^j(X)
+ \to H^j(U)\to H^{j-1}(D)\xrightarrow{i_*}H^{j+1}(X)\to\cdots
+\]
+へ適用する。$j<n$では前後のGysin写像はそれぞれ単射なので第一式を得る。
+$j=n$では最初のGysin写像の階数は$b_{n-2}(X)$であり、
+最後のGysin写像は全射である。その階数は$b_{n+1}(X)=b_{n-1}(X)$である。
+これが第二式を与える。
+
+円周束のEuler類を$h=i^*[D]$とすると、そのGysin列と
+$h:H^{a-1}(D)\to H^{a+1}(D)$の単射性から、
+$a\le n-1$について
+$b_a(S)=b_a(D)-b_{a-2}(D)$を得る。
+ここに弱Lefschetzを用いると第三・第四式となる。
+最後の式は閉じた向き付け可能な$(2n-1)$次元多様体$S$の双対性である。
+\end{proof}
+
+\begin{theorem}[次数付き不変量からの全Betti数の復元]
+\label{thm:all-dim-betti-reconstruction}
+次の有限個の公式で$X$と$D$の全Betti数が決まる。
+\begin{align}
+ b_j(X)&=s_j &&(0\le j<n),\label{eq:all-dim-low-betti}\\
+ b_{n-1}(D)&=s_{n+1},\label{eq:all-dim-boundary-middle}\\
+ b_n(X)&=s_n-s_{n+1}+s_{n-1}.\label{eq:all-dim-middle-betti}
+\end{align}
+$D$の中間次数以外は弱LefschetzとPoincar\'e双対性で、
+$X$の$n$より高い次数はPoincar\'e双対性で復元する。
+従って次数$0,\ldots,n+1$のsymplecticコホモロジーの次元だけで十分である。
+\end{theorem}
+
+\begin{proof}
+定理\ref{thm:all-dim-log-degeneration}と次数ごとの有限性から
+\begin{equation}\label{eq:all-dim-poincare}
+ P_{\operatorname{SH}}(z)=P_U(z)+\frac{z^2}{1-z^2}P_S(z).
+\end{equation}
+体上の次元だけを計算しているので、filtrationの分裂を選ぶ必要はない。
+$j<n$における係数は補題\ref{lem:all-dim-gysin-betti}から
+\[
+ s_j=(b_j(X)-b_{j-2}(X))+
+ \sum_{k\ge1}(b_{j-2k}(X)-b_{j-2k-2}(X))=b_j(X)
+\]
+となる。
+次数$n+1$の係数では$H^{n+1}(U)=0$であり、
+最初の境界項は$b_{n-1}(D)-b_{n-3}(X)$、残りの和は
+$b_{n-3}(X)$なので$s_{n+1}=b_{n-1}(D)$である。
+次数$n$では境界項の和が$b_{n-2}(X)$になるため
+\[
+ s_n=b_n(X)+b_{n-1}(D)-b_{n-1}(X).
+\]
+既に求めた$s_{n+1}$と$s_{n-1}$を代入すれば第三式を得る。
+\end{proof}
+
+\begin{corollary}[全次元の圏論的Betti復元]
+\label{cor:all-dim-hh-betti}
+通常の有限型Weinsteinのwrapped Fukaya圏を用い、
+closed--open同型
+$\operatorname{SH}^*(U;\mathbf k)\simeq
+\operatorname{HH}^*(\mathcal W_{\mathbf k}(U))$
+を適用する\cite{Gan13,CDRGG}。
+このとき$\mathbb Z$次数と$\mathbf k$線型構造を保つenhanced Morita同値類は、
+複素次元$n$と$X$・$D$の全Betti数を決定する。
+複素次元自体の内在的な復元は系\ref{cor:all-dim-intrinsic-dimension}による。
+この主張はHodge数、交叉形式、偏極Hilbert多項式、または偏極対の復元を意味しない。
+\end{corollary}
+
+\subsection{全cup環の分裂を要しない内在的な部分}
+
+$A=\operatorname{SH}^*(U;\mathbf k)$を次数付き環とし、
+正次数部分を$A^{>0}$と書く。
+次元の計算と同様に、以下でもlog環との全cup分裂は仮定しない。
+
+\begin{theorem}[次数二の冪零部分と原始中間コホモロジー]
+\label{thm:all-dim-socle}
+上の設定において次が成り立つ。
+\begin{enumerate}
+ \item 次数二の冪零元の集合
+ \[
+ N^2=\{x\in A^2\mid x^m=0\text{ for some }m\ge1\}
+ \]
+ は余次元一の$\mathbf k$部分空間であり、PSSによる$H^2(U;\mathbf k)$の像に等しい。
+ その全ての元は$x^{\lfloor n/2\rfloor+1}=0$を満たす。
+ \item 任意の$s\in A^2\setminus N^2$について、乗法
+ $s:A^j\to A^{j+2}$は$j\ne n$で単射であり、
+ \[
+ \ker(s:A^n\to A^{n+2})
+ =\operatorname{PSS}\operatorname{im}\bigl(H_c^n(U;\mathbf k)\to H^n(U;\mathbf k)\bigr).
+ \]
+ この核は$s$の選択に依存しない。
+ \item この核は環に内在的なsocle
+ \[
+ \operatorname{Ann}_A(A^{>0})
+ \]
+ に等しい。$L=[D]\cup-$に関する原始コホモロジー
+ \[
+ P^n(X;\mathbf k)=\ker\bigl(L:H^n(X;\mathbf k)\to H^{n+2}(X;\mathbf k)\bigr)
+ \]
+ は$H^n(U;\mathbf k)$へ単射に写り、その像がこのsocleである。
+ 従ってsocleは次数$n$だけにあり、次元は$b_n(X)-b_{n-2}(X)$である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$A^2$のfiltrationは零と一だけであり、
+\[
+ 0\longrightarrow H^2(U;\mathbf k)\xrightarrow{\operatorname{PSS}}A^2
+ \longrightarrow H^0(S;\mathbf k)\,t\longrightarrow0
+\]
+が完全である。PSS像は$U$のコホモロジー環の積を保つため、
+CW次元から第一項の元は記載した指数で冪零になる。
+一方、$x$のwinding一の先頭項が$c t$、$c\ne0$ならば、
+$x^m$の先頭項は$c^m t^m\ne0$である。
+これで第一項を示した。
+
+任意の$x\in F_kA^j\setminus F_{k-1}A^j$、$k\ge1$について、
+$sx$のwinding $k+1$の先頭項は
+$c\,\operatorname{gr}_k(x)t$で非零である。
+従って$sx=0$となる元はPSS像$H^j(U;\mathbf k)$に限る。
+この像について$sx$の先頭項は$c\,r^*x\,t$である。
+補題\ref{lem:all-dim-boundary-restriction}により$j\le n-1$では
+$r^*$は単射であり、$j>n$では$H^j(U)=0$である。
+$j=n$かつ$r^*x=0$ならば$sx\in F_0A^{n+2}=H^{n+2}(U)=0$となる。
+従って核は正確に$\operatorname{PSS}\ker r^*|_{H^n(U)}$である。
+対$(V,S)$の長完全列により、この核は$H_c^n(U)\to H^n(U)$の像となる。
+
+$x$がこの核に属し$y\in A^{>0}$が同次ならば、$s(xy)=(sx)y=0$である。
+しかし$xy$の次数は$n$より大きく、その次数で$s$は単射なので$xy=0$となる。
+逆にsocleの元は$s$によって殺される。これがsocleとの一致を示す。
+
+最後に$H_c^n(U)\to H^n(X)$の像は$\ker i^*$である。
+Poincar\'e双対性と弱Lefschetzにより
+$i_*:H^n(D)\to H^{n+2}(X)$は同型なので、
+$i_*i^*=L$から$\ker i^*=P^n(X)$を得る。
+$H^n(X)\to H^n(U)$の核は$LH^{n-2}(X)$であり、
+Lefschetz分解は
+\[
+ H^n(X)=P^n(X)\oplus LH^{n-2}(X)
+\]
+を与える。従って$P^n(X)$の制限は単射で、上記の像と一致する。
+\end{proof}
+
+\begin{corollary}[複素次元もcup環から復元される]
+\label{cor:all-dim-intrinsic-dimension}
+$A=\operatorname{SH}^*(U;\mathbf k)$のsocleは非零であり、
+それが存在する唯一の次数が複素次元$n$である。
+従って$\mathbb Z$次数付きHochschild cup環
+$\operatorname{HH}^*(\mathcal W_{\mathbf k}(U))$は、
+Calabi--Yau構造や次元を追加指定しなくても、
+$n$および$X$・$D$の全Betti数を決定する。
+\end{corollary}
+
+\begin{proof}
+$X$は連結で$K_X\simeq\mathcal O_X$なので$h^{n,0}(X)=1$である。
+型の理由により$[D]\cup H^{n,0}(X)=0$であり、
+$H^{n,0}(X)\subset P^n(X;\mathbb C)$となる。
+従って$P^n(X;\mathbb Q)$、さらに任意の標数零の係数体上の
+$P^n(X;\mathbf k)$は非零である。
+定理\ref{thm:all-dim-socle}からsocleは非零かつ次数$n$のみに存在する。
+この次数は次数付き環に内在的である。
+次元が分かれば定理\ref{thm:all-dim-betti-reconstruction}を適用できる。
+最後にcup積を保つclosed--open同型を用いる。
+\end{proof}
+
+\begin{remark}[復元する構造の限界]
+このsocleは原始中間コホモロジーの\emph{ベクトル空間}を回収する。
+Hodge filtrationや原始交叉形式の回収を同時に主張していない。
+また$N^2$の補線の選択は一般に内在的でなく、
+本定理は特定のmeridian元またはwinding filtrationの一意復元を与えない。
+三次元では$N^2=\{x\in A^2:x^2=0\}$となるが、
+高次元で平方零という条件へ置き換えてはならない。
+closed--open同型がcup積を保つことから、$N^2$とsocleは
+Hochschild cup環についてもenhanced Morita不変量である。
+\end{remark}

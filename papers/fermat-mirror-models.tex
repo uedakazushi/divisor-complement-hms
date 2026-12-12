@@ -1,0 +1,5440 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\input{sections/japanese-fonts}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage{xcolor,hyperref,fancyhdr}
+\hypersetup{pdfauthor={},unicode=true,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={重み付きFermat補集合の鏡模型と整数モノドロミー}}
+\setlist{itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Fermat補集合と整数Kummer模型}\fancyhead[R]{\small 再開稿 v0.1}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{conjecture}[theorem]{予想}
+\newtheorem{remark}[theorem]{注意}
+\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\Pp}{\mathbb P}\newcommand{\A}{\mathbb A}
+\newcommand{\W}{\mathcal W}\newcommand{\F}{\mathcal F}\newcommand{\Y}{\mathcal Y}\newcommand{\coh}{\operatorname{Coh}}\newcommand{\Perf}{\operatorname{Perf}}\newcommand{\Pic}{\operatorname{Pic}}\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\Spf}{\operatorname{Spf}}\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\Ext}{\operatorname{Ext}}\newcommand{\coker}{\operatorname{coker}}\newcommand{\hocolim}{\operatorname*{hocolim}}\newcommand{\Dsg}{\operatorname{D}_{\mathrm{sg}}}\newcommand{\vol}{\operatorname{Vol}}\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
+\title{重み付きFermat三次元多様体の因子補集合と\\鏡のKummer模型・整数モノドロミー}
+\author{}
+\date{2026年12月12日\quad 再開稿 v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+四つの滑らかな重み付きFermat Calabi--Yau三次元多様体について、
+全八種類の座標因子補集合と、その鏡の最大退化を調べる。
+有限自由商、双対部分群、整数character格子、および
+境界の重み$m$に対応するKummer変更$t=s^m$を統一する。
+Brieskorn--Pham型HMSの普遍gradingと有限群作用を保持し、
+wrapped/compact Fukaya圏を商スタックのcoherent/perfect圏と同時に比較する。
+
+八例のうち六例では、射影crepant fanにより幾何学的な中心を構成する。
+二重八次の四倍偏極では、三十六成分、百二十八四重点、双対複体$S^3$を持つ
+SNC中心を得る。二百rays・千二十四基本錐の有限証明書を与え、
+標準二重八次鏡の四重基底変更と九本の互いに素な通常flopで比較する。
+この比較は整数第三コホモロジーの局所系とHodge filtrationを保ち、
+$T_{\mathrm{new}}=T_{\mathrm{old}}^4$および$\kappa=128$を与える。
+
+六次・十次では、整数モノドロミーとNewton格子がSNCスキーム化を制限する。
+十次の指定された局所模型は、任意の追加分岐後もcrepant解消射を持たない。
+この局所障害と、別の大域的Kulikov模型の不存在を区別する。
+全てのfanと整数行列には独立した有限検証器を付す。
+\end{abstract}
+
+\begin{quote}\small
+\textbf{再開稿・検証状態（2026年12月12日、v0.1）。}
+本文には既存資料の数学的内容と証明を統合している。
+これは既存証明の全件再検証前の研究稿であり、本文に証明があること、
+本稿の個別点検、有限計算、形式証明、外部査読を区別する。
+現行の主張状態と本稿の確認範囲はリポジトリの研究方針と
+\path{research/notes.md}を参照する。
+論文Iは\path{papers/hochschild-polarization.tex}、
+論文IIは\path{papers/fermat-mirror-models.tex}、
+論文IIIは\path{papers/integral-mirror.tex}を指す。
+本文中の定理識別子は証明と参照の対応を保つため固定している。
+\end{quote}
+
+\tableofcontents
+
+\section{序論と結果の範囲}
+本稿は具体的な鏡模型と整数モノドロミーを扱う独立論文である。
+全次元のlog退化、Betti復元、四次元の加法的復元限界は
+主稿\path{papers/divisor-complement-hms.tex}で扱う。
+本稿\S\ref{sec:integral}の最小モノドロミー指数の等号条件は
+一般次元で述べ、後の三次元の模型を位置付ける。
+
+\subsection{三次元の具体的な補集合HMS}
+Lekili--Ueda \cite{LU24}のK3豊富因子補集合の予想と、
+Hacking--Keating \cite{HK25}によるその解決を背景に、
+本論文はCalabi--Yau三次元の明示的な鏡を扱う。
+三次元ではSNCスキーム、SNCスタック、非SNCのGorensteinスタックを
+区別する必要がある。中心の選択は、同じ一般ファイバーを持つという理由だけで
+交換できるものではない。
+
+原偏極の四つの模型に加え、重みを持つ座標を境界に取ることで、
+六次の二倍偏極、二重八次の四倍偏極、十次の二倍・五倍偏極を得る。
+全八例で、包含と互換的な整数次数付き同値
+\[
+ \W(X\setminus E)\simeq\coh(Z),\qquad
+ \F(X\setminus E)\simeq\Perf(Z)
+\]
+を構成する。非原始的な四例では、有限自由商の降下に必要な
+同変性とcompact生成を明示的に確認する。
+幾何学的中心に移せる六例は次表の通りである。
+\begin{center}
+\begin{tabular}{@{}lrlr@{}}\toprule
+偏極対&$E^3$&中心ファイバー&成分数\\\midrule
+五次・$|H|$&5&SNCスキーム&5\\
+六次・$|H|$&3&SNC DMスタック&4\\
+二重八次・$|H|$&2&SNCスキーム&4\\
+十次・$|H|$&1&節点三重交叉を持つDMスタック&3\\
+六次・$|2H|$&24&SNCスキーム&11\\
+二重八次・$|4H|$&128&SNCスキーム&36\\\bottomrule
+\end{tabular}
+\end{center}
+同じ座標compactificationのトーラス上では、重み$m$の変更を
+整数cocharacterによるshearと$t=s^m$で表せる。
+特定の解消同士の比較には、さらにfanを調べる必要がある。
+二重八次については\S\ref{sec:octic-nine-flops}で九本の通常flopを具体化し、
+整数局所系、pairing、Hodge filtrationの比較を完結させる。
+最高モノドロミー指数は128であり、128個のClemensトーラスは自由整数ホモロジーで原始的である。
+
+\subsection{証明の入力と先行研究}
+整数次数付きのBrieskorn--Pham型HMSには
+\cite{LU26}, Theorem~6（arXiv版Theorem~4.1）を用いる。
+五次・二重八次の原偏極では\cite{LU22}, Theorem~1.7も使える。
+\cite{Gam24}はより広いBerglund--H\"ubsch型の2-periodic HMSを扱うが、
+整数gradingを保持する段階では上述の入力を区別する。
+商への同変降下は、普遍gradingを保つHochschild変形比較と
+\cite{Sher15,Sher16}のgrading change・versalityを使って構成する。
+
+toric crepant比較には\cite{Kaw05,BP10}、
+一般ファイバーの滑らかさには\cite{Bat94}、
+整数モノドロミーの標準格子には\cite{DM05}を用いる。
+本論文の有限証明書はfanの滑らかさ・射影性・Newton適合性などを検証する。
+Fourier--Mukai同値や整数局所系の幾何学的比較は、
+有限計算に置き換えず本文で証明する。
+
+GHHPS \cite{GHHPS24}のTheorem~4.14は、toric境界補集合のaffine HMSと
+cup--$i_*$互換性を含む。閉じた鏡への比較のTheorem~Bでは
+明記されたfan・MPCS・connectedness等の仮定がある。
+単一の滑らかな豊富境界への移行は、これらから形式的には従わない。
+Bai--Haney \cite{BH26}はfixed-point Floer環によるintrinsic鏡と、
+幾何学的仮定の下でのfully faithful embeddingを構成する。
+Goncharov \cite{Gon26}はCY三次元の特定のtoric退化のlog smooth解消を扱い、
+高次元のintrinsic鏡の比較にはなお予想が残る。
+本論文はこれら一般構成との同一視を仮定せず、指定した多項式・格子・fanを用いる。
+
+\subsection{圏と数値の約束}
+$\coh$は有界連接導来圏のdg強化、$\Perf$はその完全複体部分圏を表す。
+$\W$と$\F$はそれぞれwrappedおよびcompact exact Fukaya圏の
+pretriangulatedかつsplit-closedな包絡である。
+係数は$\C$、gradingは体積形式からの整数gradingを使う。
+一般のstrict CY三次元対の数値
+\[
+ r=b_2(X),\quad e=\chi(X),\quad q=\chi(E)=E^3+c_2(X)E
+\]
+について、後の独立検算で用いる式を記しておく。
+\begin{proposition}\label{prop:invariants}
+$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$なら
+\[
+ b_1(U)=0,\quad b_2(U)=r-1,\quad b_3(U)=r-e+q,
+ \quad b_j(U)=0\quad(j>3).
+\]
+\end{proposition}
+\begin{proof}
+随伴とGauss--Bonnetで$q$を、補集合のGysin列で$b_1,b_2$を得る。
+アフィン三次元のCW型と$\chi(U)=e-q$から$b_3$を得る。
+\end{proof}
+\begin{proposition}[Hochschild次元の独立検算]
+\label{thm:all-degrees-hh}\label{thm:lowHH}\label{sec:full-hochschild}
+同じ仮定の下で$h_j=\dim\HH^j(\W(U))$とおくと
+\[
+ h_j=0\ (j<0),\quad
+ (h_0,h_1,h_2,h_3,h_4,h_5)=(1,0,r,r-e+q,q-2,q-3),
+\]
+\[
+ h_j=q-2\quad(j\ge6).
+\]
+\end{proposition}
+\begin{proof}
+\cite{GP20}, Theorem~4.31のlogスペクトル系列で、境界の$k$回巻きは
+$H^a(S_E)$を全次数$a+2k$に置く。
+winding $1$からの微分は$H^{a+3}(U)$に入り、$a>0$なら零である。
+$a=0$には同論文(5.38)のclosed meridianを用いる。
+winding $0,1$が生成するので乗法性により全退化を得る。
+円周束のGysin列は
+$P_{S_E}(z)=1+(q-3)z^2+(q-3)z^3+z^5$を与える。
+\cite{CDRGG,Gan13}のclosed--open同型と合わせれば主張を得る。
+cup環全体の表示と復元問題は関連する論文Iにまとめる。
+\end{proof}
+
+\section{四つのBrieskorn--Phamモデル}\label{sec:BP}
+\subsection{共通の定義と既知HMS}
+\[
+w=\sum_{i=1}^4x_i^{a_i},\quad h=\operatorname{lcm}(a_1,a_2,a_3,a_4),
+\quad w_i=\frac{h}{a_i},\quad \sum_{i=1}^4w_i=h-1
+\]
+とし、$w_0=1$とおく。ここで$w$は多項式、$w_i$は重みである。
+\[
+X_w=\{w=x_0^h\}\subset\Pp(1,w_1,w_2,w_3,w_4),\quad
+D_w=\{x_0=0\}\cap X_w,
+\]
+\[
+U_w=X_w\setminus D_w=\{w=1\}\subset\C^4.
+\]
+鏡の群と商スタックを
+\[
+\Gamma_w=\{(t_0,\ldots,t_4):t_i^{a_i}=t_0t_1t_2t_3t_4\ (1\le i\le4)\},
+\]
+\[
+Z_w=\left[\left(\{w+x_0x_1x_2x_3x_4=0\}\setminus\{0\}\right)/\Gamma_w\right]
+\]
+と定める。
+以下の表の4例では$X_w,D_w$は滑らかなスキームである。重み付き射影空間の非自明な安定化群の点はFermat方程式に含まれないことから直接確認できる。
+
+\begin{proposition}[この設定の滑らかなFermat型の分類]\label{prop:classify}
+$w_0=1$、$h=\sum_{i=0}^4w_i$、全ての$w_i\mid h$を仮定する。
+Fermat超曲面$X_w$の粗空間が滑らかであることと、$w_1,w_2,w_3,w_4$が二つずつ互いに素であることは同値である。
+この場合、重みの並べ替えを除けば次表の四型しかない。
+\end{proposition}
+\begin{proof}
+重みが二つずつ互いに素なら、ambientの非自明な安定化群の点は座標点に限られる。
+Fermat方程式はこれらを避け、affine coneは原点以外で滑らかなので、$X_w$は滑らかなスキームである。
+
+逆に$g=\gcd(w_i,w_j)>1$とする。$x_i,x_j$だけが非零の座標線上にはFermat点がある。
+$x_i=1$の局所被覆で$\partial F/\partial x_j\ne0$だから$x_j$を消去でき、その点の安定化群は$\mu_g$である。
+残る三つの接方向には$\zeta^{w_k}$（$k\ne i,j$）で作用する。
+その行列式は$\zeta^{h-w_i-w_j}=1$であり、$x_0$の重み1により作用は忠実である。
+従って非自明な有限部分群$\mu_g\subset\mathrm{SL}_3$の商である。
+非自明なpseudoreflectionは$\mathrm{SL}_3$に属さないから、Chevalley--Shephard--Toddの判定\cite{Chev55}によりこの粗点は特異となる。
+
+以下、重みは二つずつ互いに素とする。1より大きい重みの積は$h$を割る。
+その個数が3なら積$abc$は$h=a+b+c+2$より大きい。
+実際$a,b,c\ge2$における差は各変数について増加し、等号が起こる最小例$(2,2,2)$は互いに素でない。
+個数が4なら最小値$(2,2,2,2)$でも積が和に1を加えた値を超える。
+従って1より大きい重みは高々二つである。
+一つなら$a\mid a+4$より$a=2,4$。
+二つなら$2\le a\le b$として$ab\le a+b+3$、すなわち$(a-1)(b-1)\le4$であり、互いに素の候補は$(2,3),(2,5)$だけである。
+前者は$3\nmid8$により除かれ、後者だけが残る。
+全て1の場合も加えて四型を得る。
+\end{proof}
+この命題は$w_0=1$で純冪のFermat方程式を持つ本設定の分類である。
+一般の重み付きCalabi--Yau三次元超曲面や、そのcrepant解消全体を分類するものではない。
+
+\begin{theorem}[既知定理の具体化]\label{thm:stack}
+以下の4例全てについて、互換的な整数次数付き同値
+\[
+\W(U_w)\simeq\coh(Z_w),\qquad\F(U_w)\simeq\Perf(Z_w)
+\]
+が成り立つ。
+\end{theorem}
+\begin{proof}
+$\sum_iw_i=h-1<h$なので、$w$は\cite{LU26}の用語でnon-Calabi--Yau typeである。
+同論文Theorem~6のequivariant matrix factorizationによる同値と、正の追加重み$w_0=1$の場合のOrlov対応\cite{LU22}, \S1.4, \S4を組み合わせる。
+コンパクト側も同定される。五次と二重八次については\cite{LU22}, Theorem~1.7に同じ二つの同値が直接述べられている。
+式の符号の違いは$x_0\mapsto-x_0$で消える。
+\end{proof}
+
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+モデル&$(a_1,a_2,a_3,a_4)$&$(w_0,w_1,w_2,w_3,w_4)$&$h$\\\midrule
+五次&$(5,5,5,5)$&$(1,1,1,1,1)$&5\\
+六次&$(3,6,6,6)$&$(1,2,1,1,1)$&6\\
+二重八次&$(2,8,8,8)$&$(1,4,1,1,1)$&8\\
+十次&$(2,5,10,10)$&$(1,5,2,1,1)$&10\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{remark}
+Gammage \cite{Gam24}の全Brieskorn--Phamに関する結果は2-periodicな形である。
+これだけから整数次数付き同値を断言するのは避ける必要があるが、現在は\cite{LU26}がこの入力を与える。
+同論文のコンパクト生成の議論の途中には指数$>2$という記載があるが、定理文は指数2を除外しない。
+指数2の方向は通常の$A_1$消滅サイクルに対応する。五次・二重八次の主結果は独立に\cite{LU22}から得るので、この記載に依存しない。
+\end{remark}
+
+\subsection{有限群と数値の直接計算}
+\begin{lemma}\label{lem:group}
+$\Gamma_w\simeq\C^\times\times G_w$であり、
+\[
+G_w=\{(t_1,\ldots,t_4)\in\prod_i\mu_{a_i}:\prod_it_i=1\}\subset\mathrm{SL}_4(\C),
+\quad |G_w|=\frac{\prod_i a_i}{h}.
+\]
+この同定では$\C^\times$は重み$(1,w_1,\ldots,w_4)$で作用し、$G_w$は$x_0$を固定する。
+\end{lemma}
+\begin{proof}
+重み付き$\C^\times$作用で$t_0=1$に一意に正規化する。
+$\lambda=t_i^{a_i}=\prod_it_i$とすると
+\[
+\lambda^h=(\prod_it_i)^h=\prod_i(t_i^{a_i})^{w_i}=\lambda^{h-1}
+\]
+なので$\lambda=1$である。積写像$\prod_i\mu_{a_i}\to\mu_h$は全射だから位数の式も従う。
+\end{proof}
+\begin{center}\small
+\begin{tabular}{lrrrrrl}
+\toprule
+モデル&$D^3$&$c_2D$&$\chi(X)$&$\chi(D)$&$\mu$&$G_w$\\\midrule
+五次&5&50&$-200$&55&256&$\mu_5^3$\\
+六次&3&42&$-204$&45&250&$\mu_3\times\mu_6^2$\\
+二重八次&2&44&$-296$&46&343&$\mu_2\times\mu_8^2$\\
+十次&1&34&$-288$&35&324&$\mu_{10}^2$\\\bottomrule
+\end{tabular}
+\end{center}
+ここで$\mu=\prod_i(a_i-1)$で、$U_w\simeq\bigvee_\mu S^3$である。
+表の数値は
+\[
+D^3=\frac{h}{\prod_{i=0}^4w_i},\quad
+c_2(X)D=\Bigl(\sum_{i<j}w_iw_j\Bigr)D^3,
+\]
+\[
+\chi(X)=\Bigl(\sum_{i<j<k}w_iw_jw_k-h\sum_{i<j}w_iw_j\Bigr)D^3
+\]
+から計算できる。全例で$\chi(X)-\chi(D)=1-\mu$を満たす。
+
+\section{商スタックから中心ファイバーに移す補題}
+\begin{proposition}[Cartier因子への相対的制限]\label{prop:restriction}
+$S$を分離的な準射影基底、$\mathfrak P\to S$と$\widetilde P\to S$を滑らかな準射影Deligne--Mumfordスタックからの射とする。
+$\mathfrak P\times_S\widetilde P$上の有界連接複体$\mathcal K$の$\mathfrak P\times\widetilde P$への押し出しが、
+$S$-linearなFourier--Mukai同値$\coh(\mathfrak P)\simeq\coh(\widetilde P)$を与えると仮定する。
+逆核と単位・余単位も$S$に相対的なものを用いる。
+ここで必要なのは相対積上の対象であって、単なる集合論的な支えの条件ではない。
+$L$を$S$上の可逆層、$s\in H^0(S,L)$とし、引き戻した切断が両側で非零因子とする。
+その零点を$Z$、$Y_0$と書けば、誘導される同値
+\[
+\coh(Z)\simeq\coh(Y_0),\qquad
+\Perf(Z)\simeq\Perf(Y_0),\qquad
+\Dsg(Z)\simeq\Dsg(Y_0)
+\]
+が存在する。核の支えは両射影に関してproperであると仮定する。
+\end{proposition}
+\begin{proof}
+非自明な$L$も扱うため、そのframe束$T=L^\times\to S$に引き戻す。
+$\mathfrak P'=\mathfrak P\times_S T$、$\widetilde P'=\widetilde P\times_S T$は滑らかであり、相対核の平坦base changeにより両者の同値を得る。
+この主$\mathbb G_m$束上では、$s$をtautological frameで割ったものが正則関数$f:T\to\A^1$になる。
+切断の零点を$Z'$、$Y_0'$とし、
+\[
+Q=\mathfrak P'\times_T\widetilde P',
+\qquad R=\mathfrak P'\times_{\A^1}\widetilde P'
+\]
+とおく。$\mathcal K'$を$Q$上の引き戻し核とする。
+$j:Q\hookrightarrow R$、$k_0:Z'\times Y_0'\hookrightarrow R$に対して、零ファイバーの核は
+\[
+\mathcal K_0=Lk_0^*(Rj_*\mathcal K')
+\]
+である。$R$上では二つの関数が既に等しいので、$k_0$は\emph{一回の}Cartier制限である。
+この構成にBaranovsky--Pecharich \cite{BP10}, Theorem~1.1とLemma~2.5を適用し、連接導来圏の同値と完全複体の保存を得る。
+
+$\mathbb G_m$は$f$を重み$-1$で変換するが、関数の等値条件と零ファイバーを保つ。
+核、制限、単位・余単位は全て同変なので、得られた同値を$\mathbb G_m$-同変圏に移し、torsor descentによって$Z$と$Y_0$上に降ろせる。
+最後に完全複体によるdg商を取れば特異圏の同値を得る。
+\end{proof}
+
+\begin{remark}
+ambientの積$\mathfrak P\times\widetilde P$上の核を、二つの零因子で直接切る操作とは区別する。
+その操作では同じパラメータを二回切ることになり、余分なTor項が入り得る。
+上の命題では、関数の等値空間への押し出しを先に行ってから一回だけ制限している。
+\end{remark}
+
+以下の環境では$S$をトーリック商の粗モジュライ空間とする。
+crepantなトーリック解消に対する$S$-相対Fourier--Mukai同値はKawamataの結果\cite{Kaw05}, Theorem~4.2, Corollary~4.5と、その相対核を扱う\cite{BP10}, Theorem~3.1から得る。
+有限可換群$G\subset\mathrm{SL}(V)$の場合には、\cite{BP10}の公刊版Theorem~2.1、arXiv版Theorem~2.10(3)が直接関連する。
+この部分に$\dim V\le3$という制限はない。
+従ってambientが四次元になること自体は障害ではない。
+必要なのは、実際のprojective crepant解消と、同じ基底上の相対核である。
+
+\begin{lemma}\label{lem:descentline}
+以下で用いる商スタック$[\Pp(1,w_1,\ldots,w_4)/G_w]$の反標準束$\mathcal O(h)$は、粗空間上の可逆層に降りる。
+\end{lemma}
+\begin{proof}
+安定化群の元を、重み付きスカラー$\lambda$と$g=(1,g_1,\ldots,g_4)\in G_w$で表す。
+$x_i$への作用は$\lambda^{w_i}g_i$である。
+$x_0\ne0$なら固定点条件から$\lambda=1$である。
+一方$x_j\ne0$（$j\ge1$）なら$g_j=\lambda^{-w_j}$であり、$g_j^{a_j}=1$から$\lambda^h=1$を得る。
+$G_w$は反標準切断の指標に自明に作用するので、$\mathcal O(h)$のファイバーへの安定化群の作用は自明である。
+従って可逆層の粗空間への降下条件を満たす。
+また$x_0=0$の一般点では$\prod_jg_j=\lambda^{-(h-1)}=1$と$\lambda^h=1$から$\lambda=1$である。
+$x_i=0$（$i\ge1$）の一般点では$x_0\ne0$と積条件から安定化群は自明になる。
+従って余次元1にinertiaはなく、用いているスタックは粗トーリック空間のcanonical stackであり、降下した束は$\omega_P^{-1}$である。
+\end{proof}
+
+\section{五次超曲面の三次元版}
+\begin{theorem}\label{thm:quintic}
+$X\subset\Pp^4$を滑らかな五次超曲面、$D$を滑らかな超平面切断とする。
+このとき、滑らかな全空間を持つ射影半安定退化$\Y\to\Delta$で
+\[
+\omega_\Y\simeq\mathcal O_\Y,\qquad
+Y_0=Y_{\mathrm{str}}\cup E_1\cup E_2\cup E_3\cup E_4
+\]
+となるものを構成できる。五つの既約成分は滑らかな有理三次元多様体であり、双対複体は$\partial\Delta^4\simeq S^3$、四重点は5個である。
+一般ファイバーはCalabi--Yau三次元多様体で、$H^3(Y_t;\Q)$上のモノドロミー対数$N=\log T$は$N^4=0$、$N^3\ne0$を満たす。
+さらに互換的な同値
+\[
+\W(X\setminus D)\simeq\coh(Y_0),\qquad
+\F(X\setminus D)\simeq\Perf(Y_0)
+\]
+がある。以下の証明で用いるトーリック分割は、同梱の整数証明書で指定する。
+\end{theorem}
+
+\subsection{群・格子・Newton分割}
+Fermat代表では$U=\{x_1^5+x_2^5+x_3^5+x_4^5=1\}$である。
+$x_0\ne0$の鏡のambient chartは$\A^4/G$で、
+\[
+G=\{(t_1,t_2,t_3,t_4)\in\mu_5^4:\prod t_i=1\}.
+\]
+局所不変環は
+\[
+\C[x_1,x_2,x_3,x_4]^G
+=\C[y_1,y_2,y_3,y_4,p]/(y_1y_2y_3y_4-p^5),
+\]
+$y_i=x_i^5$、$p=x_1x_2x_3x_4$である。
+junior simplexは
+\[
+\{(k_1,k_2,k_3,k_4)/5:k_i\ge0,\ \sum k_i=5\}
+\]
+で、その格子点は$k_i\in\Z$で指定できる。
+56個の格子点のうち内部点は
+\[
+v_i=(\boldsymbol1+e_i)/5\qquad(1\le i\le4)
+\]
+の4個である。
+
+$f=\sum_i x_i^5+x_1x_2x_3x_4$の付値は
+\[
+\nu_v(f)=\min\{k_1,k_2,k_3,k_4,1\}.
+\]
+内部4点上では1、境界格子点上では0である。
+Newton分割の中央胞体は
+$T=\operatorname{conv}(\boldsymbol1+e_1,\ldots,\boldsymbol1+e_4)$で、
+外側は
+\[
+C_i=\{k_i=\min_jk_j,\ k_i\le1,\ k_j\ge0,\ \sum k_j=5\}
+\]
+の四つである。
+各$C_i$は対応する外側の面と$T$の面を結ぶ切頭単体である。
+
+\subsection{大域的な解消の有限証明書}
+ambient $P=\Pp^4/G$のファン多面体は、5個の頂点を持つ。
+全ての境界格子点を
+\[
+\mathcal R=\{p\in\Z_{\ge0}^{5}:\sum_{i=0}^4p_i=5,\ \min_i p_i=0\}
+\]
+で表すと$|\mathcal R|=125$である。実際のrayは$(p-\boldsymbol1)/5$と対応する。
+各元の極大錐は$p_j=0$のfacetで表され、そのjunior simplexは$5\Delta^3$である。
+整数証明書は各facetにつき125個、全体で625個の正則錐を指定する。
+同一のray高さを全facetで用い、各四面体について厳密な支持アフィン関数を記録する。
+
+検証プログラムは次を全て整数だけで確認する。
+\begin{enumerate}
+\item 各四面体の正規化体積が1である。
+\item 指定された四つの頂点で支持関数と高さが一致し、それ以外の全格子点で差が正である。
+\item 各facetの体積の和は$125=\vol(5\Delta^3)$である。
+\item 十個の共有面で25個ずつの三角形分割が一致する。
+\item $x_0\ne0$のfacetでは、中央の1個と、各$C_i$に含まれる31個ずつの四面体になっている。
+\end{enumerate}
+支持関数の厳密性により内部の重なりはなく、体積一致により全体を覆う。
+共通高さは元のファンに相対的なstrictly convex support functionを与えるので、解消はprojectiveである。
+全rayはjunior hyperplane上にありcrepant、全錐は正則なので$\widetilde P$は滑らかである。
+元の$P$は射影的なので$\widetilde P$も射影的である。
+
+\subsection{中心ファイバーの局所式と交叉}
+中央の四つのrayを基底とするchartに座標$u_1,\ldots,u_4$を取ると
+\[
+x_i^5=(u_1u_2u_3u_4)u_i,
+\qquad x_1x_2x_3x_4=u_1u_2u_3u_4,
+\]
+従って
+\begin{equation}\label{eq:qchart}
+f=u_1u_2u_3u_4(1+u_1+u_2+u_3+u_4).
+\end{equation}
+この式は四つの例外成分とstrict transformの交叉を同時に記述する。
+中央の原点は$E_1,E_2,E_3,E_4$の唯一の四重点で、strict transformを通らない。
+三つの$u_i$を0にするとstrict transformの式は$1+u_j=0$となるので、$Y_{\mathrm{str}}$と三つの$E_i$の四重点が各組について一つ、計4個ある。
+
+外側の錐はNewton分割を細分している。
+関連する面多項式は、ある純冪の和、または純冪の一部と積の和である。
+前者はトーラス上非退化である。後者では全ての純冪が同じ最小値を取ることはないので、純冪が現れない変数による積の微分が非零である。
+従ってstrict transformは滑らかで、必要な境界と横断的に交わる。
+例外成分として現れるのは付値1を持つ内部4rayだけであり、全変換は被約でSNCとなる。
+
+$E_i$を幾つか交叉したものは対応する一つのトーリック軌道閉包である。
+そこにstrict transformを加えた交叉は、中央chartで$1+\sum u_j=0$という単体型Laurent方程式の閉包である。
+正の次元のものは既約かつ有理であり、三つの$E_i$と交叉したものは上で数えた一点である。
+このchartの外の境界にだけ支えを持つ余分な成分はない。
+実際、Newton領域内の錐では共通の最小単項式が存在し、対応する軌道上の面方程式は恒等的に0にならない。
+従ってstrict transformとの正次元交叉の各成分は、上記の稠密なchartで検出される。
+従って双対複体の面は、五つの成分の全ての真部分集合にちょうど対応し、$\partial\Delta^4$となる。
+
+$Y_{\mathrm{str}}$の有理性は、稠密開集合上の写像
+\[
+[x_0:x_1:x_2:x_3:x_4]\longmapsto[x_1^5:x_2^5:x_3^5:x_4^5]
+\]
+からも分かる。例えば$x_0=1$上で$y_i=sq_i$とおくと、$p=-s\sum q_i$および$\prod y_i=p^5$により$s$が$[q_1:\cdots:q_4]$の有理関数として復元できる。
+
+\subsection{平滑化、最大退化、圏同値}
+$\widetilde P\times\Delta$内で反標準切断
+\begin{equation}\label{eq:qfamily}
+x_1^5+x_2^5+x_3^5+x_4^5+x_0x_1x_2x_3x_4+t x_0^5=0
+\end{equation}
+の全変換を取る。$x_0\ne0$上では$t=-f$のグラフであるので全空間は滑らかである。
+このchartの外、すなわち$x_0=0$の逆像では、局所被覆で非零の$x_j$を1にする。
+そのトーリック軌道上で積の項と$t x_0^5$は消え、方程式は$1+\sum_{i\in I}z_i^5=0$となる。
+解があれば$I$は空でなく、残った純冪の独立性により軌道の接方向の微分が非零である。
+したがって任意の指定された細分上で中心ファイバーは滑らかであり、全空間も滑らかである。
+従って小さな円板に制限して半安定な族を得る。
+反標準切断とcrepancyに対する随伴公式より$\omega_\Y\simeq\mathcal O_\Y$である。
+
+全stratumが有理なので、構造層の交叉複体から
+\[
+H^i(Y_0,\mathcal O_{Y_0})\simeq H^i(S^3;\C)
+\]
+を得る。特に一般ファイバーの$H^1(\mathcal O),H^2(\mathcal O)$は0であり、Calabi--Yau三次元多様体になる。
+半安定退化のweight spectral sequence \cite{Ste76}では
+$\Gr^W_0H^3_{\mathrm{lim}}\simeq H^3(S^3;\Q)\ne0$である。
+monodromy weight theoremにより$N^3\ne0$、一方$N^4=0$である。
+この段階で有理係数の最大冪零性が得られる。整数最高冪の指数と四重点トーラスの原始性は、\S\ref{sec:DM}でこの模型と独立の整数格子分類を組み合わせて確定する。
+
+反標準束は補題\ref{lem:descentline}により粗空間$P$上の可逆層から来る。
+トーリック相対Fourier--Mukai同値と命題\ref{prop:restriction}を使い
+\[
+\coh(Z_w)\simeq\coh(Y_0),\qquad\Perf(Z_w)\simeq\Perf(Y_0)
+\]
+を得る。これと\cite{LU22}, Theorem~1.7(i)を合成する。
+最後に、滑らかな五次超曲面と横断的な超平面の組のパラメータ空間は連結なZariski開集合である。
+その中のコンパクトなパラメータ経路に沿って、一様に小さい管状近傍を取り、補集合をLiouville domainの族として扱ってからcompletionする。
+因子のノルムによるLiouville構造とアフィン埋め込みによるMilnor fiberの構造は、この意味で同じ変形類に属する\cite{McL12}, Lemmas~5.18--5.19, Corollary~8.6。
+相対Moser議論と有限型Liouville変形不変性により、Fermat代表で得た圏の同値が任意の滑らかな組に移る。
+これで定理\ref{thm:quintic}の証明を終える。
+
+\section{二重八次の三次元版}
+\begin{theorem}\label{thm:octic}
+$\pi:X\to\Pp^3$を滑らかな八次曲面に分岐する二重被覆、$D=\pi^{-1}(H)$を滑らかな超平面逆像とする。
+このとき、$\omega_\Y\simeq\mathcal O_\Y$である滑らかな全空間を持つ射影半安定退化を構成でき、その中心ファイバーは
+\[
+Y_0=Y_{\mathrm{str}}\cup E_2\cup E_3\cup E_4
+\]
+である。各成分は滑らかで有理、双対複体は二つの3単体の境界全体を対応する面ごとに貼り合わせた$S^3$、四重点は2個である。
+この族は$N^3\ne0$を満たす最大退化であり、
+\[
+\W(X\setminus D)\simeq\coh(Y_0),\qquad
+\F(X\setminus D)\simeq\Perf(Y_0)
+\]
+が成り立つ。分割は同梱の整数証明書で指定する。
+\end{theorem}
+
+\subsection{局所格子と中央chart}
+Fermat代表の多項式は$w=x_1^2+x_2^8+x_3^8+x_4^8$である。
+局所群は$G=\ker(\mu_2\times\mu_8^3\xrightarrow{\prod}\mu_8)$、位数128であり、junior格子点は
+\[
+\{k/8:k_i\ge0,\ k_1\in4\Z,\ k_2,k_3,k_4\in\Z,\ \sum k_i=8\}
+\]
+である。61個のうち内部点は
+\[
+p_2=(4,2,1,1)/8,\quad p_3=(4,1,2,1)/8,
+\quad p_4=(4,1,1,2)/8
+\]
+の3個である。
+中央の錐を$e_1,p_2,p_3,p_4$で生成すると、これは格子基底である。
+分母8を払った行列式は32であり、同じスケールでの格子の基本体積$8^4/128=32$と一致する。
+対応するchartでは
+\begin{equation}\label{eq:ochart}
+f=u_2u_3u_4(u_1^2+u_1+u_2+u_3+u_4).
+\end{equation}
+三つの例外成分の交叉上でstrict transformの式は$u_1(u_1+1)=0$となる。
+根は0と$-1$で単純なので、二つの四重点はいずれもSNCである。
+
+\begin{remark}\label{rem:newton}
+ここではNewton fanをそのままcrepantに細分すると言ってはいけない。
+純冪と積の付値が切り替わる点$(5,1,1,1)/8$はこの格子に属さない。
+中央chartを式\eqref{eq:ochart}で直接扱うことが、五次の場合との本質的な違いである。
+strict transformは中央のtoric fixed pointを通るので、\emph{全てのトーリック境界との}横断性も主張しない。必要なのは、実際に中心ファイバーの成分となる三つの$E_i$とのSNC性である。
+\end{remark}
+
+\subsection{大域分割と証明の完結}
+大域fanの元のrayを$v_0,\ldots,v_4$とすると、
+\[
+v_0+4v_1+v_2+v_3+v_4=0
+\]
+である。全ての境界格子点は
+\[
+\mathcal R_8=\{k\in\Z_{\ge0}^5:\ \sum k_i=8,\ \min k_i=0,\ k_1\in4\Z\}
+\]
+で表され、対応するrayは$\sum_i k_iv_i/8$である。
+整数証明書ではambientの大域的rayは200個、極大錐は1024個である。
+重み4の座標が非零のfacetに512個、残りの四つのfacetに各128個の正則錐を取る。
+共有面の分割と共通高さの厳密支持不等式を検証する。
+$x_0\ne0$のfacetでは中央錐が一つ、その他はある純冪が最小付値を持つNewton領域の中にあり、その個数は$73,18,18,18$である。
+中央は式\eqref{eq:ochart}、その他は面方程式の非退化性で処理する。
+付値は内部3rayで1、境界rayで0なので、中心ファイバーの成分は記載した四つだけである。
+
+複数の$E_i$の交叉は一つのトーリックstratumである。
+strict transformとの正次元交叉は、式\eqref{eq:ochart}において残る$u_j$の一つについて線型であることから有理かつ既約である。
+他のNewton領域では面方程式が軌道上恒等的に消えないので、境界だけに現れる正次元成分はない。
+中央chartでも、$u_1=0$への追加の制限は残る$u_j$の線型和となり、正次元交叉に余分な境界成分を作らない。
+四成分全ての交叉だけが二点となるため、双対複体は通常の単体的複体ではなく、二つの四面体を同じ境界で貼った$\Delta$-complexである。
+実際、$E_2\cap E_3\cap E_4\simeq\Pp^1$の中央chartは$\A^1_{u_1}$であり、もう一方の端では$x_1^2$が唯一の最小項なのでstrict transformは通らない。
+位相空間としては$S^3$である。
+
+族は重み付きambientで
+\[
+x_1^2+x_2^8+x_3^8+x_4^8+x_0x_1x_2x_3x_4+t x_0^8=0
+\]
+の全変換として与える。
+$x_0\ne0$ではグラフである。
+$x_0=0$の逆像では、五次と同様に局所被覆の軌道方程式が定数1と独立な純冪の和となり、接方向の微分が非零なので全空間は滑らかである。
+随伴公式、$S^3$による構造層コホモロジー、monodromyの議論は五次と同様である。
+命題\ref{prop:restriction}と\cite{LU22}, Theorem~1.7(ii)を組み合わせ、分岐曲面と超平面の組の連結な変形族を用いれば定理を得る。
+
+\section{整数モノドロミーによるSNCスキーム模型の障害と剛性}\label{sec:integral}
+
+この節の ``SNC'' は大域的既約成分が滑らかな simple normal crossings
+を意味する。自己交叉を持つ大域成分を許す通常の normal crossings
+とは区別する。
+最高pairingから得られる数値障害に加え、その最小値の場合に
+最高cycleの支持と整数edge写像の原始性を決定する。
+支持だけの同定と、双対複体全体の同定では必要な仮定が異なる。
+
+\subsection{最高重みの整数edge写像}
+
+$f:\mathcal Y\to\operatorname{Spec}\mathbb C[[t]]$ を射影的な
+strictly semistable morphism とし、相対次元を $n\geq1$ とする。
+一般ファイバーは滑らかで連結とする。解析的な射影半安定族の形式的完備化
+を用いてもよい。中心ファイバーを $Y_0=\bigcup_{i\in I}Y_i$、
+双対 $\Delta$-complex を $\Delta$ と書く。
+交叉が非連結なら各連結成分を別の単体として扱う。
+
+\[
+ L=H^n(Y_t,\mathbb Z)/\operatorname{tors},\qquad
+ Q(\alpha,\beta)=\int_{Y_t}\alpha\smile\beta,
+ \qquad N=\log T.
+\]
+$Q$ は unimodular で、$n$ が奇数なら交代的である。
+半安定性による $N^{n+1}=0$ から
+\[
+ N^n=(T-I)^n\in\operatorname{End}(L)
+\]
+であり、$N$ 自体の整数性を仮定する必要はない。
+
+Stewart--Vologodsky の整数weight spectral sequence
+\cite[Theorem 2(c), Lemma 2.7]{SV11} は、通常の添字で
+\[
+ E_1^{p,q}
+ =\bigoplus_{a\geq\max(0,-p)}
+ H^{q-2a}(Y_0^{[p+2a]},\mathbb Z)(-a)
+ \Longrightarrow H^{p+q}(Y_t,\mathbb Z)
+\]
+となる。$Y_0^{[r]}$ は $(r+1)$ 重交叉の非交和である。
+最上段 $q=2n$ は、Tate twist と向きの約束を除き
+\[
+ C_n(\Delta,\mathbb Z)\xrightarrow{\partial}
+ C_{n-1}(\Delta,\mathbb Z)\xrightarrow{\partial}\cdots
+ \xrightarrow{\partial}C_0(\Delta,\mathbb Z)
+\]
+と同一視される。ここでは各連結stratumの最高次コホモロジーの
+基本類を用いるため、stratumの有理性は不要である。
+従って
+\[
+ E_2^{-n,2n}(n)=H_n(\Delta,\mathbb Z)
+ \subset C_n(\Delta,\mathbb Z).
+\]
+この項への高次の入射微分はなく、$E_\infty^{-n,2n}$ は
+$E_2^{-n,2n}$ の部分群になる。これにより整数edge写像
+\[
+ \rho:L\longrightarrow H_n(\Delta,\mathbb Z)
+ \subset C_n(\Delta,\mathbb Z)
+\]
+を得る。有理化すると、その核は $W_{2n-1}$ であり、
+$\operatorname{Gr}_{2n}^{W}L_{\mathbb Q}$ から
+$H_n(\Delta,\mathbb Q)$ への同型を誘導する。
+整数係数での $E_2$ 退化や $\rho$ の全射性は仮定しない。
+
+\begin{remark}[原文の添字誤植と正規化]
+\cite[p.~12, equation (2.11)]{SV11} の一般 $m$ の添字には
+誤植がある。
+同ページの直前に書かれた最上段と Theorem~2(c) の添字からは
+\[
+ H^{2n-m}(\lim Y,\mathbb Z)\longrightarrow
+ E_2^{-m,2n}(n)\cong H_m(\Delta,\mathbb Z)
+\]
+が正しい。ここで使う $m=n$ では、上で独立に構成した
+$H^n\to E_2^{-n,2n}(n)\cong H_n(\Delta,\mathbb Z)$ となる。
+同文献の equation~(2.12) の $m=n$ における $\gamma$ はその有理逆写像であり、
+equation~(2.13) は各最高次単体の積 $a_\tau b_\tau$ の和を係数1で与える。
+規約は同文献Theorem~2(a) の $N=\log U$ に合わせる。
+\end{remark}
+
+\begin{proposition}[最高モノドロミーpairingの整数表示]\label{prop:intpairing}
+適切な標準的向きの約束の下で、全ての $\alpha,\beta\in L$ に対し
+\[
+ B_n(\alpha,\beta)
+ :=(-1)^{n(n-1)/2}Q(N^n\alpha,\beta)
+ =\sum_{\tau\in\Delta_n}
+       \rho(\alpha)_\tau\rho(\beta)_\tau.
+\]
+特に
+\[
+ B_n(\alpha,\alpha)=\sum_{\tau}\rho(\alpha)_\tau^2
+ \in\mathbb Z_{\geq0}.
+\]
+モノドロミーのループやintersection pairingの逆の規約を用いる場合は、
+左辺に共通の符号が付くが、以下の絶対値に関する結論は変わらない。
+\end{proposition}
+\begin{proof}
+これは \cite[\S2.2, equations (2.11)--(2.13)]{SV11} の
+最高重みのPicard--Lefschetz公式を整数edge写像の像に制限したものである。
+同文献の $\gamma$ は有理edge同型の逆である。
+$x=\rho(\alpha)$、$y=\rho(\beta)$ とおけば、そこでの
+\[
+ (-1)^{n(n-1)/2}
+ Q(N^n\gamma(x),\gamma(y))=\sum_\tau x_\tau y_\tau
+\]
+を適用できる。$N^n$ は $W_{2n-1}$ を消し、その像 $W_0$ は
+$W_{2n-1}$ と直交するので、代表元の選択に依存しない。
+従って式は $\alpha,\beta$ 自身について成立する。
+右辺は整数であり、各成分の係数は1である。階乗因子は入らない。
+\end{proof}
+
+\subsection{成分ラベルによる小さい奇数の排除と等号条件}
+
+\begin{lemma}[整数単体cycleのノルム]\label{lem:cyclenorm}
+$n\geq1$ とし、$\Delta$ を次元高々$n$の有限$\Delta$-complexとする。各単体の頂点が
+相異なる大域ラベルを持つとする。整数cycle
+$c=\sum_{\tau\in\Delta_n}a_\tau\tau$ に対し
+$\|c\|^2=\sum_\tau a_\tau^2$ とおく。
+\begin{enumerate}
+\item $n$ が偶数なら $\|c\|^2$ は偶数である。
+\item $n$ が奇数で $\|c\|^2$ が奇数なら $\|c\|^2\geq n+2$ である。
+等号なら$c$の支持は$(n+1)$単体の境界と$\Delta$-complexとして同型で、
+$c$はその基本cycleの符号を除いたものとなる。
+\item $c\ne0$なら$\|c\|^2\geq2$である。等号なら$c$の支持は、
+二つの$n$単体を対応する全ての真の面で貼り合わせた複体であり、
+$c$はその基本cycleの符号を除いたものとなる。
+\end{enumerate}
+同じ頂点集合を持つ複数の単体を許す。
+$c$の支持は、非零係数を持つ最高次単体とその全ての面からなる
+部分$\Delta$-complexを意味する。
+(2)および(3)の等号の場合、$c$は$C_n(\Delta,\mathbb Z)$、
+従って$H_n(\Delta,\mathbb Z)$の原始的元である。
+\end{lemma}
+\begin{proof}
+$c$ を $\mathbb F_2$ に還元し、頂点ラベル集合上の全単体
+$\Sigma$ へ押し出す。各単体が非退化に写るので、これは鎖写像である。
+押し出したcycleを $\bar c$ と書くと、その係数の総和は
+\[
+ \sum_\tau a_\tau\bmod2
+ =\sum_\tau a_\tau^2\bmod2=\|c\|^2\bmod2.
+\]
+$n$ が偶数なら各 $n$ 単体は奇数個 $n+1$ の面を持つ。
+$\partial\bar c=0$ の全係数を足すと、$\bar c$ の係数総和は0になる。
+
+$n$ が奇数でノルムが奇数なら $\bar c\ne0$ である。
+全単体の非零 $n$-cycle は少なくとも $n+2$ 個の $n$ 単体を支持に持つ。
+実際、支持の一つの単体 $\sigma$ の $n+1$ 個の面を打ち消すには、
+それぞれ別の支持単体が必要である。$\sigma$ と異なる $n$ 単体が
+$\sigma$ の相異なる二つの面を含むことはできない。
+押し出しの支持の各単体には、奇数係数を持つ相異なる元の単体が
+少なくとも一つ対応するので、$\|c\|^2\geq n+2$ となる。
+
+(2)の等号条件を調べる。ノルムが$n+2$なら、$c$には係数$\pm1$の
+単体がちょうど$n+2$個あり、押し出し後も相異なる$n+2$個の支持単体を与える。
+その一つを$\sigma=\{v_0,\ldots,v_n\}$とする。
+各面$F_i=\sigma\setminus\{v_i\}$を含む別の支持単体は
+$\tau_i=F_i\cup\{w_i\}$、$w_i\notin\sigma$と書ける。
+$\sigma,\tau_0,\ldots,\tau_n$で支持を尽くす。
+$i\ne j$に対し、$\tau_i$の面
+\[
+ G_{ij}=(\sigma\setminus\{v_i,v_j\})\cup\{w_i\}
+\]
+を考える。$\sigma$は$w_i$を含まず、$k\notin\{i,j\}$なら
+$\tau_k$は$G_{ij}$に属する$v_k$を含まない。
+従って$G_{ij}$の境界係数を打ち消せるのは$\tau_j$だけであり、
+$w_i=w_j$を得る。全ての$w_i$は一つの頂点$w$に等しく、
+押し出しの支持は$\sigma\cup\{w\}$上の$(n+1)$単体の境界である。
+
+元の$\Delta$における面の貼り合わせもcycle条件で決まる。
+境界に現れる各$(n-1)$次元の面の頂点ラベル集合を持ち得る支持単体は
+ちょうど二つなので、境界係数が消えるためには、それらの実際の面が
+$\Delta$の中で一致しなければならない。
+同じラベル部分集合を含む任意の二つの支持単体は、その部分集合を含む
+共通の$(n-1)$次元の面を持つので、より低い次元の面も一致する。
+異なるラベル集合の面同士の同一視はない。
+これで支持自体が単体境界であり、係数は基本cycleの係数に
+全体の符号を除いて一致することが分かる。
+
+(3)について、一つの$n$単体の境界は、相異なるラベル集合を持つ
+$n+1$個の面からなるので非零である。従ってノルム1のcycleは存在しない。
+ノルム2の場合は係数$\pm1$の単体が二つだけあり、cycle条件により
+一方の全ての$(n-1)$次元の面が他方の対応する面と一致する。
+両者の頂点集合は等しく、より低い次元の面も面写像の合成により一致する。
+異なる頂点集合の面は同一視されないので、支持は主張した貼り合わせになる。
+両方の等号の場合に係数$\pm1$が現れるため、原始性も従う。
+\end{proof}
+
+\begin{remark}[通常の単体的複体の場合]\label{rem:mr-simplicial}
+$\Delta$が同じ頂点集合を持つ複数の単体を許さない通常の単体的複体なら、
+任意の非零整数$n$-cycleに対し、次元の偶奇によらず$\|c\|^2\geq n+2$となる。
+実際、支持単体一つの各面を打ち消すには別々の$n+1$個の支持単体が必要である。
+等号なら全ての係数は$\pm1$なので、上の等号条件の議論により
+支持は$(n+1)$単体の境界となる。
+SNC divisorの交叉が非連結の場合には複数の単体が同じ頂点集合を持ち得るため、
+この追加の下界を無条件には用いられない。
+\end{remark}
+
+\begin{theorem}[三次元strict semistabilityの整数障害]\label{thm:integral}
+射影strictly semistable三次元退化について、任意の整数クラス
+$\alpha\in H^3(Y_t,\mathbb Z)/\operatorname{tors}$ は
+\[
+ |Q((T-I)^3\alpha,\alpha)|\notin\{1,3\}
+\]
+を満たす。
+この主張にはCalabi--Yau性、全stratumの有理性、双対複体が球であることを
+仮定しない。
+\end{theorem}
+\begin{proof}
+SNC性により各最高次単体は四つの異なる大域成分ラベルを持つ。
+上の命題と補題を $n=3$、$c=\rho(\alpha)$ に適用する。
+\end{proof}
+
+\subsection{rank oneの最高冪と原始的edge写像}
+
+$n\geq1$について$N^n\ne0$、$\operatorname{rank}N^n=1$ とする。
+$e$ を $\operatorname{Im}(N^n)_{\mathbb Q}\cap L$ の原始的生成元とし、
+\[
+ \kappa=\left[
+   \mathbb Ze:N^nL
+ \right]\in\mathbb Z_{>0}
+\]
+とおく。これは $N^n=(T-I)^n$ の整数行列の全成分の最大公約数でもある。
+
+\begin{lemma}[rank oneの場合の原始的テストクラス]\label{lem:mr-rank-one}
+$Q(e,b)=1$ を満たす $b\in L$ が存在し、
+\[
+ \kappa=|Q(N^nb,b)|=\|\rho(b)\|^2,\qquad
+ \rho(L)=\mathbb Z\rho(b)
+\]
+が成り立つ。また$H_n(\Delta,\mathbb Z)$は自由なrank one群である。
+\end{lemma}
+\begin{proof}
+$L$ は unimodular で $e$ は原始的なので、$b$ が存在する。
+$N^nx=\ell(x)e$と書く。
+$N$の$Q$に関するskew-adjoint性と$Q(x,e)=(-1)^nQ(e,x)$より
+\[
+ \ell(x)=Q(N^nx,b)=(-1)^nQ(x,N^nb)=\ell(b)Q(e,x),
+ \qquad N^nx=\ell(b)Q(e,x)e.
+\]
+$Q(e,-):L\to\mathbb Z$ は全射だから、像の指数は
+$|\ell(b)|=|Q(N^nb,b)|$ である。
+命題\ref{prop:intpairing}から$\|\rho(b)\|^2=\kappa$が従う。
+同じpairing公式とその右辺の正定値性により$\ker\rho=\ker N^n$であり、
+$x-Q(e,x)b\in\ker N^n$から$\rho(L)=\mathbb Z\rho(b)$を得る。
+最高重みの有理edge同型と$\operatorname{rank}N^n=1$により
+$H_n(\Delta,\mathbb Q)$は一次元である。
+$\Delta$は$n$次元なので$H_n(\Delta,\mathbb Z)$は
+自由群$C_n(\Delta,\mathbb Z)$の部分群であり、主張を得る。
+\end{proof}
+
+\begin{theorem}[最高モノドロミーの極小値における支持の剛性]
+\label{thm:mr-extremal-support}
+相対次元$n\geq1$の射影strictly semistable morphismについて
+$\operatorname{rank}N^n=1$と仮定する。
+\begin{enumerate}
+\item $\kappa\geq2$である。$\kappa=2$なら、
+$\rho:L\to H_n(\Delta,\mathbb Z)$は全射であり、
+その原始的生成cycleの支持は、二つの$n$単体を
+対応する全ての真の面で貼り合わせた$\Delta$-complexである。
+\item $n$が偶数なら$\kappa$は偶数である。
+\item $n$が奇数で$\kappa$が奇数なら$\kappa\geq n+2$である。
+$\kappa=n+2$なら$\rho$は全射であり、
+その原始的生成cycleの支持は$(n+1)$単体の境界である。
+\end{enumerate}
+支持に関するこれらの結論には、Calabi--Yau性、stratumの有理性、
+$\Delta$が多様体であることのいずれも仮定しない。
+\end{theorem}
+\begin{proof}
+補題\ref{lem:mr-rank-one}の$b$に対し、$c=\rho(b)$は
+$\|c\|^2=\kappa$を満たす非零整数cycleである。
+補題\ref{lem:cyclenorm}により、数値の制約と等号の場合の支持の記述を得る。
+等号の場合$c$は$C_n(\Delta,\mathbb Z)$の原始的元である。
+$H_n(\Delta,\mathbb Z)$はrank oneなので
+$\mathbb Zc=H_n(\Delta,\mathbb Z)$となり、
+$\rho(L)=\mathbb Zc$と合わせて全射性を得る。
+\end{proof}
+
+\begin{corollary}[無基底変更のSNCモデル不存在]\label{cor:integral_no_SNC}
+滑らかな射影三次元多様体のpunctured familyの整数モノドロミーが
+$T$ unipotent、$N=\log T$、$N^4=0$、
+$\operatorname{rank}N^3=1$、$\kappa\in\{1,3\}$ を満たすなら、
+同じpunctured familyを一般部分として持つ射影strictly semistableモデルは
+基底変更なしには存在しない。
+\end{corollary}
+\begin{proof}
+仮にそのようなモデルが存在すれば、上の $b$ の最高pairingは
+$\kappa=1$ または3になり、定理に反する。
+\end{proof}
+
+\subsection{最高次stratumの個数と双対複体全体の剛性}
+
+\begin{proposition}[最高次stratum数と非原始性指数]\label{prop:kappaq}
+相対次元$n\geq1$において、さらに $\Delta(Y_0)$ が
+向き付け可能な連結閉$n$次元多様体とする。
+最高次単体、すなわち$(n+1)$重点の個数を $q$ とし、
+$\sigma=\sum_\tau\epsilon_\tau\tau$
+($\epsilon_\tau\in\{1,-1\}$) をその基本cycleとする。
+整数edge写像の像を
+\[
+ \rho(L)=s\mathbb Z\sigma\qquad(s\geq1)
+\]
+と書けば、
+\[
+ \boxed{\kappa=q s^2.}
+\]
+特に $\Delta$ が $S^n$ とPL同相な場合に適用できる。
+$n=3$では$q$は四重点数である。
+単に $S^n$ とホモトピー同値という仮定だけでは、基本cycleの支持に
+含まれない最高次単体が存在し得るため、ここでの総数 $q$ の式には足りない。
+\end{proposition}
+\begin{proof}
+$H_n(\Delta,\mathbb Q)$ は一次元なので $\operatorname{rank}N^n=1$。
+補題\ref{lem:mr-rank-one}により、$Q(e,b)=1$の$b$は
+$L/\ker\rho=L/(L\cap W_{2n-1})$を生成し、
+$\rho(b)=\pm s\sigma$となる。
+命題\ref{prop:intpairing}の最高pairing公式から
+\[
+ \kappa=|Q(N^nb,b)|
+ =\sum_\tau(s\epsilon_\tau)^2=q s^2
+\]
+を得る。
+\end{proof}
+
+\begin{corollary}[閉多様体である双対複体全体の剛性]
+\label{cor:mr-manifold-rigidity}
+さらに$|\Delta|$が向き付け可能な連結閉PL $n$次元多様体であるとする。
+\begin{enumerate}
+\item $\kappa=2$なら$s=1$、$q=2$であり、
+$\Delta$全体が二つの$n$単体を境界全体で貼り合わせた複体である。
+\item $n$が奇数で$\kappa=n+2$なら$s=1$、$q=n+2$であり、
+$\Delta$全体が$(n+1)$単体の境界である。
+\end{enumerate}
+いずれの場合も$|\Delta|$は$S^n$とPL同相である。
+(2)に$n+2$のsquare-free性は必要ない。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:mr-extremal-support}により整数edge写像が全射なので$s=1$であり、
+最高cycleの支持も同定される。
+閉PL多様体の三角形分割はpureであり、その基本cycleは全ての
+最高次単体に係数$\pm1$を持つ。従ってその支持は$\Delta$全体である。
+
+(2)の$s=1$は数値だけからも確認できる。
+$q s^2=n+2$が奇数なら$q,s$は奇数である。
+基本cycleに補題\ref{lem:cyclenorm}(2)を適用すると
+$q=\|\sigma\|^2\geq n+2$となるため、$s=1$かつ$q=n+2$を得る。
+\end{proof}
+
+\begin{corollary}[三次元における二つの等号モデル]\label{cor:mr-threefold}
+射影strictly semistable三次元退化の双対複体が
+向き付け可能な連結閉PL 3次元多様体なら、
+$\kappa=2$の場合は二つの四面体の境界全体による貼り合わせ、
+$\kappa=5$の場合は4単体の境界に双対複体が決まる。
+どちらの場合も整数最高edge写像は全射である。
+\end{corollary}
+\begin{proof}
+系\ref{cor:mr-manifold-rigidity}に$n=3$を代入する。
+\end{proof}
+
+\begin{remark}[既知の公式との関係と主張の範囲]\label{rem:mr-scope}
+命題\ref{prop:intpairing}の表示はStewart--Vologodskyの既知の公式であり、
+定理\ref{thm:mr-extremal-support}はその等号条件を
+整数cycleの初等的な組合せ論により決定したものである。
+証明は本節で与えたが、この形の剛性について文献上の新規性は未確認である。
+整数weight spectral sequenceの$E_2$退化や
+一般のedge写像の原始性を仮定していない。
+また、双対複体が$S^n$とホモトピー同値であるだけでは、
+基本cycleの支持に含まれない単体を排除できない。
+その場合の結論は定理\ref{thm:mr-extremal-support}の支持の記述であり、
+系\ref{cor:mr-manifold-rigidity}の複体全体の同定ではない。
+\end{remark}
+
+\subsection{消滅トーラスとの同定}
+
+ここでは$n=3$に特殊化する。
+四重点の近くの式 $z_0z_1z_2z_3=t$ において、Clemens retractionの
+ファイバーは $T^3$ である。最高edge写像のその四重点に対応する成分は、
+このトーラスへの制限を基本類で評価する写像である。
+係数1は、標準的な向きの下で
+\[
+ \int_{T^3}\frac{1}{(2\pi\mathrm i)^3}
+ \frac{dz_1}{z_1}\wedge\frac{dz_2}{z_2}\wedge\frac{dz_3}{z_3}=1
+\]
+と正規化することで分かる。
+したがって上の $s$ は、当該トーラスのクラスの
+$H_3(Y_t,\mathbb Z)/\operatorname{tors}$ におけるdivisibilityである。
+球型では符号を適切に合わせれば、各四重点のトーラスは同じホモロジー
+クラスを与えることもedge写像の表示から分かる。
+
+不存在系自体は、消滅トーラスの原始性を別途仮定する必要がない。
+非原始性は式 $\kappa=q s^2$ に平方因子として現れる。
+また $s=1$ を有理weight spectral sequenceだけから推論してはいけない。
+\cite[Remark 3.3]{SV11} では、K3の場合に $s=1$ とするために
+Friedman--Scattoneの結果を実際に使っている。
+
+
+\begin{corollary}\label{prop:quadparity}
+SNC三次元多様体の双対複体が$S^3$とPL同相なら、四重点数$q$が奇数のとき$q\ge5$である。
+\end{corollary}
+\begin{proof}
+基本cycleは各最高次単体に係数$\pm1$を持つので、その二乗ノルムは$q$である。
+補題\ref{lem:cyclenorm}を適用する。
+\end{proof}
+これが四重点数の組合せ的障害である。系\ref{cor:integral_no_SNC}は、四重点数をあらかじめ指定せず、球面仮定なしで模型の存在を制約する。
+
+\section{最深stratumに孤立inertiaを持つ退化の整数モノドロミー}
+\label{sec:orbifold-monodromy}
+
+\subsection{仮定と整数トーラスの規格化}
+
+以下では $n\geq1$ とする。$\Delta_t$ は滑らかな複素代数曲線のgerm、
+またはその形式的完備化とする。$\mathfrak f:\mathfrak Y\to\Delta_t$ は
+滑らかな全空間を持つ proper Deligne--Mumford stack の相対次元$n$の一変数退化で、
+一般ファイバー $Y_t$ は滑らかな連結射影\emph{スキーム}とする。
+粗空間 $Y$ は $\Delta_t$ 上射影的で、中央因子
+$\mathfrak Y_0=\bigcup_{i\in I}\mathfrak Y_i$ は reduced SNC と仮定する。
+ここで SNC の各既約成分は大域的に区別され、自己交叉を許さない。
+さらに
+\[
+ \text{非自明なinertiaは、有限個の $(n+1)$ 重交叉点だけに存在する。}
+\]
+この仮定は、二重・三重stratumの\emph{上に}孤立stacky点がある場合を
+含まない。その場合に以下の証明をそのまま適用してはならない。
+以下の整数的な結論では、一般ファイバーの $T$ が unipotent であることも
+仮定する。六次鏡の場合、この仮定は実モノドロミー計算で確認済みである。
+
+$\Delta$ を中央SNC stackの双対 $\Delta$-complex とする。
+交叉が非連結なら各連結成分を別の単体とする。
+$(n+1)$ 重点 $p_\tau$ のinertiaの位数を $r_\tau$ と書き、
+通常点では $r_\tau=1$ とする。
+\[
+ L=H^n(Y_t,\mathbb Z)/\mathrm{tors},\quad
+ Q(\alpha,\beta)=\int_{Y_t}\alpha\smile\beta,\quad
+ N=\log T,\quad
+ B_n(\alpha,\beta)=(-1)^{n(n-1)/2}Q(N^n\alpha,\beta).
+\]
+符号は既存の scheme の最高pairing公式と揃える。
+逆のモノドロミー・向きの規約では共通の符号が変わるが、絶対値の結論は同じである。
+半安定還元により $N^{n+1}=0$ であり、最高冪は
+$N^n=(T-I)^n\in\operatorname{End}(L)$ となる。
+
+\begin{lemma}[局所群と粗格子]
+\label{lem:orbifold-local-lattice}
+最深点の解析的局所表示は
+\[
+ [\mathbb A^{n+1}/\mu_r],\qquad
+ t=z_0z_1\cdots z_n,\qquad
+ \zeta\cdot z_i=\zeta^{a_i}z_i
+\]
+と取れる。ただし $\gcd(a_i,r)=1$ および
+$\sum_i a_i\equiv0\pmod r$ である。
+粗空間のtoric latticeとheightは
+\[
+ N_\tau=\mathbb Z^{n+1}+\mathbb Z\frac{(a_0,\ldots,a_n)}r,
+ \qquad m_\tau(v)=\sum_i v_i.
+\]
+$[N_\tau:\mathbb Z^{n+1}]=r$、$m_\tau$ は整数値かつ原始的であり、
+各coordinate rayの原始的生成元は $e_i$ で $m_\tau(e_i)=1$ である。
+proper coordinate faceの格子は通常のcoordinate sublatticeと一致する。
+\end{lemma}
+\begin{proof}
+有限inertia群は各大域成分を保つため、最深点の接表現は
+各成分の法方向の一次元characterの直和になる。
+一般部分がスキームであるので表現は忠実であり、群は有限アーベル群として
+対角トーラスに埋め込まれる。
+もし一つのcoordinate characterに核があれば、その非自明な元は
+対応するcoordinate axis上の原点以外も固定し、孤立性に反する。
+各characterは忠実であり、従って群は巡回群で、各 $a_i$ は $r$ と互いに素である。
+座標の積が $t$ なのでcharacterの積は自明である。
+SNC局所座標は有限群について同変に選べ、積に掛かる不変unitは
+一つの座標に吸収できる。
+
+有限対角商のcocharacter latticeが上の $N_\tau$ である。
+$m_\tau(e_i)=1$ から原始性が従う。
+proper face上の点の一つの座標が0なら、
+$k a_i/r$ が整数であることから $r\mid k$ となる。
+従ってその点は整数座標を持つ。この議論はrayの原始性も示す。
+\end{proof}
+
+各最深点のgeneric torusのcocharacter latticeを
+\[
+ \Lambda_\tau=\ker(m_\tau:N_\tau\to\mathbb Z)
+\]
+とする。局所generic fibreのcompact real torusの基本類を
+$\delta_\tau\in H_n(Y_t,\mathbb Z)/\mathrm{tors}$ と書く。
+その向きは対応する単体の向きと整合的に選ぶ。
+これは\emph{粗空間側の}トーラスである。
+covering chartのトーラスはこれを次数 $r_\tau$ で覆う。
+実際、$m$ の像が両格子で $\mathbb Z$ なので
+\[
+ [\Lambda_\tau:\ker(m|\mathbb Z^{n+1})]=r_\tau.
+\]
+従ってcovering-chartのトーラスを誤って原始的に規格化すると、
+最高pairingの重みを取り違える。
+
+\subsection{基底変更による証明：スタック版スペクトル系列を要しない}
+
+\begin{lemma}[toroidal半安定還元の局所整数格子]
+\label{lem:orbifold-base-change-volume}
+ある正整数 $b$ と $t=s^b$ の後に、粗空間の正規化の
+射影toroidal modificationで、滑らかなスキーム全空間とreduced SNC中央因子を
+持つ模型 $\widetilde Y\to\Delta_s$ が得られる。
+局所新格子と新heightは
+\[
+ N_{\tau,b}=N_\tau\cap m_\tau^{-1}(b\mathbb Z),
+ \qquad m_{\tau,b}=m_\tau/b.
+\]
+双対複体は $\Delta$ の細分となり、一つの旧 $n$-単体 $\tau$ の上の
+新 $n$-単体の数は
+\[
+ q_{\tau,b}=r_\tau b^n.
+\]
+\end{lemma}
+\begin{proof}
+上の局所表示とproper faceの格子の一致により、粗対
+$(Y,Y_0)$ は自己交叉のないtoroidal embeddingである。
+$m$ による一つのrayへの写像は、全coneでheightが整数原始的となり、
+全rayのheightが1である。従って弱半安定なtoroidal morphismである。
+
+互換な射影半安定細分の存在には、十分割り切れる $b$ を選ぶ。
+任意の $b$ でそのような細分が存在すると主張しているのではない。
+KKMSの一変数半安定還元のcombinatorial theoremの正確な使用は
+\cite[\S1, PDF p.~5]{AR98} にあり、同所は
+KKMS, Chapter III, Theorem~4.1, p.~161 を明示的に引用している。
+そこでは $N\cap m^{-1}(b\mathbb Z)$ で指数1となる、lifting functionから
+誘導された細分を全complex上で構成する。
+基底が一次元の場合は、その議論の「基底の1-skeleton」が基底全体である。
+直接的な一般形として \cite[Definition~2.2, Theorem~2.7]{ALT19} も使える。
+基底のconeが一つのrayなので、そのalterationは格子を $b\mathbb Z$ にする操作だけである。
+semistableな新sourceの各rayは新height1を持ち、各coneは正則になる。
+細分から射影toroidal modificationへの貼合せは
+\cite[\S1, Lemma~1.7直前]{AK00} の対応を使う。
+
+Kummer拡大のcharacter latticeは $M+\mathbb Z(m/b)$ なので、
+双対格子は式の $N_{\tau,b}$ である。
+これは \cite[Proposition~3.7]{Amb16} のnormalized rootとも一致する。
+$m_\tau$ の原始性より $[N_\tau:N_{\tau,b}]=b$。
+旧成分の重複度は全て1であり、stratum上に残差次数を持つ被覆や分裂はない。
+従って新双対複体は、height-$b$ sliceを $b$ で縮小した旧双対複体の細分である。
+
+標準座標での共体積は
+$\operatorname{covol}(N_\tau)=1/r_\tau$、
+$\operatorname{covol}(N_{\tau,b})=b/r_\tau$ である。
+height-$b$ sliceの外側の単体の頂点は $b e_0,\ldots,b e_n$ なので、
+その規格化 $n$-体積は
+\[
+ \frac{|\det(b e_0,\ldots,b e_n)|}
+ {\operatorname{covol}(N_{\tau,b})}
+ =\frac{b^{n+1}}{b/r_\tau}=r_\tau b^n.
+\]
+新heightは原始的で、各新coneのrayは高さ1の整数基底であるから、
+各新単体の規格化体積は1である。体積の加法性から個数の式を得る。
+\end{proof}
+
+\begin{lemma}[消滅トーラスのdegreeは1]
+\label{lem:orbifold-torus-degree-one}
+上の基底変更後、旧 $\tau$ を細分する各新最深点のトーラスは、
+向きを揃えると旧粗トーラスと同じ整数ホモロジー類を持つ。
+\end{lemma}
+\begin{proof}
+固定した $s\ne0$ と $t=s^b$ の一般ファイバーはスキームとして同型である。
+toroidal modificationはその一般部分で同型である。
+決定的な整数格子の等式は
+\[
+ \ker(m_{\tau,b}:N_{\tau,b}\to\mathbb Z)
+ =\ker(m_\tau:N_\tau\to\mathbb Z)=\Lambda_\tau.
+\]
+従って一般torus間の写像は、核格子上では恒等写像であり、
+compact real $n$-torusの被覆次数は1である。
+新regular coneのray basisを $v_0,\ldots,v_n$ とすると、
+$v_1-v_0,\ldots,v_n-v_0$ はこの\emph{同じ}核格子の整数基底である。
+さらに、旧coneの内部の異なるlogarithmic radiiに置いたcompact toriは
+局所一般ファイバーの中でisotopicである。
+よって各新Clemens torusの基本類は、細分の向きに従う符号を除き
+$\delta_\tau$ そのものである。指数や $b$ の追加因子は生じない。
+\end{proof}
+
+\begin{theorem}[inertiaによる整数最高pairing]
+\label{thm:orbifold-monodromy-pairing}
+各 $\alpha\in L$ について
+\[
+ a_\tau(\alpha)=\langle\alpha,\delta_\tau\rangle\in\mathbb Z,
+ \qquad
+ \rho(\alpha)=\sum_{\tau\in\Delta_n}a_\tau(\alpha)\tau
+\]
+とおく。すると $\rho(\alpha)$ は整数top cycleであり、
+\[
+ \boxed{B_n(\alpha,\beta)=
+ \sum_{\tau\in\Delta_n}r_\tau\,
+     a_\tau(\alpha)a_\tau(\beta).}
+\]
+特に対角値は正の整数重みを持つ平方和になる。
+\end{theorem}
+\begin{proof}
+半安定スキーム模型の整数edge写像を $\rho_b$ とする。
+標準のchain subdivision map $S_b:C_\bullet(\Delta,\mathbb Z)
+\to C_\bullet(\Delta_b,\mathbb Z)$ を、各単体を向き付き細分の和へ送る写像とする。
+トーラスの補題から
+\[
+ \rho_b(\alpha)=S_b\!\left(\sum_\tau a_\tau(\alpha)\tau\right).
+\]
+$\rho_b(\alpha)$ はcycleである。
+$S_b$ はchain mapで各次数で単射だから、$\partial\rho(\alpha)=0$ である。
+この議論は、整数係数でのスタックのspectral sequenceやその退化を仮定しない。
+
+\cite[Theorem~2(c), equations~(2.12)--(2.13)]{SV11} の
+schemeの最高pairingを $\widetilde Y$ に適用する。
+$N_b=bN$ と、各旧単体の上の $r_\tau b^n$ 個の新単体についての
+トーラス係数の一致から
+\[
+ b^n B_n(\alpha,\beta)
+ =\sum_{\tau}r_\tau b^n a_\tau(\alpha)a_\tau(\beta).
+\]
+$b^n$ を除いて所望の式を得る。schemeの公式の係数は1であり、階乗はない。
+\end{proof}
+
+\begin{remark}[なぜ $1/r$ ではなく $r$ か]
+covering-chartのトーラスを使った係数は $r a_\tau$ になる。
+stacky pointのtraceの $1/r$ と合わせると
+$(1/r)(r a_\tau)(r a'_\tau)=r a_\tau a'_\tau$ である。
+これは上の証明の規格化の説明であり、未証明のstacky trace formulaを
+証明の入力として使っているわけではない。
+一次元の $[xy=t/\mu_r(1,-1)]$ の粗式 $XY=t^r$ が
+$r$ 回のDehn twistを与えることとも整合する。
+また、格子体積と最高モノドロミーを結ぶ一般的発想は
+\cite[Proposition~7.4]{HKatz12} に既に現れる。
+ここでの追加点は、局所の位数を重みとして同定し、\emph{整数}トーラスの指数を追跡したことである。
+\end{remark}
+
+\subsection{球型の場合、六次の最小pattern、十次への障害}
+
+\begin{corollary}[重み付き四重点数]
+\label{cor:orbifold-volume-index}
+$n=3$ で、$\Delta$ が向き付けられた連結閉PL3次元多様体とする
+（特に、$S^3$ とPL同相であればよい）。
+基本cycleを $\sigma=\sum\epsilon_\tau\tau$ とし、
+\[
+ \rho(L)=s\mathbb Z\sigma,\qquad s\geq1
+\]
+と書く。最高モノドロミーのrankは1で、整数係数のdivisibilityを
+$\kappa=[\operatorname{Im}(N^3)_{\mathbb Q}\cap L:N^3L]$ とすると
+\[
+ \boxed{\kappa=s^2\sum_\tau r_\tau.}
+\]
+ここで $s$ は各粗Clemensトーラスの整数ホモロジー類のdivisibilityであり、
+上のtoroidal半安定基底変更を通して変わらない。
+\end{corollary}
+\begin{proof}
+細分と $N_b=bN$ は有理最高重みを保つため、$\rho$ は有理化後に
+最高重みと $H_3(\Delta,\mathbb Q)$ を同定する。
+unimodularな $Q$ により、$\operatorname{Im}N^3_{\mathbb Q}\cap L$ の
+原始生成元 $e$ と $Q(e,c)=1$ を満たす $c\in L$ を取れる。
+rank-oneの随伴性から $\kappa=|Q(N^3c,c)|$ である。
+$\rho(c)=\pm s\sigma$ を最高pairingに入れれば式を得る。
+細分後は $\rho_b(c)=S_b\rho(c)=\pm s\sigma_b$ であり、指数も同じである。
+\end{proof}
+
+\begin{proposition}[位数1および3の厳密な制約]
+\label{prop:orbifold-small-kappa}
+上の仮定の三次元退化では、任意の $\alpha\in L$ に対し
+$B_3(\alpha,\alpha)=1$ は不可能である。
+従って $\operatorname{rank}N^3=1$ の場合、$\kappa=1$ も不可能である。
+また $\Delta$ が向き付けられた連結閉PL3次元多様体で $\kappa=3$ なら、
+\[
+ s=1,\qquad q=2,\qquad \{r_\tau\}=\{1,2\}.
+\]
+双対複体の二つの四面体は境界全体で互いに貼り合わされる。
+\end{proposition}
+\begin{proof}
+整数cycleを一つの単体だけで支持することはできない。
+実際、各単体の全頂点は相異なる大域成分ラベルを持ち、
+その相異なるcodimension-one facesは互いに打ち消し合わない。
+重みが全て正整数なので、非零cycleの重み付き平方和は2以上である。
+
+閉PL3次元多様体型で $\kappa=3$ なら $s^2\mid3$ より $s=1$ で重み和は3である。
+一つの四面体は不可能であり、三つの四面体も不可能である。
+後者は、成分ラベルで全単体へmod2の基本cycleを押し出すと、
+奇数個のtetraの和は非零3-cycleになるが、その支持には最低5個の
+相異なるtetraが必要なことから従う。
+従って二つのtetraだけがあり、重みは1と2である。
+閉多様体では各三角形に二つのtetraが隣接するので、四つの面は全て互いに貼られる。
+\end{proof}
+
+六次の既存SNC stackは、一つの通常四重点と一つの $B\mu_2$ を持つ。
+従って式は $\kappa=3s^2$ となる。
+独立な実モノドロミー計算の $\kappa=3$ により $s=1$ が従う。
+明示された二重基底変更では局所の個数は $1\cdot2^3=8$ と
+$2\cdot2^3=16$ であり、全 $24$ 四重点はすべて同じ原始的トーラスを与える。
+この計算は $2+1=3$ を数の一致から推測したものではない。
+
+十次の $\kappa=1$ は、無基底変更の\emph{この仮定を満たす}
+SNC DM stack模型も排除する。
+これは、十次の自然な $\mu_3$ chartの中央因子がSNCにならないことと一致する。
+ただし、下位stratum上にinertiaがある任意のSNC stackを排除したり、
+基底変更後の模型を排除したりする主張ではない。
+
+\subsection{偶数次元と奇数位数の補足}
+
+\begin{proposition}
+\label{prop:orbifold-parity}
+最深点だけに孤立inertiaがある同じ仮定の下で、次が成り立つ。
+\begin{enumerate}
+\item $n$ が偶数なら全 $r_\tau$ は奇数で、全 $B_n(\alpha,\alpha)$ は偶数である。
+\item $n$ が奇数で全 $r_\tau$ が奇数なら、
+奇数の $B_n(\alpha,\alpha)$ は $n+2$ 以上である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$n$ が偶数で $r$ が偶数なら、$n+1$ 個のfaithful cyclic charactersの
+指数 $a_i$ は全て奇数であり、その和は奇数になる。
+これは $\sum a_i\equiv0\pmod r$ に反する。
+従って $r$ は奇数である。
+重みが奇数なら $\sum r_\tau a_\tau^2\equiv\sum a_\tau^2\pmod2$。
+成分ラベルを使う補題\ref{lem:cyclenorm}を適用する。
+偶数次元では各単体の面数が奇数なのでcycleのノルムは偶数である。
+奇数次元でノルムが奇数なら全単体へのmod2像は非零であり、
+支持には $n+2$ 個以上の単体を必要とする。
+各対応する重み付き平方の寄与は1以上である。
+\end{proof}
+
+\subsection*{証明範囲と未解決の拡張}
+
+\begin{itemize}
+\item これは整数cohomologyの格子 $L$ に関する主張であり、
+stack cohomologyのtorsionやChen--Ruan cohomologyを入力にしていない。
+\item 基底変更の前後で同じ一般ファイバーの格子を比較する。
+compact HMSやA側の $D^3$ との予想的同定は使わない。
+\item 下位stratum上に孤立inertiaがある場合、粗対は一般にtoroidalでない。
+たとえば $[\mathbb A^4/\mu_2]$ のscalar作用で $t=z_0z_1$ とすると、
+stack上はSNCでも、原点の粗対の特異性は二本のvertical raysだけでは記述できない。
+本証明に必要なtoroidal subdivisionと旧双対複体のchain比較が使えない。
+そのクラスへの公式の拡張は別の証明を要する。
+\item より一般の、粗対自体がstrict toroidalかつreducedの退化では、
+重みをheight-one polytopeの規格化体積に置き換える同じ証明が考えられる。
+ここでは上記の限定されたstack仮定で証明を完結させる。
+\end{itemize}
+
+
+\section{四つの標準鏡の実整数モノドロミー}\label{sec:DM}
+この節では、コンパクトHMSや原始消滅サイクルの予想を使わずに、前節の整数障害を具体的な族に適用する。
+ここで一般鏡ファイバーとは、標準的な商トーラスの超曲面族の滑らかな射影crepantコンパクト化、すなわちBatyrev鏡を指す。
+その$H^3/\mathrm{tors}$はrank fourであり、モノドロミーは\cite[Table~1]{DM05}が扱う一パラメータweighted hypersurface mirrorの表現である。
+まず有限商と基底座標を直接確認し、その後で整数格子を決定する。
+
+\subsection{全Greene--Plesser商と非分岐な基底座標}
+全Greene--Plesser群は
+\[
+\frac{\{(r_0,\ldots,r_4)\in\prod_{i=0}^4\mu_{h/w_i}:\prod_i r_i=1\}}
+{\{(\lambda^{w_0},\ldots,\lambda^{w_4}):\lambda^h=1\}}
+\]
+である。$w_0=1$なので$r_0=1$に一意に正規化でき、補題\ref{lem:group}の$G_w$に一致する。
+従って本論文の群は、中間の有限商を残した群ではない。
+商ambientの稠密トーラスで
+\[
+y_i=\frac{x_i^{h/w_i}}{x_0x_1x_2x_3x_4}\quad(0\le i\le4)
+\]
+とおくと、これらはcharacter latticeを生成し、唯一の原始関係は
+\[
+\prod_{i=0}^4y_i^{w_i}=1
+\]
+である。生成性は次のように確かめられる。
+$G_w$不変なcharacterの指数は、ある整数$r,n_i$によって
+$m_i=a_i n_i+r$（$i>0$）と書ける。重みゼロ条件は
+$m_0=-h\sum_{i>0}n_i-r(h-1)$である。
+$y_i$の指数を$b_i$と書けば、このcharacterは
+$\sum_{i>0}n_i b_i+(-r-\sum_{i>0}n_i)b_0$で表される。
+関係の原始性は$w_0=1$から従う。
+
+従って
+\begin{equation}\label{eq:stdmirrorfamily}
+\sum_{i=1}^4x_i^{a_i}+x_0x_1x_2x_3x_4+t x_0^h=0
+\end{equation}
+のトーラス部分は
+\[
+1+\sum_{i=1}^4y_i+t y_0=0,\qquad\prod_i y_i^{w_i}=1
+\]
+である。$Z_0=-t y_0$、$Z_i=-y_i$（$i>0$）とおくと
+\[
+\sum_{i=0}^4 Z_i=1,\qquad\prod_{i=0}^4 Z_i^{w_i}=(-1)^h t.
+\]
+これは標準Batyrev鏡のトーラス表示である。
+左の超平面上の単項式の唯一のトーラス臨界点は$Z_i=w_i/h$であるから
+\[
+C_w=\frac{h^h}{\prod_{i=0}^4w_i^{w_i}},\qquad z=(-1)^h C_w t
+\]
+とすればprincipal conifoldは$z=1$となる。
+特に$z$と$t$の関係は非零定数倍であり、原点のループを何重にも回す基底変更は含まれない。
+
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+模型&$z$&Picard--Fuchs指数$(\alpha_1,\ldots,\alpha_4)$&$(m,a_{\mathrm{DM}})$\\\midrule
+五次&$-3125t$&$(1,2,3,4)/5$&$(5,5)$\\
+六次&$11664t$&$(1,2,4,5)/6$&$(3,4)$\\
+二重八次&$65536t$&$(1,3,5,7)/8$&$(2,4)$\\
+十次&$800000t$&$(1,3,7,9)/10$&$(1,3)$\\\bottomrule
+\end{tabular}
+\end{center}
+定数項periodは
+\[
+\varpi_0(t)=\sum_{n\ge0}\frac{(hn)!}{\prod_{i=0}^4(w_i n)!}\bigl((-1)^h t\bigr)^n,
+\qquad
+\left[\theta^4-z\prod_{j=1}^4(\theta+\alpha_j)\right]\varpi_0=0,
+\]
+ただし$\theta=z\,d/dz=t\,d/dt$である。
+このスカラーperiodの正規化だけでは、そのサイクルの原始性は分からない。
+
+\subsection{整数格子の指数を予想なしで決める}
+\cite[Theorem~2.1, (2.3)--(2.5)]{DM05}の実表現の不変量を$m,a_{\mathrm{DM}}$とする。
+無限遠の特性多項式は
+\[
+x^4+(a_{\mathrm{DM}}-4)x^3+(6-2a_{\mathrm{DM}}+m)x^2+(a_{\mathrm{DM}}-4)x+1
+\]
+であり、四例では順に$\Phi_5,\Phi_3\Phi_6,\Phi_8,\Phi_{10}$となる。
+これにより表の$(m,a_{\mathrm{DM}})$を得る。
+実格子内の任意の不変unimodular整数格子に対し、同文献Remark~2.6、Theorem~2.7、(2.6)は
+\[
+m=r_{\mathrm{DM}}^{\,2}s_{\mathrm{DM}}\tau,\qquad \tau\mid a_{\mathrm{DM}}
+\]
+を与える。ここで$\tau$は同文献の$t$であり、族の座標$t$と区別した。
+また同文献の$N_0$は$T_0-I$であって$\log T_0$ではない。
+weight filtrationに適合した原始整数基底$\ell_1,\ldots,\ell_4$では
+\[
+\begin{split}
+(T_0-I)\ell_1&\equiv r_{\mathrm{DM}}\ell_2\pmod{\ell_3,\ell_4},\\
+(T_0-I)\ell_2&\equiv s_{\mathrm{DM}}\ell_3\pmod{\ell_4},\\
+(T_0-I)\ell_3&=r_{\mathrm{DM}}\ell_4,\qquad (T_0-I)\ell_4=0.
+\end{split}
+\]
+従って最高冪の指数は
+\begin{equation}\label{eq:DMkappa}
+\kappa=r_{\mathrm{DM}}^{\,2}s_{\mathrm{DM}}=m/\tau,
+\qquad \tau\mid\gcd(m,a_{\mathrm{DM}}).
+\end{equation}
+この段階でmirror-consistency条件は仮定していない。
+
+\begin{theorem}\label{thm:actualmono}
+本論文の四つの標準鏡の族\eqref{eq:stdmirrorfamily}の自由整数$H^3$格子に対し
+\[
+\kappa=5,3,2,1
+\]
+である。定理\ref{thm:quintic}、\ref{thm:octic}で構成したSNC模型の整数edge指数は$s=1$であり、その四重点Clemensトーラスは自由整数ホモロジーで原始的である。
+\end{theorem}
+\begin{proof}
+六次・十次ではそれぞれ$\gcd(3,4)=\gcd(1,3)=1$だから、式\eqref{eq:DMkappa}から$\tau=1$、$\kappa=3,1$である。
+五次では$\kappa\in\{5,1\}$、二重八次では$\kappa\in\{2,1\}$までが整数格子分類から分かる。
+一方、既にモノドロミー計算と独立に構成したSNC模型の双対複体はPL球面で、四重点数はそれぞれ5、2である。
+命題\ref{prop:kappaq}の$\kappa=q s^2$を適用すると、$\kappa=5,2$および$s=1$が強制される。
+\end{proof}
+
+\begin{corollary}\label{cor:six_ten_no_SNC}
+六次・十次の標準鏡のpunctured familyは、分岐基底変更なしには射影的なstrictly semistableスキーム模型を持たない。
+これは、滑らかな全空間と被約SNC中心ファイバーを同時に要求する模型の不存在である。
+双対複体が球であること、四重点数を$D^3$とすること、全stratumの有理性は仮定しない。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:actualmono}と系\ref{cor:integral_no_SNC}を適用する。
+基底座標の同定が非分岐であることは上で直接確認した。
+\end{proof}
+
+\subsection{実格子上の行列と検証可能な正規化}
+全例で$\tau=1$と決まったので、$(T_1-I)\ell_4\equiv-\ell_1\pmod{\ell_2,\ell_3,\ell_4}$より$T_1-I$はindivisibleである。
+また$m=5,3,2,1$はsquarefreeだから$r_{\mathrm{DM}}=1$である。
+従って\cite[(2.7)--(2.8), Proposition~2.11]{DM05}の二条件を\emph{証明して}適用でき、実格子は同文献の標準格子$L_0$と同定される。
+同文献Theorem~3.2やcompact HMSをこの選択に用いる必要はない。
+$d=m$、$a=a_{\mathrm{DM}}$と略記する。不変交代形式は全体の符号を除いて以下の$Q_a$で与えられ、列ベクトル規約で
+\[
+T_0=\begin{pmatrix}
+1&0&0&0\\1&1&0&0\\0&d&1&0\\0&0&1&1
+\end{pmatrix},\qquad
+T_1=\begin{pmatrix}
+1&-a&-1&-1\\0&1&0&0\\0&0&1&0\\0&0&0&1
+\end{pmatrix},
+\]
+\[
+Q_a=\begin{pmatrix}
+0&-a&-1&-1\\a&0&1&0\\1&-1&0&0\\1&0&0&0
+\end{pmatrix}
+\]
+を取れる。$T_i^tQ_aT_i=Q_a$、$\det Q_a=1$であり、$A=T_0-I$とおけば
+\[
+A^4=0,\qquad A^3=dE_{41},\qquad (\log T_0)^3=A^3.
+\]
+基底変更$t=u^b$については
+\[
+T_0^b=\begin{pmatrix}
+1&0&0&0\\
+b&1&0&0\\
+d\binom b2&db&1&0\\
+d\binom b3&d\binom b2&b&1
+\end{pmatrix},\qquad
+(T_0^b-I)^3=b^3dE_{41}.
+\]
+これらの行列恒等式と特性多項式は同梱の\texttt{verify\_doran\_morgan.py}が整数で検算する。
+数値$\kappa=D^3$はこの四族で証明した対応であり、全CY三次元多様体に一律に仮定した等式ではない。
+
+\subsection{基底変更後の数値上の制約}
+次数$b$の基底変更では一般に$\kappa_b=b^3\kappa$である。
+従って六次・十次にSNCスキーム模型を得るには少なくとも$b\ge2$が必要になる。
+$b=2$の後にPL球型SNC模型が存在すると仮定すれば、式$\kappa_b=q_b s_b^2$から
+\[
+\begin{array}{c|c|c}
+\text{族}&\kappa_2&(q_2,s_2)\text{の可能性}\\\hline
+\text{六次}&24&(24,1),(6,2)\\
+\text{十次}&8&(8,1),(2,2)
+\end{array}
+\]
+に限られる。この算術条件だけから、二重基底変更の十分性は従わない。
+六次では\S\ref{sec:sextic_basechange}で$q_2=24$のPL球型模型を構成する。
+十次では\S\ref{sec:decic_basechange}で八四重点のSNCスキームを構成するが、
+その双対複体には三角形の付加部分があり、PL球ではない。
+従ってこの表のPL仮定をそのスキームにそのまま適用はしない。
+基底変更後の中心ファイバーの圏を元の$Z_w$と比較する問題も別にあり、
+十次の具体的な最終模型については定理\ref{thm:decic_basechange_not_hms}で非同値を証明する。
+
+\section{六次超曲面のSNCスタック模型}\label{sec:sextic}
+\begin{theorem}\label{thm:sextic_stack}
+$X\subset\Pp(1,2,1,1,1)$を滑らかな六次超曲面スキーム、$D$を滑らかな重み1の超平面切断とする。
+滑らかなproper Deligne--Mumford全空間を持つ退化$\Y_6\to\Delta$で、その粗空間は$\Delta$上射影的、$\omega_{\Y_6/\Delta}\simeq\mathcal O_{\Y_6}$であり、中心ファイバー
+\[
+\mathcal Y_{6,0}=\mathcal X_0\cup\mathcal E_2\cup\mathcal E_3\cup\mathcal E_4
+\]
+が被約SNCスタックとなるものを構成できる。
+各成分と正次元交叉の粗空間は有理的で、双対複体は二つの四面体を境界全体で貼ったPL $3$球面である。
+四重交叉は$B\mu_2\sqcup\Spec\C$であり、全空間の非自明なinertiaは前者の一点に限る。
+一般ファイバーは滑らかな射影Calabi--Yau三次元多様体スキームで、$N^3\ne0$である。
+さらに包含と互換的な整数次数付き同値
+\[
+\W(X\setminus D)\simeq\coh(\mathcal Y_{6,0}),\qquad
+\F(X\setminus D)\simeq\Perf(\mathcal Y_{6,0})
+\]
+が存在する。
+\end{theorem}
+この定理の全空間はDMスタックであり、\(\Delta\)への射をrepresentableなprojective morphismと呼んでいるわけではない。射影性は粗空間について述べている。
+系\ref{cor:six_ten_no_SNC}のSNCスキーム不存在とは両立する。
+
+
+ここでは
+\[
+ a=(3,6,6,6),\qquad h=6,\qquad w=(2,1,1,1)
+\]
+とする。元のミラー ambient stack を
+\[
+ \mathcal P=[(\mathbb A^5\setminus\{0\})/\Gamma],\qquad
+ \Gamma=\{\alpha_1^3=\alpha_2^6=\alpha_3^6=\alpha_4^6
+                  =\alpha_0\alpha_1\alpha_2\alpha_3\alpha_4\}
+\]
+と書き、その coarse moduli space を $P$ とする。
+$x_0\ne0$ chart の群と格子は
+\[
+ G=\ker(\mu_3\times\mu_6^3\xrightarrow{\prod}\mu_6),
+ \quad |G|=108,\qquad
+ N=\{v\in\tfrac13\mathbb Z\oplus(\tfrac16\mathbb Z)^3:
+                      \textstyle\sum_i v_i\in\mathbb Z\}.
+\]
+junior simplex の格子点は $v=k/6$、ただし
+\[
+ k_i\ge0,\qquad 2\mid k_1,\qquad\sum_i k_i=6
+\]
+である。内部格子点は
+\[
+ p_2=(2,2,1,1),\quad p_3=(2,1,2,1),\quad p_4=(2,1,1,2)
+\]
+の三つに限る。以下、$p_i$ を ray と呼ぶときは $p_i/6$ を意味する。
+
+\subsection{大域的部分解消の整数証明書}
+$P$ の primitive fan rays は
+$v_0+2v_1+v_2+v_3+v_4=0$ を満たす。reflexive simplex の境界格子点は
+\[
+ \frac16\sum_{i=0}^4 k_i v_i,\qquad
+ k_i\ge0,\quad\sum_i k_i=6,\quad 2\mid k_1,\quad\min_i k_i=0
+\]
+であり、その個数は $129$ である。添付の整数証明書は、これらの点に
+一つの大域的 height を与え、次の regular triangulation を証明する。
+\[
+\begin{array}{c|c|c}
+ \text{facet} & \text{unit tetrahedra} & \text{volume-two tetrahedra}\\\hline
+ k_0=0&106&1\\
+ k_1=0&216&0\\
+ k_2=0&108&0\\
+ k_3=0&108&0\\
+ k_4=0&108&0
+\end{array}
+\]
+唯一の非 unimodular tetrahedron は
+\[
+ C=\operatorname{conv}\{(6,0,0,0),p_2,p_3,p_4\}
+\]
+である。$k_0=0$ facet の残りは、pure power の一つが最小付値を取る
+Newton chamber 内の $43+21+21+21$ 個の unit tetrahedra からなる。
+全ての共通面の triangulation は一致する。
+
+各 tetrahedron の支持面係数は有理数の分子・分母として記録され、
+支持面が残る全格子点より厳密に下にあること、determinant と総体積、
+共有面の一致を純整数演算で検証している。したがって、この構成の正しさは
+探索時に使った浮動小数点計算に依存しない。証明書は
+\texttt{sextic\_stack\_triangulation\_exact.json}、検証プログラムは
+\texttt{verify\_sextic\_stack\_triangulation.py} である。
+
+この fan による $Y\to P$ は projective crepant toric partial resolution
+である。canonical smooth toric Deligne--Mumford stack を $\widetilde{\mathfrak P}$ と書く。
+$Y$ の特異点は中央 cone に対応する一点のみで、その局所型は
+\[
+ \frac12(1,1,1,1)
+\]
+である。実際、中央 cone の四つの primitive generators の和の半分は
+\[
+ (1,1/3,1/3,1/3)\in N
+\]
+であり、指数二の quotient lattice を生成する。すべての proper faces は
+unimodular である。従って $\widetilde{\mathfrak P}$ は smooth proper DM stack であり、
+その唯一の nontrivial inertia はこの点の $\mu_2$ である。
+
+\subsection{局所方程式と交叉の大域化}
+中央 chart は $[\mathbb A^4/\mu_2]$ であり、$\mu_2$ は四座標をすべて
+$-1$ 倍する。covering chart の座標を $u_1,u_2,u_3,u_4$ とすると
+\[
+ f=\sum_{i=1}^4x_i^{a_i}+\prod_{i=1}^4x_i
+   =u_2u_3u_4
+      \bigl(u_1^3+u_1+u_2+u_3+u_4\bigr).
+\]
+中央ファイバーは strict transform $\mathcal X_0$ と三つの toric divisors
+$\mathcal E_2,\mathcal E_3,\mathcal E_4$ からなる reduced SNC DM stack である。
+実際、三つの $\mathcal E_i$ の proper subset を課すと、strict-transform
+equation には係数 $1$ の一次変数が残る。三つ全部を課すと
+\[
+ u_1^3+u_1=u_1(u_1^2+1)=0
+\]
+となり、三つの根 $0,i,-i$ は単純である。中央 cone 以外は Newton fan の
+細分であるため、指数の affine independence による toric nondegeneracy
+から同じ結論が従う。
+
+四重交叉は stack として二点である。$u_1=0$ の点は $B\mu_2$、
+$u_1=i,-i$ の二点は $\mu_2$ に交換され、一つの inertia-free point になる。
+原点では $u_1^3+u_1+u_2+u_3+u_4$ を新座標に取る equivariant étale
+coordinate change が存在するので、退化の局所型は
+\[
+ \left[\{z_1z_2z_3z_4=t\}/\mu_2\right],
+ \qquad (-1)\cdot(z_1,z_2,z_3,z_4)=(-z_1,-z_2,-z_3,-z_4)
+\]
+である。もう一方の四重点の局所型は通常の $z_1z_2z_3z_4=t$ である。
+三つの$\mathcal E_i$の交叉は粗空間が$\Pp^1$のトーリック曲線であり、中央の開部分は$[\A^1_{u_1}/\mu_2]$である。
+反対側の端では$x_1^3$が唯一の最小項となるため、strict transformは通らない。従って四重交叉の点は上記で尽くされる。
+
+四成分全部の交叉を除く全ての非空な成分交叉は既約であり、その coarse
+spaces は有理的である。$\mathcal E_i$ のみの交叉は toric であり、
+$\mathcal X_0$ を含む交叉は上式の一次変数を消去して得る既約な開集合を
+稠密に持つ。残る $\mu_2$ の作用は scalar sign action なので、例えば
+$\mathbb C(u,v)^{\mu_2}=\mathbb C(u^2,v/u)$ から有理性も分かる。
+Newton charts と中央 chart の直接計算により、toric boundary 内にのみ
+含まれる余分な交叉成分は生じない。従って双対複体の位相空間は
+二つの四面体を境界全体で貼り合わせた $S^3$ で、その $f$-vector は
+$(4,6,4,2)$ である。
+
+\subsection{平滑化と相対Fourier--Mukai同値}
+共通の descended anticanonical line bundle の pencil
+\[
+ \sum_{i=1}^4x_i^{a_i}+x_0\prod_{i=1}^4x_i+t x_0^6=0
+\]
+を $\widetilde{\mathfrak P}$ に引き戻す。$x_0\ne0$ では total space は $t=-f$ の graph
+である。他の chart $x_j=1$ では中央多項式に constant term $1$ があり、
+Newton fan は positive orthant 上で自明なので任意の toric subdivision
+に対して nondegenerate である。従って十分小さい円板上で total DM stack
+は smooth、中央ファイバーは reduced SNC となる。全体は proper であり、
+adjunction により relative canonical bundle は自明である。唯一の
+stacky point は中央ファイバーに属するため、近傍の一般ファイバーは
+smooth projective Calabi--Yau threefold scheme である。
+
+各stratumの構造層コホモロジーは正次数で消える。
+実際、粗空間は有理的で有限商特異点を持つのでrational singularitiesを持ち、解消と比較して$H^{i>0}(\mathcal O)=0$を得る。
+有限安定化群は標数0でlinearly reductiveだから、スタックと粗空間の構造層コホモロジーは一致する。
+SNCの構造層複体はétale局所で完全であり、双対複体が$S^3$なので
+$H^1(\mathcal Y_{6,0},\mathcal O)=H^2(\mathcal Y_{6,0},\mathcal O)=0$となる。
+随伴公式と半連続性から一般ファイバーのCalabi--Yau性が従う。
+一般ファイバーのモノドロミーは\S\ref{sec:DM}で同定したものなので、$N^3\ne0$も確定している。
+
+元の smooth toric DM stack $\mathcal P$ と $\widetilde{\mathfrak P}$ は同じ coarse
+toric base $P$ 上で crepant である。従って \cite{Kaw05,BP10}の Kawamata 型の
+相対 toric Fourier--Mukai equivalence と inverse は同じ base に相対的に
+取れる。anticanonical line bundle $L=\mathcal O_P(6)$ とその section は
+両側に同じものを引き戻す。$L^\times$ 上で section を関数として扱い、
+Baranovsky--Pecharich の smooth DM stack に対する Cartier-fiber restriction
+を一度適用して equivariantly descend することで、命題\ref{prop:restriction}と同じ
+$\operatorname{Coh}/\operatorname{Perf}$ の移送がこの target にも適用される。
+中央 $\mu_2$ は $\operatorname{SL}_4$ に含まれ、$L$ の stabilizer character
+も自明である。したがって得られる同値の target は中央 SNC \emph{stack}
+であり、その特異な coarse scheme ではない。
+
+
+定理\ref{thm:stack}と合成すればFermat代表の二つの圏同値を得る。
+滑らかな六次超曲面と重み1切断の組のパラメータ空間は連結なZariski開集合であり、五次の場合と同じLiouville変形の議論\cite{McL12}により全ての滑らかな組に移る。
+これで定理\ref{thm:sextic_stack}の証明を終える。
+
+\begin{remark}
+中央粗点の全空間は$\A^4/\mu_2$であり、smooth schemeではない。
+またスタックの二つの幾何学的四重点を単に$q=2$と数えて、スキームの公式$\kappa=qs^2$を適用することはできない。
+定理\ref{thm:orbifold-monodromy-pairing}では、粗トーラスを使うと
+重みが安定化群の位数になることを証明した。
+従ってこの模型は$\kappa=s^2(1+2)$を満たし、実格子の$\kappa=3$から$s=1$である。
+本定理のHMSも$\coh(\mathcal Y_{6,0})$を用いており、粗中心ファイバーの連接層圏へ置き換えてはいけない。
+\end{remark}
+
+\section{十次の節点三重交叉を持つスタック中心ファイバー}\label{sec:decic}
+
+ここでは、全空間と各成分は滑らかなDMスタックとするが、
+中心ファイバーにSNC条件を課さない。
+以下の幾何学的入力は、大域的部分解消の整数証明書とその局所式によって与えられる。
+元のトーリック商の粗空間を$P$とし、
+$\widetilde{\mathcal P}\to P$をそのprojective crepant partial resolutionの
+canonical smooth DM stackとする。
+唯一の非自明なinertiaは、$x_0\ne0$の中央chartの
+$[\mathbb A^4/\mu_3(1,1,2,2)]$の原点にある。
+
+\begin{theorem}\label{thm:decic_nodal_stack}
+$X\subset\mathbb P(1,5,2,1,1)$を滑らかな十次超曲面スキーム、
+$D$を滑らかな重み1の超平面切断とする。
+上記の整数証明書で指定される部分解消を用いると、滑らかなproper DM全空間を持つ族
+$\mathcal Y_{10}\to\Delta$で、その粗空間が$\Delta$上射影的であり、
+\[
+ \omega_{\mathcal Y_{10}/\Delta}\simeq\mathcal O_{\mathcal Y_{10}},
+ \qquad
+ Y_0=\mathcal S\cup\mathcal E_3\cup\mathcal E_4
+\]
+となるものを構成できる。
+中心ファイバーはproper、被約、Gorensteinな三次元DMスタックである。
+各成分と二重交叉は滑らかなDMスタックで、その粗空間は有理的である。
+三重交叉
+\[
+ \mathcal C=\mathcal S\cap\mathcal E_3\cap\mathcal E_4
+\]
+の粗空間は、正規化が$\mathbb P^1$である一節点曲線である。
+スタックの正規化はその節点の上に二つの$B\mu_3$を持ち、
+二つの枝の接指標は同じ指標1である。
+全空間の非自明なinertiaはこの節点の$\mu_3$だけである。
+また
+\[
+ H^i(Y_0,\mathcal O_{Y_0})=
+ \begin{cases}\mathbb C&i=0,3,\\0&i=1,2\end{cases}
+\]
+である。
+一般ファイバーは滑らかな射影Calabi--Yau三次元多様体スキームであり、
+標準鏡の整数モノドロミーを持ち、特に$N^3\ne0$である。
+さらに包含と互換的な$\mathbb Z$次数付き$\mathbb C$線型同値
+\[
+ \mathcal W(X\setminus D)\simeq\operatorname{Coh}(Y_0),
+ \qquad
+ \mathcal F(X\setminus D)\simeq\operatorname{Perf}(Y_0)
+\]
+が存在する。
+\end{theorem}
+
+以下では $a=(2,5,10,10)$、$w=(5,2,1,1)$、$h=10$ とし、
+元の ambient mirror stack とその coarse space を
+\[
+ \mathcal P=[(\mathbb A^5\setminus\{0\})/\Gamma],\qquad P=|\mathcal P|
+\]
+と書く。$x_0\ne0$ chart の群は
+\[
+ G=\ker(\mu_2\times\mu_5\times\mu_{10}^2
+                      \xrightarrow{\prod}\mu_{10}),\qquad |G|=100,
+\]
+その格子は
+\[
+ N=\{v\in\tfrac12\mathbb Z\oplus\tfrac15\mathbb Z
+                    \oplus(\tfrac1{10}\mathbb Z)^2:
+                    \textstyle\sum_i v_i\in\mathbb Z\}.
+\]
+内部 junior rays は
+$p_3=(5,2,2,1)/10$、$p_4=(5,2,1,2)/10$ の二つである。
+
+\subsection{大域的部分解消の整数証明書}
+重みを $\widetilde w=(1,5,2,1,1)$ とすると、reflexive simplex の境界格子点は
+\[
+ \frac1{10}\sum_{i=0}^4 k_i v_i,\qquad
+ k_i\ge0,\quad \sum_i k_i=10,\quad
+ \widetilde w_i\mid k_i,\quad\min_i k_i=0
+\]
+の $195$ 点である。添付の整数証明書は、これらの点に一つの大域的高さ
+\[
+ H(k)=-10^8\,\mathbf1_{\{k_0=0,\ \min(k_1,k_2,k_3,k_4)>0\}}
+           +10^4\sum_i k_i^2+\epsilon_k,
+ \qquad 0\le\epsilon_k<100
+\]
+を与えた regular triangulation を記録する。その maximal cones は
+\[
+\begin{array}{c|r|r}
+ \text{facet}&\text{unit tetrahedra}&\text{volume-three tetrahedra}\\\hline
+ k_0=0&97&1\\
+ k_1=0&500&0\\
+ k_2=0&200&0\\
+ k_3=0&100&0\\
+ k_4=0&100&0
+\end{array}
+\]
+である。唯一の非 unimodular cone は
+\[
+ C=\operatorname{Cone}(e_1,e_2,p_3,p_4)
+\]
+であり、$k_0=0$ facet の他の九十七個は、四つの pure powers が最小になる
+Newton chambers にそれぞれ $55,22,10,10$ 個ずつ属する。
+
+\texttt{verify\_decic\_partial\_fan.py} は、全ての支持面の厳密不等式、
+determinants と総体積、十個の共有 face の一致、および Newton chamber
+条件を純整数演算で検証する。facet ごとの最小支持面 gap は
+$3,1,2,2,4$ で、全て正である。従ってこの構成は探索時の浮動小数点計算に
+依存しない。証明書は \texttt{decic\_partial\_fan\_exact.json} である。
+
+これにより projective crepant toric partial resolution $Y\to P$ を得る。
+その canonical smooth DM stack を $\widetilde{\mathcal P}$ と書く。$Y$ の特異点は
+中央 cone の一点のみであり、局所型は
+\[
+ \frac13(1,1,2,2)
+\]
+である。実際、中央 cone の ray basis における
+$(1,1,2,2)/3$ の像は
+\[
+ (1,3/5,1/5,1/5)\in N
+\]
+で、指数三の quotient lattice を生成する。非自明な二つの群元はともに
+age 二であり、すべての proper faces は unimodular である。
+
+\subsection{三成分と二重交叉の大域化}
+中央 chart の式は
+\[
+ \left[\mathbb A^4/\mu_3(1,1,2,2)\right],\qquad
+ f=u_3u_4\bigl(u_1^2+u_1u_2+u_2^5+u_3+u_4\bigr).
+\]
+中央ファイバー $Y_0$ は strict transform $\mathcal S$ と
+二つの toric components $\mathcal E_3,\mathcal E_4$ の和である。
+各成分、および三つの二重交叉は smooth proper DM stacks である。
+中央 chart では strict equation の $u_3,u_4$ の微分が一なので、
+各成分と二重交叉の smoothness は直接従う。中央 chart の外では
+Newton nondegeneracy が同じ結論を与える。
+
+これらの成分と二重交叉は既約で、coarse spaces は有理的である。
+toric components とその交叉は toric である。$\mathcal S$ は中央 chart
+で $u_4$ を一次的に消去でき、その coarse function field は
+$\mathbb C(u_1/u_2,u_3/u_2^2,u_2^3)$ である。従って有理的である。
+$\mathcal S\cap\mathcal E_i$ は中央 chart の一次変数を消去した
+$[\mathbb A^2/\mu_3(1,1)]$ を稠密に含む。例えばその商の関数体は
+$\mathbb C(u_1/u_2,u_2^3)$ で有理的である。Newton charts では strict
+transform が toric orbit を全包含しない。中央 chart でも正次元 toric
+orbit の全包含はないので、境界のみに含まれる余分な交叉成分は生じない。
+特に三重交叉について、$p_3,p_4$ をともに含む非中央 cone の共通初期
+単項式は $x_1^2$ または $x_2^5$ である。実際、この二つの rays 上で
+四つの pure powers の付値はそれぞれ $(1,1,2,1)$ と $(1,1,1,2)$ で
+あり、共通して最小になる pure powers は最初の二つだけである。
+Newton chamber 条件により、その一方は exceptional monomials を除いた
+strict equation に定数項として残る。従ってどの境界 orbit 上でも
+strict equation は恒等的に零にならず、三重交叉に境界の余剰成分はない。
+
+
+\subsection{節点の同変局所式}
+
+中央chartのポテンシャルは
+\[
+ f=u_3u_4\bigl(u_1^2+u_1u_2+u_2^5+u_3+u_4\bigr)
+\]
+である。$\mu_3$は$(u_1,u_2,u_3,u_4)$に重み$(1,1,2,2)$で作用する。
+$h=(1-4u_2^3)^{1/2}$の$h(0)=1$となる解析的枝を取り、
+\[
+ x=u_1+\frac{u_2(1+h)}2,
+ \qquad
+ y=u_1+\frac{u_2(1-h)}2,
+ \qquad z=u_3,\quad w=u_4
+\]
+と置く。$(x,y)$の$(u_1,u_2)$に関するJacobianは原点で非零であり、
+$h$は$\mu_3$不変なので$x,y$はいずれも指標1を持つ。
+従ってこれは同変解析座標変換で、
+\[
+ xy=u_1^2+u_1u_2+u_2^5,
+ \qquad f=zw(z+w+xy)
+\]
+となる。三成分は$z=0$、$w=0$、$z+w+xy=0$であり、
+各成分と二重交叉は滑らかである。
+三重交叉の形式的局所環は
+\[
+ \left[\operatorname{Spec}
+ \mathbb C[[x,y]]/(xy)\,/\,\mu_3(1,1)\right].
+\]
+粗局所環は
+\[
+ \bigl(\mathbb C[[x,y]]/(xy)\bigr)^{\mu_3}
+ =\mathbb C[[x^3,y^3]]/(x^3y^3)
+\]
+であり、通常の節点である。
+二つの枝の指標がともに1なので、これはbalanced twisted nodeとは異なる。
+
+粗空間についての滑らかさは主張しない。
+成分の粗局所型は$\mathbb A^3/\mu_3(1,1,2)$、
+二重交叉の粗局所型は$\mathbb A^2/\mu_3(1,1)$であり、
+いずれもこの点では特異である。
+全空間の粗局所型も$\mathbb A^4/\mu_3(1,1,2,2)$である。
+
+三重交叉の稠密な$u_2\ne0$部分で$r=u_1/u_2$と置くと
+\[
+ u_1^2+u_1u_2+u_2^5=u_2^2(r^2+r+u_2^3).
+\]
+$r$は不変であり、$\mu_3$商の関数体は$\mathbb C(r)$である。
+したがって、幾何学的構成で得た既約proper三重交叉の正規化粗空間は
+$\mathbb P^1$となる。
+原点の二つの枝は$r=0,-1$に対応する。
+中央chart以外に特異点とinertiaがないことは、他のchartの面非退化性と
+整数証明書から得られるので、節点は一つだけである。
+より明示的には、$A=u_1u_2^2$、$B=u_2^3$と置くと、粗三重曲線の
+このaffine部分の座標環は
+\[
+ \mathbb C[A,B]/(A^2+AB+B^3)
+\]
+である。他の次数3の不変単項式は
+$u_1^2u_2=-A-B^2$、$u_1^3=A+B^2-AB$と消去できる。
+正規化は
+\[
+ B=-r(r+1),\qquad A=-r^2(r+1)
+\]
+で与えられ、$r=0,-1$を節点へ同一視する。
+$r=\infty$の一点を加えたproper曲線は、平面三次曲線
+\[
+ A^2C+ABC+B^3=0\quad\subset\mathbb P^2_{[A:B:C]}
+\]
+に同型である。無限遠点$[1:0:0]$は滑らかである。
+
+\subsection{SNCを仮定しない構造層の交叉複体}
+
+\begin{lemma}\label{lem:decic_cech}
+上記の$Y_0$に対して、増大された複体
+\[
+\begin{split}
+0\longrightarrow\mathcal O_{Y_0}
+&\longrightarrow
+ \mathcal O_{\mathcal S}\oplus\mathcal O_{\mathcal E_3}
+                       \oplus\mathcal O_{\mathcal E_4}\\
+&\longrightarrow
+ \mathcal O_{\mathcal S\cap\mathcal E_3}
+ \oplus\mathcal O_{\mathcal S\cap\mathcal E_4}
+ \oplus\mathcal O_{\mathcal E_3\cap\mathcal E_4}
+ \longrightarrow\mathcal O_{\mathcal C}\longrightarrow0
+\end{split}
+\]
+は完全であり、$H^1(Y_0,\mathcal O)=H^2(Y_0,\mathcal O)=0$、
+$H^3(Y_0,\mathcal O)=\mathbb C$である。
+\end{lemma}
+\begin{proof}
+完全性はétale局所的に調べられる。
+特別な点では、滑らかなatlasの正則局所環において
+$z,w,z+w+xy$は正則列である。
+実際、$z,w$を除いた環$\mathbb C[[x,y]]$で$xy$は非零因子である。
+従って、これら三つの主因子の和についての標準的な
+Mayer--Vietoris複体が完全になる。
+他の点では通常のSNC交叉複体である。
+三重交叉の接空間の次元が跳ぶことは、この正則列の議論を妨げない。
+
+成分と二重交叉はproperかつ連結で、粗空間は有理的であり、
+粗空間の特異点は有限商特異点である。
+有限商特異点はrational singularitiesを持ち、
+標数0の粗空間への射では不変部分を取る関手が完全なので、
+各成分と二重交叉について$H^0(\mathcal O)=\mathbb C$、
+$H^{q>0}(\mathcal O)=0$である。
+
+一方、$\nu:\widetilde{\mathcal C}\to\mathcal C$を正規化とすると、
+節点における二つの定数値の差を取る写像によって
+\[
+0\longrightarrow\mathcal O_{\mathcal C}
+\longrightarrow\nu_*\mathcal O_{\widetilde{\mathcal C}}
+\longrightarrow\mathcal O_{B\mu_3}\longrightarrow0
+\]
+を得る。最後の一元表現は自明である。
+正規化の粗空間が$\mathbb P^1$であり、標数0では
+$H^{q>0}(B\mu_3,\mathcal O)=0$なので、
+\[
+ H^0(\mathcal C,\mathcal O)=\mathbb C,
+ \qquad H^1(\mathcal C,\mathcal O)=\mathbb C.
+\]
+三重交叉のdualizing sheafが自明であることも、三因子への随伴公式から従う。
+
+交叉複体のhypercohomology spectral sequenceの$q=0$行は
+\[
+ \mathbb C^3\longrightarrow\mathbb C^3\longrightarrow\mathbb C
+\]
+であり、満たされた二単体のcochain complexとして次数0だけに
+$\mathbb C$を持つ。
+それ以外の唯一の非零項は、三重交叉の$H^1(\mathcal O)$に由来する
+$(p,q)=(2,1)$の$\mathbb C$である。
+これに出入りする高次微分はないので、主張が従う。
+\end{proof}
+
+単に成分のincidenceだけを数えるnerveは満たされた二単体であり、
+この中心ファイバーをSNC球型模型と呼ぶことはしない。
+ここでの$H^3(\mathcal O)$は、節点三重曲線の$H^1(\mathcal O)$によって生じる。
+
+\begin{corollary}\label{cor:decic_piclift}
+$Y_0$の任意のflatなproper形式的DM変形
+$\mathfrak Y\to\operatorname{Spf}\mathbb C[[t]]$について、
+$Y_n=\mathfrak Y\bmod t^{n+1}$と置くと、全ての$n\ge0$で
+\[
+ \operatorname{Pic}(Y_{n+1})\longrightarrow\operatorname{Pic}(Y_n)
+\]
+は同型である。従って全ての直線束が各$t$進厚化へ持ち上がり、
+持ち上げの同型類は一意である。
+\end{corollary}
+\begin{proof}
+flat性により$Y_n\subset Y_{n+1}$のsquare-zero idealは
+$J_n\simeq\mathcal O_{Y_0}$である。
+étale site上のunitsの完全列
+\[
+ 1\longrightarrow 1+J_n\longrightarrow\mathcal O_{Y_{n+1}}^\times
+ \longrightarrow\mathcal O_{Y_n}^\times\longrightarrow1,
+ \qquad 1+J_n\simeq J_n
+\]
+と$H^1(Y_0,\mathcal O)=H^2(Y_0,\mathcal O)=0$から従う。
+この段階ではSNC性を用いない。持ち上げの自己同型が消えるという意味でも、
+一般の任意のnilpotent thickeningについての主張でもない。
+\end{proof}
+
+\subsection{族と圏同値}
+
+反標準族
+\[
+ x_1^2+x_2^5+x_3^{10}+x_4^{10}
+ +x_0x_1x_2x_3x_4+t x_0^{10}=0
+\]
+を$\widetilde{\mathcal P}$に引き戻す。
+$x_0\ne0$では$t=-f$のグラフであるから、全空間は滑らかなDMスタックである。
+残るchartでは面方程式の非退化性により全空間が滑らかになる。
+$\mu_3$は$SL_4$に含まれ、部分解消はcrepantなので、
+反標準族への随伴公式から$\omega_{\mathcal Y_{10}/\Delta}\simeq\mathcal O$を得る。
+唯一のstacky pointは中央ファイバーにあるため、十分小さい円板上の
+非零ファイバーはスキームである。
+補題\ref{lem:decic_cech}と半連続性により一般ファイバーの
+$H^1(\mathcal O),H^2(\mathcal O)$は消える。
+これがCalabi--Yau性を与える。
+\S\ref{sec:DM}の標準鏡の整数モノドロミーの同定から$\kappa=1$であり、特に$N^3\ne0$である。
+
+次に、トーリック相対Fourier--Mukai核を元のambient stackと
+$\widetilde{\mathcal P}$の間で取る\cite[Theorem~4.2, Corollary~4.5]{Kaw05}、
+\cite[Theorem~3.1]{BP10}。
+反標準束$\mathcal O(10)$は共通の粗底$P$上の可逆層$L$から来る。
+したがって、命題\ref{prop:restriction}のCartier因子への相対制限を適用できる。
+具体的には$L^\times$上で切断を関数化し、
+等値ファイバー積へ相対核を押し出してから一回だけCartier制限し、
+$\mathbb G_m$-equivariant descentを行う。
+\cite[Theorem~1.1]{BP10}は中心ファイバーのSNC性も滑らかさも仮定しないので、
+この節点三重交叉はその適用を妨げない。
+これにより包含と互換的な同値
+\[
+ \operatorname{Coh}(Z_w)\simeq\operatorname{Coh}(Y_0),
+ \qquad
+ \operatorname{Perf}(Z_w)\simeq\operatorname{Perf}(Y_0)
+\]
+を得る。これを\cite[Theorem~6]{LU26}のBrieskorn--Pham Milnor fiber HMS
+および正の追加重みの場合のOrlov対応\cite[\S1.4, \S4]{LU22}と合成する。
+
+最後に、滑らかな十次超曲面とその滑らかな重み1の超平面切断の組は、
+切断のパラメータ空間の非空な連結Zariski開集合をなす。
+Fermat代表から任意の滑らかな組へのコンパクトな経路に沿って、
+管状近傍の補集合を有限型Liouville domainsの族として取り、completionする。
+標準アフィン構造との比較\cite[Lemmas~5.18--5.19, Corollary~8.6]{McL12}と
+Liouville変形不変性によって、両圏の同値はこの経路に沿って移る。
+体積形式による整数gradingも同時に保たれる。
+これで定理\ref{thm:decic_nodal_stack}の圏的主張を得る。
+
+この構成は分岐基底変更を使わないが、中心ファイバーはSNCではなく、
+全空間もスキームとは限らない。
+従って標準十次鏡の無基底変更SNCスキーム模型不存在とは両立する。
+
+\section{六次の二重基底変更によるSNCスキーム模型}\label{sec:sextic_basechange}
+
+定理\ref{thm:sextic_stack}で構成した六次ミラーの SNC DM stack degeneration を
+$\mathfrak X\to\Delta_t$、その coarse total space を
+$X\to\Delta_t$ とする。四つの中央既約成分に $0,1,2,3$ のラベルを付ける。
+その双対複体は二つの四面体を境界全体で貼ったものであり、一方の四重点は
+通常点、他方は scalar $\mu_2$ quotient である。以下の構成はこの明示的な
+stack model の coarse space に対して行う。
+
+\begin{theorem}\label{thm:sextic_basechange}
+$t=s^2$ による基底変更の正規化
+\[
+ X^{(2)}=\operatorname{Norm}(X\times_{\Delta_t}\Delta_s)
+\]
+は、projective crepant toroidal modification
+$\widetilde X\to X^{(2)}$ を持ち、$\widetilde X$ は smooth scheme、
+$\widetilde X_0$ は reduced SNC divisor となる。さらに
+\[
+ \omega_{\widetilde X/\Delta_s}\cong\mathcal O_{\widetilde X},
+ \qquad
+ \mathcal D(\widetilde X_0)\simeq S^3,
+ \qquad
+ f(\mathcal D(\widetilde X_0))=(11,35,48,24).
+\]
+特に中央ファイバーは十一の既約成分と二十四の四重点を持つ。
+modification は中央ファイバーの外で同型であり、一般ファイバーは元の
+smooth projective Calabi--Yau threefold と同じものを基底変更したものである。
+\end{theorem}
+
+\subsection{正規化と二種類の格子}
+四重点の局所 toroidal coordinates を $z_0,\ldots,z_3$ として、符号を
+吸収し $t=z_0z_1z_2z_3$ と書く。通常点の格子は
+$N_{\mathrm{ord}}=\mathbb Z^4$、stacky point の coarse toric lattice は
+\[
+ N_{\mathrm{orb}}=\mathbb Z^4+
+                   \mathbb Z\,(1/2,1/2,1/2,1/2).
+\]
+いずれについても normalized base change の格子は
+\[
+ N^{(2)}=\{n\in N:\textstyle\sum_i n_i\in2\mathbb Z\},
+ \qquad m_s(n)=\tfrac12\sum_i n_i.
+\]
+これは character lattice に $(1/2)(1,1,1,1)$ を加えることの双対である。
+一般のnormalized rootのトーリック記述は\cite[\S2-A, Proposition~3.7, Theorem~3.8]{Amb16}にあるが、ここではこの式を直接計算できる。
+二つの格子の index はそれぞれ
+\[
+ [N_{\mathrm{ord}}:N_{\mathrm{ord}}^{(2)}]=
+ [N_{\mathrm{orb}}:N_{\mathrm{orb}}^{(2)}]=2.
+\]
+特に後者の ambient covolume は $1$ である。
+proper coordinate face 上では half-integral coset の点は存在しないので、
+二つの格子の制限は完全に一致する。
+
+高さ一の切片 $m_s=1$ は $\sum n_i=2$ の四面体 $2\Delta_3$ である。
+通常点ではその格子点は
+\[
+ v_i=2e_i\quad(0\le i\le3),\qquad
+ m_{ij}=e_i+e_j\quad(0\le i<j\le3)
+\]
+の十点である。orbifold 点ではこれらに
+$p=(1/2,1/2,1/2,1/2)$ が加わる。この切片の affine lattice coordinates
+として、通常点では $(n_0,n_1,n_2)$、orbifold 点では
+\[
+ (n_0-n_2,\ n_1-n_2,\ 2n_2)
+\]
+を取れる。これらはそれぞれの affine lattice を $\mathbb Z^3$ に同定する。
+
+\subsection{共通境界を持つ八つと十六の単体}
+各境界三角形 $\operatorname{conv}(v_i,v_j,v_k)$ を、三つの角の三角形と
+一つの中央三角形
+\[
+\begin{split}
+ &[v_i,m_{ij},m_{ik}],\quad[v_j,m_{ij},m_{jk}],\quad
+   [v_k,m_{ik},m_{jk}],\quad[m_{ij},m_{ik},m_{jk}]
+\end{split}
+\]
+に分割する。境界全体は十六の basic triangles になる。この分割は
+$2\Delta_2$ のすべての triangulations の中で一意なのではなく、以下の
+共通高さが選ぶ特定の分割である。
+\[
+ H(v_i)=0,\qquad H(m_{ij})=-10\ ((i,j)\ne(0,1)),\qquad
+ H(m_{01})=-11.
+\]
+通常点では、まず四つの corner tetrahedra
+\[
+ T_i=[v_i,m_{ij}:j\ne i]\quad(0\le i\le3)
+\]
+を取り、残る中央八面体を対角線 $[m_{01},m_{23}]$ に沿って四つに分ける。
+すなわち $m_{02},m_{03},m_{13},m_{12}$ をこの順に $q_0,q_1,q_2,q_3$
+と書いて
+\[
+ [m_{01},m_{23},q_i,q_{i+1}]
+       \quad(i\in\mathbb Z/4\mathbb Z)
+\]
+を取る。これら八つの tetrahedra はすべて affine lattice で volume 一
+であり、上記の高さの lower subdivision である。
+
+orbifold 点では $H(p)=-1000$ と置き、共通境界の十六の三角形を $p$ から
+star にして十六の tetrahedra を取る。これらもすべて orbifold affine
+lattice で volume 一であり、この高さの lower subdivision である。
+例えば boundary face $n_3=0$ の lattice-primitive 法線は $2n_3$ であり、
+$p$ はこの face から lattice distance 一にある。従って basic boundary
+triangle の star は basic tetrahedron になる。他の face も同様である。
+
+添付の \texttt{verify\_sextic\_quadratic\_base\_change.py} は、この明示的な
+リストからすべての支持面を整数演算で再構成し、determinant 一と strict
+support inequalities、および二つの分割の十六の境界三角形の一致を検証する。
+支持面に対する残る点の高さの差は、通常点で少なくとも一、orbifold 点で
+少なくとも九である。従って浮動小数点の convex-hull computation は不要である。
+
+\subsection{大域的貼り合わせと標準束}
+四つの旧成分は大域的に異なり、各二重・三重交叉は既約である。従って
+$v_i,m_{ij}$ のラベルはすべての共通 face 上で一致する。上記の高さは
+ラベルのみに依存し、唯一の追加点 $p$ は一方の maximal cone の内部に
+ある。よって二つの lower-support functions は、共有する全 face 上で
+一致する連続な有理 piecewise-linear function を定める。これを各 cone
+上で斉次に延長すると、大域的 coherent toroidal subdivision を得る。
+
+ここで用いる一般論は、toroidal cone complex の compatible subdivision
+を local toroidal charts の subdivision として貼り合わせること、および
+global convex lifting function が projective modification を与えること
+である\cite[\S1, Lemma~1.7直前の記述]{AK00}。具体的には、local toroidal monomials は chart の変更で units
+を掛けられるだけなので、support function が定める monomial ideals と
+その normalized blow-ups が貼り合う。この議論は全体が一つの toric
+variety であることを必要としない。
+
+得られる fan の各 maximal cone は対応する $N^{(2)}$ で unimodular
+である。したがって変更後の total space は smooth scheme である。
+全 primitive rays は $m_s=1$ 上にあるため、$\operatorname{div}(s)$ は
+reduced であり、各 chart で異なる座標超平面の和となる。ラベルの
+自己同一視は生じず、中央ファイバーは SNC である。
+
+
+元の coarse total space は唯一の quotient singularity
+$1/2(1,1,1,1)$ を持つ Gorenstein 空間であり、
+$\omega_{X/\Delta_t}\cong\mathcal O_X$ である。normalized double cover
+$\pi:X^{(2)}\to X$ は各旧中央成分に沿って ramification index 二を持つ。
+従って、$\widetilde f:X^{(2)}\to\Delta_s$ と書くと relative canonical
+divisors の比較は
+\[
+ K_{X^{(2)}/\Delta_s}
+  =\pi^*K_{X/\Delta_t}+R_\pi-\widetilde f^*[0].
+\]
+ここで $R_\pi=X_0^{(2)}=\operatorname{div}(s)=\widetilde f^*[0]$ なので
+二つの ramification terms は相殺し、relative canonical bundle は自明と
+なる。また局所 Gorenstein height は $m_s$ であり、
+新しい全 rays もその高さ一にあるので、toroidal modification は crepant
+である。これで relative canonical bundle の自明性が従う。
+
+新しい双対複体は、旧双対複体の二つの四面体を上記の八つ・十六に
+分割して同じ境界で貼ったものである。従って位相は $S^3$ のままで、
+頂点は四つの旧頂点、六つの辺中点、一つの interior point の計十一個、
+四面体は八つと十六の計二十四個である。全 face を数えると
+$f=(11,35,48,24)$ を得る。
+
+旧成分の strict transforms は元の有理成分に birational であり、辺中点
+から来る成分は旧二重 stratum 上で generically split toric fibration、
+$p$ から来る成分は一点上の toric variety である。旧局所 multiplicities
+はすべて一なので、$\gcd(2,1,\ldots,1)=1$ であり、normalized double cover
+による stratum の非自明な residue-field extension や splitting は生じない。
+toroidal character lattices も旧成分の
+ラベルにより一定である。従って各 stratum の開部分は旧有理 stratum 上の
+split torus torsor に birational であり、すべての stratum の既約成分は
+有理的である。
+
+\subsection{最小分岐次数とHMSとの関係}
+この構成は、六次の場合には二重基底変更で SNC \emph{scheme} model が
+得られることを示す。元の基底に対する projective SNC scheme 不可能性と
+合わせると、projective SNC scheme model を得るために必要な ramified
+base-change degree の最小値は二である。しかし ramified
+base change は元の central stack に対する crepant birational modification
+ではなく、退化および monodromy を変える。従って、元の affine complement
+の wrapped Fukaya category と新しい中央 SNC scheme の
+$\operatorname{Coh}/\operatorname{Perf}$ の同値は、この幾何構成と既述の
+Fourier--Mukai restriction から自動的には従わない。
+\S\ref{sec:sextic-double-geometric}では、同じ粗punctured pencilに対して
+別の反標準トーリック構成で十一成分模型を選ぶ。
+定理\ref{thm:sextic-double-hms}はこの新模型を倍偏極$2D$の補集合と対応させる。
+ここで構成した特定の旧中心との大域的同型や導来同値は、その定理の前提ではない。
+
+
+\begin{corollary}\label{cor:sextic_basechange_primitive}
+定理\ref{thm:sextic_basechange}で構成した模型では、整数edge指数は$s_{\mathrm{edge}}=1$であり、二十四個の四重点Clemensトーラスは自由整数ホモロジーで原始的である。
+\end{corollary}
+\begin{proof}
+基底変更後の最高冪の指数は$\kappa_2=2^3\cdot3=24$である。
+実際に構成したPL球型SNC模型は$q_2=24$なので、命題\ref{prop:kappaq}の$\kappa_2=q_2s_{\mathrm{edge}}^2$から従う。
+\end{proof}
+
+\section{十次の二重基底変更とSNCスキーム模型}\label{sec:decic_basechange}
+
+
+\begin{theorem}\label{thm:decic_basechange}
+定理\ref{thm:decic_nodal_stack}の標準十次鏡を$t=s^2$で基底変更すると、次を得る。
+\begin{enumerate}
+\item 滑らかなproper DM全空間を持ち、粗空間が射影的なSNC模型$\mathfrak Z\to\Delta_s$が存在する。
+相対標準束は自明で、中心は七成分・八つの通常四重点を持つ。
+双対複体は$S^3$とPL同相で、$f$-vectorは$(7,15,16,8)$である。
+非自明なinertiaは、二重stratum上の三つの孤立$\mu_2$点だけである。
+\item この三つの粗商特異点をblow upすると、射影的な滑らかなスキーム全空間
+$\widetilde Z\to\Delta_s$と被約SNC中心$V_0$を得る。
+中心は十成分・八四重点を持ち、各stratumの連結成分は有理的である。
+双対複体は$S^3$に三角形を三枚、それぞれ既存の辺に沿って付加したもので、
+$f=(10,21,19,8)$となる。相対標準束は
+\[
+ \omega_{\widetilde Z/\Delta_s}
+ \simeq\mathcal O_{\widetilde Z}(F_1+F_2+F_3),\qquad F_i\simeq\Pp^3
+\]
+である。
+\item 元のpunctured familyに対して、射影SNCスキーム模型を得るための
+分岐次数の最小値は二である。
+\end{enumerate}
+ここで(2)の模型はKulikov模型ではない。
+同じ基底変更の後の別のKulikovスキーム模型について、存在も不存在も結論しない。
+\end{theorem}
+
+以下の birational modifications は coarse total space
+$X=|\mathcal Y_{10}|$ 上で行い、各段階の coarse space の canonical DM stack
+から関数の族を作る。canonical stack 同士の射が自動的に存在するとは
+仮定しない。特に weighted star 後の stack から元の $\mathcal Y_{10}$ への
+射をこの議論で用いる必要はない。
+
+\subsection{重複度二の成分を抽出するweighted star}
+\S\ref{sec:decic}の同変局所式$f=zw(z+w+xy)$を使う。
+そこでの座標変換は重みフィルトレーション$(1,1,2,2)$を保つので、
+以下のweighted blow-upの解析的局所式を計算するのに使える。
+以下の局所式では定数単位を基底座標に吸収し、$t=f$と書く。
+元のpencilの$t=-f$からのこの変更は非分岐であり、$t=s^2$も同じ定数単位を
+$s$に吸収して比較できる。
+
+中央 cone の座標格子
+$N_c=\mathbb Z^4+\mathbb Z(1,1,2,2)/3$ に
+\[
+ r=(1,1,2,2)/3
+\]
+の ray を追加する。これは global toric star subdivision なので
+projective である。新しい四つの charts の lattice volumes は
+$1,1,2,2$ となる。exceptional divisor を $E$ とすると
+\[
+ \operatorname{ord}_E(f)=2,\qquad a(E;X)=1.
+\]
+従って、元の三成分中央ファイバーを $D$、その全変換の reduced support
+を $D_{\mathrm{red}}'$ と書けば
+\[
+ K_{X'}+D_{\mathrm{red}}'=\rho^*(K_X+D),\qquad
+ \operatorname{div}(t)=2E+D_1+D_2+D_3.
+\]
+この段階の total space の canonical smooth DM stack は smooth で、
+$D_{\mathrm{red}}'$ は SNC であるが、実際の中央 fiber は重複度二を持つ。
+
+$x$-chart では $x=c,y=cY,z=c^2Z,w=c^2W$ として $a=c^3$ を取り、
+\[
+ f=a^2ZW(Z+W+Y)
+\]
+を得る。$y$-chart も同じである。$z$-chart は
+\[
+ [\mathbb A^4_{a,X,Y,W}/\mu_2(1,1,1,0)],\qquad
+ f=a^2W(1+W+XY)
+\]
+であり、$w$-chart はその対称形である。これらの式は reduced support
+の SNC 性を直接示す。$\mu_2$ の固定 locus は、この段階では点ではなく
+$E$ 内の曲線 $[0:0:z:w]\in\mathbb P(1,1,2,2)$ である。
+
+旧 nodal triple curve はこの blow-up で正規化され、$E$ と二点で交わる。
+各成分と二重・三重交叉は既約で有理的であり、
+四重交叉はこの二つの通常点である。従って reduced support の双対複体は
+二つの四面体を全境界で貼った $S^3$ となる。上の log-crepant equality は
+この weighted modification の正確な位置付けであり、total canonical
+class そのものは $K_{X'/\Delta_t}=E$ である。
+
+\subsection{二重基底変更の正規化と三つの残存商特異点}
+$t=s^2$ とし、$X'\times_{\Delta_t}\Delta_s$ を正規化して $Z$ と書く。
+$x$-chart では $v=s/a$ を加えて
+\[
+ v^2=ZWG,\qquad G=Z+W+Y,\qquad s=av
+\]
+となる。$z$-chart では
+\[
+ [\{v^2=W(1+W+XY)\}/\mu_2],\qquad s=av,
+\]
+で、$\mu_2$ は $a,X,Y,v$ の四座標をすべて $-1$ 倍し、$W$ を固定する。
+固定点候補は
+\[
+ a=X=Y=v=0,\qquad W=0,-1.
+\]
+ここでは defining equation の $W$ 微分が非零なので covering total space
+は smooth、商の型は $1/2(1,1,1,1)$ である。$w$-chart の $Z=0,-1$ と
+合わせ、$W=-1$ と $Z=-1$ が同じ点であることから、この型の点は正確に
+三つある。いずれでも退化は局所的に $s=av$ であり、二重 stratum 上にある。
+
+上記の cover は全域で smooth とは限らない。例えば
+$v^2=W(1+W+XY)$ には $v=W=0,XY=-1$ に通常の branch-pair singularity
+がある。この locus は三つの固定点から離れている。一般に、三つの旧成分
+のうち $r$ 個が交わる locus の cover は
+\[
+ v^2=x_1\cdots x_r\qquad(1\le r\le3)
+\]
+という toroidal singularity である。
+
+\subsection{Jacobian idealによる大域的crepant解消}
+$r=3$ の局所式 $v^2=XYZ$ に対し
+\[
+ I=(v,XY,XZ,YZ)
+\]
+を blow up する。これは局所 hypersurface の Jacobian ideal である。
+$v$-chart は
+\[
+ \alpha=XY/v,\quad\beta=XZ/v,\quad\gamma=YZ/v,
+ \qquad X=\alpha\beta,\quad Y=\alpha\gamma,\quad
+ Z=\beta\gamma,\quad v=\alpha\beta\gamma
+\]
+によって多項式環になる。$XY$-chart も
+$q=v/(XY)$ と置けば $Z=q^2XY,v=qXY$ で多項式環となり、他の二つも同様
+である。従って通常の blow-up 自体が smooth である。$r=2$ の
+$v^2=XY$ には $I=(v,X,Y)$ を使う。
+
+三つの old pair intersections の逆像を $\Sigma\subset Z$ とする。これは
+三つの terminal quotient points から離れた閉集合である。三点を除いた
+open set の Jacobian ideal と、$Z\setminus\Sigma$ 上の unit ideal を貼る
+ことで、大域的 coherent ideal を得る。重なりでは空間が smooth なので
+二つの ideal は一致する。その blow-up は projective であり、三つの
+quotient points の近傍では恒等である。
+
+トーリックな記述では、$v^2=XYZ$ の格子は
+$\{n\in\mathbb Z^3:\sum n_i\text{ が偶数}\}$、高さ一の切片は
+$2\Delta_2$ である。三つの旧頂点に高さ零、三つの辺中点に高さ $-1$ を
+与えると、三つの角の三角形と一つの中央三角形への分割を得る。
+これは上記 ideal の support function
+\[
+ -\min\{(n_1+n_2+n_3)/2,\ n_1+n_2,\ n_1+n_3,\ n_2+n_3\}
+\]
+そのものである。$E$ が通る chart では $2a+\sum n_i=2$ の切片を取り、
+$E$ の頂点からこの四つの三角形への pyramid にする。すべての cone は
+対応する格子で unimodular で、全 rays は $s$-height 一にある。
+このため modification は crepant で、中央 fiber は reduced である。
+
+得られる coarse total space の canonical DM stack を $\mathfrak Z$ と
+書くと、$\mathfrak Z$ は smooth proper、中央 fiber は SNC であり、
+唯一の nontrivial inertia は先の三つの scalar $\mu_2$ points である。
+標準束の計算は、$K_{X'/\Delta_t}=E$、$\pi^*E=E'$、
+ramification divisor $R_\pi=\sum_iD_i'$、
+$\operatorname{div}(s)=E'+\sum_iD_i'$ から
+\[
+ K_{Z/\Delta_s}=\pi^*K_{X'/\Delta_t}
+                   +R_\pi-\operatorname{div}(s)=0
+\]
+となり、その後の crepant blow-up でも保たれる。
+
+\subsection{双対複体と有理性}
+新しい中央成分は、四つの旧成分と、三つの old pair intersections の上の
+三つの exceptional components の計七つである。$E$ の逆像だけには
+residue degree 二の cover が生じるが、これは
+\[
+ V^2=ZW(XY+Z+W)\quad\text{in }\mathbb P(1,1,2,2,3)
+\]
+に birational で既約有理である。実際 $X\ne0$ で $X=1$ とすれば
+$Y=V^2/(ZW)-Z-W$ と解ける。$E'$以外の新しいstratumの像は、重複度一の旧成分を含む旧stratumに入る。
+その旧stratum上ではresidue-field coverはなく、旧有理stratum上の
+split toric fibrationとその双有理変換の記述から有理性が従う。
+
+二つの旧 quadruple cells は、それぞれ一つの $E$ 頂点から
+$2\Delta_2$ の四つの三角形への pyramid に分かれる。各 ball の
+$f$-vector は $(7,15,13,4)$、共通境界は $(7,15,10)$ なので、貼合せ後は
+\[
+ f(\mathcal D(\mathfrak Z_0))=(7,15,16,8),\qquad
+ |\mathcal D(\mathfrak Z_0)|\cong S^3.
+\]
+特に四重点は八つで、全て通常点である。三つの $\mu_2$ points は二重
+strata にあり、この四重点数には含まれない。
+
+\subsection{SNCスキーム化と標準束の変化}
+最後に coarse total space の三つの isolated quotient points を blow up
+する。$\mathbb A^4/\mu_2(1,1,1,1)$ の格子
+$\mathbb Z^4+\mathbb Z(1/2,1/2,1/2,1/2)$ に
+$q=(1/2,1/2,1/2,1/2)$ の ray を加えると、四つの unit cones となる。
+従ってこれは smooth scheme を与え、exceptional divisor $F_i$ は
+$\mathbb P^3$、normal bundle は $\mathcal O_{\mathbb P^3}(-2)$ である。
+局所関数 $s=av$ に対し $\operatorname{ord}_{F_i}(s)=1$ なので、中央
+fiber は reduced SNC のままである。しかし
+\[
+ a(F_i;Z)=\sum_jq_j-1=1
+\]
+であり、最終的な smooth total scheme $\widetilde Z$ は
+\[
+ \omega_{\widetilde Z/\Delta_s}
+       \cong\mathcal O_{\widetilde Z}(F_1+F_2+F_3)
+\]
+を満たす。この最終段階は crepant ではない。
+
+各 $F_i$ は二つの旧中央成分とそれぞれ hyperplane $\mathbb P^2$ で交わり、
+その三重交叉は $\mathbb P^1$ である。新しい四重点は生じない。従って
+双対複体には既存の辺に一枚の三角形を貼る flap が三つ加わり、
+\[
+ f(\mathcal D(\widetilde Z_0))=(10,21,19,8).
+\]
+これは $S^3$ に deformation retract するが、PL manifold ではない。
+一般ファイバーは元の十次ミラーの $t=s^2$ による基底変更と同じである。
+系\ref{cor:six_ten_no_SNC}の無基底変更での不存在定理と合わせると、\emph{射影 SNC scheme model}
+を得るための最小分岐次数は二である。この定理は、二重基底変更後に
+smooth \emph{crepant} scheme model が存在するとは主張しない。
+
+\texttt{verify\_decic\_quadratic\_local.py} は weighted star の volumes と
+付値・discrepancy、四つの basic cones の Jacobian-ideal supports、
+二つの ball の共有境界、三つの scalar quotient blow-ups の multiplicities
+と discrepancies、および二つの $f$-vectors を厳密有理数演算で検証する。
+
+
+\begin{remark}
+ここでの双対複体は、交叉の連結成分ごとにcellを持つ$\Delta$-complexである。
+二つの旧四面体の内部に生じる三角形には、同じ三頂点を持つ別々のcellがある。
+対応する三重交叉は、旧四重点二つの上の$\Pp^1\sqcup\Pp^1$である。
+したがって基底変更後の全ての多重交叉が既約とは主張せず、
+各連結stratumの有理性を用いている。
+\end{remark}
+
+\begin{corollary}\label{cor:decic_b2_primitive}
+この十成分SNCスキーム模型の八つのClemensトーラスは、一般ファイバーの
+$H_3/\mathrm{tors}$で原始的である。
+\end{corollary}
+\begin{proof}
+双対複体の三次cycleは、八つの四面体からなる$S^3$部分に支持され、
+その向き付き基本cycle$\sigma$の整数倍である。
+三角形の付加部分は三次chain群を変えない。
+整数edgeの像を$s\Z\sigma$と書き、rank-oneの原始クラスと双対な$c$を取ると、
+命題\ref{prop:intpairing}により
+$\kappa_2=|Q(N_2^3c,c)|=8s^2$である。
+実モノドロミーの$\kappa_2=2^3\cdot1=8$から$s=1$となる。
+消滅トーラスと整数edgeの同定により結論を得る。
+この証明は、三角形を付加した複体を閉PL多様体と見なすものではない。
+\end{proof}
+
+\section{十次のSNCスキーム模型に対するSerre関手の障害}\label{sec:decic_serre}
+
+以下の結論は、構成された特定のSNC模型についてのものである。
+同じ二重基底変更を持つ別のKulikov模型の不存在は主張しない。
+$\mathcal Z_0$を無基底変更の節点三重交叉を持つ十次中心スタックとし、
+$V\to\Delta_s$を、重み付きstar、$t=s^2$の正規化、
+branch-coverのJacobian idealのblow-up、最後に三つの粗商特異点の
+blow-upによって得た滑らかな全空間とする。
+その被約SNC中心ファイバーを$V_0$、最後の三つの例外成分を
+$F_1,F_2,F_3\simeq\mathbb P^3$と書く。
+
+\begin{proposition}\label{prop:intrinsic_perfect_tame}
+$\mathcal X$を$\mathbb C$上のproper有限型tame DMスタックとする。
+$E\in D^b\operatorname{Coh}(\mathcal X)$について、次は同値である。
+\begin{enumerate}
+\item $E$はperfectである。
+\item 任意の$A\in D^b\operatorname{Coh}(\mathcal X)$について
+\[
+ \bigoplus_{n\in\mathbb Z}\operatorname{Hom}(E,A[n])
+\]
+が有限次元である。
+\end{enumerate}
+従って$D^b\operatorname{Coh}$の$\mathbb C$線型完全同値は
+perfect部分圏に制限する。同じことは、対応する
+$\mathbb Z$次数付きdg圏のMorita同値について成立する。
+\end{proposition}
+\begin{proof}
+$E$がperfectなら$R\mathcal Hom(E,A)$は有界coherent複体である。
+proper性とtame粗空間への押し出しの完全性により、その大域コホモロジーは
+有界かつ各次数で有限次元である。
+
+逆に$E$がperfectでないとする。
+perfect locusは開であり、有限型なのでその補集合には閉点$p$が存在する。
+そのresidual gerbeの閉埋め込みを
+$i:BG_p\hookrightarrow\mathcal X$と書く。
+局所環でのperfectの判定\cite[Tag~0G99, Lemmas~15.79.1, 15.79.3]{Stacks}により、
+$Li^*E$は負の方向に非有界なコホモロジーを持つ。
+これは有限次元$G_p$表現からなる有界上方複体である。
+標数0で$\operatorname{Rep}(G_p)$は半単純であり、既約表現は有限個なので、
+ある既約表現$\rho$について
+\[
+ \operatorname{Hom}_{BG_p}(Li^*E,\rho[n])\ne0
+\]
+となる$n$が無限個存在する。
+閉埋め込みの導来随伴から、この群は
+$\operatorname{Hom}_{\mathcal X}(E,i_*\rho[n])$である。
+$i_*\rho$はcoherentなので、条件(2)に反する。
+最後の主張は、条件(2)が圏の対象とHomだけで記述されることによる。
+\end{proof}
+
+\begin{theorem}\label{thm:decic_basechange_not_hms}
+上の具体的な$V_0$について
+\[
+ \operatorname{Perf}(V_0)\not\simeq
+ \operatorname{Perf}(\mathcal Z_0),
+ \qquad
+ D^b\operatorname{Coh}(V_0)\not\simeq
+ D^b\operatorname{Coh}(\mathcal Z_0)
+\]
+が、$\mathbb C$線型完全圏として成立する。
+特に、対応する$\mathbb Z$次数付きdg圏はMorita同値でない。
+従って、元の滑らかな十次・超平面対の補集合$U$について
+\[
+ \mathcal F(U)\not\simeq\operatorname{Perf}(V_0),
+ \qquad
+ \mathcal W(U)\not\simeq\operatorname{Coh}(V_0).
+\]
+\end{theorem}
+\begin{proof}
+無基底変更の中心スタックは、滑らかなproper DM四次元空間の
+反標準Cartier因子なので、DMスタックへの随伴公式により
+$\omega_{\mathcal Z_0}\simeq\mathcal O_{\mathcal Z_0}$である。
+\cite[Corollary~2.10, Theorem~3.8]{Nir09}の双対性を
+perfect複体に適用すると、そのSerre関手は$[3]$である。
+
+一方、最終三点の解消前には相対標準束が自明であり、各点の粗局所型は
+$\mathbb A^4/\mu_2(1,1,1,1)$である。
+粗頂点のblow-upは$\operatorname{Tot}(\mathcal O_{\mathbb P^3}(-2))$であり、
+そのdiscrepancyは1、例外因子の法束は$\mathcal O_{\mathbb P^3}(-2)$である。
+三点は互いに素なので
+\[
+ \omega_{V/\Delta_s}\simeq\mathcal O_V(F_1+F_2+F_3),
+ \qquad
+ \omega_{V_0}\simeq\mathcal O_V(F_1+F_2+F_3)|_{V_0}.
+\]
+ここで$V_0$が$s$の主Cartier因子であることを用いた。
+各$F_i$へさらに制限すると
+\[
+ \omega_{V_0}|_{F_i}\simeq\mathcal O_{\mathbb P^3}(-2).
+\]
+同じ制限は、$F_i$が他の二成分と二つの超平面で交わることから、
+$\omega_{F_i}(\mathbb P^2+\mathbb P^2)
+=\mathcal O_{\mathbb P^3}(-4+2)$として直接にも計算できる。
+従って$\omega_{V_0}$は自明でない。
+
+proper Gorensteinスキームのperfect圏のSerre関手は
+$(-)\otimes\omega_{V_0}[3]$である
+\cite[Tag~0FY7, Lemma~57.4.1]{Stacks}。
+仮に二つのperfect圏が同値なら、Serre関手の一意性
+\cite[Tag~0FY6, Lemma~57.3.5]{Stacks}により
+$(-)\otimes\omega_{V_0}\simeq\operatorname{Id}$となる。
+これを$\mathcal O_{V_0}$に適用すると
+$\omega_{V_0}\simeq\mathcal O_{V_0}$となり、上の制限に矛盾する。
+coherent圏の非同値は命題\ref{prop:intrinsic_perfect_tame}から従う。
+最後に、既に証明した$\mathcal W(U)\simeq\operatorname{Coh}(\mathcal Z_0)$、
+$\mathcal F(U)\simeq\operatorname{Perf}(\mathcal Z_0)$を用いる。
+\end{proof}
+
+この定理は、具体的な最終SNC中心を元の鏡に置き換えることへの圏的障害である。
+一般に、整数gradingを持つcompact exact Fukaya圏が通常の三次元
+Floer双対性を持つ場合、そのSerre関手は$[3]$なので、
+同じ$V_0$はそのようなcompact圏の鏡にもならない。
+ここでは$\mathbb Z/2$周期化した圏についての結論は述べない。
+
+
+\section{六次・十次の局所幾何による障害}\label{sec:local_obstruction}
+
+
+以下の議論は、これらの degeneration が SNC scheme model を持たない
+ことについて monodromy から得る障害とは独立な、より限定された
+toric ambient modification に対する証明である。
+
+\subsection{内部rayと空単体}
+\begin{lemma}\label{lem:interior}
+\S\ref{sec:BP}の設定で、$x_0\ne0$のjunior simplexの内部格子点は
+\[
+\frac1h(w_1,w_2,w_3,w_4)+\frac1he_j\qquad(w_j=1)
+\]
+に限る。
+\end{lemma}
+\begin{proof}
+格子点は$k_i\in w_i\Z$、$\sum k_i=h$であり、内部なら$k_i\ge w_i$である。
+$\sum_iw_i=h-1$なので増分の和は1である。その1は$w_j=1$の座標にしか加えられない。
+\end{proof}
+五次では内部4点が正則な中央単体を作り、二重八次では内部3点と重い座標のrayが正則な中央単体を作った。
+これに対して、六次で内部3点と$e_1$を取ると正規化体積2、十次で内部2点と二つの重い座標のrayを取ると体積3の空単体になる。
+例えば六次では、分母6を払った頂点は
+\[
+(6,0,0,0),\ (2,2,1,1),\ (2,1,2,1),\ (2,1,1,2).
+\]
+行列式は24、基本格子体積は$6^4/108=12$である。
+この単体内に頂点以外の格子点はない。
+十次の対応する頂点は
+\[
+(10,0,0,0),\ (0,10,0,0),\ (5,2,2,1),\ (5,2,1,2)
+\]
+で、行列式は300、基本体積は100であり、やはり空単体である。
+
+空単体であることは手計算でも確認できる。
+六次の上記頂点順で重心座標を$\lambda_0,\ldots,\lambda_3$とすると
+\[
+\lambda_0=\frac{k_1-2}{4},\qquad
+\lambda_i=k_{i+1}-\frac{6-k_1}{4}\quad(1\le i\le3).
+\]
+$k_1=0,2,4,6$について調べる。0は$\lambda_0<0$、4は残る三つの整数座標が全て1以上で和2となるため不可能である。
+2なら残る正整数の和は4なので内部三頂点だけ、6なら$(6,0,0,0)$だけを得る。
+十次では$s=k_3+k_4$とおくと
+\[
+\lambda_0=\frac{k_1}{10}-\frac{s}{6},\quad
+\lambda_1=\frac{k_2}{10}-\frac{s}{15},\quad
+\lambda_2=\frac{2k_3-k_4}{3},\quad
+\lambda_3=\frac{2k_4-k_3}{3}.
+\]
+$k_1=0,10$では非負性から重い座標の二頂点だけとなる。
+$k_1=5$では$k_2$が偶数で$k_2+s=5$である。
+$s=5$は$\lambda_0<0$、$s=1$は$\lambda_2,\lambda_3$の一方が負であり、$s=3$では$(k_3,k_4)=(1,2),(2,1)$の二頂点だけが残る。
+
+\begin{corollary}\label{cor:empty}
+これらの中央錐を含むトーリックモデルは、その錐のjunior rayの追加によって滑らかにすることができない。
+従って五次・二重八次の中央chartの証明を、そのまま六次・十次に適用することはできない。
+\end{corollary}
+
+六次の元の局所商は
+\[
+\C[Y_1,Y_2,Y_3,Y_4,Q,P]/(P^3-Y_1Q,\ Q^2-Y_2Y_3Y_4)
+\]
+というtoric complete intersectionであり、\cite{DHZ01}はそのprojective crepant解消の存在を保証する。
+一方、上の中央錐自体は空である。これを避けて滑らかなambientを得ても、以下の接触がSNC中心ファイバーを妨げる。
+ambientのcrepant解消の存在と、指定された関数の全変換のSNC性は異なる条件である。
+
+\subsection{半格子点から強制されるedge}
+高さ一の junior simplex にある $q\notin N$ が $2q\in N$ を満たすとする。
+smooth crepant toric subdivision の maximal cone で $q$ を含むものを取る。
+その primitive rays は $N$ の基底なので、$q$ の barycentric coordinates
+は非負半整数で、その和は一である。$q\notin N$ より、ちょうど二つが
+$1/2$、残りがゼロでなければならない。従って $q$ は fan のある edge の
+中点である。
+
+\subsection{六次の七つの候補}
+$q=(3,1,1,1)/6$ を取る。$2q\in N$、$q\notin N$ である。
+junior lattice points $k,k'$ が $k+k'=(6,2,2,2)$ を満たす可能性を調べると、
+edge は次の七本に限る：
+\[
+\begin{split}
+ &(6,0,0,0)\;\text{--}\;(0,2,2,2),\\
+ &(4,2,0,0)\;\text{--}\;(2,0,2,2)
+       \quad\text{および後ろ三座標の置換による三本},\\
+ &(4,1,1,0)\;\text{--}\;(2,1,1,2)
+       \quad\text{および後ろ三座標の置換による三本}.
+\end{split}
+\]
+最初の四本では両端が junior simplex の境界上にある。対応する
+codimension-two toric orbit の法方向二座標を $u,v$ とすると、strict
+transform の四つの face monomials は $(u,v)$-degree 二であり、残る
+$x_1^3$ は degree 三である。従って strict transform の微分はこの orbit
+上でゼロとなり、strict transform は singular である。
+
+最後の三本では一方が境界 ray $b$、他方が interior ray $p$ である。
+対応する二座標を $u,v$ とし、$v=0$ が exceptional component とする。
+orbit 上の適当な torus coordinates を $s,t$ とすると、strict-transform
+equation は
+\[
+ g=A u^2+(1+s+t)u+C v
+\]
+という形を取る。$A,C$ は torus 上の units である。三つの一次項の
+monomial ratios が独立であるのは、元の五つの指数が affine independent
+だからである。実際、quotient torus の character lattice ではこれらの
+五点は unimodular simplex をなす。$1+s+t=0$ は $(\mathbb C^*)^2$ に
+非空な零点集合を持ち、そこで $u=v=0$ を課すと
+$dg=C\,dv$ となる。従って strict transform と exceptional component は
+接しており、SNC ではない。以上で、どの smooth crepant toric ambient
+resolution も reduced SNC central fiber を与えないことが分かる。
+
+\subsection{十次の三つの候補と中央chart}
+今度は $a=(2,5,10,10)$、$w=(5,2,1,1)$、$h=10$ とする。
+junior lattice points は $5\mid k_1$、$2\mid k_2$、$\sum k_i=10$ を満たす。
+内部点は $(5,2,2,1),(5,2,1,2)$ の二つである。
+\[
+ q=(5,3,1,1)/10
+\]
+を取ると再び $2q\in N$、$q\notin N$ である。中点条件
+$k+k'=(10,6,2,2)$ を満たす edge は次の三本だけである：
+\[
+\begin{split}
+ &(10,0,0,0)\;\text{--}\;(0,6,2,2),\\
+ &(5,4,0,1)\;\text{--}\;(5,2,2,1),\\
+ &(5,4,1,0)\;\text{--}\;(5,2,1,2).
+\end{split}
+\]
+最初の edge では strict-transform equation の全 monomials が二つの
+法方向座標について degree 二以上を持ち、strict transform は singular
+となる。後ろ二本では六次の場合と同じ
+$g=A u^2+(1+s+t)u+C v$ が現れ、exceptional component との接触が生じる。
+従って十次の場合も、smooth crepant toric ambient resolution による
+reduced SNC model は存在しない。この証明は四重点数の不変性を仮定しない。
+
+\paragraph{十次の中央chartとこの構成の関係。}
+上の障害が対象とするのは、smooth crepant toric ambient resolutionによって
+SNCスキーム中心を得る方法である。
+\S\ref{sec:decic}では、体積三の中央錐を残し、smooth DM chart
+$[\A^4/\mu_3(1,1,2,2)]$と$f=zw(z+w+xy)$を用いた。
+原点では三つの成分の法方向が独立でないためSNCではないが、
+節点三重交叉を持つGorenstein中心としてHMSを与える。
+\S\ref{sec:decic_basechange}のweighted starは重複度二の成分を加える操作で、
+この無基底変更crepant ambient SNC解消の禁止には抵触しない。
+
+
+\section{非原始的偏極と六次の倍偏極}
+\label{sec:double-polarization-topology}
+
+\subsection{非原始的偏極のmeridian sector}
+整数類$[D]$のホモロジー的指数$m$を
+\[
+ \{\langle[D],\alpha\rangle:\alpha\in H_2(X;\Z)\}=m\Z
+\]
+で定める。
+\begin{proposition}\label{prop:nonprimitive-low-sh}
+$m>1$なら$U=X\setminus D$の単純meridianは$H_1(U;\Z)$で位数$m$を持つ。
+単純meridianのFloer sectorと定数ループのsectorの間の微分はゼロである。
+特に
+\[
+ \dim\SH^2(U)=b_2(X),\qquad\dim\SH^3(U)=b_3(U)
+\]
+という定理\ref{thm:all-degrees-hh}の低次数部分を、この場合にはlog PSSを使わずにも得る。
+\end{proposition}
+\begin{proof}
+整数Thom列
+\[
+ H_2(X;\Z)\xrightarrow{[D]}\Z\longrightarrow H_1(U;\Z)
+ \longrightarrow H_1(X;\Z)\longrightarrow0
+\]
+からmeridianの位数を得る。Floer円筒とcontinuation mapは自由ホモトピー類を保つので、
+二つのsectorを結ぶ微分はない。低次数に影響する唯一の候補
+$H^0(S_D)t\to H^3(U)$が消えることと、定理\ref{thm:all-degrees-hh}の$E_1$の記述を使う。
+\end{proof}
+一般の非原始的な境界については\cite[Corollary~5.20]{GP20}が全$E_1$退化を既に与える。
+本論文の一般定理は、三次元の次数制約により原始的な境界にも及ぶことが要点である。
+
+\subsection{倍偏極補集合の有限被覆表示}
+六次三次元多様体のFermat代表を、重み2の座標を先頭に置いて
+\[
+ X_6=\{u^3+x_1^6+x_2^6+x_3^6+x_4^6=0\}
+       \subset\Pp(2,1,1,1,1)
+\]
+と書く。$D\in|\mathcal O_{X_6}(1)|$を滑らかな切断とし、
+$D^{(2)}=\{u=0\}\cap X_6$とおく。
+$X_6$は環境の唯一の特異点を通らず、$D^{(2)}$は$\Pp^3$内の滑らかな六次曲面である。
+
+\begin{proposition}[六次倍偏極の明示的表示]
+\label{prop:sextic-double-cover}
+$D^{(2)}\in|2D|$は滑らかで、
+\[
+ U^{(2)}:=X_6\setminus D^{(2)}
+ \cong \widetilde U/\mu_2,\qquad
+ \widetilde U=\{z_1^6+z_2^6+z_3^6+z_4^6=-1\}\subset\C^4,
+\]
+ただし$\mu_2$は$(z_i)\mapsto(-z_i)$で作用する。
+これは自由な二重被覆であり、
+\[
+ \pi_1(U^{(2)})\cong\Z/2,\quad
+ \chi(U^{(2)})=-312,\quad b_2(U^{(2)})=0,\quad b_3(U^{(2)})=313.
+\]
+偏極$[D^{(2)}]$のホモロジー的指数は正確に2である。標準的な整数gradingで
+\[
+ \dim\SH^2(U^{(2)})=1,\qquad\dim\SH^3(U^{(2)})=313.
+\]
+\end{proposition}
+\begin{proof}
+$u\ne0$で重み付きスカラーによって$u=1$とすると、残る曖昧さが
+四つの重み1座標の同時符号反転である。
+その固定点である原点は$\widetilde U$上にない。
+Brieskorn--PhamのMilnor fiberの標準的なホモトピー型から
+\[
+ \widetilde U\simeq\bigvee_{625}S^3
+\]
+であるので、この被覆は普遍被覆であり、Euler数は$(1-625)/2=-312$となる。
+有限被覆のtransferから$b_2(U^{(2)})=0$であり、
+$\chi=1-b_3$により$b_3=313$を得る。
+また$\alpha^6=\beta^6=-1$を選ぶと
+$u=0,x_1=\alpha x_2,x_3=\beta x_4$は$X_6$上の直線で、$\mathcal O(1)$の次数が1である。
+従って$[D]$は原始的で、$[D^{(2)}]=2[D]$の指数は正確に2となる。
+同じ数値は\S\ref{sec:BP}の$d=3,c=42,e=-204$から
+\[
+ (2D)^3=24,\quad c_2(X_6)(2D)=84,\quad
+ \chi(D^{(2)})=108,\quad -204-108=-312
+\]
+によっても確認できる。
+命題\ref{prop:nonprimitive-low-sh}を適用すれば残りの式が従う。
+\end{proof}
+
+被覆上の体積形式は定数倍を除いて
+\[
+ \Omega=\operatorname{Res}\frac{dz_1\wedge dz_2\wedge dz_3\wedge dz_4}
+ {z_1^6+z_2^6+z_3^6+z_4^6+1}
+\]
+であり、同時符号反転で不変である。
+したがってdeck involutionには有限位数の整数graded liftがある。
+これは回転経路を使って選んだMilnor monodromyの三乗のgraded liftと
+同一とは限らず、後で現れるcohomological shiftの補正を省いてはいけない。
+
+\begin{remark}
+重み付き六次超曲面と$|\mathcal O(2)|$の切断を動かし、
+両方が滑らかな非空Zariski開集合を取れば連結である。
+標準的な有限型Liouville構造の変形不変性\cite{McL12}によって、
+上の位相的・Floer的な結論は、この連結成分の一般の滑らかな偏極対に移る。
+被覆表示そのものはFermat代表での計算用表示として使う。
+\end{remark}
+
+以下では$D_2=D^{(2)}$、$U_2=U^{(2)}$、$V=\widetilde U$とも書く。
+この記法は、前半で用いた他の模型の$D_2$とは独立に、この六次倍偏極の議論で用いる。
+
+
+\section{六次の倍偏極と双対群・Kummer座標の厳密な対応}
+\label{sec:sextic-double-kummer}
+
+
+命題\ref{prop:sextic-double-cover}の$U_2=V/\mu_2$に対する鏡の群を計算する。
+ここでは$H=[D]$と書く。以下の群・族の同定はHMSを使わずに証明する。
+
+\subsection{双対群は指数二の部分群になる}
+$P=x_1x_2x_3x_4$、$w=\sum_i x_i^6$ とし、BP$(6,6,6,6)$ の群を
+\[
+ \Gamma=\{(t_0,t_1,t_2,t_3,t_4):t_i^6=\chi=t_0t_1t_2t_3t_4\}
+\]
+とする。連結部分群は $\lambda\mapsto(\lambda^2,\lambda,\lambda,\lambda,\lambda)$。
+$\chi^4=(\prod_i t_i)^6$ より $t_0^6=\chi^2$ であるから
+\[
+ \varepsilon=\frac{t_0^3}{\chi}:\Gamma\longrightarrow\mu_2,
+ \qquad \Gamma^+=\ker\varepsilon
+\]
+を得る。このcharacterは全射である。
+$K=\ker\chi\cong(\mu_6)^4$ では $t_0=(\prod_i t_i)^{-1}$ で、
+$t_i=\zeta_6^{k_i}$ と書くと $\varepsilon=(-1)^{\sum k_i}$。
+
+Fermat exponent pairing $\langle k,\ell\rangle=\sum_i k_i\ell_i/6\pmod{\mathbb Z}$
+に対して、A側の $\mu_2=\langle(3,3,3,3)\rangle$ のannihilatorは
+\[
+ K^+=\{k\in(\mathbb Z/6)^4:\sum_i k_i\text{ が偶数}\}
+       =K\cap\Gamma^+.
+\]
+これはKrawitzのdual groupの定義そのものの直接計算である
+\cite[\S3.1, Definition~3, (18)]{Kra10}。
+この群の定義を、equivariant HMS定理の代用にはしない。
+特にA側の $\langle J^3\rangle$ は $J$ 自身を含まない。
+
+$|K|=1296$、$|K^+|=648$ で、連結群との交叉は位数6の
+$J=(1,1,1,1)$。従って
+\[
+ |\Gamma/\Gamma^0|=216,\qquad |\Gamma^+/\Gamma^0|=108.
+\]
+$\Gamma^+$ は $u^3,w,uP$ を同じcharacter $\chi$ で変換する。
+したがって、$\Gamma^+/\Gamma^0$ は六次コンパクト超曲面の
+\emph{全}Greene--Plesser群である。
+実際、$K^+$ の元 $k$ は位相
+$r_0=\zeta_3^{-\sum k_i/2},\ r_i=\zeta_6^{k_i}$ によって
+\[
+ \{(r_0,r_1,\ldots,r_4)\in\mu_3\times\mu_6^4:
+                  r_0r_1r_2r_3r_4=1\}
+\]
+に同型に写り、そのgrading subgroupを割ると上の位数108の群になる。
+
+対応する中央商スタックは
+\[
+ Z^+=\left[\left(\{w+uP=0\}\setminus\{0\}\right)/\Gamma^+\right].
+\]
+これは無商Milnor fiber $V$ のLU targetの群を $\Gamma$ から $\Gamma^+$ へ
+減らしたものである。$Z^+\to[(\{w+uP=0\}\setminus\{0\})/\Gamma]$ はstackとして有限\'etale
+$\mu_2$-torsorであるが、粗空間上の\'etale被覆とは主張しない。
+
+\subsection{整数character latticeと根号を使わない族同型}
+同じ全Greene--Plesser商ambientの稠密トーラス上で
+\[
+ y_0=\frac{u^3}{uP},\qquad y_i=\frac{x_i^6}{uP}\quad(1\leq i\leq4)
+\]
+と置く。$e_0,\ldots,e_4$ を座標characterとし $E=\sum e_i$ とすると、
+$b_0=3e_0-E,b_i=6e_i-E$ がその指数である。
+$\Gamma^+$ の定義よりこれらは商のcharacter lattice $M$ を生成し、
+唯一の原始関係は
+\[
+ 2b_0+b_1+b_2+b_3+b_4=0.
+\]
+従って $M\cong\mathbb Z^5/\mathbb Z(2,1,1,1,1)$ であり、
+$b_0,b_1,b_2,b_3$ は整数基底、$y_0^2y_1y_2y_3y_4=1$。
+重み付き射影空間そのもののcharacter latticeに対する指数は108である。
+一方、$\Gamma$ の商トーラスの格子は $\langle b_1,b_2,b_3,b_4\rangle$ で、
+これは $M$ の指数2の部分格子である。ここに $b_0$ を付加することが
+双対側の次数2のisogenyであり、単なる記号的な群置換ではない。
+
+$\Gamma^+$ で割った族
+\[
+ w+uP+s u^3=0
+\]
+のトーラス方程式は $1+s y_0+\sum_{i=1}^4y_i=0$ である。
+旧六次鏡を重み1の $x_4$ を境界座標として書き直すと
+\[
+ u^3+x_1^6+x_2^6+x_3^6+uP+t x_4^6=0,
+ \qquad 1+y_0+y_1+y_2+y_3+t y_4=0.
+\]
+$t=s^2$ として、次の置換を行う：
+\[
+ y_0^{\mathrm{old}}=s y_0^{\mathrm{new}},\quad
+ y_i^{\mathrm{old}}=y_i^{\mathrm{new}}\ (1\leq i\leq3),\quad
+ y_4^{\mathrm{old}}=s^{-2}y_4^{\mathrm{new}}.
+\]
+これは $\nu=(1,0,0,0,-2)\in\operatorname{Hom}(M,\mathbb Z)$ による
+torus translationであり、関係 $2\nu_0+\sum_{i>0}\nu_i=0$ を満たす。
+従って $\mathbb C[s,s^{-1}]$ 上の\emph{整数格子による同型}で、追加の根号や
+分岐被覆を必要としない。式を代入すると旧族が新族に厳密に一致する。
+このtranslationは任意の共通toric compactificationのtorus actionにより
+$s\ne0$上に延長する。従って粗Greene--Plesser pencilは同型である。
+特定の異なるfanによる解消同士の大域的同型は、この議論だけでは結論しない。
+
+全空間トーラスの格子 $M\oplus\mathbb Z$ 上では
+\[
+ (m,k)\longmapsto(m,k+\nu(m))
+\]
+というunimodular shearである。従って二つの5次元Newton単体も
+unimodularに同型である。相対logarithmic residue formもこの同型で一致する。
+ただし、$s=0$ での二つのコンパクト化の同型や、その中心のderived同値は
+この計算だけから従わない。
+
+\subsection{標準モジュライ座標と整数モノドロミー}
+$Z_0=-s y_0,Z_i=-y_i$ と置くと
+\[
+ \sum_{i=0}^4Z_i=1,\qquad Z_0^2Z_1Z_2Z_3Z_4=s^2.
+\]
+一般係数の場合の原始GKZ modulusは
+$q=c_0^2c_1c_2c_3c_4/c_P^6$。
+臨界点は $Z_0=2/6,Z_i=1/6$ であり、正規化は
+\[
+ z=11664\,s^2,\qquad s_{\mathrm{conifold}}=\pm1/108.
+\]
+従って $s$ の一周は旧原始基底パラメータを正確に二周する。
+periodは
+\[
+ \varpi_0(s)=\sum_{n\geq0}\frac{(6n)!}{(2n)!(n!)^4}s^{2n}
+            =1+360s^2+1247400s^4+\cdots.
+\]
+標準六次鏡の滑らかなcrepant模型を同じfanで基底変更し、
+既に確定した整数基底を用いると、列ベクトル規約により
+\[
+ T_{\mathrm{new}}=T_{\mathrm{old}}^2
+ =\begin{pmatrix}1&0&0&0\\2&1&0&0\\3&6&1&0\\0&3&2&1\end{pmatrix},
+ \qquad (T_{\mathrm{new}}-I)^3=24E_{41}.
+\]
+したがって $\kappa=24$ は実整数格子上で確定し、
+飽和weight-graded divisibilitiesは $(2,6,2)$ である。
+これは $[D_2]=2H$ と $(2H)^3=24$ に一致する。
+この結論にはequivariant HMSもcompact HMSも使用していない。
+新しいfanの滑らかな一般ファイバーについても、
+命題\ref{prop:sextic-integral-h3-fan-comparison}の積分局所系の同型によって
+同じ行列と指数が得られる。
+
+
+\subsection{群・族と圏同値を結ぶ追加の証明}
+群のannihilatorと整数cocharacterの計算だけでは、圏同値は得られない。
+\S\ref{sec:sextic-double-equivariant}で、canonical $\Omega$-gradingの位数二作用と
+$\epsilon$ tensor作用をcoherently対応させ、自由商のwrapped/compact降下を証明する。
+また\S\ref{sec:sextic-double-geometric}では、新しい反標準トーリック模型に対し、
+共通の粗空間上の相対Fourier--Mukai核を構成してCartier制限を適用する。
+この二つの証明は、四次元全空間のK-equivalenceだけから圏同値を推測する段階を残さない。
+特定の旧十一成分模型との大域的比較は別問題として残る。
+
+\paragraph{再現検証.}
+\texttt{verify\_sextic\_kummer\_groups.py} は標準ライブラリだけで、
+1296個の有限群元とannihilator、648個の全SL群との対応、108個のGP商、
+格子指数108/216と指数2拡大、unimodular shear、係数・Chern・Milnorデータ、
+および整数monodromy恒等式を独立に検算する。
+
+
+
+\section{六次の重み二境界に対する十一成分SNC模型}
+\label{sec:sextic-double-geometric}
+
+
+\subsection{反標準束の粗空間への降下}
+\S\ref{sec:sextic-double-kummer}の指数二部分群$\Gamma^+$を用いる。
+そのidentity torusの重みは$(2,1,1,1,1)$であり、
+$x_0^3,x_1^6,\ldots,x_4^6,x_0x_1x_2x_3x_4$は同じcharacter $\chi$を持つ。
+この節では座標を$y_0=u=x_0$、$y_i=x_i$とも書く。
+
+以下
+\[
+ \mathcal P^+=[(\mathbb A^5\setminus\{0\})/\Gamma^+],\qquad
+ \bar P=|\mathcal P^+|
+\]
+と置く．character $\chi$ の line bundle $\mathcal O(6)$ は $\bar P$ 上に降下する．
+実際，ある light coordinate が非零なら stabilizer のその座標は一なので
+$\chi=1$ であり，heavy coordinate が非零なら $\alpha_0=1$ から
+$\chi=\alpha_0^3=1$ となる．従ってすべての stabilizer の作用は自明である．
+さらに各 coordinate divisor の一般点では，他の四座標が非零なので
+対応する四つの $\alpha_j$ が一となる．残る $\alpha_i$ も
+$\chi=\prod_j\alpha_j=1$ から一となる．従って codimension 一に inertia
+はなく，$\mathcal P^+$ はその粗空間の canonical smooth stack である．
+ambient の反標準 character は $\prod_j\alpha_j=\chi$ なので，
+この descended bundle を $L$ とすると $L=-K_{\bar P}$ である．
+
+\begin{theorem}\label{thm:sextic-double-geometric-model}
+中央 hypersurface stack を
+\[
+ Z^+=\bigl[\{y_1^6+y_2^6+y_3^6+y_4^6+y_0y_1y_2y_3y_4=0\}
+                  \setminus\{0\}\,/\Gamma^+\bigr]
+\]
+とする．以下の整数証明書で指定する projective crepant toric morphism
+$Y\to\bar P$ により，全空間が滑らかなスキームで，射が射影的な族
+$\mathfrak Y^+\to\Delta_s$ を構成できる．その中央は十一成分・二十四四重点の
+reduced SNC scheme で，全非空成分交叉は既約有理である．さらに
+\[
+ \omega_{\mathfrak Y^+/\Delta_s}\cong\mathcal O,\qquad
+ |\mathcal D(\mathfrak Y^+_0)|\cong S^3,\qquad
+ f(\mathcal D(\mathfrak Y^+_0))=(11,35,48,24).
+\]
+その粗 punctured pencil は標準六次ミラーの $t=s^2$ と同型であり，
+$\mathfrak Y^+$ はこの pencil の crepant Kulikov 模型を与える．さらに
+包含と互換的な同値
+\[
+ \operatorname{Coh}(Z^+)\simeq\operatorname{Coh}(\mathfrak Y^+_0),
+ \qquad
+ \operatorname{Perf}(Z^+)\simeq\operatorname{Perf}(\mathfrak Y^+_0)
+\]
+が得られる．この主張は旧十一成分模型との大域的同型を仮定しない．
+\end{theorem}
+
+\subsection{局所格子と大域的整数証明書}
+heavy chart の群と格子は
+\[
+ G^+=\ker(\mu_6^4\xrightarrow{\prod}\mu_6),\qquad |G^+|=216,
+ \qquad
+ N=\{k/6:k\in\mathbb Z^4,\ \textstyle\sum k_i\in6\mathbb Z\}.
+\]
+その character lattice は $M=6\mathbb Z^4+\mathbb Z\mathbf1$ である．
+primitive fan rays は $v_i=e_i$ $(1\le i\le4)$ と
+$v_0=-\mathbf1/2$ で，$2v_0+v_1+\cdots+v_4=0$ を満たす．
+reflexive simplex の全境界格子点は
+\[
+ \frac16\sum_{i=0}^4k_iv_i,\qquad
+ k_i\ge0,\quad\sum k_i=6,\quad2\mid k_0,\quad\min k_i=0
+\]
+という $129$ 点である．
+
+証明書 \texttt{sextic\_weight2\_fan\_exact.json} は一つの大域的高さ
+\[
+ H(k)=-10^8\mathbf1_{\{k_0=0,\ \min(k_1,k_2,k_3,k_4)>0\}}
+       +10^4\sum k_i^2+\epsilon_k,\qquad0\le\epsilon_k<100
+\]
+による分割を記録する．facet $k_i=0$ ごとの maximal cones 数は
+\[
+ (216,108,108,108,108)
+\]
+で，全 $648$ cones が unimodular である．整数支持面の strict gaps の
+最小値は，順に $(2,1,1,1,6)$ である．十個の共有面の triangulations は
+一致し，全 $129$ rays が使われている．
+
+各 facet 上の strict lower supports は，cone 内部の非交叉と convexity
+を保証し，正規化総体積 $108w_i$ との一致が被覆を保証する．高さが
+大域的に共通なので相対的に strictly convex な fan subdivision となる．
+必要なら $\bar P$ の ample support function の大きな倍を加えることで
+absolute projectivity も得る．従ってこれは smooth projective toric
+scheme $Y$ への projective crepant morphism $Y\to\bar P$ を与える．
+
+独立検証器 \texttt{verify\_sextic\_weight2\_fan.py} は Python 標準ライブラリ
+だけで全点，全支持面，全 determinants，共有面，Newton chambers，
+後述の双対複体を検証する．探索用 SciPy は検証には必要ない．
+
+\subsection{Newton chambers とSNC性}
+heavy chart の中央ポテンシャルは
+\[
+ f=y_1^6+y_2^6+y_3^6+y_4^6+y_1y_2y_3y_4.
+\]
+junior simplex は $6\Delta_3$ であり，内部 rays は
+\[
+ c_i=(1,1,1,1)+2e_i\quad(1\le i\le4),\qquad
+ m_{ij}=(1,1,1,1)+e_i+e_j\quad(i<j)
+\]
+の十個を六で割ったものである．これらの convex hull は
+$\mathbf1+2\Delta_3$ で，product term の Newton chamber である．
+証明書はこの中央 chamber を八個の unit tetrahedra に分割する．
+四つの corner tetrahedra と，中央 octahedron の diagonal
+$[m_{12},m_{34}]$ に沿う四つの tetrahedra である．
+外側は四つの pure powers の chambers にそれぞれ $52$ 個ずつの unit
+tetrahedra を持つ．従って heavy facet 全体で $8+4\cdot52=216$ となる．
+
+内部 ray $k/6$ の付値は
+\[
+ \operatorname{ord}(y_j^6)=k_j,\qquad
+ \operatorname{ord}(y_1y_2y_3y_4)=1.
+\]
+従って中央 fiber の各 exceptional component の重複度は一であり，
+他の rays の最小付値は零である．strict transform を $S$ と書けば
+中央 fiber は $S$ と十個の exceptional toric divisors の和である．
+
+五つの exponent vectors $6e_1,\ldots,6e_4,\mathbf1$ は affine independent
+なので，全ての face polynomial は torus 上 nondegenerate である．
+Newton chamber に適合する smooth fan 上では strict transform は各
+toric orbit に横断的に交わる．このことから中央 fiber は reduced SNC
+divisor であり，各成分と各非空交叉は smooth schemes となる．
+
+四重交叉は，中央八単体に対応する四つの toric components の交叉八点と，
+$\mathbf1+2\Delta_3$ の境界十六三角形に対応する $S$ と三つの toric
+components の交叉十六点で尽くされる．後者の各 chart では三つの
+exceptional equations を零とすると strict equation は $1+u=0$ となる．
+実際，当該 inner face はある $k_j=1$ 上にあり，隣接する外側 unit
+tetrahedron の残る ray は $k_j=0$ 上にあるため，pure power と product
+の二項だけが残り，product の $u$ 指数は一である．
+
+双対複体は $2\Delta_3$ の八単体 ball と，その境界を $S$ 頂点から
+cone にした十六単体 ball を貼ったものである．従って
+\[
+ |\mathcal D|\cong S^3,\qquad f(\mathcal D)=(11,35,48,24).
+\]
+
+\subsection{全成分・交叉の既約性と有理性}
+toric components の交叉は toric なので，以下では $S$ を含むものを考える．
+中央多項式は heavy variable に一次で，その係数 $\prod y_i$ と定数項
+$\sum y_i^6$ は互いに素だから，strict transform $S$ は既約である．
+
+$q_i=y_i^6$，$P_y=\prod y_i$ と置く．中央の torus 上では
+$P_y=-\sum q_i$ と $P_y^6=\prod q_i$ である．$A=\sum q_i$，
+$Z_i=q_i/A$ とすると $\sum Z_i=1$，$A^2=\prod Z_i$ となる．
+さらに $t_i=Z_i/Z_4$ $(1\le i\le3)$ とし
+$R=A(1+t_1+t_2+t_3)^2$ と置けば
+\[
+ \mathbb C(S)=\mathbb C(t_1,t_2,t_3,R)/(R^2-t_1t_2t_3)
+             =\mathbb C(t_1,t_2,R).
+\]
+従って $S$ は有理的である．
+
+次に内部 rays $k^\alpha/6$ が張る非零 cone $\tau$ を取り，
+\[
+ J=\{j:k_j^\alpha=1\text{ for every }\alpha\}
+\]
+とする．$J$ が空なら product が唯一の初期項となり，$S$ はその orbit
+に交わらない．$J$ が非空なら strict 初期式は
+$1+\sum_{j\in J}X_j=0$，ただし $X_j=q_j/P_y$ である．
+残る torus の character lattice は
+\[
+ M\cap\tau^\perp\cong
+ \{b\in\mathbb Z^4:b\cdot(k^\alpha-k^1)=0\}/\mathbb Z\mathbf1,
+\]
+であり，これは $m=6b+c\mathbf1$ について $c=-b\cdot k^1$ と解くことで
+得られる．$X_j$ は $[e_j]$ に対応する．$J$ は proper subset なので，
+これら $[e_j]$ が張る格子は $\mathbb Z^4/\mathbb Z\mathbf1$ の primitive
+direct summand であり，したがって $M\cap\tau^\perp$ 内でも primitive
+である．よって当該 torus は split し，$S\cap V(\tau)$ の稠密開集合は
+\[
+ \{1+\textstyle\sum_{j\in J}X_j=0\}\times(\mathbb C^*)^{4-\dim\tau-|J|}
+\]
+という pair-of-pants と split torus の積である．これは既約有理である．
+toric nondegeneracy と既に証明した SNC 性により，境界のみに含まれる
+余分な交叉成分はない．従って全ての非空成分交叉は既約有理である．
+
+\subsection{Kulikov全空間と相対圏同値}
+$L=-K_{\bar P}$ の pencil
+\[
+ y_1^6+y_2^6+y_3^6+y_4^6+y_0y_1y_2y_3y_4+s y_0^3=0
+\]
+を $Y$ に引き戻す．heavy chart では $s=-f$ の graph で，残る charts
+では face nondegeneracy が total space の smoothness を与える．
+十分小さい円板上に制限して得られる $\mathfrak Y^+\to\Delta_s$ は，
+滑らかなスキーム全空間，射影的な構造射，reduced SNC central fiber，および
+\[
+ \omega_{\mathfrak Y^+/\Delta_s}\cong\mathcal O_{\mathfrak Y^+}
+\]
+を持つ．SNC structure-sheaf complex，strata の有理性，双対複体 $S^3$
+から中央の $H^1(\mathcal O),H^2(\mathcal O)$ は消える．半連続性と随伴
+により一般 fiber は smooth projective Calabi--Yau threefold である．
+
+$\mathcal P^+$ と $Y$ は共通の $\bar P$ 上で crepant であり，同じ descended
+$L=\mathcal O_{\bar P}(6)$ の section を引き戻している．従って\cite{Kaw05,BP10}と命題\ref{prop:restriction}の相対
+toric Fourier--Mukai / Cartier restriction によって
+\[
+ \operatorname{Coh}(Z^+)\simeq\operatorname{Coh}(\mathfrak Y^+_0),
+ \qquad
+ \operatorname{Perf}(Z^+)\simeq\operatorname{Perf}(\mathfrak Y^+_0)
+\]
+が包含と互換的に得られる．ここに\S\ref{sec:sextic-double-equivariant}で証明する有限自由$\mu_2$商の
+同変HMSを合成すると，重み二境界補集合の幾何学的HMSとなる．
+この幾何部分では，旧十一成分模型との大域的同型を入力に用いない．
+
+\subsection{二重基底変更との正確な比較範囲}
+旧 family を重み順 $(1,2,1,1,1)$ で
+\[
+ tX_0^6+X_1^3+X_2^6+X_3^6+X_4^6+X_0X_1X_2X_3X_4=0
+\]
+と書く．$t=s^2$ とした後，補助的に $r^3=s$ とおき
+\[
+ X_0=r^{-1}y_1,\quad X_1=r y_0,\quad X_i=y_i\quad(i=2,3,4)
+\]
+と変換すると，上の新 pencil を正確に得る．$r\mapsto\zeta_3r$ で
+変換の差は $\operatorname{diag}(\zeta_3^{-1},\zeta_3,1,1,1)\in\Gamma^+$
+であり，quotient torus 上ではこれは $s$ の integral cocharacter である．
+従って punctured base 上の粗 pencil の同型は $s$ 自体の上に降下し，
+追加の三重基底変更は不要である．
+指定された旧 fan と新 fan の一部の共有二次元面は異なる分割を持つため，
+この記述から，特定の旧 crepant resolution と新 resolution の punctured
+families が大域的に同型であるとは結論しない．
+
+さらに旧中央 chart の座標 $u_1,u_2,u_3,u_4$ では
+\[
+ f_{\mathrm{old}}=u_2u_3u_4(u_1^3+u_1+u_2+u_3+u_4).
+\]
+$z_1=-(u_1^3+u_1+u_2+u_3+u_4)$，$z_i=u_i$ $(i=2,3,4)$ として
+符号を吸収すると，新 heavy chart の上で
+\[
+ u_1^2=s/P_y,\qquad z_j=u_1q_j/P_y,\qquad
+ z_iz_j=sq_iq_j/P_y^3
+\]
+を得る．最後の式は coarse quotient 上で定義される．このため新内部
+divisor $k/6$ は，旧 quadratic model の toroidal coordinates における
+付値 $(k_1-1,\ldots,k_4-1)$ を持ち，新 strict component は
+$(1/2,1/2,1/2,1/2)$ を持つ．四 corner rays，六 midpoint rays，strict
+component は，旧模型の四旧成分，六辺中点成分，orbifold ball 内部の
+一成分にそれぞれ対応する．
+
+実際，証明書は八単体側の diagonal まで旧模型の $[m_{12},m_{34}]$ と
+一致することを検証し，十六単体側は共通境界からの star である．
+したがって全十一 divisorial valuations と二十四 deepest toroidal cones
+は一致する．ただし，この有限な局所比較だけから二つの proper
+compactifications の大域的同型または導来同値は主張しない．
+確定した結論は，\emph{同じ二重基底変更のKulikov模型を，新しい反標準
+トーリック構成として選ぶと，重み二境界のHMSに相対的に適合する}
+というものである．
+
+\subsection{解消の変更と積分第三コホモロジー}
+
+\begin{proposition}\label{prop:sextic-integral-h3-fan-comparison}
+本節の新十一成分模型の punctured family と，指定された旧 MPCP 模型の
+$t=s^2$ による punctured family の間には，積分第三コホモロジーの局所系の
+同型
+\[
+ R^3 f_{\mathrm{new},*}\mathbb Z
+ \cong R^3 f_{\mathrm{old},s^2,*}\mathbb Z
+\]
+が存在し，これは Poincar\'e pairing と複素向きの基本類を保つ．従って
+適合する積分基底を選ぶと
+\[
+ T_{\mathrm{new}}=T_{\mathrm{old}}^2,
+ \qquad \kappa_{\mathrm{new}}=2^3\kappa_{\mathrm{old}}=24.
+\]
+この主張は二つの punctured families 自体の同型を意味しない．
+\end{proposition}
+\begin{proof}
+conifold値を除く十分小さい$\Delta_s^*$を取り，粗pencilの同型を用いて
+両解消を同じ反標準族の上で比較する．
+二つの coherent fine triangulations の高さを，一般位置の折線で結ぶ．
+全ての境界格子点 $p$ が各該当 facet の下側頂点である条件は，
+他点による各 convex representation $p=\sum\lambda_q q$ に対する
+厳密不等式 $H(p)<\sum\lambda_qH(q)$ である．従ってこの条件を満たす
+高さの領域は凸であり，折線の途中でも全格子点を使うことができる．
+有限個の secondary walls を一般位置で横切ることで，両分割は fine な
+regular subdivisions の elementary circuit flips で結ばれる．
+
+壁の両側の各中間triangulationが定めるfanでは，次元三以下の錐はbasicである．実際，height-one slice
+に空な格子三角形があれば Pick の公式により基本三角形である．
+従って ambient の特異点は最大四次元錐の閉軌道に限られる．
+punctured pencil の各 pure-power coefficient は非零なので，一般 fiber
+は元の五つの toric fixed points と，それらの全逆像を避ける．
+face nondegeneracy から，各中間 strict transform は滑らかである．
+これは Batyrev の MPCP smoothness statement の，この四次元 simplex
+の場合でもある（\cite{Bat94}, Theorem~4.2.2とCorollary~4.2.3）．
+
+元の固定点上だけで起こる circuit flip はこの hypersurface に影響しない．
+残る変更は元の一次元 toric orbit に対応する格子二次元面上の flip
+だけである．fine 条件の下では，これは内部・辺に他の格子点を持たない
+四角形の対角線交換である．両側の三角形は基本なので，この四角形は
+unit parallelogram であり，局所 contraction は三次元 conifold と
+当該 torus orbit の積である．pencil とこの orbit の交点は非零係数の
+二項式の単純根であるため，punctured base 上有限 \'etale である．
+従って hypersurface 上の変更は，互いに素な $(-1,-1)$ 曲線に沿う通常
+flop の族である．曲線が base の周りで置換されても，その和は base 上
+定義される滑らかな blow-up center である．
+
+一つの flop の共通 blow-up を
+$X\xleftarrow{b}\widetilde X\xrightarrow{b'}X'$ と書く．各 fiber の中心は
+互いに素な $\mathbb P^1$ の和なので，積分 blow-up formula は
+\[
+ H^3(\widetilde X,\mathbb Z)
+ =b^*H^3(X,\mathbb Z)\oplus
+   \bigoplus_C H^1(C,\mathbb Z)
+ =b^*H^3(X,\mathbb Z)
+\]
+を与え，同様に $b'^*$ も同型である．この場合の formula は，
+$R^0b_*\mathbb Z=\mathbb Z$，$R^2b_*\mathbb Z=\bigoplus_C\mathbb Z_C$，
+他の正次数の direct image は零，という Leray 計算からも得られる．
+例外因子の積分 Chern class が $R^2$ の生成元を lift するので，唯一
+問題になり得る transgression も零である．さらに $b$ の位相的次数は
+一なので
+\[
+ \int_{\widetilde X} b^*\alpha\smile b^*\beta
+ =\int_X\alpha\smile\beta.
+\]
+両 pullback の合成は従って積分 pairing を保つ．これらの blow-ups は
+punctured base 上の族として定義されているため，fiberwise 同型は
+monodromy と可換な局所系の同型である．有限列を合成して第一の主張を
+得る．$s\mapsto t=s^2$ の正向き loop は $t$ の正向き loop の二乗なので
+$T_{\mathrm{new}}$ は $T_{\mathrm{old}}^2$ と積分 symplectic に共役であり，
+$N_{\mathrm{new}}=2N_{\mathrm{old}}$ の第三冪から最後の式を得る．
+\end{proof}
+
+
+\begin{corollary}
+新SNC中心の整数edge指数は$s_{\mathrm{edge}}=1$であり、二十四個の
+Clemensトーラスは自由整数ホモロジーで原始的である。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:sextic-integral-h3-fan-comparison}の$\kappa=24$と、
+命題\ref{prop:kappaq}の$\kappa=24s_{\mathrm{edge}}^2$を合わせる。
+\end{proof}
+
+
+\section{倍偏極の鏡のHochschild不変量}
+\label{sec:double-polarization-hh}
+
+この節は有限群と行列因子化だけを使い、倍偏極のHMSを仮定しない。
+座標を$y_0=u,y_i=x_i$、重みを$(2,1,1,1,1)$とする。
+\[
+ W=\sum_{i=1}^4x_i^6+u x_1x_2x_3x_4,
+ \qquad P=x_1x_2x_3x_4
+\]
+に対し、群とその指数2部分群を
+\[
+ \Gamma=\{(t_0,\ldots,t_4):t_i^6=t_0t_1t_2t_3t_4=\chi\ (1\le i\le4)\},
+\]
+\[
+ \epsilon=t_0^3/\chi:\Gamma\longrightarrow\mu_2,
+ \qquad\Gamma^+=\ker\epsilon
+\]
+とおく。$\epsilon^2=1$は$(\prod_{i=1}^4t_i)^6=\chi^4$から従う。
+以下の射影商スタックを使う。
+\[
+ Z^+=\bigl[(\{W=0\}\setminus\{0\})/\Gamma^+\bigr].
+\]
+指標を加法で書けば、$\Gamma^+$上では
+\[
+ 6\chi_i=\chi\quad(1\le i\le4),\qquad
+ \chi_0+\chi_1+\cdots+\chi_4=\chi=3\chi_0.
+\]
+従ってOrlov同値のCalabi--Yau条件を満たし、
+$\coh(Z^+)$は$\Gamma^+$-同変行列因子化圏と同値である\cite[Section~3]{LU22}。
+
+\begin{theorem}[倍偏極の鏡の低次数Hochschild計算]
+\label{thm:sextic-double-hh}
+\[
+ \dim\HH^2(\coh(Z^+))=1,\qquad
+ \dim\HH^3(\coh(Z^+))=313.
+\]
+したがって$\HH^3$と$\HH^2$の次元差は312である。
+この計算は$\Gamma^+$の全648個の$\ker\chi$-sectorと、
+有理数体上の有限Koszul複体によって厳密に検算できる。
+\end{theorem}
+
+\subsection{恒等sector}
+\begin{proof}[定理\ref{thm:sextic-double-hh}の証明：恒等sector]
+\cite{LU22}, Theorem~3.1、式(3.7)の同変Koszul公式を用いる。
+$W$は重み付き斉次なので臨界点は零ファイバー上にあり、同公式の仮定を満たす。
+\[
+ \partial_uW=P,\qquad
+ \partial_{x_i}W=6x_i^5+u\prod_{j\ne i}x_j.
+\]
+この臨界軌跡は$u$軸である。
+四つの$\partial_{x_i}W$は、通常の全次数順序で先頭単項式が$x_i^5$となる。
+これらが互いに素なのでGr\"obner基底をなし、その商は$\C[u]$上で階数625の自由加群である。
+従ってこの四元は正則列であり、五元のKoszulコホモロジーは$H^0,H^{-1}$に集中する。
+
+$\ker\chi$は
+\[
+ H=\{(k_1,k_2,k_3,k_4)\in(\Z/6)^4:\textstyle\sum_i k_i\equiv0\pmod2\},
+\]
+\[
+ t_i=\exp(2\pi i k_i/6),\qquad t_0=(t_1t_2t_3t_4)^{-1}
+\]
+である。単項式$u^b\prod x_i^{a_i}$の指標が$\chi$の整数冪となる条件は
+\begin{equation}\label{eq:sextic-plus-character}
+ (a_1-b,a_2-b,a_3-b,a_4-b)\equiv
+ (0,0,0,0)\ \text{または}\ (3,3,3,3)\pmod6
+\end{equation}
+である。これは$H$のannihilatorがこの二元であることによる。
+
+$\chi$-次数では単項式は
+\[
+ u^3,\quad x_1^6,x_2^6,x_3^6,x_4^6,\quad uP
+\]
+の六つである。Jacobi環では$P=0$かつ$x_i^6=0$なので、
+残る基底は$u^3$だけとなる。この類は$u$軸への制限で非零と分かる。
+従って恒等sectorは$\HH^2$へ一次元を寄与する。
+
+$\HH^3$への恒等sectorの寄与は$H^{-1}(dW)$の$2\chi$-次数である。
+Koszulの生成元$\theta_i$に次数$\chi-\chi_i$を与える。
+$2\chi$-次数の複体の次元は
+\[
+ \dim C^0=22,\qquad\dim C^{-1}=31,\qquad\dim C^{-2}=10,
+ \qquad C^{-j}=0\ (j\ge3).
+\]
+$C^0$の22個は式\eqref{eq:sextic-plus-character}と通常重み12で列挙できる。
+$C^{-1}$には、上の六単項式に各$y_i\theta_i$を掛けた30個と
+$P^2\theta_0$がある。$C^{-2}$の基底は
+$y_iy_j\theta_i\wedge\theta_j$、$i<j$の10個である。
+Jacobi環の$2\chi$-次数で生き残るのは$u^6$だけなので$\dim H^0=1$である。
+$H^{-j}=0$ for $j\ge2$とEuler数
+\[
+ \dim H^0-\dim H^{-1}=22-31+10=1
+\]
+から$H^{-1}=0$を得る。
+同梱の検算では二つの微分の階数をそれぞれ21、10と独立に確認する。
+\end{proof}
+
+\subsection{全ての非自明sector}
+\begin{proof}[定理\ref{thm:sextic-double-hh}の証明：非自明sector]
+恒等元以外では$W$の積項は固定部分空間への制限で消え、
+残る多項式は固定された$x_i$の六乗の和である。
+そのJacobi単項式の指数は全て$0\le a_i\le4$である。
+$u$が固定される場合にだけ、自由な$u$の冪とKoszulの$u$方向が加わる。
+
+四つの$k_i$が全て非零の場合をnarrowと呼ぶ。
+$\sum k_i\not\equiv0\pmod6$なら固定部分空間は0、移動部分空間は5次元であり、
+体積指標と$\chi^{-1}$の相殺によって$\HH^3$に一次元を寄与する。
+$\sum k_i\equiv0\pmod6$なら固定部分空間は$u$軸、移動部分空間は4次元である。
+この場合はKoszulの$u$方向と移動部分の体積指標、および$\chi^{-1}$の相殺が、
+やはり$\HH^3$に一次元を与える。いずれも$\HH^2$への寄与はゼロである。
+従ってnarrow sectorの総寄与は
+\[
+ \#\{(k_i)\in\{1,2,3,4,5\}^4:\textstyle\sum k_i\equiv0\pmod2\}
+ =\frac{5^4+(2-3)^4}{2}=313
+\]
+である。
+
+少なくとも一つの$x_i$が固定される非恒等sectorには、移動する$x_j$も存在する。
+移動部分の体積因子を単項式指標に移すと、この$x_j$の指数は$-1$となる。
+式\eqref{eq:sextic-plus-character}は四つの$x_i$の指数が全て同じ$\bmod6$であることを要求するので、
+固定$x_i$のJacobi指数も$5\bmod6$でなければならず、$0\le a_i\le4$に反する。
+$u$方向のKoszul因子はこの指数差を変えない。
+従ってこのようなsectorの寄与は消え、これで全sectorを尽くした。
+
+検算用に、固定された$x_i$の個数と$u$の固定条件による内訳を示す。
+\begin{center}
+\begin{tabular}{@{}ccrr@{}}\toprule
+固定$x_i$数&$u$固定&sector数&$\HH^3$への総寄与\\\midrule
+0&なし&208&208\\
+0&あり&105&105\\
+1&なし&168&0\\
+1&あり&80&0\\
+2&なし&48&0\\
+2&あり&30&0\\
+3&なし&8&0\\\bottomrule
+\end{tabular}
+\end{center}
+表の合計647に恒等元を加えると$|\ker\chi|=648$になる。
+恒等sectorの計算と合わせて$(\dim\HH^2,\dim\HH^3)=(1,313)$を得る。
+\end{proof}
+
+\begin{remark}[有限商を取る前との相違]
+部分群を取る前の$\Gamma$で同じ計算をすると、
+\[
+ \dim\HH^2\bigl(\operatorname{mf}(\A^5,\Gamma,W)\bigr)=0,\qquad
+ \dim\HH^3\bigl(\operatorname{mf}(\A^5,\Gamma,W)\bigr)=625.
+\]
+$u^3$は$\Gamma$では$\chi$-半不変でなく、$\epsilon$分だけ異なる指標を持つ。
+群の変更は単なる次元の二等分ではない。
+この場合のHochschild次元差625は、$-\chi(\widetilde U)=624$とは異なる。
+定理\ref{thm:all-degrees-hh}の滑らかなCalabi--Yau因子補集合という仮定は、
+被覆$\widetilde U$にはこの形では適用されない。
+\end{remark}
+
+\begin{corollary}[原偏極の圏との非同値]
+\label{cor:double-polarization-not-original}
+$Z^+$と元の六次HMS中心$Y_{6,0}$のcoherent圏は、
+$\Z$次数付きでMorita同値ではない。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:lowHH}と六次のHMSにより、元の中心の
+$\dim\HH^3-\dim\HH^2$は$-\chi(X_6\setminus D)=249$である。
+定理\ref{thm:sextic-double-hh}の312と異なる。
+\end{proof}
+
+他方、命題\ref{prop:sextic-double-cover}により、倍偏極側とは
+\emph{差だけでなく二つの次数それぞれ}が一致する。
+この一致はHMSを用いない二つの計算の一致である。
+圏同値の証明には、次に扱う有限群作用との互換性が別途必要になる。
+
+
+
+% Supplements existing sextic double-polarization HH section.
+\begin{proposition}[六次倍偏極の鏡の全次数計算]
+\label{prop:sextic-all-hh}
+定理\ref{thm:sextic-double-hh}の$Z^+$に対し、
+\[
+ \sum_{j\ge0}\dim\HH^j(\coh(Z^+))z^j
+ =\frac{1+z^7+105z^3+105z^4}{1-z^2}+208z^3.
+\]
+この式はHMSを仮定せず、全sectorのKoszul公式から得られる。
+従って次元列は
+\[
+(1,0,1,313,106,105,106,106,\ldots)
+\]
+となり、$X_6\setminus D_2$についての定理\ref{thm:all-degrees-hh}の結果と
+全次数で一致する。
+\end{proposition}
+\begin{proof}
+恒等sectorについて、まず
+\[
+ R=\C[u,x_1,x_2,x_3,x_4]/
+ (6x_i^5+u\prod_{j\ne i}x_j:1\le i\le4)
+\]
+とおく。既述のGr\"obner基底により$R$は$\C[u]$上で
+$\prod_i x_i^{a_i}$、$0\le a_i\le4$を基底とする自由加群である。
+残るKoszul微分は$P=x_1x_2x_3x_4$の乗法である。
+$\ker\chi$に関する指標条件\eqref{eq:sextic-plus-character}から、
+$R$の$k\chi$-半不変部分には
+\[
+ u^{3k-2a}P^a,\qquad
+ 0\le a\le4,\quad3k-2a\ge0
+\]
+という基底がある。
+$P$乗法の始域には
+\[
+ u^{3k-2-2a}P^a,\qquad
+ 0\le a\le4,\quad3k-2-2a\ge0
+\]
+という基底がある。$a\le3$ではこの基底は異なる標的基底へ移る。
+$a=4$については
+\[
+ P^5=\prod_i x_i^5
+ =\frac{u^4}{6^4}\prod_i\prod_{j\ne i}x_j
+ =\frac{u^4}{6^4}P^3
+\]
+を用いる。従って$k\ge0$でcokernelは常に一次元であり、
+kernelは$k\le3$でゼロ、$k\ge4$で一次元である。
+$k<0$では当該の半不変部分自体がゼロである。
+
+Koszulの$H^0$の$k\chi$部分は$\HH^{2k}$へ、
+$H^{-1}$の$k\chi$部分は$\HH^{2k-1}$へ寄与するので、
+恒等sectorの級数は$(1+z^7)/(1-z^2)$となる。
+$k=1,2,3,4$の全Koszul複体でも、微分の有理階数はそれぞれ
+\[
+(5,0,0,0,0),\quad(21,10,0,0,0),\quad
+(60,54,10,0,0),\quad(140,179,67,9,1)
+\]
+と検算でき、上の二項複体への還元と一致する。
+
+非恒等sectorにおいて、少なくとも一つの$x_i$が固定される場合は、
+既述の指標の不一致により全次数で寄与がゼロである。
+従って四つの$x_i$が全て動くnarrow sectorだけを数えればよい。
+$u$も動く208個のsectorは固定空間が原点なので、$\HH^3$にのみ一次元を寄与する。
+$u$が固定される105個のsectorには$\C[u]$とそのKoszul $u$方向が残る。
+指標条件と通常重みの一致を課すと、
+\[
+\begin{array}{c|c|c}
+\text{次数}&\text{代表に現れる }u\text{ の指数}&\text{範囲}\\\hline
+2\ell&3\ell-4&\ell\ge2\\
+2\ell+1&3\ell-3&\ell\ge1
+\end{array}
+\]
+となる。いずれも許される指標を持つ単項式がちょうど一つ存在する。
+従って一sectorあたり$(z^3+z^4)/(1-z^2)$の寄与である。
+全てを足せば主張の式を得る。
+\end{proof}
+
+\section{自由なinvolutionと倍偏極の幾何学的HMS}
+\label{sec:sextic-double-equivariant}
+\subsection{普遍gradingを保つ同変HMS}
+
+この節で\cite{LU26} の定理・命題・式の番号を挙げるときは、
+\emph{arXiv:2406.15915v2} の番号を用いる。
+Theorem~4.1, Propositions~4.2, 4.3, 4.4 は、それぞれ刊行版の
+Theorem~6, Propositions~7, 8, 9 に対応する。
+
+
+命題\ref{prop:sextic-double-cover}の$V$と$\rho=-I$、$A=\langle\rho\rangle$を用いる。
+residue form $\Omega_V$は$\rho$で厳密に不変なので、その二乗から得られる
+整数gradingには位数が厳密に二のgraded actionがある。
+以下ではこのcanonical liftを使う。
+鏡側では\S\ref{sec:sextic-double-kummer}の$\Gamma$、$\Gamma^+$、
+$\epsilon=t_0^3/\chi$を用い、
+\[
+ Z=[(\{W=0\}\setminus\{0\})/\Gamma],\qquad
+ Z^+=[(\{W=0\}\setminus\{0\})/\Gamma^+],
+ \qquad W=\sum_{i=1}^4x_i^6+x_0x_1x_2x_3x_4
+\]
+とおく。$\epsilon=3\chi_0-\chi=2\chi-3\sum_i\chi_i$である。
+cross termの符号は$x_0\mapsto-x_0$で変えられ、群とcharacterに影響しない。
+
+\begin{proposition}[必要な同変性を備えた BP HMS]
+\label{prop:v4_equivariant_bp_hms}
+Lekili--Ueda の Brieskorn--Pham HMS の構成を選ぶと、同値
+\[
+ \mathcal F(V)\simeq\operatorname{Perf}(Z),\qquad
+ \mathcal W(V)\simeq\operatorname{Coh}(Z)
+\]
+は $\rho$ と $(-)\otimes\mathcal O_Z(\epsilon)$ に関して
+homotopy coherent に $A$-同変となる。両辺で二乗が恒等となる構造も対応する。
+\end{proposition}
+
+\begin{proof}
+この主張は LU26 Theorem~4.1 の文言を強く読むことによっては得られない。
+同論文 Proposition~4.2 の \emph{構成}の中で次数と deck transformations を残す。
+以下に必要な補足を記す。
+
+まず pair of pants の普遍次数群を
+\[
+ \mathbb G=\bigoplus_{i=1}^4\mathbb Z e_i\oplus\mathbb Z\sigma
+\]
+とする。$\sigma$ は cohomological shift $[1]$ である。
+LU26 (4.10), (4.12), (4.17) により
+\[
+ \deg x_i=-e_i,\qquad \deg x_0=\sum_i e_i+2\sigma,
+ \qquad \deg r_i=v_i:=6e_i+2\sigma.
+\]
+ここで $r_i$ は divisor $y_i=0$ との交数を数える。
+$r_i=1$ として divisor を戻すときの次数群は
+\[
+ \widehat{\mathbb G}=\mathbb G/\langle v_1,v_2,v_3,v_4\rangle,
+ \quad
+ 0\longrightarrow\mathbb Z\sigma\longrightarrow\widehat{\mathbb G}
+ \longrightarrow(\mathbb Z/6)^4\longrightarrow0.
+\]
+この拡大で $\rho$ を持ち上げる元
+\begin{equation}
+ a=3(e_1+e_2+e_3+e_4)+4\sigma
+ \label{eq:v4_scalar_lift}
+\end{equation}
+は $2a=v_1+v_2+v_3+v_4=0$ を満たす。
+$\mathbb Z\sigma$ は torsion-free なので、$\rho$ の位数 $2$ の lift は一意である。
+従って (\ref{eq:v4_scalar_lift}) は上で選んだ canonical graded lift である。
+特定の Milnor monodromy の graded lift を三乗するだけでは、この一意性の議論を
+置き換えられない。
+
+LU26 の cover algebra は、pair of pants 上の $\mathbb G$-graded algebra の
+shift closure から得られる。有限個の代表 $m_g$ を選んだ表示だけでなく、すべての
+grading shifts を含めた category で作業すれば、$\mathbb G$ の translations は厳密に
+作用する。Sheridan \cite{Sher15}, arXiv 先に構成したRemark~2.3.37, Definition~2.3.38,
+Remark~2.3.39（LU が刊行版 Remark~2.66 として引用する部分）によると、
+大きい grading を保つ Hochschild cochain complex は、この cover category の
+deck-invariant Hochschild cochain complex と \emph{chain level} で一致する。
+この同定は cochains の挿入積と formal diffeomorphisms の合成を保つ。
+
+relative Fukaya algebra と matrix-factorization algebra は、同じ invariant complex
+内の二つの deformation として選べる。実際、Seidel--Sheridan sphere の全 lifts は
+deck group で番号付けされ、その labelled objects に対する作用は自由である。
+ordered tuples の stabilizer も自明なので、Floer data は tuple の各 orbit について
+一度選び、deck transformations で移せる。この選び方は boundary strata 上の
+compatible Floer data を帰納的に延長する標準の構成とも両立する。
+従って第一次数のみでなく、全 $A_\infty$ operations を invariant に取れる。
+LU26 (4.18)--(4.25) により第一次数の類は
+$\sum r_i x_i^6$ で一致し、第二次数以上の invariant $HH^2$ は消える。
+従って LU が用いる Sheridan \cite{Sher16}, arXiv 本論文のProposition~6.6 の帰納法を
+\emph{この invariant complex 内で}行える。
+具体的には、$r$-order が $j-1$ 以下で一致させた後の差 $D_j$ は invariant な
+closed Hochschild cochain であり、$\delta b_j=D_j$ を満たす $b_j$ を invariant に
+取れる。有限群の不変部分を取る操作は $\mathbb C$ 上で exact だからである。
+これは $b_j$ という \emph{線形の解}を平均する操作であり、非線形な gauge map
+全体を平均する操作ではない。$j=1$ では第一次数の類の一致を使う。
+この同変帰納法そのものは \cite{Sher15}, arXiv 先に構成したProposition~2.4.17 の証明
+にも明記されている。同 proposition の定理文にある first-order part が
+一次元という仮定を今回に適用するのではなく、四つの第一次数の係数を一致させた後で
+その証明中の線形 primitive を選ぶ帰納法を使っている。
+
+得られる quasi-isomorphism は grading translations と commute する。
+各 arity と固定した入力・出力について、すべての $r_i$ の $\sigma$-次数は $2$ であり、
+基礎となる exterior algebra の次数は有限範囲にある。
+従って各係数に現れる $r$-order は有界であり、$r_i=1$ における特殊化ができる。
+これは LU の polynomial specialization と同じ有限性である。
+次数を $\widehat{\mathbb G}$ に押し出す操作は、$\langle v_i\rangle$ の shifts を
+同定する標準の grading change なので、$2a=0$ の関係も同時に保たれる。
+別個の自然同型を後から選ぶ必要はない。
+
+matrix factorizations の側では $[2]=(\chi)$ である。
+$e_i\mapsto-\chi_i$, $\sigma\mapsto[1]$ は上記の次数群を
+character shifts と cohomological shifts の群に同定し、
+\[
+ a\longmapsto-3\sum_i\chi_i+[4]
+      =2\chi-3\sum_i\chi_i=\epsilon
+\]
+を与える。従って Proposition~4.2 の同値は、origin-supported subcategory 上で
+すでに所要の coherent $A$-同変性を備える。
+Proposition~4.3 はこの subcategory が $\mathcal F(V)$ を生成することを示す。
+Orlov 同値は connected weighted $\mathbb G_m$ の weight window で構成され、
+$\epsilon$ のその weight は $0$ であるから、$\epsilon$ の tensor と commute する。
+これで compact 側を得る。
+
+wrapped 側への拡張には、\cite{LU22}, Theorem~6.11 と LU26 Proposition~4.4 の
+Yoneda duality を使う。両方とも compact subcategory に対する Hom-module
+を取る自然な functor である。従って compact 側の coherent equivariance は
+wrapped 側へ移る。contravariance によって character を逆にする convention でも
+$\epsilon^{-1}=\epsilon$ なので結論は同じである。
+\end{proof}
+
+\begin{lemma}[有限自由商の wrapped descent]
+\label{lem:v4_wrapped_free_descent}
+$p:M\to N$ を有限群 $A$ による有限自由な exact covering とし、$N$ を finite-type
+Weinstein manifold とする。grading と brane data が $N$ から持ち上がるとする。
+標数 $0$ の係数で
+\begin{equation}
+ \mathcal W(N)\simeq\mathcal W(M)^{hA}
+ \label{eq:v4_wrapped_descent}
+\end{equation}
+が成り立つ。右辺は idempotent-completed category の homotopy fixed points である。
+\end{lemma}
+
+\begin{proof}
+$N$ の Weinstein cocores を取り、それらを $M$ に持ち上げる。
+各 cocore は disk なので、その inverse image は $|A|$ 個の互いに素な cocores に
+分かれる。wrapped cocore generation
+（\cite{CDRGG}, Theorem~1.1,
+および brane data に関する Remark~1.3）を両辺に適用する。
+$N$ 上の Floer data を $M$ に持ち上げると、Hamiltonian chords と、これらを境界値とする
+holomorphic disks は一つの lift を指定すれば一意に持ち上がる。
+従って downstairs cocores の $A_\infty$ endomorphisms は、upstairs の
+orbit-sum cocores の equivariant endomorphisms と同一である。
+orientation と grading も covering により一致する。
+
+残る生成性は有限群の induction--restriction による。
+任意の homotopy equivariant object は、underlying object を induction したものの
+直和因子である。unit--counit の合成を $1/|A|$ 倍して split するためである。
+underlying category は lifted cocores で生成されるので、homotopy fixed category は
+それらの induction で生成される。これらはちょうど downstairs cocores の像である。
+これにより \eqref{eq:v4_wrapped_descent} は Morita equivalence となる。
+この証明は finite free quotient に限定したものであり、固定点のある orbifold の
+一般的な Floer 理論を仮定しない。
+\end{proof}
+
+\begin{lemma}[この商における compact objects の生成]
+\label{lem:v4_compact_free_descent}
+$U_2=V/A$ について、$\mathcal W(U_2)$ の proper objects の full subcategory は
+$\mathcal F(U_2)$ と一致する。
+ここで proper object $E$ とは、すべての $B\in\mathcal W(U_2)$ に対して
+$\operatorname{hom}(E,B)$ が $\mathbb C$ 上 perfect であるものをいう。
+\end{lemma}
+
+\begin{proof}
+LU26 Proposition~4.3 の distinguished vanishing spheres $V_{\boldsymbol i}$ を使う。
+最後の座標への射影の critical values は正六角形を成し、各 sphere は隣接する二点を
+結ぶ matching arc の上にある。この arc は六角形の対応する辺の近傍に取れる。
+$\rho$ はこれを三辺分回転した、元の arc と互いに素な arc に移す。
+従って
+\[
+ V_{\boldsymbol i}\cap\rho(V_{\boldsymbol i})=\varnothing.
+\]
+それゆえ $\overline V_{\boldsymbol i}=p(V_{\boldsymbol i})$ は
+\emph{embedded} compact exact Lagrangian sphere である。
+covering による brane structure を付ければ、
+\eqref{eq:v4_wrapped_descent} の下で $\overline V_{\boldsymbol i}$ は
+$\operatorname{Ind}(V_{\boldsymbol i})$ に対応する。
+
+proper $E\in\mathcal W(U_2)$ を取る。
+restriction $\operatorname{Res}E\in\mathcal W(V)$ は
+\[
+ \operatorname{hom}_{\mathcal W(V)}(\operatorname{Res}E,B)
+ \simeq\operatorname{hom}_{\mathcal W(U_2)}(E,\operatorname{Ind}B)
+\]
+によって proper である。
+\cite{LU22}, Theorem~6.11, (6.52) により $\operatorname{Res}E$ は $\mathcal F(V)$ に属し、
+LU26 Proposition~4.3 により $V_{\boldsymbol i}$ の有限個の cones と summands で作られる。
+従って $\operatorname{Ind}\operatorname{Res}E$ は
+$\overline V_{\boldsymbol i}$ の cones と summands で作られる。
+$E$ はその直和因子なので $\mathcal F(U_2)$ に属する。
+逆の包含は compact Lagrangian と任意の admissible wrapped object の Floer complex
+の有限性による。
+この議論は、quotient が immersed Lagrangian となる object を追加していない。
+\end{proof}
+
+\begin{theorem}[重み $2$ の切断の補集合に対する HMS]
+\label{thm:v4_weight_two_hms}
+上述の grading と $\mathbb C$ 係数について、compatible equivalences
+\begin{equation}
+ \mathcal W(U_2)\simeq\operatorname{Coh}(Z^+),\qquad
+ \mathcal F(U_2)\simeq\operatorname{Perf}(Z^+)
+ \label{eq:v4_quotient_hms}
+\end{equation}
+が成り立つ。
+\end{theorem}
+
+\begin{proof}
+$q:Z^+\to Z$ は finite \'etale $\mu_2$-torsor で、
+\[
+ q_*\mathcal O_{Z^+}\simeq\mathcal O_Z\oplus\mathcal O_Z(\epsilon).
+\]
+右辺の代数構造は $\epsilon^2=1$ による。
+$(-)\otimes\mathcal O_Z(\epsilon)$ に関する equivariant object は、
+この代数上の module と同じなので
+\[
+ \operatorname{Coh}(Z)^{h\langle\otimes\epsilon\rangle}
+   \simeq\operatorname{Coh}(Z^+)
+\]
+であり、perfect objects についても同様である。
+前の proposition と wrapped descent を組み合わせて wrapped 同値を得る。
+その proper subcategory は前の lemma により $\mathcal F(U_2)$ である。
+一方、命題\ref{prop:intrinsic_perfect_tame}によりproper tame stackの
+$\operatorname{Coh}$内のproper objectsは$\operatorname{Perf}$であるから、
+compact同値も同時に得られる。
+\end{proof}
+
+
+\subsection{十一成分SNC中心への幾何学的HMS}
+\begin{theorem}[六次の倍偏極に対する幾何学的HMS]
+\label{thm:sextic-double-hms}
+$X_6\subset\Pp(2,1,1,1,1)$を滑らかな六次超曲面、
+$D_2\in|\mathcal O_{X_6}(2)|$を滑らかな因子とする。
+標準的なLiouville構造、$K_{X_6}$からの整数grading、$\C$係数を用いる。
+定理\ref{thm:sextic-double-geometric-model}のSNC Kulikov模型の中心$Y_0^+$について、
+包含と互換的な同値
+\[
+ \W(X_6\setminus D_2)\simeq\coh(Y_0^+),\qquad
+ \F(X_6\setminus D_2)\simeq\Perf(Y_0^+)
+\]
+が存在する。$Y_0^+$は十一成分・二十四四重点を持ち、全非空成分交叉は
+滑らかで既約有理、双対複体は$f=(11,35,48,24)$のPL $S^3$である。
+さらに
+\[
+ H^1(Y_0^+,\mathcal O)=H^2(Y_0^+,\mathcal O)=0,
+ \qquad \omega_{\mathfrak Y^+/\Delta_s}\simeq\mathcal O,
+\]
+\[
+ \dim\HH^2(\coh(Y_0^+))=1,
+ \qquad \dim\HH^3(\coh(Y_0^+))=313.
+\]
+その粗punctured pencilは標準六次鏡の$t=s^2$であり、
+整数最高モノドロミー指数は$\kappa=24$、整数edge指数は一である。
+元の原偏極の六次HMS中心とは$\Z$次数付きでMorita非同値である。
+\end{theorem}
+\begin{proof}
+Fermat代表では定理\ref{thm:v4_weight_two_hms}を
+定理\ref{thm:sextic-double-geometric-model}の相対Cartier制限同値と合成する。
+両同値はperfect部分圏を保つので、包含との互換性も得られる。
+幾何的な性質は同幾何定理、Hochschild次元は定理\ref{thm:sextic-double-hh}、
+原偏極との非同値は系\ref{cor:double-polarization-not-original}による。
+整数モノドロミーの主張は命題\ref{prop:sextic-integral-h3-fan-comparison}と
+その系による。
+滑らかな六次超曲面とその滑らかな重み二切断を表す非空Zariski開集合は連結であり、
+有限型Liouville変形不変性\cite{McL12}により一般の対へ移る。
+標準束からのgradingはこの変形に沿って保たれる。
+\end{proof}
+
+この定理の同変性は、既知のnon-equivariant HMSの定理文だけから形式的に
+引き出したものではなく、命題\ref{prop:v4_equivariant_bp_hms}で補った構成である。
+一般のinvertible polynomialと任意のsubgroupの同変HMSまでは主張しない。
+また新中心の選択は、粗pencilの一致とその上の相対圏同値によって指定した。
+\S\ref{sec:sextic_basechange}の特定の旧十一成分中心と、新中心が
+大域的に同型または導来同値であるという主張を必要としない。
+
+
+\section{座標境界の有限自由商とKummer対応の統一}
+\label{sec:coordinate-kummer}
+
+四つの滑らかなFermat型で、境界に重み1以外の座標も許す。
+この操作を有限群と整数トーラスの両方で統一すると、六次の二倍偏極に加えて、
+二重八次の四倍偏極、十次の二倍・五倍偏極を同じ構成で扱える。
+ここでは数値やHMSから鏡の群を逆算せず、群と族を先に指定する。
+
+\subsection{記法と有限被覆}
+重みを境界座標が先頭になるように並べ、
+\[
+ (w_0,w_1,w_2,w_3,w_4)=(m,w_1,w_2,w_3,w_4),\quad
+ d=\sum_{i=0}^4w_i,\quad a_i=d/w_i
+\]
+と書く。重みは五次・六次・二重八次・十次のいずれかであり、全ての$a_i$は整数である。
+\[
+ X=\Bigl\{\sum_{i=0}^4x_i^{a_i}=0\Bigr\}\subset\Pp(w_0,\ldots,w_4),
+ \qquad E_m=X\cap\{x_0=0\}\in|mH|
+\]
+とおく。$H=\mathcal O_X(1)$は直線束であり、$X,E_m$は滑らかなスキームである。
+
+\begin{proposition}[八つの座標境界の有限自由商]\label{prop:coordinate-cover}
+\[
+ U_m=X\setminus E_m\cong V_m/A_m,\qquad
+ V_m=\Bigl\{\sum_{i=1}^4z_i^{a_i}=-1\Bigr\},\qquad A_m=\mu_m,
+\]
+であり、$\zeta\in\mu_m$は$z_i\mapsto\zeta^{w_i}z_i$で作用する。
+この作用は自由で、residue formを厳密に保つ。
+$V_m$は$\mu=\prod_{i=1}^4(a_i-1)$個の$S^3$のbouquetにホモトピー同値であり、
+\[
+ \pi_1(U_m)=\Z/m,\qquad b_2(U_m)=0,\qquad
+ b_3(U_m)=1+\frac{\mu-1}{m}.
+\]
+重み1の境界を同じ重みの座標の置換で同一視すると、可能性は次の八行で尽くされる。
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+模型と$m$&残りの指数$(a_i)_{i>0}$&$|K_m|$&$|\bar G|$&$E_m^3$&$\chi(E_m)$&$b_3(U_m)$\\\midrule
+五次・1&$(5,5,5,5)$&625&125&5&55&256\\
+六次・1&$(3,6,6,6)$&648&108&3&45&250\\
+二重八次・1&$(2,8,8,8)$&1024&128&2&46&343\\
+十次・1&$(2,5,10,10)$&1000&100&1&35&324\\
+六次・2&$(6,6,6,6)$&648&108&24&108&313\\
+二重八次・4&$(8,8,8,8)$&1024&128&128&304&601\\
+十次・2&$(2,10,10,10)$&1000&100&8&76&365\\
+十次・5&$(5,10,10,10)$&1000&100&125&295&584\\\bottomrule
+\end{tabular}
+\end{center}
+表の$K_m,\bar G$は次の命題で定義する鏡の有限群である。
+\end{proposition}
+\begin{proof}
+$x_0\ne0$で$x_0=1$に正規化する曖昧さが$\mu_m$である。
+四型の重みは二つずつ互いに素なので、$m>1$なら各$w_i$は$m$と互いに素である。
+従って非恒等元の固定部分空間は原点だけで、$V_m$とは交わらない。
+Milnor fiberのホモトピー型、被覆のEuler数、標数0のtransferから位相的結論を得る。
+residue formの乗数は
+\[
+ \zeta^{\sum_{i>0}w_i}=\zeta^{d-m}=1
+\]
+であるから、整数gradingも商から持ち上がる。
+表は\S\ref{sec:BP}のChern数公式と$E_m=mH$から計算する。
+\end{proof}
+
+\subsection{鏡の群は境界座標に依存しない}
+$P=\prod_{i=0}^4x_i$、$w=\sum_{i=1}^4x_i^{a_i}$とし、
+BP Milnor fiberの鏡に現れる群を
+\[
+ \Gamma^{(m)}=\{(t_0,\ldots,t_4):t_i^{a_i}=\chi:=\prod_{j=0}^4t_j\ (i>0)\}
+\]
+とおく。添字$m$は重みの値に加えて、どの座標を外したかも表す。
+
+\begin{proposition}[双対部分群と原始character格子]\label{prop:coordinate-dual-group}
+\[
+ \epsilon_m=t_0^{a_0}/\chi:\Gamma^{(m)}\longrightarrow\mu_m
+\]
+は位数が正確に$m$のcharacterであり、その核は
+\[
+ \Gamma_{\mathrm{CY}}=
+ \{(t_0,\ldots,t_4):t_i^{a_i}=\prod_{j=0}^4t_j\text{ for all }i\}
+\]
+である。従って$\Gamma_{\mathrm{CY}}$は境界座標をどれに選んでも同じ群である。
+$K_m=\ker(\chi:\Gamma_{\mathrm{CY}}\to\C^\times)$および
+$\bar G=\Gamma_{\mathrm{CY}}/\Gamma_{\mathrm{CY}}^0$について
+\[
+ |K_m|=\frac{\prod_{i=1}^4a_i}{m}=\frac{\prod_{i=0}^4a_i}{d},
+ \qquad |\bar G|=\frac{\prod_{i=0}^4a_i}{d^2}.
+\]
+$K_m$は、$\ker(\chi:\Gamma^{(m)}\to\C^\times)\cong\prod_{i>0}\mu_{a_i}$において
+\[
+ K_m=\{(k_i):\sum_{i>0}w_i k_i\equiv0\pmod m\}
+\]
+で与えられ、Fermat exponent pairingに関する$A_m$のannihilatorである。
+鏡の共通ambient torusのcharacter格子は、$E=\sum_i e_i$、$b_i=a_i e_i-E$を用いて
+\[
+ M=\langle b_0,\ldots,b_4\rangle\cong
+ \Z^5/\Z(w_0,w_1,w_2,w_3,w_4).
+\]
+BP群$\Gamma^{(m)}$で割るトーラスの格子$\langle b_i:i>0\rangle$は、
+$M$の指数$m$の部分格子である。
+\end{proposition}
+\begin{proof}
+$t_0=\chi/\prod_{i>0}t_i$より
+$t_0^d=\chi^{d-\sum_{i>0}w_i}=\chi^m$であるから$\epsilon_m^m=1$となる。
+$\ker\chi$上では$t_i=\exp(2\pi i k_i/a_i)$なので、
+\[
+ \epsilon_m=\exp\Bigl(-\frac{2\pi i}{m}\sum_{i>0}w_i k_i\Bigr).
+\]
+重み1の座標が残るため全射である。
+$A_m$の生成元は$\prod_{i>0}\Z/a_i$内で$(a_0,a_0,a_0,a_0)$となり、
+\[
+ \sum_{i>0}\frac{a_0k_i}{a_i}
+ =\frac1m\sum_{i>0}w_i k_i
+\]
+がKrawitzのpairingを与える\cite[\S3.1]{Kra10}。
+従ってannihilatorの記述を得る。
+核の追加条件は$t_0^{a_0}=\chi$なので、全座標で対称な群が現れる。
+連結成分のparameterは$\lambda\mapsto(\lambda^{w_i})$、$\chi=\lambda^d$であり、
+$|K_m\cap\Gamma_{\mathrm{CY}}^0|=d$から群の位数を得る。
+
+$M$は定義式のcharacter $b_i$の生成する格子そのものである。
+これらの有理関係は$\sum_iw_i b_i=0$の倍数だけであり、重みの最大公約数が1なので
+これは唯一の原始整数関係である。
+$i>0$の四つで割った商は$b_0$が生成し、関係は$m b_0=0$となる。
+\end{proof}
+
+中央商スタックとその族を、圏論を用いずに
+\[
+ Z_m=\left[\left(\{w+P=0\}\setminus\{0\}\right)/\Gamma_{\mathrm{CY}}\right],
+ \quad
+ \mathfrak Z_m=\left[\left(\{w+P+s x_0^{a_0}=0\}\setminus\{0\}\right)/\Gamma_{\mathrm{CY}}\right]
+\]
+と定義する。群は共通でも、欠けている単項式が異なるので中心$Z_m$は異なる。
+
+\subsection{根号を用いない一律のKummer同型}
+重み1の座標を$x_4$に取る。$y_i=x_i^{a_i}/P$を共通ambient torusのcharacterとすると、
+\[
+ \prod_{i=0}^4y_i^{w_i}=1.
+\]
+重み1境界の標準pencilと、重み$m$境界のpencilをそれぞれ
+\[
+ 1+y_0+y_1+y_2+y_3+t y_4=0,
+ \qquad 1+s y_0+y_1+y_2+y_3+y_4=0
+\]
+と書く。
+
+\begin{theorem}[座標偏極と整数Kummer shear]\label{thm:coordinate-kummer}
+$t=s^m$の後、
+\[
+ y_0^{\mathrm{old}}=s y_0^{\mathrm{new}},\qquad
+ y_i^{\mathrm{old}}=y_i^{\mathrm{new}}\ (1\le i\le3),\qquad
+ y_4^{\mathrm{old}}=s^{-m}y_4^{\mathrm{new}}
+\]
+は$\C[s,s^{-1}]$上の族の同型を与える。
+これは$\nu=(1,0,0,0,-m)\in\Hom(M,\Z)$によるtorus translationであり、
+$M\oplus\Z$上のunimodular shear $(u,k)\mapsto(u,k+\nu(u))$である。
+同じtoric compactificationを使えば同型はpunctured pencil全体に延長する。
+標準的な滑らかな鏡を同じ模型のまま基底変更した整数局所系では
+\[
+ T_m=T_1^m,\qquad N_m=mN_1,\qquad\kappa_m=m^3\kappa_1=m^3H^3.
+\]
+この主張はHMSを必要とせず、異なる中心ファイバーの同型や導来同値を主張しない。
+\end{theorem}
+\begin{proof}
+$\sum_iw_i\nu_i=m-m=0$なので、$\nu$は整数cocharacterである。
+上の置換を標準pencilとtorusの関係式に代入すれば新pencilに一致する。
+$s$の一周は$t$を正確に$m$周させるため$T_m=T_1^m$である。
+$N_1^4=0$かつ最高重みがrank1なので$N_m^3=m^3N_1^3$となり、
+実整数格子を固定した\S\ref{sec:DM}の正規化により最後の式を得る。
+\end{proof}
+
+$Z_i=-c_i y_i$と書いたとき$\sum_iZ_i=1$であり、
+conifoldを$z=1$に置く原始座標は
+\[
+ z=(-1)^d\frac{d^d}{\prod_i w_i^{w_i}}s^m.
+\]
+追加四例では$d$が偶数なので、六次の二倍は$z=11664s^2$、
+二重八次の四倍は$z=65536s^4$、十次の二倍・五倍はそれぞれ
+$z=800000s^2,800000s^5$となる。
+定数項periodは
+\[
+ \varpi_0(s)=\sum_{n\ge0}\frac{(dn)!}{\prod_i(w_i n)!}s^{mn}
+\]
+である。この式は選んだ符号規約での偶数次数の四例について述べている。
+
+\subsection{全sectorによる独立した低次数の検算}
+\begin{proposition}\label{prop:coordinate-low-hh}
+上の八つの$Z_m$について、HMSを仮定せずに
+\[
+ (\dim\HH^2(\coh Z_m),\dim\HH^3(\coh Z_m))
+ =\left(1,1+\frac{\prod_{i>0}(a_i-1)-1}{m}\right)
+\]
+が成り立つ。
+\end{proposition}
+\begin{proof}
+\cite[Theorem~3.1, (3.7)]{LU22}の同変Koszul公式を使う。
+恒等sectorでは$\partial_{x_0}W=\prod_{i>0}x_i$であり、臨界軌跡は$x_0$軸に限られる。
+実際、少なくとも二つの$x_i$がゼロなら全ての純冪微分がゼロにならねばならず、
+一つだけがゼロなら他の純冪微分が非零となる。
+従って五元のKoszulコホモロジーは$H^0,H^{-1}$に集中する。
+$\chi$の整数冪となる単項式character $\alpha=(\alpha_0,\ldots,\alpha_4)$は
+\[
+ (\alpha_i-\alpha_0)_{i>0}\equiv
+ \ell(a_0,a_0,a_0,a_0)\pmod{(a_1,a_2,a_3,a_4)},\qquad0\le\ell<m
+\]
+で尽くされる。これで$\chi$および$2\chi$次数の全Koszul基底と微分を整数で書ける。
+同梱\texttt{verify\_coordinate\_boundary\_hh.py}は八例の全基底を列挙し、
+有理rankによって$H^0(\chi)=\C\,x_0^{a_0}$、$H^{-1}(2\chi)=0$を検証する。
+これは有限個の明示的行列による証明であり、群の元を抽出して試す計算ではない。
+
+非恒等sectorでは積項が消え、固定された$x_i$にはJacobi指数
+$0\le\alpha_i\le a_i-2$だけが残る。$x_0$が固定される場合だけ、その自由な冪と
+一つのKoszul生成元を付け加える。上のcharacter条件と通常重みを使った全列挙は、
+四つの$x_i$が全て動くsectorが$\HH^3$へ各一次元を寄与し、それ以外の非恒等sectorは
+次数2、3に寄与しないことを検証する。
+このnarrow sector数は、$m>1$では各$w_i$が$m$の単元かつ$m\mid a_i$なので
+\[
+ \frac1m\sum_{\ell=0}^{m-1}
+ \prod_{i=1}^4\left(\sum_{k=1}^{a_i-1}\exp(2\pi i\ell w_i k/m)\right)
+ =\frac{\prod_{i>0}(a_i-1)+m-1}{m}.
+\]
+$m=1$でも右辺は通常のMilnor数である。
+恒等sectorを合わせて主張を得る。
+\end{proof}
+
+この一致は一般定理\ref{thm:all-degrees-hh}のA側計算と独立である。
+特に十次の新しい二つの偏極では$(1,365)$、$(1,584)$を得るが、
+これはSNCスキーム中心を構成したという主張ではない。
+
+\section{座標因子補集合に対する巡回商HMS}
+\label{sec:coordinate-equivariant-extension}
+
+六次の倍偏極で用いた同変性とcompact生成は、
+重みを持つ他の座標因子にも適用できる。
+この節では、非同変HMSの定理文からは形式的に従わない部分を、
+普遍次数群と切断Hochschild複体のレベルで補う。
+$\Gamma_m=\Gamma_{\mathrm{CY}}$という部分群の同定と、その群作用を保つ圏同値の構成を区別する。
+
+\subsection{切断Hochschild複体と多項式特殊化}
+
+$\mathbb G=\bigoplus_{i=1}^4\Z e_i\oplus\Z\sigma$とし、$\sigma$は$[1]$を表す。
+四変数BP多項式$\sum_i z_i^{a_i}$、$a_i\ge2$に対する
+pair of pantsの基礎代数は
+\[
+ B=\Lambda(\theta_0,\ldots,\theta_4),\qquad
+ \deg\theta_0=-\sum_i e_i-\sigma,\quad
+ \deg\theta_i=e_i+\sigma
+\]
+である。係数環$R=\C[r_1,\ldots,r_4]$には
+$\deg r_i=a_i e_i+2\sigma$を入れ、$R^j$を全$r$次数$j$の部分とする。
+これらは\cite{LU26}, (4.10), (4.12), (4.17)の次数である。
+以下の$\operatorname{Tr}CC^p$は、arityが$p$以上のcochainからなる
+Sheridanの切断複体を表す。
+
+\begin{lemma}[正の変形次数における切断の無害性]
+\label{lem:coordinate-truncation}
+$j>0$に対して、$CC^1_{\mathbb G}(B,B\otimes R^j)$のarity $0,1$部分と、
+$CC^2_{\mathbb G}(B,B\otimes R^j)$のarity $0,1$部分は全て零である。
+従って$B$上のminimalな$\mathbb G$次数付き$A_\infty$構造$\mu_0$について、
+\[
+ \operatorname{Tr}HH^2_{\mathbb G}(\mathcal B,\mathcal B\otimes R^j)
+ \simeq HH^2_{\mathbb G}(\mathcal B,\mathcal B\otimes R^j),
+ \qquad \mathcal B=(B,\mu_0)
+\]
+となる。
+\end{lemma}
+\begin{proof}
+$I\subset\{0,\ldots,4\}$に対して
+$c_I=1_{0\in I}$、$d_{I,i}=1_{i\in I}$とおく。
+$\theta_I$の$e_i$成分は$d_{I,i}-c_I$、$\sigma$成分は$|I|-2c_I$である。
+arity $0$の単項式$r^{\boldsymbol b}\theta_J$が純cohomological次数を持つなら
+\[
+ a_i b_i+d_{J,i}-c_J=0
+\]
+でなければならない。$b_i>0$なら左辺は少なくとも1なので不可能である。
+
+arity $1$で$\theta_I$を$r^{\boldsymbol b}\theta_J$に写す単項式を考える。
+$e_i$成分の条件は
+\[
+ a_i b_i+d_{J,i}-c_J-d_{I,i}+c_I=0.
+\]
+非零の$b_i$があれば、$a_i\ge2$から
+\[
+ a_i=2,\quad b_i=1,\quad c_J=1,\quad c_I=0,
+ \quad d_{J,i}=0,\quad d_{I,i}=1
+\]
+が強制される。$b_k=0$の座標では$d_{J,k}=1,d_{I,k}=0$である。
+従って$\sigma$成分は、入力で$j$、出力で$3-j$となり、
+係数$r^{\boldsymbol b}$を含む写像の内部次数は
+\[
+ (3-j)+2j-j=3
+\]
+である。しかし$CC^1$のarity $1$には内部次数0、$CC^2$には内部次数1が必要である。
+これで全ての消滅が従う。
+minimalな$\mu_0$によるHochschild微分はarityを少なくとも1上げるので、
+次数2のcycleとboundaryに切断による差はない。
+\end{proof}
+
+\cite{LU26}, (4.18)--(4.25)の計算では、普遍次数付き$HH^2$の
+$r$次数1の部分は$\sum_i r_i z_i^{a_i}$で指定され、$r$次数2以上の部分は消える。
+補題\ref{lem:coordinate-truncation}により、これは
+\cite{Sher16}, Proposition~6.6が要求する\emph{切断}Hochschildコホモロジーの
+消滅を与える。
+cover categoryのdeck群不変cochainと普遍次数を保つcochainの同定は
+\cite{Sher15}, Remarks~2.3.37, 2.3.39およびDefinition~2.3.38において
+chain levelで与えられる。有限群の不変部分を取る操作は$\C$上exactだから、
+同変な二つの変形の比較を、この不変複体の内部で行える。
+帰納法で平均するのは$\delta b_j=D_j$の線形primitive $b_j$である。
+
+さらに、この比較は$r_i=1$に特殊化できる。
+$\theta_I$の$\sigma$次数は$-1$以上4以下なので、arity $k$の構造写像と
+比較functorの係数$r^{\boldsymbol b}$には、それぞれ
+\[
+ 2|\boldsymbol b|\le3+3k,\qquad
+ 2|\boldsymbol b|\le2+3k
+\]
+という上界がある。各arityの係数は実際に多項式であり、
+補題により比較functorの線形部分は$F^1=\mathrm{id}$を保つ。
+従って特殊化後にも$A_\infty$準同型とその逆が存在する。
+
+\subsection{有限位数のgraded lift}
+
+重み系を$(m,w_1,w_2,w_3,w_4)$、
+$d=m+\sum_iw_i$、$a_0=d/m$、$a_i=d/w_i$とする。
+以下ではこれらの指数は整数であり、少なくとも一つの$w_i$が1であるとする。
+\[
+ V=\left\{\sum_{i=1}^4z_i^{a_i}=-1\right\},\qquad
+ \rho(z_i)=\zeta_m^{w_i}z_i
+\]
+とおき、$A=\langle\rho\rangle$とする。
+$d$は$m$の倍数であるから、residue formは$\rho$で不変である。
+$r_i=1$に特殊化した後の次数群は
+\[
+ \widehat{\mathbb G}
+ =\mathbb G/\langle a_i e_i+2\sigma\rangle_{i=1}^4,
+ \qquad
+ 0\longrightarrow\Z\sigma\longrightarrow\widehat{\mathbb G}
+ \longrightarrow\prod_i\Z/a_i\longrightarrow0.
+\]
+この群の元
+\begin{equation}
+ a=a_0\sum_{i=1}^4e_i+2(a_0-1)\sigma
+ \label{eq:coordinate-finite-lift}
+\end{equation}
+は$\rho$に写り、
+\[
+ ma=\sum_{i=1}^4w_i(a_i e_i+2\sigma)=0
+\]
+を満たす。$w_i=1$の座標で位数を測れば、$a$の位数は正確に$m$である。
+核$\Z\sigma$はtorsion-freeなので、有限位数のliftは一意であり、
+これはresidue formによるcanonical liftに一致する。
+
+鏡の群とcharacterを
+\[
+ \Gamma=\{(t_0,\ldots,t_4):t_i^{a_i}
+ =t_0t_1t_2t_3t_4=\chi\},\qquad
+ \epsilon=a_0\chi_0-\chi
+\]
+と書く。$e_i\mapsto-\chi_i$、$\sigma\mapsto[1]$、$[2]=(\chi)$により
+\[
+ a\longmapsto(a_0-1)\chi-a_0\sum_i\chi_i
+ =a_0\chi_0-\chi=\epsilon.
+\]
+従ってcanonicalな$A$作用に対応する鏡側作用は
+$(-)\otimes\mathcal O(\epsilon)$である。
+$\epsilon$は連結な重み付き$\mathbb G_m$上でweight 0を持つので、
+Orlov対応のweight windowも保つ。
+
+同変なFloer dataの構成では、全てのliftをラベル付きobjectとして扱う。
+群はordered tupleの集合に自由に作用するため、各orbitでregularなdataを選び、
+群作用で移せばよい。境界stratumに沿う整合性を保つ拡張は
+\cite{Sher15}, Appendix~A, Proposition~A.0.7の構成に一致する。
+普遍次数を保つ比較functorを先に構成し、
+同論文Definitions~2.3.40--2.3.42のsurjective grading changeを適用する。
+従って$ma=0$の関係とそのcoherenceも同時に保たれる。
+個々の自然同型を後から選び、それらの整合性を仮定する必要はない。
+wrapped側への拡張は\cite{LU22}, Theorem~6.11と
+\cite{LU26}, Proposition~4.4のYoneda双対による。
+反変性の規約で$\epsilon^{-1}$が現れる場合にも、巡回群の生成元の反転で
+同じ固定圏を得る。特に$\ker\epsilon=\ker\epsilon^{-1}$である。
+
+\subsection{商へ埋め込まれるcompact生成元}
+
+\begin{lemma}[離れたmatching arcsによるcompact降下]
+\label{lem:coordinate-compact-descent}
+上の作用が自由であるとする。ある座標$j$で$w_j=1$かつ
+$a_j=mq$、$q\ge2$なら、$V/A$のwrapped圏のproper objectsは
+compact Fukaya圏と一致する。
+\end{lemma}
+\begin{proof}
+最後の座標への射影として$z_j$を選ぶ。
+BPのdistinguished vanishing sphereのmatching pathは、
+正$a_j$角形をなすcritical valuesの隣接二点を結ぶ辺の近傍に取れる。
+$A$はこの辺を$q$本ずつ回転させる。
+$q\ge2$なので一つの辺の全$A$軌道は端点を含めて互いに素であり、
+各vanishing sphere $S$について$S\cap gS=\varnothing$ ($g\ne1$)となる。
+従ってその像$\overline S\subset V/A$は埋め込まれたcompact exact sphereである。
+
+補題\ref{lem:v4_wrapped_free_descent}により
+$\W(V/A)\simeq\W(V)^{hA}$であり、
+$\overline S$は$\operatorname{Ind}(S)$に対応する。
+properな$E\in\W(V/A)$のrestrictionは、inductionとの随伴によりproperである。
+\cite{LU22}, (6.52)で$\F(V)$に属し、vanishing spheresでsplit-generateされる。
+$\operatorname{Ind}\operatorname{Res}E$は$\overline S$たちのconeとsummandで作られる。
+標数0では$E$自身がその直和因子なので、$E\in\F(V/A)$である。
+逆包含はcompact exact LagrangianとのFloer複体の有限性による。
+\end{proof}
+
+\cite{LU26}, Proposition~4.3の直前には$p_i>2$という記載があるが、
+この節で使う生成の議論は$p_i=2$も含む。
+その因子はtensor productの$A_{p_i-1}$箙における$A_1$に対応し、
+通常のvanishing $0$-sphereの基底を一個用いれば、
+dual thimbleとの単一点pairingとdiagonal translatesによる生成が同じように成り立つ。
+上の離れたmatching arcsには、常に指数が6以上の重み1座標を用いる。
+
+\subsection{四つの非原始的な座標偏極}
+
+\begin{theorem}[座標偏極の有限商HMS]
+\label{thm:coordinate-quotient-hms}
+次表の重み系、Fermat超曲面および座標因子を考える：
+\[
+ X_d=\left\{u^{a_0}+\sum_{i=1}^4z_i^{a_i}=0\right\}
+       \subset\Pp(m,w_1,w_2,w_3,w_4),\qquad
+ D_m=\{u=0\}\cap X_d.
+\]
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}\toprule
+模型&$m$&$(w_1,w_2,w_3,w_4)$&$(a_1,a_2,a_3,a_4)$&$q=d/m$\\\midrule
+六次&2&$(1,1,1,1)$&$(6,6,6,6)$&3\\
+二重八次&4&$(1,1,1,1)$&$(8,8,8,8)$&2\\
+十次&2&$(5,1,1,1)$&$(2,10,10,10)$&5\\
+十次&5&$(2,1,1,1)$&$(5,10,10,10)$&2\\\bottomrule
+\end{tabular}
+\end{center}
+$\Gamma_m=\ker\epsilon$とし、
+\[
+ Z_m=\left[\left(
+  \left\{\sum_{i=1}^4x_i^{a_i}+x_0x_1x_2x_3x_4=0\right\}
+  \setminus\{0\}\right)/\Gamma_m\right]
+\]
+とおく。標準Liouville構造、$K_{X_d}$からの整数grading、$\C$係数について、
+包含と互換的な同値
+\[
+ \W(X_d\setminus D_m)\simeq\coh(Z_m),\qquad
+ \F(X_d\setminus D_m)\simeq\Perf(Z_m)
+\]
+が成り立つ。同じ結論は、対応する線型系の滑らかな対の連結な変形族に沿って保たれる。
+\end{theorem}
+\begin{proof}
+$u\ne0$で$u=1$と正規化すると$X_d\setminus D_m=V/A$である。
+各$w_i$は$m$と互いに素なので、非自明な$A$の元には$V$上の固定点がない。
+$\Omega_V$は$A$で不変であり、必要なgradingとbrane dataは商から引き上がる。
+この節の同変構成、非CY型BPのHMS\cite{LU26}、
+およびwrapped降下によって
+\[
+ \W(V/A)\simeq\coh(Z)^{h\langle\otimes\mathcal O(\epsilon)\rangle}
+\]
+を得る。ここで$Z$は同じ方程式を$\Gamma$で割った商スタックである。
+有限\'etale torsor $q:Z_m\to Z$について
+\[
+ q_*\mathcal O_{Z_m}
+ =\bigoplus_{k=0}^{m-1}\mathcal O_Z(k\epsilon)
+\]
+であり、tensor作用に対する同変objectはこの代数上のmoduleと同じだから、
+右辺は$\coh(Z_m)$に同値である。
+前補題と命題\ref{prop:intrinsic_perfect_tame}により、
+両辺のproper objectsがそれぞれ$\F(V/A)$と$\Perf(Z_m)$に対応する。
+全ての例で重み1座標を最後に選べば$q=d/m\ge2$なので、前補題の仮定を満たす。
+変形族への拡張は有限型Liouville変形不変性による。
+\end{proof}
+
+この定理は商スタック$Z_m$を鏡とするHMSである。
+$Z_m$を射影SNCスキームの中心へ移すためのcrepant模型は別の幾何学的問題であり、
+その存在や具体的な成分数をこの定理から推論しない。
+
+\section{二重八次の重み四境界と三十六成分の幾何学的鏡}
+\label{sec:octic-weight4-geometric}
+
+ここでは有限群同変HMSに依存しないB側の幾何構成を与える。
+\[
+ \Gamma_{\mathrm{CY},8}=\{(t_0,\ldots,t_4)\in(\C^*)^5:
+ t_0^2=t_1^8=\cdots=t_4^8=t_0t_1t_2t_3t_4\},
+ \qquad \chi=t_0t_1t_2t_3t_4
+\]
+と置き、
+\[
+ \mathcal P^{(4)}=[(\A^5\setminus\{0\})/\Gamma_{\mathrm{CY},8}],
+ \qquad
+ Z^{(4)}=\left[\left\{\sum_{i=1}^4y_i^8+y_0\prod_{i=1}^4y_i=0\right\}
+ \setminus\{0\}\,/\Gamma_{\mathrm{CY},8}\right]
+\]
+と定める。identity torusの重みは$(4,1,1,1,1)$である。
+
+\begin{theorem}[重み四境界の幾何学的中心]
+\label{thm:octic-weight4-geometric}
+\texttt{octic\_weight4\_fan\_exact.json}で指定する射影crepant toric morphism
+$Y^{(4)}\to|\mathcal P^{(4)}|$により、滑らかなスキーム全空間を持つ
+射影族$\mathfrak Y^{(4)}\to\Delta_s$を構成できる。その中央ファイバー
+$Y_0^{(4)}$は三十六成分・百二十八四重点の被約SNCスキームで、
+全非空成分交叉は滑らかで既約有理である。さらに
+\[
+ \omega_{\mathfrak Y^{(4)}/\Delta_s}\simeq\mathcal O,
+ \quad
+ |\mathcal D(Y_0^{(4)})|\cong S^3,
+ \quad
+ f(\mathcal D(Y_0^{(4)}))=(36,164,256,128),
+\]
+\[
+ H^1(Y_0^{(4)},\mathcal O)=H^2(Y_0^{(4)},\mathcal O)=0.
+\]
+包含と互換的な同値
+\[
+ \coh(Z^{(4)})\simeq\coh(Y_0^{(4)}),\qquad
+ \Perf(Z^{(4)})\simeq\Perf(Y_0^{(4)})
+\]
+を持つ。族の粗punctured pencilは標準二重八次鏡の$t=s^4$に対応する。
+最後の粗pencilの対応から、任意の指定された二つの解消模型の同型までを
+主張するものではない。
+\end{theorem}
+
+\begin{proof}
+最初に反標準束の降下を確認する。非零座標$y_i$のstabilizerでは$t_i=1$
+なので、$\chi=t_0^2=t_j^8$から$\chi=1$である。座標因子の一般点での
+inertiaも、残る四座標が非零であることと$\prod t_i=\chi$から自明である。
+したがって$\mathcal P^{(4)}$は粗空間のcanonical smooth stackであり、
+character $\chi$のline bundleは$L=-K_{|\mathcal P^{(4)}|}$に降下する。
+
+heavy chartの有限群と格子は
+\[
+ G=\ker(\mu_8^4\xrightarrow{\prod}\mu_8),\quad |G|=512,
+ \qquad
+ N=\{k/8:k\in\Z^4,\ \sum k_i\in8\Z\},
+ \qquad M=8\Z^4+\Z\mathbf1.
+\]
+五本の初期raysを$v_i=e_i$ $(1\leq i\leq4)$、
+$v_0=-\mathbf1/4$とすると、$4v_0+\sum_{i=1}^4v_i=0$である。
+reflexive simplexの全境界格子点は
+\[
+ \frac18\sum_{i=0}^4p_iv_i,
+ \quad p_i\geq0,
+ \quad\sum p_i=8,
+ \quad4\mid p_0,
+ \quad\min p_i=0
+\]
+という二百点である。証明書はこれらに共通の高さ
+\[
+ H(p)=-10^8\mathbf1_{\{p_0=0,\ \min_{i>0}p_i>0\}}
+       +10^4\sum p_i^2+\epsilon_p,
+ \qquad0\leq\epsilon_p<1000
+\]
+を与える。facetごとの最大錐数は$(512,128,128,128,128)$で、
+全て基本錐である。全ての厳密支持面、全境界格子点の使用、十の共有面上の
+分割の一致を\texttt{verify\_octic\_weight4\_fan.py}が整数で検証する。
+各facetの正規化体積との一致と厳密な下側支持不等式から被覆と内部非交叉が従い、
+共通高さから射影性が従う。全raysは反標準height一にあるのでcrepantである。
+
+heavy chartの中央関数は$f=\sum y_i^8+P$、$P=\prod y_i$である。
+内部raysは$p_i\geq1$、$\sum_{i=1}^4p_i=8$で指定され、その数は
+$\binom73=35$である。各ray上でpure powerの付値は$p_i$、$P$の付値は一なので、
+中央の例外成分の重複度は一である。他のraysでは最小付値が零になる。
+従って中央は三十五のtoric componentsとstrict transform $S$の和である。
+
+内部raysの凸包は$\mathbf1+4\Delta_3$である。証明書のheavy facetは
+この中央chamberの六十四基本四面体と、四つのpure-power chambersの
+各百十二基本四面体に分かれる。五つの指数$8e_i,\mathbf1$はaffine independent
+なので全face polynomialはnondegenerateである。従ってstrict transformは
+全toric orbitに横断的で、中央はSNCである。
+中央ballの境界は六十四三角形を持つ。各境界三角形の外側では、残る
+初期式は$1+u=0$であり、$u$の指数は一である。このため$S$と三つのtoric
+componentsとの交叉は各三角形あたりちょうど一点である。
+よって双対複体は中央$4\Delta_3$のballに、その境界の$S$からのconeを貼った
+$S^3$である。頂点数は三十六、四面体数は$64+64=128$であり、全facesを数えると
+$f=(36,164,256,128)$となる。
+
+有理性を確認する。$q_i=y_i^8$、$A=\sum q_i$、$Z_i=q_i/A$とすると、
+$P=-A$、$P^8=\prod q_i$から$A^4=\prod Z_i$を得る。
+$t_i=Z_i/Z_4$ $(1\leq i\leq3)$、$R=A(1+t_1+t_2+t_3)$と置けば
+\[
+ R^4=t_1t_2t_3,
+ \qquad \C(S)=\C(t_1,t_2,R)
+\]
+となる。特に$S$は既約有理である。
+
+内部rays $p^\alpha/8$の張る非零coneを$\tau$とし、
+$J=\{j:p_j^\alpha=1\text{ for every }\alpha\}$と置く。
+$J=\varnothing$なら$S$はそのorbitに交わらない。
+そうでなければ残る初期式は$1+\sum_{j\in J}X_j=0$、$X_j=q_j/P$である。
+$M\cap\tau^\perp$は
+\[
+ \{b\in\Z^4:b\cdot(p^\alpha-p^1)=0\}/\Z\mathbf1
+\]
+に同型で、$X_j$は$[e_j]$に対応する。$J$はproper subsetなので、
+$[e_j]$たちの張る格子はprimitiveである。従って$S\cap V(\tau)$の稠密開集合は
+pair of pantsとsplit torusの積で、既約有理である。
+交叉はCartier因子として純次元である。境界だけに支持される追加成分があれば、
+対応するtoric boundaryの既約因子全体を含むことになり、orbitへの横断性に反する。
+従って稠密torus上の既約性から交叉全体の既約性が従う。
+toric componentsだけの交叉はtoricなので、全ての非空交叉の主張が従う。
+
+最後に$L$のpencil
+\[
+ \sum y_i^8+y_0P+s y_0^2=0
+\]
+を$Y^{(4)}$へ引き戻す。heavy chartでは$s=-f$のgraphであり、他のchartsでは
+face nondegeneracyが全空間の滑らかさを与える。
+反標準随伴とcrepant性から相対標準束は自明である。
+SNC structure-sheaf complex、有理strata、双対複体$S^3$から
+$H^1(\mathcal O)=H^2(\mathcal O)=0$を得る。
+粗空間上の同じ$L$に関する相対toric Fourier--Mukai同値と
+Cartier制限\cite{Kaw05,BP10}から二つの圏同値を得る。
+ここでは同じ粗基底上の相対toric Fourier--Mukai kernelsを用い、
+共通の直線束のframe束へ移して命題\ref{prop:restriction}の
+一回のCartier制限を適用するため、相対性とkernelの合成も保持される。
+粗punctured pencilの$t=s^4$との対応は、coordinate-boundaryの
+整数character latticeによるKummer同定である。
+\end{proof}
+
+\begin{remark}
+有限証明書が直接確認するのはfan、支持面、Newton chambers、
+双対複体の組合せ論である。有限群同変HMSのcoherenceを確認するものではない。
+$\W(X_8\setminus D_4)$や$\F(X_8\setminus D_4)$との同値には、
+自由なscalar $\mu_4$作用に関する同変HMSを定理\ref{thm:coordinate-quotient-hms}から合成する。
+\end{remark}
+
+
+\begin{theorem}[二重八次の四倍偏極の幾何学的HMS]\label{thm:octic-fourfold-hms}
+$X_8\subset\Pp(4,1,1,1,1)$を滑らかな八次三次元多様体とし、
+$D_4\in|\mathcal O_{X_8}(4)|$を滑らかな因子とする。
+定理\ref{thm:octic-weight4-geometric}の三十六成分中心$Y_0^{(4)}$に対し、
+標準Liouville構造、$K_{X_8}$からの整数grading、$\C$係数で
+\[
+ \W(X_8\setminus D_4)\simeq\coh(Y_0^{(4)}),\qquad
+ \F(X_8\setminus D_4)\simeq\Perf(Y_0^{(4)})
+\]
+が包含と互換的に成り立つ。
+そのHochschild次元は
+\[
+ (\HH^2,\HH^3,\HH^4,\HH^5)\text{の次元}=(1,601,302,301),
+ \qquad\dim\HH^j=302\quad(j\ge6)
+\]
+である。
+\end{theorem}
+\begin{proof}
+Fermat代表では$X_8\setminus D_4=\{\sum z_i^8=-1\}/\mu_4$である。
+座標境界の商HMSと定理\ref{thm:octic-weight4-geometric}の相対圏同値を合成する。
+八次方程式と重み四切断の組で双方が滑らかなものは、対応する複素parameter空間の
+非空Zariski開集合をなし連結である。標準Liouville構造の変形不変性により全ての対へ移る。
+数値は$(r,e,q)=(1,-296,304)$に定理\ref{thm:all-degrees-hh}を適用する。
+次数2、3については命題\ref{prop:coordinate-low-hh}の全sector計算でも独立に得られる。
+\end{proof}
+
+
+% Parent document supplies the preamble, theorem environments and bibliography.
+% This is a new proof, not an assertion inferred from matching quadruple counts.
+\section{二重八次の二つの模型を結ぶ九本のflopと整数局所系}
+\label{sec:octic-nine-flops}
+
+原偏極の四成分模型と四倍偏極の三十六成分模型は、それぞれの中心の
+幾何を調べるために異なるfanを用いている。ここでは穿孔底上の二つの
+族を具体的に比較する。結論は、単なるPicard--Fuchs方程式や最高
+モノドロミー指数の一致ではなく、偏極された整数Hodge構造の変動の同型である。
+
+\subsection{座標、底、および比較する二つのfan}
+重みを$(4,1,1,1,1)$の順にそろえる。原偏極の旧証明書
+\path{double_octic_global_triangulation_exact.json}では重い座標が
+第二成分にあるので、その座標$0,1$を入れ替える。
+新証明書は\path{octic_weight4_fan_exact.json}である。
+両者のrayは同じ集合
+\[
+ \mathcal R=\left\{p\in\Z_{\ge0}^5:
+ \sum_i p_i=8,\ \min_i p_i=0,\ 4\mid p_0\right\},\qquad
+ |\mathcal R|=200
+\]
+で指定される。対応するrayは$\sum_i p_i v_i/8$であり、
+$4v_0+v_1+v_2+v_3+v_4=0$である。
+両fanを$\Sigma_{\mathrm{old}},\Sigma_{\mathrm{new}}$、元の共通の
+粗トーリック多様体を$P$と書く。いずれも$P$への射影crepant解消を
+与え、最大錐数は1024である。
+
+共通稠密トーラスのcharactersを$y_i=x_i^{8/w_i}/\prod_jx_j$と置く。
+\[
+ y_0^4y_1y_2y_3y_4=1.
+\]
+上記の座標順序では、旧pencilと新pencilはそれぞれ
+\[
+ f_{\mathrm{old}}=1+y_0+t y_1+y_2+y_3+y_4,
+ \qquad
+ f_{\mathrm{new}}=1+s y_0+y_1+y_2+y_3+y_4
+\]
+である。$t=s^4$の後、
+\begin{equation}\label{eq:octic-fourfold-translation}
+ y_0^{\mathrm{old}}=s y_0^{\mathrm{new}},\qquad
+ y_1^{\mathrm{old}}=s^{-4}y_1^{\mathrm{new}},\qquad
+ y_i^{\mathrm{old}}=y_i^{\mathrm{new}}\quad(2\le i\le4)
+\end{equation}
+は二つのpencilを同定する。
+これは整数cocharacter$\nu=(1,-4,0,0,0)$によるtorus translationである。
+従って$P$だけでなく、いずれの固定されたtoric refinementにも
+$s\ne0$上で延長する。以下、$0<|s|<\epsilon<1/16$の穿孔円板
+$B=\Delta_s^*$を用いる。これにより$65536s^4=1$で生じるconifold値を
+避け、全てのpure-power coefficientを非零に保つ。
+
+元の$t$座標上の旧標準族の構造射を
+$\pi_{\mathrm{std}}:\mathcal X_{\mathrm{std}}\to\Delta_t^*$、
+底の写像を$\beta:B\to\Delta_t^*$、$\beta(s)=s^4$と書く。
+旧fanにおける$f_{\mathrm{new}}=0$の族を
+$\pi_{\mathrm{old}}^{\mathrm{tr}}:\mathcal X_{\mathrm{old}}\to B$、
+新fanにおける同じ方程式の族を
+$\pi_{\mathrm{new}}:\mathcal X_{\mathrm{new}}\to B$とする。
+式\eqref{eq:octic-fourfold-translation}は前者を$\beta^*\mathcal X_{\mathrm{std}}$と
+同定する。各族は射影的かつ滑らかである。これは既存の二つの
+fanの滑らかさと、上記の係数条件の下でのface nondegeneracyから従う。
+一般のMPCP模型に対する同じ滑らかさの入力は
+\cite[Theorem~4.2.2, Corollary~4.2.3]{Bat94}にある。
+
+\subsection{有限なfan比較と九つの通常flop}
+\begin{proposition}[明示的な九本の同時flop]
+\label{prop:octic-nine-flops}
+$\mathcal X_{\mathrm{old}}\dashrightarrow\mathcal X_{\mathrm{new}}$は、
+$B$上の九つの互いに素な曲線族に沿う通常flopの同時実行である。
+各中心は$\Pp^1\times B$に同型で、各fiber内の法束は
+$\mathcal O_{\Pp^1}(-1)\oplus\mathcal O_{\Pp^1}(-1)$である。
+特に、九つの中心の和を一度blow-upする共通の滑らかな射影族
+\[
+ \mathcal X_{\mathrm{old}}
+ \xleftarrow{\ b\ }\widetilde{\mathcal X}
+ \xrightarrow{\ b'\ }\mathcal X_{\mathrm{new}}
+\]
+を持ち、$b'$もflop後の九つの中心の和のblow-upである。
+\end{proposition}
+
+\begin{proof}
+元のfanの三次元錐を、そのgeneratorsに現れない二つの添字$a,b$により
+$\sigma_{ab}$と書く。これは$\operatorname{conv}(v_j:j\ne a,b)$という
+二次元面の分割に対応し、$P$内の一次元軌道$O_{ab}$を定める。
+座標をそろえた二つの証明書の比較は次の通りである。
+\[
+\begin{array}{c|r|r|r}
+ \{a,b\}&\text{各分割の三角形数}&\text{共通三角形数}&\text{対角線交換数}\\\hline
+ \{0,1\},\{0,2\},\{0,3\},\{0,4\}&64&64&0\\
+ \{1,2\}&16&16&0\\
+ \{1,3\}&16&12&2\\
+ \{1,4\}&16&14&1\\
+ \{2,3\}&16&10&3\\
+ \{2,4\}&16&14&1\\
+ \{3,4\}&16&12&2
+\end{array}
+\]
+変更する九つの領域は、それぞれ基本三角形二枚からなる基本平行四辺形
+である。旧対角線の両端を$p,q$、新対角線の両端を$r,u$とすると
+\[
+ p+q=r+u
+\]
+が$\Z^5$で成り立ち、各三角形のnormalized areaは一である。
+各面内で、変更する旧三角形の対同士にも、新三角形の対同士にも重複はない。
+元の二次元以下の全ての錐上では分割は一致する。
+これらは\texttt{verify\_octic\_integral\_comparison.py}が整数演算で検証する。
+九つの平行四辺形の頂点・対角線・両側の三角形を
+\texttt{octic\_integral\_comparison\_exact.json}に記録する。
+
+一般fiberは$P$の五つのtoric fixed pointsの逆像を全て避ける。
+実際、反標準切断の各固定点での値は対応する非零pure-power coefficientであり、
+解消上の切断はその同じ可逆層と切断の引戻しである。
+従って元の四次元錐の内部で生じるfanの差はfiberに影響しない。
+元の二次元以下の錐上では二つのfanが一致しているため、
+一般fiberに影響する差は、上の九つの対角線交換だけである。
+
+各変更面の$\{a,b\}$は二つとも重み一の添字である。$O_{ab}$上の
+反標準切断は$x_a^8+x_b^8$であり、適当なframeで$1+z$と書ける。
+ここで$z$は原始characterである。これを整数格子で確認するには、
+\[
+ M=\Z^5/\Z(4,1,1,1,1)
+\]
+において$e_a-e_b$が原始であることを見ればよい。
+行列$((4,1,1,1,1),e_a-e_b)$の二次小行列式の最大公約数は一である。
+したがって$O_{ab}$と各fiberは、$z=-1$というちょうど一点で横断的に交わる。
+両係数は$s$によらず一なので、この交点は$B$上の定数sectionである。
+
+三次元錐の局所格子は、その張る飽和部分格子と一次元の商格子に分裂する。
+従って$O_{ab}$に沿うtoric局所模型は、三次元toric模型と$\C^*$の積である。
+基本平行四辺形の錐は通常三次元conifoldであり、その二つの対角線分割は
+二つのsmall resolutionsである。上の$1+z$の単純零点において軌道方向を
+消去すると、hypersurface上の双有理変更は通常の$(-1,-1)$ flopとなる。
+法束についても、ambient内では
+$N_{\Pp^1}=\mathcal O(-1)^{\oplus2}\oplus\mathcal O$であり、
+hypersurfaceの法束への写像は最後の軌道方向の$\mathcal O$上で同型である。
+その核は$\mathcal O(-1)^{\oplus2}$なので、次数を直接確認できる。
+
+一つの$O_{ab}$上で複数の交換がある場合でも、対応する旧三角形の対に
+重複がないため、flop中心はtoric fixed pointを共有せず互いに素である。
+異なる$O_{ab}$上の中心も互いに素である。これらの軌道の閉包が交わるのは
+$P$の固定点だけであり、全fiberがその逆像を避けるからである。
+例外曲線は固定されたtoric fiber内にあり、底に沿って定数なので、
+各中心の族は$\Pp^1\times B$である。
+
+九つの曲線族を同時にblow-upすれば、それぞれの例外因子は
+$\Pp^1\times\Pp^1\times B$となる。もう一方のrulingによる局所blow-downは、
+上の新fanのsmall resolutionと一致する。曲線の外では二つのfanが
+同じhypersurfaceを与えるため、これらの写像は貼り合わさって$b'$を定める。
+以上で共通blow-upの主張も従う。
+\end{proof}
+
+\subsection{整数Hodge構造の変動とモノドロミー}
+\begin{theorem}[四倍偏極の整数相対比較]
+\label{thm:octic-fourfold-integral-vhs}
+上記の指定された旧・新模型について、$B$上で
+\[
+ R^3\pi_{\mathrm{new},*}\Z\cong
+ R^3(\pi_{\mathrm{old}}^{\mathrm{tr}})_*\Z
+ \cong\beta^*R^3\pi_{\mathrm{std},*}\Z
+\]
+が成り立つ。この同型はtorsionを含む整数第三コホモロジーで成立し、自由部分上の
+Poincar\'e pairing、Hodge filtration、Gauss--Manin connectionを保つ。
+共通トーラス上のlogarithmic residueで正規化した相対三形式も対応する。
+従って、既存の標準二重八次鏡の整数基底に関して
+\[
+ T_{\mathrm{new}}=T_{\mathrm{old}}^4
+ =\begin{pmatrix}
+ 1&0&0&0\\4&1&0&0\\12&8&1&0\\8&12&4&1
+ \end{pmatrix},\qquad
+ (\log T_{\mathrm{new}})^3=128E_{41}.
+\]
+特に$\kappa_{\mathrm{new}}=128$であり、三十六成分中心の128個の
+四重点に付随するClemensトーラスは自由整数ホモロジーで原始的である。
+\end{theorem}
+
+\begin{proof}
+命題\ref{prop:octic-nine-flops}の共通blow-upを使う。
+滑らかな三次元多様体の互いに素な滑らかな曲線に沿うblow-upの
+整数コホモロジー分解は、次数三において
+\[
+ H^3(\widetilde X_s,\Z)
+ =b_s^*H^3(X_{\mathrm{old},s},\Z)
+ \oplus\bigoplus_{j=1}^9H^1(\Pp^1,\Z)
+ =b_s^*H^3(X_{\mathrm{old},s},\Z)
+\]
+を与える。この分解は有理係数に限らない。
+例えば、例外因子の整数第一Chern類を用いる通常のblow-up分解で、
+例外部分は$H^{k-2}(\Pp^1,\Z)$となる。
+$b_s'^*$も同様に同型である。
+
+両pullbackは族の射から定まるため局所系の射であり、
+\[
+ (b'^*)^{-1}b^*
+\]
+は整数局所系の同型である。$b_s,b'_s$の位相的次数は一なので、
+\[
+ \int_{\widetilde X_s}b_s^*\alpha\smile b_s^*\beta
+ =\int_{X_{\mathrm{old},s}}\alpha\smile\beta
+\]
+からpairingを保つ。両写像は代数的であるためHodge filtrationを保ち、
+局所系の射であるためGauss--Manin connectionとも可換である。
+
+このHodge構造の変動の同型は、与えられた共通稠密開集合との同定により
+一意に決まる。実際、曲線の和$C\subset X_s$は複素余次元二であり、
+Thom同型から$H^3_C(X_s,\Z)=H^{-1}(C,\Z)=0$である。
+従って$H^3(X_s,\Z)\to H^3(X_s\setminus C,\Z)$は単射である。
+
+式\eqref{eq:octic-fourfold-translation}はrelative logarithmic volume formを
+保ち、$f_{\mathrm{old}}$を$f_{\mathrm{new}}$に厳密に移す。
+従ってそれらのresidueも一致する。flopに関しては共通開集合上で一致し、
+滑らかなCalabi--Yau fiberへの延長の一意性により全体で一致する。
+
+最後に、$s$の正向き一周は$t=s^4$の下で$t$の正向き四周に対応する。
+標準二重八次鏡の$\kappa=2$と整数行列を移せば、
+$N_{\mathrm{new}}=4N_{\mathrm{old}}$、
+$N_{\mathrm{new}}^3=4^3\cdot2E_{41}$を得る。
+新中心の双対複体は$S^3$で四重点数$q=128$であるから、
+整数最高pairingの式$\kappa=q s_{\mathrm{edge}}^2$より
+$s_{\mathrm{edge}}=1$となる。
+\end{proof}
+
+\begin{remark}[比較の範囲]
+この比較は指定した二つの穿孔族に関するものであり、二つの中心ファイバーの
+同型や、それらのcoherent圏の同値を与えるものではない。
+同型は偏極された整数Hodge構造の変動の同型であるため、対応するDeligne延長と
+極限Hodge filtrationも同定する。ただしnilpotent operatorは
+$N\mapsto4N$と変わる。128という数は、四重点数の一致だけから推定した値ではなく、
+九本のflopによる整数比較と既存の標準モノドロミーから得られる。
+\end{remark}
+
+\section{十次の座標境界と分岐後にも残る局所障害}
+\label{sec:decic-newton-ramification}
+
+\subsection{重み二・重み五のNewton chamber}
+
+\begin{proposition}[二つの非格子Newton頂点]
+\label{prop:decic-weighted-newton-obstruction}
+十次の重み$m=2,5$の座標を境界に取った鏡のheavy chartで、残りの重みを
+$(r,1,1,1)$と書く。ここで$(m,r)=(2,5)$または$(5,2)$である。
+局所関数とGorenstein格子は
+\[
+ f=z_1^{10/r}+z_2^{10}+z_3^{10}+z_4^{10}+z_1z_2z_3z_4,
+ \qquad
+ N_r=\{n\in(r/10)\Z\oplus(1/10)\Z^3:\sum n_i\in\Z\}.
+\]
+height-one切片$\sum n_i=1$で$p=10n$と書くと、product termのNewton chamberは
+\[
+ p_1\geq r,\quad p_2,p_3,p_4\geq1,\quad\sum p_i=10
+\]
+である。その頂点$p_*=(7,1,1,1)$は格子点でなく、この方向のprimitive rayは
+$rn_*=r(7,1,1,1)/10$である。従って
+\[
+ h(rn_*)=\operatorname{ord}_{rn_*}(f)=r,
+ \qquad a(rn_*)=r-1.
+\]
+特にNewton fanに適合するtoric subdivisionは、このrayを含まなければならず、
+crepant ambient subdivisionの範囲で被約SNC化を行う直接法は成立しない。
+この必要な抽出はlog-crepantであるが、中央成分の重複度は$r$となる。
+\end{proposition}
+
+\begin{proof}
+各pure powerの付値は$(p_1/r,p_2,p_3,p_4)$、productの付値は一であるから、
+chamberの式が従う。$p_*=(7,1,1,1)$のrayは、三つのlight pure powersと
+productが同時に最小となるNewton fanの一次元coneである。
+従ってNewton fanの任意のsubdivisionはこのrayを保つ。
+
+$\lambda n_*\in N_r$なら、light coordinateから$\lambda\in\Z$であり、
+heavy coordinateから$r\mid7\lambda$を要する。$r=2,5$はいずれも7と互いに素
+なので、最小正整数は$\lambda=r$である。このrayでは三つのlight pure powersと
+productの付値が$r$、heavy pure powerの付値が7であり、$r<7$から
+$\operatorname{ord}(f)=r$となる。Gorenstein heightは$\sum n_i$なので
+discrepancyは$r-1$である。抽出後のlog discrepancyは
+$a+1-\operatorname{ord}(f)=0$となる。
+\end{proof}
+
+重み二境界の粗pencilは標準座標で$t=s^2$、重み五境界では$t=s^5$である。
+上の重複度を消す自然な次のrootはそれぞれ$s=u^5$、$s=u^2$で、
+いずれも$t=u^{10}$へ達する。ただしこれは付値と座標の算術的整合であり、
+十重基底変更後の滑らかなKulikovスキーム模型の存在証明ではない。
+
+\subsection{二重stratum上のterminal点は追加分岐で解消可能にならない}
+
+十次の二重基底変更後に残る三つの点の局所退化を
+\[
+ Q=\A^4_{a,v,x,y}/\mu_2(1,1,1,1),\qquad s=av
+\]
+とする。ここでの結論は指定された局所粗空間に対する\emph{解消射}の
+不存在であり、別の大域的birational模型の不存在とは区別する。
+
+\begin{theorem}[任意の追加分岐に対するcrepant解消射の障害]
+\label{thm:terminal-double-stratum-all-roots}
+任意の整数$b\geq1$に対し
+\[
+ Q_b=\operatorname{Norm}(Q\times_{\A^1_s}\A^1_u),
+ \qquad s=u^b
+\]
+と置く。このとき
+\[
+ Q_b\cong\A^4/\mu_{2b}(1,-1,b,b).
+\]
+従って$Q_b$への滑らかなcrepant resolution morphismは存在しない。
+これはtoric resolutionに限らない。さらに$Q_b$は、ちょうど$b$個の
+$\frac12(1,1,1,1)$点を持つprojective crepant toric partial resolutionを持ち、
+各点で退化の局所式は再び$u=z_0z_1$である。
+\end{theorem}
+
+\begin{proof}
+元の格子とnormalized rootの格子は
+\[
+ N=\Z^4+\Z(1/2,1/2,1/2,1/2),
+ \qquad N_b=\{n\in N:n_a+n_v\in b\Z\}
+\]
+で、coneは正象限のままである。四本のprimitive axesは
+$be_a,be_v,e_x,e_y$である。このray latticeの$N_b$内の指数は$2b$で、
+\[
+ (1/2,b-1/2,1/2,1/2)
+\]
+のray basisでの座標は
+\[
+ (1/(2b),-1/(2b),1/2,1/2)\pmod{\Z^4}
+\]
+となり、商格子を生成する。これで表示が従う。
+別の確認として、$\A^4_{U,V,X,Y}$から$a=U^b,v=V^b,x=X,y=Y$、
+$u=UV$と置く。$\mu_{2b}$の生成元は
+$(U,V,X,Y)\mapsto(\zeta U,\zeta^{-1}V,-X,-Y)$であり、
+元の$\mu_2$作用へ降り、$s=u^b$を保つ。対応する有限正常商が正規化を与える。
+
+この線形作用は$\Omega=dU\wedge dV+dX\wedge dY$を保つ。
+生成元を$g$と書くと、非自明な偶数冪はsymplectic reflectionである。
+奇数冪は$X,Y$上に$-1$で作用し、$U,V$上にも固有値1を持たないので、
+固定空間の余次元は四である。従ってsymplectic reflectionsの生成部分群は
+$\langle g^2\rangle\subsetneq\langle g\rangle$で、指数は二である。
+$b=1$ではこの部分群は自明で、同じ結論を持つ。
+Verbitsky\cite[arXiv v3, Theorems~2.5, 3.2]{Ver00}によれば、symplectic vector spaceの
+有限商へのcrepant resolutionはsymplecticであり、後者の存在には群が
+symplectic reflectionsで生成されることが必要である。従って解消射は存在しない。
+
+最後にpartial resolutionを明示する。$N_b$のGorenstein heightは
+\[
+ h_b(n)=\frac{n_a+n_v}{b}+n_x+n_y
+\]
+である。cone内のhalf-integral cosetでは$n_a+n_v\geq b$かつ
+$n_x+n_y\geq1$なので$h_b\geq2$となる。一方、height一の整数格子点は
+\[
+ q_i=(i,b-i,0,0)\quad(0\leq i\leq b),\qquad e_x,e_y
+\]
+だけである。各連続する二点$q_i,q_{i+1}$と$e_x,e_y$が張るconeを取ると、
+全体を覆うprojective crepant subdivisionを得る。
+これはsegment上の全格子点へのstrict convex subdivisionと二本のaxesのjoinである。
+各coneの$N_b$でのindexは二で、上のhalf-integral generatorの四座標は
+このbasisで全て$1/2$である。従って$b$個の非滑らかなchartsの型は
+全て$\frac12(1,1,1,1)$となる。base characterは$q_i,q_{i+1}$で一、
+$e_x,e_y$で零なので、関数は$u=z_0z_1$である。
+\end{proof}
+
+\begin{remark}[解析的局所germへの適用]
+この障害は原点の十分小さい解析的近傍にも成立する。実際、
+$G=\langle g\rangle=\mu_{2b}$、$H=\langle g^2\rangle$とし、
+$G$不変な小球$B\subset\C^4$を取る。奇数冪の固定部分空間は原点だけなので、
+$B/H\to B/G$は原点以外で\'etaleな二重被覆である。
+仮にcrepant解消$\pi:T\to B/G$があれば、
+\cite[Theorems~2.5, 2.8]{Ver00}によりsymplecticかつsemismallであり、
+$F=\pi^{-1}(0)$は$T$の中で余次元二以上となる。
+また$T$は単連結である。これを本例で直接見るには、作用の自由な部分
+$B^\circ$を用いる。$b>1$では$B^\circ=B\setminus\{U=V=0\}$、
+$b=1$では$B^\circ=B\setminus\{0\}$なので、いずれも単連結である。
+従って$\pi_1(B^\circ/G)=G$であり、その$T$への写像は全射である。
+正の指数を持つmonomial arc
+\[
+ z\longmapsto(c_1z,c_2z^{2b-1},c_3z^b,c_4z^b),\qquad c_i\ne0
+\]
+を商へ降ろすと、パラメータは$z^{2b}$となり、その小円は$g$を表す。
+原点以外は自由部分にあり、このarcのstrict transformの正規化は、
+$\pi$のproper性により円板全体へ延長する。
+したがって$g$は$T$内で縮み、$\pi_1(T)=0$を得る。
+$F$の余次元が二以上なので$\pi_1(T\setminus F)=0$でもあるが、
+$B/H$のpullbackはその上に連結\'etale二重被覆を与え、矛盾する。
+この局所議論は、別の大域的birational模型を排除するものではない。
+\end{remark}
+
+この定理から、十次の指定された七成分DM模型の三つの粗点を残したまま
+追加分岐を繰り返し、最後にその正規化へcrepant解消射を取る方針は排除される。
+新たなKulikov模型を求めるには、これらの局所空間への解消射を経由しない
+大域的birational変更が必要となる。
+
+
+
+% 現行稿 用の独立断片。既存の theorem, proposition, lemma, remark 環境と
+% \C, \Z, \W, \F, \coh, \Perf, \Pp, \HH を使用する。
+% 参考文献キーは LU26, LU22, Sher15, Sher16, CDRGG を再利用する。
+
+\section{有限自由対角商とcanonical grading}
+\label{sec:v6-free-diagonal}
+
+\begin{lemma}[自由対角群は巡回群である]
+\label{lem:v6-free-diagonal-cyclic}
+$a_i\ge2$ とし、
+\[
+ V=\{z_1^{a_1}+z_2^{a_2}+z_3^{a_3}+z_4^{a_4}=-1\},
+ \qquad G=\prod_{i=1}^4\mu_{a_i}
+\]
+とおく。有限部分群 $A\subset G$ の作用が自由であることと、
+各座標射影 $A\to\mu_{a_i}$ が単射であることは同値である。
+従って自由作用する $A$ は巡回群であり、$m=|A|$ とすると
+\[
+ m\mid a_i,\qquad
+ A=\langle\rho\rangle,\qquad
+ \rho(z_i)=\zeta_m^{b_i}z_i,\qquad \gcd(b_i,m)=1
+\]
+と書ける。$m>1$ の場合は $1\le b_i<m$ を選べる。
+residue volume form を保つ条件は $\sum_i b_i\equiv0\pmod m$ である。
+\end{lemma}
+\begin{proof}
+非自明な $g\in A$ の第 $i$ 座標が $1$ なら、第 $i$ 座標だけが非零で
+$z_i^{a_i}=-1$ を満たす点は $g$ の固定点である。
+逆に全ての座標固有値が $1$ と異なる元の固定点は原点だけであり、原点は $V$ にない。
+これで同値が従う。各射影の像が巡回群であることから $A$ も巡回群である。
+$\rho$ が位数 $m$ を持ち、各射影が単射であることが残りの整除・互いに素条件を与える。
+多項式は $G$ 不変なので、residue form に対する作用は $\det\rho=
+\zeta_m^{\sum b_i}$ である。
+\end{proof}
+
+$A$ が自由かつ体積形式を保つと仮定し、
+\[
+ k=\frac{\sum_i b_i}{m},\qquad c_i=\frac{a_i b_i}{m}
+\]
+とおく。普遍 grading 群と、divisor を戻した後の群を
+\[
+ \mathbb G=\bigoplus_{i=1}^4\Z e_i\oplus\Z\sigma,\qquad
+ \widehat{\mathbb G}=\mathbb G/(a_i e_i+2\sigma)_{i=1}^4
+\]
+とする。$\sigma$ は cohomological shift $[1]$ である。
+\begin{lemma}[torsion lift と鏡の character]
+\label{lem:v6-canonical-torsion-lift}
+元
+\[
+ a_\rho=\sum_i c_i e_i+2k\sigma
+\]
+は $\rho$ の正確に位数 $m$ の lift であり、有限位数を持つ lift はこれだけである。
+鏡の群と character を
+\[
+ \Gamma=\{t_i^{a_i}=\chi=t_0t_1t_2t_3t_4\},\qquad
+ \epsilon=k\chi-\sum_i c_i\chi_i
+\]
+とおくと、$\epsilon$ は正確に位数 $m$ の character である。
+$e_i\mapsto-\chi_i$, $[2]=(\chi)$ の規約で $a_\rho$ は $\epsilon$ に対応する。
+\end{lemma}
+\begin{proof}
+\[
+ ma_\rho=\sum_i b_i(a_i e_i+2\sigma)=0.
+\]
+$\widehat{\mathbb G}\to\prod_i\Z/a_i$ の下で $a_\rho$ の像は
+$(c_i)_i$ であり、各座標の位数は $m$ である。
+核は $\Z\sigma$ で torsion-free だから有限位数の lift は一意である。
+これは residue form による有限位数の graded action と一致する。
+
+character 群から $\chi_0$ を消去すると
+\[
+ \operatorname{Hom}(\Gamma,\mathbb G_m)
+ =\frac{\Z\chi\oplus\bigoplus_i\Z\chi_i}
+ {\langle a_i\chi_i-\chi\rangle_i}.
+\]
+$d\epsilon=0$ なら、関係の整数係数 $n_i$ を用いて
+$dk\chi-d\sum_i c_i\chi_i=\sum_i n_i(a_i\chi_i-\chi)$ と書ける。
+$\chi_i$ の係数を比べると $n_i=-db_i/m$ なので $m\mid d$ である。
+逆に $m\epsilon=0$ は $km=\sum_i b_i$ と $a_i\chi_i=\chi$ から従う。
+\end{proof}
+
+以下では $\sum_i1/a_i<1$ を仮定する。
+$h=\operatorname{lcm}(a_1,\ldots,a_4)$、$w_i=h/a_i$、
+$w_0=h-\sum_iw_i$ とおくと全ての $w_i$ は正であり、
+\[
+ Z=[(\{W=0\}\setminus\{0\})/\Gamma],\qquad
+ W=\sum_i x_i^{a_i}+x_0x_1x_2x_3x_4
+\]
+は正の重みを持つ proper な Calabi--Yau 超曲面スタックである。
+$\Gamma_A=\ker\epsilon$ とし、$Z_A$ を同じ方程式の $\Gamma_A$ 商とする。
+連結な $\mathbb G_m\subset\Gamma$ 上で
+\[
+ \operatorname{wt}(\epsilon)=kh-\sum_i c_iw_i
+ =kh-\frac{h}{m}\sum_i b_i=0.
+\]
+従って $\epsilon$ の tensor は Calabi--Yau 型 Orlov 対応の weight window を保つ。
+
+\begin{proposition}[正の重みを持つ BP の自由対角商HMS]
+\label{prop:v6-free-diagonal-hms}
+上の仮定の下で、整数 grading と $\C$ 係数について
+\[
+ \W(V/A)\simeq\coh(Z_A)
+\]
+となる。さらにある $j$ について $a_j/m\ge2$ なら、この同値は
+\[
+ \F(V/A)\simeq\Perf(Z_A)
+\]
+に制限され、両包含と互換的である。
+\end{proposition}
+\begin{proof}
+本命題の入力は非同変HMSの定理文だけではなく、
+普遍 grading と全ての labelled lifts を保持した BP の同変変形比較である。
+以下に既存の座標境界の議論から変更すべき点がないことを記す。
+
+pair of pants の exterior algebra の次数は
+\[
+ \deg\theta_0=-\sum_i e_i-\sigma,\qquad
+ \deg\theta_i=e_i+\sigma,\qquad
+ \deg r_i=a_i e_i+2\sigma.
+\]
+正の $r$ 次数では、$CC^1,CC^2$ の arity $0,1$ 部分は零である。
+arity $1$ の例外候補は $a_i=2$ の座標だけから生じるが、
+その内部次数は $3$ であり、必要な $0,1$ とは一致しない。
+従って通常の $HH^2$ と deformation に必要な切断 $HH^2$ は一致する。
+\cite{LU26}, (4.18)--(4.25) の計算は任意の $a_i\ge2$ に対し
+第一次数を $\sum_i r_i x_i^{a_i}$ と同定し、第二次数以上を消す。
+
+\cite{Sher15}, Remarks~2.3.37, 2.3.39 と Definition~2.3.38 により、
+大きい grading を保つ cochain は labelled cover category の
+deck-invariant cochain と chain level で一致する。
+labelled lifts の集合では deck 作用に stabilizer がないので、
+Floer data は ordered tuples の各 orbit で選び、群作用で移せる。
+boundary strata と整合する延長は同論文 Appendix~A の構成による。
+\cite{Sher16}, Proposition~6.6 の変形比較で、各次数の差の primitive を
+有限群で平均すれば、比較 functor は全 deck grading translations を保つ。
+平均するのは線形 primitive であって gauge map 自体ではない。
+
+構造写像の arity $l$ に現れる単項式 $r^{\boldsymbol b}$ は
+$2|\boldsymbol b|\le3+3l$ を満たし、比較 functor では
+$2|\boldsymbol b|\le2+3l$ である。線形部分は恒等のままなので、
+$r_i=1$ への特殊化後にも比較とその逆が定義される。
+surjective grading change
+（\cite{Sher15}, Definitions~2.3.40--2.3.42）を使うため、
+$ma_\rho=0$ の coherence も同時に保たれる。
+補題\ref{lem:v6-canonical-torsion-lift}により、$A$ 作用は鏡上の
+$(-)\otimes\mathcal O_Z(\epsilon)$ に対応する。
+wrapped 側への拡張は \cite{LU22}, Theorem~6.11 と
+\cite{LU26}, Proposition~4.4 の自然な Yoneda 双対による。
+反変の規約で $\epsilon^{-1}$ が出ても $\ker\epsilon$ は変わらない。
+
+有限自由 exact covering に対する cocore descent により
+\[
+ \W(V/A)\simeq\W(V)^{hA}
+ \simeq\coh(Z)^{h\langle\otimes\mathcal O(\epsilon)\rangle}.
+\]
+最初の同値は downstairs cocore の全 lifts を取り、Floer polygons の一意な
+lifting で morphisms を同定し、induction--restriction の平均 idempotent
+で生成を確認して得られる。$Z_A\to Z$ は finite \'etale $\mu_m$-torsor であり、
+\[
+ q_*\mathcal O_{Z_A}=\bigoplus_{l=0}^{m-1}\mathcal O_Z(l\epsilon).
+\]
+tensor 作用の homotopy fixed objects はこの separable algebra 上の
+modules であるから $\coh(Z_A)$ が得られる。
+
+最後に $a_j=mq$, $q\ge2$ なら、$z_j$ 射影の隣接 critical values を結ぶ
+matching edge の $A$ 軌道は端点を含めて互いに素である。
+生成元が $b_jq$ 辺分回転することは、$\gcd(b_j,m)=1$ により同じ軌道を与える。
+従って BP の distinguished vanishing sphere の各像は
+embedded compact exact sphere である。
+proper object を upstairs へ restriction すると、Koszul duality によって
+vanishing spheres の split-closure に属する。
+再び induction し、平均 idempotent を取ると、downstairs の上記 spheres が
+全 proper objects を生成する。proper subcategory がそれぞれ
+$\F(V/A)$ と $\Perf(Z_A)$ であることから第二の同値が従う。
+\end{proof}
+
+\begin{remark}[新しい三重商と適用範囲]
+$a_i=6$, $m=3$, $(b_i)=(1,1,2,2)$ は自由・体積保存であり、$q=2$ である。
+従って上の両同値が成り立つ。
+このとき
+\[
+ \epsilon=2\chi-2\chi_1-2\chi_2-4\chi_3-4\chi_4,\qquad
+ \chi(V/A)=-208,\qquad b_3(V/A)=209.
+\]
+これは座標因子由来の四つの非原始的な商とは異なる例である。
+この例自体を滑らかな射影CY三次元多様体の豊富因子補集合として
+compactify したとは主張しない。
+また $a_i=m$ が全ての座標で成り立つ場合、上の compact 生成の証明は使えない。
+wrapped 同値から embedded compact branes による生成を自動的に結論しない。
+\end{remark}
+
+
+\section{terminal点と別のcrepant双有理模型の区別}
+\begin{proposition}\label{prop:terminal-point-not-birational-obstruction}
+孤立した terminal $\mathbb Q$-factorial quotient point
+$\mathbb A^4/\mu_2(1,1,1,1)$ を持つことだけでは，別の smooth crepant
+birational model の不存在は結論できない．実際，六次 mirror の同じ粗
+toric space $\bar P$ 上に，その型の一点を持つ projective crepant toric
+model $Y_{\mathrm{old}}$ と，smooth projective crepant toric model
+$Y_{\mathrm{new}}$ が存在する．両者の birational map は codimension 一で
+同型である．
+\end{proposition}
+\begin{proof}
+旧 model の weights は $(1,2,1,1,1)$ で，格子は
+\[
+ N_{\mathrm{old}}=
+ \{v\in\tfrac13\mathbb Z\oplus(\tfrac16\mathbb Z)^3:\textstyle\sum v_i\in\mathbb Z\}.
+\]
+新 model の格子は
+$N_{\mathrm{new}}=\{k/6:\sum k_i\in6\mathbb Z\}$ である．線形写像
+\[
+ A(a,b,c,d)=(-a/2,\ b-a/2,\ c-a/2,\ d-a/2)
+\]
+は旧 heavy axis を新 heavy ray $-\mathbf1/2$ に，旧 omitted light ray
+$(-2,-1,-1,-1)$ を新 $e_1$ に送り，他の三つの light rays は固定する．
+$A(N_{\mathrm{old}})\subset N_{\mathrm{new}}$ は直ちに確認できる．
+$\det A=-1/2$，両格子の covolumes は $1/108,1/216$ なので，この包含は
+同型である．barycentric coordinates では単に最初の二座標を交換する．
+
+旧証明書の $129$ rays と新証明書の $129$ rays はこの写像で全て一致する．
+旧 fan の $647$ maximal cones は $646$ 個の unit cones と一つの volume
+二の cone からなり，新 fan の $648$ cones は全て unit である．
+旧非基本 cone の ray basis では，half-sum が quotient lattice を生成する
+ので局所型は $\tfrac12(1,1,1,1)$ である．この元の age は二，固定 locus
+は原点だけである．従って粗 model は terminal で，simplicial fan なので
+$\mathbb Q$-factorial である．
+
+両 fan の strict coherent supports と共有面は整数証明書で検証される．
+どちらも同じ reflexive boundary 上の同じ primitive rays を用いるので，
+$\bar P$ 上 projective crepant であり，birational map は codimension 一で
+同型である．これにより主張が従う．全比較は
+\texttt{verify\_terminal\_smooth\_crepant\_comparison.py} で再検算できる．
+\end{proof}
+
+共通の旧 omitted-light chart
+$U=\mathbb A^4/\ker(\mu_3\times\mu_6^3\to\mu_6)$ に制限しても，同じ例が
+得られる．このとき両 model の標準束は自明であり，$U$ 上 projective
+crepant である．旧 fan はこの chart に $106$ 個の unit cones と一つの
+volume 二の cone を持ち，新 fan は $108$ 個の unit cones を持つ．
+従って反例は，標準束が自明な非コンパクト四次元空間の範囲にも存在する．
+
+これは terminal point への projective crepant \emph{resolution morphism}
+があるという主張ではない．terminal 性はそのような射の例外因子を排除し，
+$\mathbb Q$-factorial 性は非自明な projective small resolution を排除する．
+上の例は，別の birational model への変更と，指定された target への解消射
+の違いを具体的に示す．特に十次二重基底変更の三つの残存商特異点について，
+その局所型と $\mathbb Q$-factorial 性だけから全ての smooth Kulikov model
+を排除することはできない．この例自体は，十次の別の SNC Kulikov model
+の存在または不存在を証明するものではない．
+
+
+
+\appendix
+\section{証明書と再現方法}
+\texttt{verification/}に六種類の独立なfan証明書と検証プログラムを置く。
+リポジトリ直下から
+\begin{verbatim}
+python3 verification/run_checks.py --suite geometry
+\end{verbatim}
+で幾何学的模型の検算を実行できる。生成物と実行結果は
+\texttt{build/verification/}に保存する。
+証明書の入力と容易に再生成できる検算結果を区別している。
+Python標準ライブラリだけを使い、凸包ソフトウェア、浮動小数点探索、SymPyは必要ない。
+大域分割は各錐の体積、厳密な支持面不等式、全体積による被覆、共有面の一致、
+Newton chamber条件を検証する。
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}\toprule
+模型&ray数&最大錐数&体積の内訳\\\midrule
+五次&125&625&全て1\\
+六次&129&647&646個が1、一つが2\\
+二重八次&200&1024&全て1\\
+十次&195&998&997個が1、一つが3\\
+六次倍偏極&129&648&全て1\\
+二重八次四倍偏極&200&1024&全て1\\\bottomrule
+\end{tabular}
+\end{center}
+数値検証は、四模型のChern数、反例二例の交叉計算、中央空単体の格子点、
+半格子点の全候補、$T_0,T_1,Q$と最高冪の恒等式を含む。
+六次の二重基底変更は八個・十六個の単体と共有境界を二つの実装で検証する。
+十次の新検証器はweighted starの体積・付値・discrepancy、Jacobian idealの
+四つの基本錐、共有境界、三つのscalar quotient解消、
+$f=(7,15,16,8)$および$(10,21,19,8)$を検証する。
+
+重み付きpairingの検証コードは、二十七組の次元・局所重みと四つの基底変更次数を
+組み合わせた百八ケースで、共体積、Kummer指数、トーラスの核格子、体積$r b^n$を確かめる。
+さらに六次の二十四個の新トーラス全てについて写像次数一を独立に確かめる。
+これは一般定理の数値的な代用ではない。
+十分割り切れる基底変更後の射影半安定細分の存在は\cite{AR98,ALT19}、
+整数最高pairingは\cite{SV11}と\S\ref{sec:orbifold-monodromy}の証明に依拠する。
+
+原偏極の四つのHMS構成の数学的な依存関係は次の通りである。
+\begin{enumerate}
+\item 既知のMilnor fiber HMS：\cite{LU22}、四例全体については\cite{LU26}。
+\item 整数証明書によるprojective crepant fanまたはpartial fanの存在。
+六次・十次ではsmooth canonical DM stackを使う。
+\item 中央chartと他の面方程式による幾何の検証。
+十次ではSNCの代わりに節点三重曲線と正則列の交叉複体を使う。
+\item 相対Fourier--Mukai同値とCartier制限：\cite{Kaw05,BP10}。
+\item 滑らかな偏極対のLiouville変形不変性。
+\end{enumerate}
+
+六次の倍偏極に関する四つの検証器は、次を確認する。
+\begin{enumerate}
+\item 双対群の全1296元、指数二部分群の648元、GP商の108元、
+整数格子の指数、Kummer shear、実モノドロミーの行列恒等式。
+\item 新しい129 rays・648 unit conesの全支持面、共有面、Newton chambers、
+十一成分の双対複体$f=(11,35,48,24)$。
+\item 全648個のHochschild sectorと、恒等sectorの有限Koszul複体。
+$2\chi$でchain dimensionsは$(22,31,10)$、微分の階数は$21,10$である。
+\item 旧terminal ambientと新smooth ambientの格子同型、同じ129 rays、
+体積分布$(646\times1,1\times2)$と$(648\times1)$、共通の粗空間への射。
+\end{enumerate}
+倍偏極のHMSでは、これらに加えて普遍gradingを保つ同変変形
+（\cite{LU26,Sher15,Sher16}の構成と命題\ref{prop:v4_equivariant_bp_hms}）、
+自由商のcocore降下、埋め込まれた消滅球によるcompact生成を使う。
+有限証明書はこれらの解析的・圏的証明を代替しない。
+
+本論文の統一計算には、さらに五つの検証器を用いる。
+\begin{enumerate}
+\item \texttt{verify\_coordinate\_kummer.py}：
+全八例の有限群、annihilator、剰余格子、整数shear、
+周期の正規化、Chern数と有限商のBetti数。
+\item \texttt{verify\_coordinate\_boundary\_hh.py}：
+八例の全sectorと必要な有限Koszul複体を用いた
+$\dim\HH^2=1$と$\dim\HH^3=b_3(U)$の独立計算。
+\item \texttt{verify\_octic\_weight4\_fan.py}：
+二百rays、千二十四基本錐、厳密支持不等式、共有面、Newton chambers、
+双対複体$f=(36,164,256,128)$。
+\item \texttt{verify\_decic\_newton\_ramification.py}：
+二つの非格子Newton頂点と原始付値、
+$1\le b\le32$の分岐格子および528局所錐。
+全$b$の解消射の不存在は本文の記号的証明と\cite{Ver00}に依拠する。
+\item \texttt{verify\_sextic\_all\_degree\_hh.py}：
+六次倍偏極の全648 sectorの次数0--12、$\chi$から$4\chi$までの
+Koszul行列、全次数証明で用いる$P$乗法の次数0--12での確認。
+無限級数の主張は有限の次数からの外挿ではなく、
+命題\ref{prop:sextic-all-hh}の全次数の代数的証明による。
+\end{enumerate}
+一般の全$E_1$退化と高次数の周期性は、有限計算を要しない数学的証明である。
+独立な八例のB側計算はその整合性を確かめるが、
+一般定理、HMSの同変構成、または幾何学的な生成の代わりにはならない。
+
+
+原偏極の標準鏡の実整数モノドロミーは\S\ref{sec:DM}で同定する。
+二重八次の四倍偏極模型では、さらに\S\ref{sec:octic-nine-flops}の整数比較を合成する。
+行列恒等式の検算だけで、それが幾何学的な整数格子であることを代用してはいない。
+Hochschild計算は\cite{LU22,GP20,CDRGG,Gan13}を入力とする。
+十次のSerre障害は双対性\cite{Nir09,Stacks}と具体的な標準束の制限に基づく。
+既知の入力、ここで導いた幾何・圏的帰結、未解決の一般予想を区別する。
+
+
+\subsection{追加の有限検証}
+\texttt{verify\_octic\_integral\_comparison.py}は二重八次の二つのfanの
+200 rays、1024錐、九つの基本平行四辺形、原始character、$T^4$を検証する。
+\texttt{verify\_free\_diagonal\_and\_smoothing.py}は自由対角群とcharacterの位数、
+六次境界pencilの数値を検証する。
+\texttt{verify\_cup\_algebra.py}は関連する論文Iの標準環と数値の整合性を検証する。
+いずれも無限次数の定理や圏の同値の代わりとなるものではない。
+
+\begin{thebibliography}{99}
+\bibitem{LU24} Y.~Lekili and K.~Ueda,
+\emph{On homological mirror symmetry for the complement of a smooth ample divisor in a K3 surface},
+Kyoto J. Math. \textbf{64} (2024), 557--564.
+\url{https://arxiv.org/abs/2111.06541}.
+\bibitem{HK25} P.~Hacking and A.~Keating,
+\emph{Homological mirror symmetry for projective K3 surfaces}, arXiv:2503.05680 (2025).
+Theorem~1.1, \S\S2--4.
+\url{https://arxiv.org/abs/2503.05680}.
+\bibitem{LU22} Y.~Lekili and K.~Ueda,
+\emph{Homological mirror symmetry for Milnor fibers via moduli of $A_\infty$-structures},
+J. Topol. \textbf{15} (2022), 1058--1106.
+Theorems~1.7, 3.1, 6.11, 7.1, (3.7), (6.52), \S1.4, \S4.
+\url{https://arxiv.org/abs/1806.04345}.
+\bibitem{LU26} Y.~Lekili and K.~Ueda,
+\emph{Rabinowitz Fukaya categories as cluster categories},
+C. R. Math. \textbf{364} (2026), 563--582.
+Theorem~6, Propositions~7--9, (61)--(80);
+arXiv:2406.15915v2ではTheorem~4.1, Propositions~4.2--4.4.
+\url{https://doi.org/10.5802/crmath.791}.
+\bibitem{Gam24} B.~Gammage,
+\emph{Mirror symmetry for Berglund--H\"ubsch Milnor fibers},
+Adv. Math. \textbf{443} (2024), 109563.
+Theorem~1.8, Example~1.10（2-periodic版）.
+\url{https://arxiv.org/abs/2010.15570}.
+\bibitem{BP10} V.~Baranovsky and J.~Pecharich,
+\emph{On equivalences of derived and singular categories},
+Cent. Eur. J. Math. \textbf{8} (2010), 1--14.
+Theorem~1.1、公刊版Theorem~2.1／arXiv版Theorem~2.10、\S3.1.
+\url{https://arxiv.org/abs/0907.3717}.
+\bibitem{Kaw05} Y.~Kawamata,
+\emph{Log crepant birational maps and derived categories},
+J. Math. Sci. Univ. Tokyo \textbf{12} (2005), 211--231.
+\url{https://arxiv.org/abs/math/0311139}.
+\bibitem{DHZ01} D.~I.~Dais, C.~Haase and G.~M.~Ziegler,
+\emph{All toric local complete intersection singularities admit projective crepant resolutions},
+Tohoku Math. J. (2) \textbf{53} (2001), 95--107.
+\url{https://doi.org/10.2748/tmj/1178207533}.
+\bibitem{Ste76} J.~Steenbrink,
+\emph{Limits of Hodge structures},
+Invent. Math. \textbf{31} (1976), 229--257.
+\url{https://doi.org/10.1007/BF01403146}.
+\bibitem{McL12} M.~McLean,
+\emph{The growth rate of symplectic homology and affine varieties},
+arXiv:1011.2542v4 (2012), Lemmas~5.18--5.19, Corollary~8.6.
+\url{https://arxiv.org/abs/1011.2542}.
+\bibitem{GPS24} S.~Ganatra, J.~Pardon and V.~Shende,
+\emph{Sectorial descent for wrapped Fukaya categories},
+J. Amer. Math. Soc. \textbf{37} (2024), 499--635.
+\url{https://arxiv.org/abs/1809.03427}.
+\bibitem{GS23} B.~Gammage and V.~Shende,
+\emph{Homological mirror symmetry at large volume},
+Tunisian J. Math. \textbf{5} (2023), 31--71.
+\url{https://arxiv.org/abs/2104.11129}.
+\bibitem{GGV} S.~Ganatra, Y.~Gao and S.~Venkatesh,
+\emph{Rabinowitz Fukaya categories and the categorical formal punctured neighborhood of infinity},
+arXiv:2212.14863. Corollaries~1.2, 1.4.
+\url{https://arxiv.org/abs/2212.14863}.
+\bibitem{SV11} A.~J.~Stewart and V.~Vologodsky,
+\emph{Motivic integral of K3 surfaces over a non-archimedean field},
+Adv. Math. \textbf{228} (2011), 2688--2730.
+arXiv:1101.0874v4, Theorem~2, Lemma~2.7, (2.11)--(2.13), Remark~3.3.
+\url{https://arxiv.org/abs/1101.0874}.
+\bibitem{DM05} C.~F.~Doran and J.~W.~Morgan,
+\emph{Mirror Symmetry and Integral Variations of Hodge Structure Underlying One Parameter Families of Calabi--Yau Threefolds},
+arXiv:math/0505272 (2005).
+Theorem~2.1, Remark~2.6, Theorem~2.7, Proposition~2.11, Table~1.
+\url{https://arxiv.org/abs/math/0505272}.
+\bibitem{GP20} S.~Ganatra and D.~Pomerleano,
+\emph{Symplectic cohomology rings of affine varieties in the topological limit},
+Geom. Funct. Anal. \textbf{30} (2020), 334--456.
+\S2.4, (2.111)--(2.113), Theorems~4.31, 5.26, Corollary~5.20,
+Theorem~5.30の証明と式(5.38)（arXiv:1811.03609v2の番号）.
+\url{https://arxiv.org/abs/1811.03609}.
+\bibitem{CDRGG} B.~Chantraine, G.~Dimitroglou Rizell, P.~Ghiggini and R.~Golovko,
+\emph{Geometric generation of the wrapped Fukaya category of Weinstein manifolds and sectors},
+arXiv:1712.09126v4. Theorems~1.1, 1.4, Remark~1.3, \S11.4.
+\url{https://arxiv.org/abs/1712.09126}.
+\bibitem{Gan13} S.~Ganatra,
+\emph{Symplectic cohomology and duality for the wrapped Fukaya category},
+arXiv:1304.7312 (2013). Definition~1.1, Theorem~1.1.
+\url{https://arxiv.org/abs/1304.7312}.
+\bibitem{Chev55} C.~Chevalley,
+\emph{Invariants of finite groups generated by reflections},
+Amer. J. Math. \textbf{77} (1955), 778--782.
+\url{https://doi.org/10.2307/2372597}.
+\bibitem{AK00} D.~Abramovich and K.~Karu,
+\emph{Weak semistable reduction in characteristic~0},
+Invent. Math. \textbf{139} (2000), 241--273.
+\S1, toroidal subdivisionsとprojective lifting functions.
+\url{https://arxiv.org/abs/alg-geom/9707012}.
+\bibitem{Amb16} F.~Ambro,
+\emph{Cyclic covers and toroidal embeddings},
+Eur. J. Math. \textbf{2} (2016), 9--44.
+\S2-A, Proposition~3.7, Theorem~3.8.
+\url{https://arxiv.org/abs/1310.3951}.
+\bibitem{AR98} D.~Abramovich and J.~M.~Rojas,
+\emph{Extending Triangulations and Semistable Reduction},
+arXiv:math/9804058 (1998), \S1, p.~5.
+\url{https://arxiv.org/abs/math/9804058}.
+
+\bibitem{ALT19} K.~Adiprasito, G.~Liu and M.~Temkin,
+\emph{Semistable reduction in characteristic 0},
+arXiv:1810.03131v2 (2019), Definitions~2.2--2.3,
+Theorems~2.7 and~3.3.
+\url{https://arxiv.org/abs/1810.03131v2}.
+
+\bibitem{HKatz12} D.~Helm and E.~Katz,
+\emph{Monodromy Filtrations and the Topology of Tropical Varieties},
+Canadian Journal of Mathematics \textbf{64} (2012), 845--868,
+Proposition~7.4; arXiv:0804.3651v5.
+\url{https://doi.org/10.4153/CJM-2011-067-9}.
+
+
+\bibitem{Nir09} F.~Nironi,
+\emph{Grothendieck Duality for Deligne--Mumford Stacks},
+arXiv:0811.1955v2 (2009), Corollary~2.10 and Theorem~3.8.
+\url{https://arxiv.org/abs/0811.1955}.
+\bibitem{Stacks} The Stacks Project Authors,
+\emph{The Stacks Project}, Tags 0FY7 (Serre functors),
+0FY6 (uniqueness), 0G99 (recognizing perfect complexes).
+\url{https://stacks.math.columbia.edu/tag/0FY7},
+\url{https://stacks.math.columbia.edu/tag/0FY6},
+\url{https://stacks.math.columbia.edu/tag/0G99}.
+
+
+\bibitem{Kra10} M.~Krawitz,
+\emph{FJRW rings and Landau--Ginzburg Mirror Symmetry},
+arXiv:0906.0796. \S3.1, Definition~3, (18).
+\url{https://arxiv.org/abs/0906.0796}.
+\bibitem{Sher15} N.~Sheridan,
+\emph{Homological mirror symmetry for Calabi--Yau hypersurfaces in projective space},
+Invent. Math. \textbf{199} (2015), 1--186.
+arXiv:1111.0632v4, Remarks~2.3.37, 2.3.39, Definitions~2.3.38,
+2.3.40--2.3.42, Proposition~2.4.17の同変帰納法、Appendix~A, Proposition~A.0.7。
+\url{https://arxiv.org/abs/1111.0632}.
+\bibitem{Sher16} N.~Sheridan,
+\emph{On the Fukaya category of a Fano hypersurface in projective space},
+Publ. Math. IH\'ES \textbf{124} (2016), 165--317.
+arXiv:1306.4143v5, Proposition~6.6.
+\url{https://arxiv.org/abs/1306.4143}.
+\bibitem{Bat94} V.~V.~Batyrev,
+\emph{Dual polyhedra and mirror symmetry for Calabi--Yau hypersurfaces in toric varieties},
+J. Algebraic Geom. \textbf{3} (1994), 493--535.
+Theorem~4.2.2, Corollary~4.2.3.
+\url{https://arxiv.org/abs/alg-geom/9310003}.
+
+\bibitem{Ver00} M.~Verbitsky,
+\emph{Holomorphic symplectic geometry and orbifold singularities},
+Asian J. Math. \textbf{4} (2000), 553--563.
+arXiv:math/9903175v3, Theorems~2.5, 2.8, 3.2, 4.1.
+\url{https://arxiv.org/abs/math/9903175}.
+\bibitem{GHHPS24} S.~Ganatra, A.~Hanlon, J.~Hicks, D.~Pomerleano and N.~Sheridan,
+\emph{Homological mirror symmetry for Batyrev mirror pairs},
+arXiv:2406.05272v2 (2024).
+Theorem~B, Remark~1.8, \S4.2, Theorem~4.14.
+\url{https://arxiv.org/abs/2406.05272}.
+\bibitem{BH26} S.~Bai and S.~Haney,
+\emph{On intrinsic homological mirror symmetry for toric degenerations},
+arXiv:2609.21720v1 (2026).
+Theorems~0.2, 0.5, Corollary~0.3.
+\url{https://arxiv.org/abs/2609.21720}.
+\bibitem{Gon26} E.~Goncharov,
+\emph{Mirrors to toric degenerations via intrinsic mirror symmetry},
+arXiv:2608.07381v1 (2026).
+Assumption~6.1, Theorem~6.16, Proposition~6.18,
+Conjectures~6.23, 6.26, 6.28.
+\url{https://arxiv.org/abs/2608.07381}.
+\end{thebibliography}
+
+\end{document}

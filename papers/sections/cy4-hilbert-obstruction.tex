@@ -1,0 +1,161 @@
+% !TeX root = ../divisor-complement-hms.tex
+\section{四次元での加法的復元の限界}
+\label{sec:cy4-hilbert-obstruction}
+
+定理\ref{thm:all-dim-betti-reconstruction}は、次数付きの加法的不変量から
+コンパクト化と境界の全Betti数を復元する。
+その結論を偏極Hilbert多項式の復元へ強めることはできない。
+以下では、一つの滑らかなCalabi--Yau四次元多様体の上に、
+この障害を与える原始豊富偏極の組を無限個構成する。
+ここで同定するのは次数付きベクトル空間としての$\SH$であり、
+そのcup積、BV作用、Hodge構造、Fukaya圏の同値は主張しない。
+
+\begin{theorem}[同じ加法的$\SH$と異なる偏極Hilbert多項式]
+\label{thm:cy4-hilbert-collision}
+$V=\Pp^1\times\Pp^1\times\Pp^3$とし、
+$X\subset V$をmultidegree $(2,2,4)$の任意の滑らかな超曲面とする。
+各整数$k\ge2$に対し、$X$上の直線束
+\[
+ L_k=\mathcal O_X(1,7k-1,1),\qquad
+ M_k=\mathcal O_X(3k-2,6,1)
+\]
+を取る。これらは原始的かつ非常に豊富であり、滑らかな連結因子
+$D_k\in|L_k|$, $E_k\in|M_k|$を選べる。
+任意の標数零の体$\mathbf k$について、全ての整数$j$で
+\[
+ \dim_{\mathbf k}\SH^j(X\setminus D_k;\mathbf k)
+ =\dim_{\mathbf k}\SH^j(X\setminus E_k;\mathbf k)
+\]
+が成り立つ。
+これに対して
+\[
+ \int_X c_1(L_k)^4=392k-48,\qquad
+ \int_X c_1(M_k)^4=888k-544,
+\]
+\begin{equation}
+ \chi(X,M_k^{\otimes m})-\chi(X,L_k^{\otimes m})
+ =\frac{62m^4+22m^2}{3}(k-1)
+ \label{eq:cy4-hilbert-difference}
+\end{equation}
+であり、偏極Hilbert多項式は異なる。
+特に$h^0(X,L_k)=56k$、$h^0(X,M_k)=84k-28$である。
+既知のclosed--open同型を通じて、同じ非復元性が
+$\HH^*(\W(X\setminus D_k;\mathbf k))$の次数付き次元にも成り立つ。
+\end{theorem}
+
+\begin{proof}
+三つの射影因子の超平面類を$A,B,C$とする。
+周囲のChow環と超曲面類は
+\[
+ A^*(V)=\Z[A,B,C]/(A^2,B^2,C^4),\qquad
+ [X]=F=2A+2B+4C,\qquad \int_V ABC^3=1
+\]
+である。随伴により$K_X\cong\mathcal O_X$である。
+さらに$0\to K_V\to\mathcal O_V\to\mathcal O_X\to0$、
+K\"unneth公式とSerre双対性から$H^i(X,\mathcal O_X)=0$ for $0<i<4$を得る。
+弱Lefschetzにより$H^2(V;\Z)\to H^2(X;\Z)$は同型なので、
+表示した各偏極は$H^2(X;\Z)$で原始的である。
+全係数が正だから、周囲の直線束は非常に豊富であり、
+制限も非常に豊富である。Bertiniと豊富因子の連結性を用いて
+$D_k,E_k$を選ぶ。
+
+接束の法完全列から
+\[
+ c(TX)=\frac{(1+A)^2(1+B)^2(1+C)^4}{1+F}\bigg|_X.
+\]
+上の有限Chow環で展開すると
+\begin{align*}
+ c_2(X)&=4AB+8AC+8BC+6C^2,\\
+ c_3(X)&=-32ABC-32AC^2-32BC^2-20C^3,\\
+ c_4(X)&=280ABC^2+176AC^3+176BC^3.
+\end{align*}
+従って$\chi_{\rm top}(X)=1824$である。
+$H=aA+bB+cC$と書くと、同じ環での交叉計算は
+\begin{align}
+ H^4&=48abc^2+8(a+b)c^3,\label{eq:cy4-volume-general}\\
+ c_2(X)H^2&=48ab+88(a+b)c+48c^2,\label{eq:cy4-c2-general}\\
+ c_3(X)H&=-168(a+b)-256c\label{eq:cy4-c3-general}
+\end{align}
+を与える。
+滑らかな$D\in|H|$について、随伴とGauss--Bonnetは
+\[
+ \chi_{\rm top}(D)=c_3(X)H-c_2(X)H^2-H^4
+\]
+を与える。特に$c=1$のとき
+\begin{equation}
+ \chi_{\rm top}(D)=422-6(4a+11)(4b+11).
+ \label{eq:cy4-euler-factorization}
+\end{equation}
+二つの選択の積は
+\[
+ 15\cdot7(4k+1)=3(4k+1)\cdot35
+\]
+によって等しい。このため
+\begin{equation}
+ \chi_{\rm top}(D_k)=\chi_{\rm top}(E_k)=-2520k-208.
+ \label{eq:cy4-boundary-euler}
+\end{equation}
+
+弱LefschetzとPoincar\'e双対性から、$X$の全Betti数は
+\[
+ (1,0,3,0,1816,0,3,0,1)
+\]
+であり、$D_k,E_k$の全Betti数は共に
+\[
+ (1,0,3,2520k+216,3,0,1)
+\]
+である。
+定理\ref{thm:all-dim-log-degeneration}と
+定理\ref{thm:all-dim-betti-reconstruction}の証明で与えるGysin公式から、
+補空間と法円周束のPoincar\'e多項式も一致する。
+具体的に$B_k=2520k+216$と書けば
+\begin{align*}
+ P_U(z)&=1+2z^2+(1813+B_k)z^4,\\
+ P_S(z)&=1+2z^2+B_kz^3+B_kz^4+2z^5+z^7,\\
+ P_{\SH}(z)&=P_U(z)+\frac{z^2}{1-z^2}P_S(z).
+\end{align*}
+これで全次数の加法的一致を得る。
+
+Hilbert多項式は独立に周囲空間から計算できる。
+任意の整数$a,b,c,m$について、超曲面の完全列とK\"unneth公式より
+\begin{align*}
+ \chi(X,\mathcal O_X(ma,mb,mc))
+ ={}&(ma+1)(mb+1)\binom{mc+3}{3}\\
+ &-(ma-1)(mb-1)\binom{mc-1}{3}.
+\end{align*}
+二項係数は整数引数に拡張した多項式として解釈する。
+これは$H^4m^4/24+c_2(X)H^2m^2/24+2$に展開される。
+式\eqref{eq:cy4-volume-general}--\eqref{eq:cy4-c3-general}から
+\[
+ \begin{array}{c|cc}
+  &L_k&M_k\\\hline
+ H^4&392k-48&888k-544\\
+ c_2(X)H^2&952k&1128k-176\\
+ c_3(X)H&-1176k-256&-504k-928
+ \end{array}
+\]
+を得るので、差を取れば式\eqref{eq:cy4-hilbert-difference}となる。
+$m=1$では法完全列の左辺の$\Pp^3$方向が$\mathcal O(-3)$であり、
+その全コホモロジーが零である。従って制限は切断空間の同型を与え、
+表示した$h^0$の値も直接得られる。
+\end{proof}
+
+\begin{example}
+$k=2$では$L_2=\mathcal O_X(1,13,1)$、
+$M_2=\mathcal O_X(4,6,1)$である。
+両境界のEuler数は$-5248$、三次Betti数は$5256$、
+偏極の四乗はそれぞれ$736,1232$、切断数は$112,140$である。
+随伴と$0\to\mathcal O_X\to L\to K_D\to0$から
+$p_g(D)=h^0(X,L)-1$となるので、境界の幾何種数も$111,139$と異なる。
+次数付きの加法的$\SH$が同じでも、境界のHodge数は一致しない。
+\end{example}
+
+\begin{remark}[復元問題に残る情報]
+この例はFukaya圏そのものからの復元を否定しない。
+必要なのは、加法的Hochschild不変量を越える積、高次演算、
+境界・相対変形の標識、またはHodge filtrationが、この二つの偏極を
+区別するかを調べることである。
+三次元の実BV形式の符号数による復元は、偶数次元の境界曲面の
+交叉形式を使う。その議論をこの奇数次元境界へそのまま移すことはできない。
+\end{remark}
+\par

@@ -1,0 +1,11 @@
+% Shared Japanese fonts. Harano Aji is the TeX Live default; Noto is a fallback.
+\usepackage{luatexja-fontspec}
+\IfFontExistsTF{HaranoAjiMincho-Regular}{%
+  \setmainjfont{HaranoAjiMincho-Regular}[BoldFont=HaranoAjiMincho-Bold]
+  \setsansjfont{HaranoAjiGothic-Medium}[BoldFont=HaranoAjiGothic-Bold]
+  \setmonojfont{HaranoAjiGothic-Medium}
+}{%
+  \setmainjfont{Noto Serif CJK JP}[BoldFont=Noto Serif CJK JP Bold]
+  \setsansjfont{Noto Sans CJK JP}[BoldFont=Noto Sans CJK JP Bold]
+  \setmonojfont{Noto Sans Mono CJK JP}
+}

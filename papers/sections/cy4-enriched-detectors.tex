@@ -1,0 +1,193 @@
+% !TeX root = ../divisor-complement-hms.tex
+% Current mathematical source, 2026-12-12 / v1.0.
+% Required bibliography key: DeligneHodgeII.
+\subsection{四次元の組を区別する整数構造とHodge構造}
+\label{subsec:cy4-enriched-detectors}
+
+定理\ref{thm:cy4-hilbert-collision}の$X$と偏極の組を用いる。
+加法的な標数零不変量の一致に対し、整数係数の$\SH$は既に両者を区別する。
+この内在的な整数不変量と、境界の標識を必要とする幾何的不変量を区別する。
+
+\begin{proposition}[整数$\SH^6$による区別]
+\label{prop:cy4-integral-sh-six}
+$H=aA+bB+C$、$a,b\ge1$とし、$D\in|H|$を滑らかな因子、$U=X\setminus D$とする。
+$N=12ab+2a+2b+1$と置くと
+\begin{equation}\label{eq:cy4-integral-sh-six}
+ \operatorname{Tors}\SH^6(U;\Z)
+ \simeq(\Z/2)^2\oplus\Z/(8N),
+ \qquad 32N=8(H^4+4).
+\end{equation}
+従って$D_k,E_k$の補集合ではそれぞれ
+\[
+ (\Z/2)^2\oplus\Z/\bigl(8(98k-11)\bigr),\qquad
+ (\Z/2)^2\oplus\Z/\bigl(8(222k-135)\bigr)
+\]
+となり、$k\ge2$では整数次数付き$\SH$は同型でない。
+特に整数gradingを保つLiouville同値は存在しない。
+これはwinding filtrationの標識を要求しない結論である。
+\end{proposition}
+
+\begin{proof}
+整数係数の弱Lefschetzにより
+$H_1(D;\Z)=0$、$H_2(D;\Z)=\Z^3$であり、$H^2(D;\Z)$の基底を$A,B,C$に取れる。
+普遍係数定理から$H^3(D;\Z)$は自由であり、
+Poincar\'e双対性により$H^4(D;\Z)$は$H^2(D;\Z)$の整数双対である。
+$h=H|_D$とし、法円周束$S\to D$のGysin列を用いると
+\[
+ 0\to\operatorname{coker}\bigl(h:H^2(D;\Z)\to H^4(D;\Z)\bigr)
+ \to H^4(S;\Z)\to H^3(D;\Z)\to0
+\]
+となる。最後の群は自由なので、$H^4(S;\Z)$のtorsionは最初の余核に等しい。
+双対基底で表示した$h$の行列は
+\[
+ Q_H=\left(\int_XH^2\alpha_i\alpha_j\right)_{i,j}
+ =\begin{pmatrix}
+ 0&4&8b+2\\
+ 4&0&8a+2\\
+ 8b+2&8a+2&8ab+4a+4b
+ \end{pmatrix}.
+\]
+Chow環の計算から$\det Q_H=32N$である。
+成分の最大公約数は$2$であり、二次小行列式の最大公約数は$4$である。
+後者について、全てが$4$で割り切れ、絶対値$16$と
+$(8b+2)^2=4(4b+1)^2$の小行列式があることを使えばよい。
+従ってSmith標準形の不変因子は$2,2,8N$となる。
+
+$h=aA+bB+C$は原始的なので$H^2(S;\Z)=\Z^2$である。
+定理\ref{thm:all-dim-log-degeneration}の全次数六には
+\[
+ H^4(S;\Z)t,\quad H^2(S;\Z)t^2,\quad H^0(S;\Z)t^3
+\]
+だけが現れ、winding零の$H^6(U;\Z)$は消える。
+最初の段の後の二つの商は自由群なので、これらの加法的拡大は分裂する。
+従って$\operatorname{Tors}\SH^6(U;\Z)=\operatorname{Tors}H^4(S;\Z)$を得る。
+二つの偏極への代入で結論が従う。
+\end{proof}
+
+\begin{example}
+$k=2$では整数torsion群は
+$(\Z/2)^2\oplus\Z/1480$と$(\Z/2)^2\oplus\Z/2472$であり、
+その位数は$5920$と$9888$である。
+整数Hochschild不変量へ同じ結論を移すには、整数closed--open比較の確認が別途必要である。
+\end{example}
+
+\begin{corollary}[指定した偏極族内でのHilbert多項式の復元]
+\label{cor:cy4-integral-hilbert}
+上の固定した四次元$X$と$H=aA+bB+C$、$a,b\ge1$の族内では、
+整数$\SH$の次数別加群から偏極Hilbert多項式を復元できる。
+具体的に$T=|\operatorname{Tors}\SH^6(U;\Z)|$、
+$s_5=\dim_{\Q}\SH^5(U;\Q)$と置くと
+\[
+ d=H^4=T/8-4,\qquad e=\chi(D)=8-s_5,
+ \qquad c_2(X)H^2=\frac{11d-10e-1552}{31},
+\]
+\[
+ \chi(X,\mathcal O_X(mH))=\frac{d}{24}m^4
+ +\frac{11d-10e-1552}{744}m^2+2.
+\]
+ここで有理次元は整数$\SH^5$のrankに等しい。
+この系は$C$の係数を一に固定した本族の主張であり、
+任意のCalabi--Yau四次元偏極の復元定理ではない。
+\end{corollary}
+
+\begin{proof}
+整数の退化定理と各次数の有限性により、整数群のrankは有理次元に等しい。
+前命題から$d=T/8-4$を得る。
+$D$の中間次数以外のBetti数は$1,0,3,3,0,1$であるから、
+全次元復元の式$s_5=b_3(D)$により$e=8-s_5$となる。
+交叉計算は
+\[
+ d=48ab+8(a+b),\quad e=-96ab-264(a+b)-304,
+ \quad c_2(X)H^2=48ab+88(a+b)+48
+\]
+を与える。$ab,a+b$を消去すると表示した$c_2H^2$の式となり、
+Riemann--Rochから結論を得る。
+\end{proof}
+
+\begin{proposition}[巻数一を標識したBorel不変量]
+\label{prop:cy4-borel-volume}
+$S=S(N_{D/X})$に法円周の自由な回転作用を入れ、
+$u\in H^2(BS^1;\Z)$の符号を$u\mapsto h=c_1(N_{D/X})$となるように取る。
+このとき
+\[
+ H^*_{S^1}(S;\Z)\simeq H^*(D;\Z),\qquad
+ \operatorname{coker}\bigl(u^3:H^0_{S^1}(S;\Z)\to H^6_{S^1}(S;\Z)\bigr)
+ \simeq\Z/(D^4).
+\]
+この標識付き整数Borel不変量も$D_k,E_k$を区別する。
+\end{proposition}
+
+\begin{proof}
+作用が自由なのでBorel商$ES^1\times_{S^1}S$から$S/S^1=D$への写像は
+可縮なfiberを持つホモトピー同値である。
+$BS^1$への構造写像は法円周束を分類するため、$u$の像は符号を除き$h$である。
+$H^0(D;\Z)$と$H^6(D;\Z)$を複素向きにより$\Z$と同一視すれば、
+$h^3$は$\int_Dh^3=D^4$倍の写像となる。
+この数は二つの偏極で$392k-48$と$888k-544$であり、異なる。
+\end{proof}
+
+\begin{proposition}[補集合の重み五のHodge数]
+\label{prop:cy4-weight-five}
+$D=D_k$または$E_k$について、Deligneの混合Hodge構造には自然な同型
+\[
+ \operatorname{Gr}^W_5H^4(X\setminus D;\Q)\simeq H^3(D;\Q)(-1)
+\]
+がある。従って左辺の$(4,1)$型の次元はそれぞれ
+$56k-1$と$84k-29$であり、両者は異なる。
+\end{proposition}
+
+\begin{proof}
+滑らかな因子に対するlogarithmic residueと重みスペクトル系列
+\cite[\S3.1、Theorem~3.2.5、Corollary~3.2.13]{DeligneHodgeII}を用いる。
+この場合のGysin列の該当部分は、混合Hodge構造の列として
+\[
+ H^2(D;\Q)(-1)\to H^4(X;\Q)\to H^4(U;\Q)
+ \to H^3(D;\Q)(-1)\to H^5(X;\Q)=0
+\]
+である。左側の余核は純重み四、右側は純重み五なので所望の同型を得る。
+Tate twist後の$(4,1)$型は$H^{3,0}(D)$に対応する。
+随伴と$H^1(X,\mathcal O_X)=0$により
+$0\to\mathcal O_X\to\mathcal O_X(D)\to K_D\to0$から
+$p_g(D)=h^0(X,\mathcal O_X(D))-1$である。
+既に求めた切断数を代入すれば結論となる。
+\end{proof}
+
+\begin{proposition}[最初の内在的cup積は両者を区別しない]
+\label{prop:cy4-low-cup-coincidence}
+$H=aA+bB+C$について、定理\ref{thm:all-dim-socle}の冪零部分$N^2$は
+$[A],[B]$を基底に持ち、$N^2\cdot N^2$はsocle内の一次元部分である。
+その積は
+\[
+ [A]^2=[B]^2=0,\qquad[A][B]\ne0
+\]
+で与えられ、$a,b$に依存しない同型型を持つ。
+\end{proposition}
+
+\begin{proof}
+$H^2(U;\Q)=H^2(X;\Q)/\Q H$なので$c=1$の下で$[A],[B]$は基底となる。
+PSSは積を保つ。周囲空間の四次コホモロジーは$X$へ単射に写り、
+その基底$AB,AC,BC,C^2$を$H\cup H^2(X;\Q)$で割ると
+\[
+ AC=-bAB,\qquad BC=-aAB,\qquad C^2=2abAB
+\]
+を得る。
+$AB$はこの三次元部分空間に入らない。
+実際、$HA,HB,HC$の線型結合が$AB$に等しいとすると、
+$C^2,AC,BC$の係数を順に比較して全係数が零となる矛盾を得る。
+Gysin列により$H^4(X)\to H^4(U)$の核は正確に$H\cup H^2(X)$なので、
+$[AB]\ne0$である。$A^2=B^2=0$は周囲のChow環から従う。
+hard Lefschetzによって$h:H^2(D;\Q)\to H^4(D;\Q)$は同型なので、
+$AB|_D=h\gamma$と書ける。
+円周束への引戻しでは$\pi^*h=0$だから$AB|_S=0$である。
+従って定理\ref{thm:all-dim-socle}により積の像はsocleに含まれる。
+\end{proof}
+
+\begin{remark}[次に残る圏論的課題]
+命題\ref{prop:cy4-integral-sh-six}は標識を忘れた整数$\SH$そのものを区別する。
+一方、命題\ref{prop:cy4-borel-volume}は指定した円周作用を、
+命題\ref{prop:cy4-weight-five}は代数的な混合Hodge構造を用いる。
+前者を巻数一の局所同変Floer理論へ移す比較と、
+後者に対応する圏論的Hodge構造の構成は、別々の研究課題である。
+どちらも加法的な複素negative cyclic homologyだけから自動的には従わない。
+複素wrapped圏の同値・非同値、および全cup--BV環がこの組を区別するかは未解決である。
+\end{remark}

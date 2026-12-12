@@ -1,0 +1,204 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\input{sections/japanese-fonts}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage{xcolor,hyperref,fancyhdr}
+\hypersetup{pdfauthor={},unicode=true,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={Calabi--Yau因子補空間の圏論的復元と整数不変量}}
+\setlist{itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 再開稿 v0.1}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{conjecture}[theorem]{予想}
+\newtheorem{remark}[theorem]{注意}
+\newtheorem{example}[theorem]{例}
+\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\Pp}{\mathbb P}\newcommand{\A}{\mathbb A}
+\newcommand{\W}{\mathcal W}\newcommand{\F}{\mathcal F}\newcommand{\Y}{\mathcal Y}\newcommand{\coh}{\operatorname{Coh}}\newcommand{\Perf}{\operatorname{Perf}}\newcommand{\Pic}{\operatorname{Pic}}\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\Spf}{\operatorname{Spf}}\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\Ext}{\operatorname{Ext}}\newcommand{\coker}{\operatorname{coker}}\newcommand{\hocolim}{\operatorname*{hocolim}}\newcommand{\Dsg}{\operatorname{D}_{\mathrm{sg}}}\newcommand{\vol}{\operatorname{Vol}}\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
+\title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
+\author{}
+\date{2026年12月12日\quad 再開稿 v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+$X$を$K_X\simeq\mathcal O_X$を満たす滑らかな連結射影$n$次元多様体、
+$n\ge2$とし、$D$を滑らかな豊富因子とする。
+Ganatra--Pomerleanoの乗法的logスペクトル系列と境界単位のclosed liftを用い、
+Stein coreの境界制限の性質から、任意係数での$E_1$退化を導く。
+標数零では、$\mathbb Z$次数付きHochschild cup環から複素次元と
+$X,D$の全Betti数を復元する。正次数部分のannihilatorが
+$X$の原始中間コホモロジーのベクトル空間に一致し、
+その唯一の非零次数が$n$となる。
+全cup環のlog模型との分裂や、Hodge構造の圏論的実現は仮定しない。
+
+一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
+Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
+一致しながら偏極Hilbert多項式が異なる原始豊富偏極の組を無限個構成する。
+これらの組は整数$\SH^6$のtorsionにより区別される。
+この例は、Betti数の復元、整数情報による識別、Hodge構造を伴う復元の
+違いを具体的に示す。
+\end{abstract}
+
+\begin{quote}\small
+\textbf{主張と検証の状態（2026年12月12日、v0.1）。}
+本稿の証明は現在の研究内容として書き下し、主要な論理と
+四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
+形式証明器による検証および外部査読は行っていない。
+一般定理とその帰結の初出性は追加の文献照合を要する。
+既知のFloer理論の入力を再証明したものではない。
+依存関係・検証範囲は\path{research/verification.md}に記す。
+\end{quote}
+
+\tableofcontents
+\section{問題と主結果}
+
+Lekili--Ueda \cite{LU24}は、K3曲面の滑らかな豊富因子補集合の
+wrapped/compact Fukaya圏を、鏡のtype~III退化の中心の
+coherent/perfect圏と比較する予想を提案し、次数二・四の場合を証明した。
+Hacking--Keating \cite[Theorem~1.1]{HK25}によるK3の場合の解決を背景に、
+本研究は高次元の因子補空間に対して、圏が保持するコンパクト化の情報を問う。
+具体的な三次元の鏡模型は別稿\cite{CompanionII}に置き、
+本稿では特定のHMS同値の構成に依存しない復元問題を扱う。
+
+\subsection{復元の肯定的結果}
+
+以下では、$K_X\simeq\mathcal O_X$の自明化から得られる整数gradingを保つ。
+体$\mathbf k$は標数零とし、
+\[
+ A=\HH^*(\W_{\mathbf k}(X\setminus D)),\qquad
+ s_j=\dim_{\mathbf k} A^j
+\]
+と置く。圏には通常のdg/$A_\infty$強化とsplit closureを含める。
+定理\ref{thm:all-dim-socle}と系\ref{cor:all-dim-intrinsic-dimension}は
+\[
+ \operatorname{Ann}_A(A^{>0})\simeq P^n(X;\mathbf k)\ne0
+\]
+をベクトル空間として与える。このsocleは次数$n$だけにあるため、
+複素次元は追加データなしに環から決まる。
+定理\ref{thm:all-dim-betti-reconstruction}はさらに
+\[
+ b_j(X)=s_j\ (j<n),\qquad
+ b_{n-1}(D)=s_{n+1},\qquad
+ b_n(X)=s_n-s_{n+1}+s_{n-1}
+\]
+を与える。残りはLefschetz定理と双対性による。
+従って$\mathbb Z$次数付き線型enhanced Morita同値類は
+$n$と両者の全Betti数を決定する。
+この主張にstrict Calabi--Yau条件、単連結性、境界の原始性は不要である。
+
+証明のFloer理論的入力は\cite[Theorem~4.31, (5.38)]{GP20}である。
+用いる観察は、$U=X\setminus D$とその境界円周束$S$について
+$H^a(U)\to H^a(S)$が$a\le n-2$で同型、$a=n-1$で単射になることである。
+これにより低次数の境界生成元を$U$からの元と境界単位の積に書き、
+残る高次数の微分をSteinのCW次元で消す。
+この議論は任意係数でassociated graded環を計算するが、
+一般の整数拡大やcup環全体の分裂を主張しない。
+
+\subsection{四次元で現れる限界と整数情報}
+
+定理\ref{thm:cy4-hilbert-collision}は、同一の四次元$X$上で
+\[
+ L_k=\mathcal O_X(1,7k-1,1),\qquad
+ M_k=\mathcal O_X(3k-2,6,1),\qquad k\ge2
+\]
+という原始豊富偏極を考える。
+両者の滑らかな境界補集合は同じ全次数の$\mathbf k$-次元を持つ一方、
+Hilbert多項式と境界の幾何種数は異なる。
+このため、次数別次元のみを使って偏極復元へ進むことはできない。
+さらに整数Gysin写像のSmith標準形を計算すると、
+この例を整数symplecticコホモロジーのtorsionで区別できる。
+この識別はwinding filtrationを忘れても有効であるが、
+整数Hochschild理論への移送には整数closed--open比較を別に確認する必要がある。
+さらに系\ref{cor:cy4-integral-hilbert}は、この指定した偏極族の中では
+整数$\SH$の次数別加群から偏極Hilbert多項式を復元できることを示す。
+
+\subsection{先行研究との関係と本稿の境界}
+
+Ganatra--Pomerleano \cite[Corollaries~1.2, 5.20]{GP20}は、境界の類が
+豊富類の非原始的な倍数である場合には、ambientのCalabi--Yau条件なしで退化を得ている。
+Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射影超曲面の
+滑らかな超平面切断補集合について、Floerスペクトルの分裂という強い結果を得ている。
+従って、これらの特殊な場合の退化を本稿の新規性として数えない。
+本稿が扱う追加範囲は、主に一般の$K_X\simeq\mathcal O_X$上の
+原始的な滑らかな豊富因子と、その復元に関する帰結である。
+その全範囲が先行研究から未抽出であるかは、なお照合を要する。
+
+本稿で回収する原始中間コホモロジーはベクトル空間であり、
+交叉形式、Hodge filtration、偏極対の同型類の復元までは主張しない。
+四次元の例も、cup環やBV代数、Fukaya圏そのものの同値を与えるものではない。
+三次元に特有のBV・偏極復元と整数五次鏡の高次円周作用は
+別稿\cite{CompanionI,CompanionIII}で扱い、本稿の証明の入力には用いない。
+
+\input{sections/all-dimensional-log-degeneration}
+\input{sections/cy4-hilbert-obstruction}
+\input{sections/cy4-enriched-detectors}
+
+\section{次の復元問題}
+
+本稿により、標数零の次数別次元からの復元はBetti数まで可能であり、
+偏極Hilbert多項式は一般には決まらないことが分かる。
+同じ具体例で整数$\SH^6$は偏極を区別し、境界のHodge構造も異なる。
+次の問題は、これらの追加情報のどこまでを
+圏に内在的な構造として定義し、比較できるかである。
+
+第一に、整数closed--open比較を必要な係数・向き付け・生成仮定の下で確認し、
+本稿のtorsion判別を整数線型圏の不変量に移す必要がある。
+第二に、混合Hodge構造あるいは適切な非可換Hodge実現を持つ圏論的模型を
+定義し、補集合の重み五の部分との比較を構成する必要がある。
+幾何学的なGysin列にHodge構造があることから、圏論的比較は形式的には従わない。
+第三に、三次元の具体的なHMS模型で、補集合とその鏡の整数構造・境界の
+追加データがどのように対応するかを調べることが有用である。
+これらはいずれも本稿の定理とは区別した未解決問題である。
+
+\begin{thebibliography}{99}
+\bibitem{LU24} Y.~Lekili and K.~Ueda,
+\emph{On homological mirror symmetry for the complement of a smooth ample divisor in a K3 surface},
+arXiv:2111.06541 (2021), Conjecture~1 and Theorem~2.
+\url{https://arxiv.org/abs/2111.06541}.
+\bibitem{HK25} P.~Hacking and A.~Keating,
+\emph{Homological mirror symmetry for projective K3 surfaces},
+arXiv:2503.05680 (2025), Theorem~1.1.
+\url{https://arxiv.org/abs/2503.05680}.
+\bibitem{GP20} S.~Ganatra and D.~Pomerleano,
+\emph{Symplectic cohomology rings of affine varieties in the topological limit},
+Geom. Funct. Anal. \textbf{30} (2020), 334--456.
+arXiv:1811.03609v2, Theorem~4.31, Definition~5.23,
+Corollaries~1.2 and~5.20, Theorem~5.30の証明と式(5.38).
+\url{https://arxiv.org/abs/1811.03609}.
+\bibitem{Blakey26} K.~Blakey,
+\emph{Ample divisor complements, Floer spectra, and relative Gromov-Witten theory},
+arXiv:2601.08506v2 (2026年7月16日), Assumption~1, \S6.1.7, Proposition~6.16.
+\url{https://arxiv.org/abs/2601.08506v2}.
+\bibitem{Gan13} S.~Ganatra,
+\emph{Symplectic cohomology and duality for the wrapped Fukaya category},
+arXiv:1304.7312 (2013), Definition~1.1 and Theorem~1.1.
+\url{https://arxiv.org/abs/1304.7312}.
+\bibitem{CDRGG} B.~Chantraine, G.~Dimitroglou Rizell, P.~Ghiggini and R.~Golovko,
+\emph{Geometric generation of the wrapped Fukaya category of Weinstein manifolds and sectors},
+arXiv:1712.09126v4, Theorems~1.1 and~1.4, Remark~1.3, \S11.4.
+\url{https://arxiv.org/abs/1712.09126}.
+\bibitem{DeligneHodgeII} P.~Deligne,
+\emph{Th\'eorie de Hodge, II},
+Publ. Math. IH\'ES \textbf{40} (1971), 5--57,
+\S3.1, Theorem~3.2.5 and Corollary~3.2.13.
+\url{https://doi.org/10.1007/BF02684692}.
+\bibitem{CompanionI}
+\emph{Calabi--Yau三次元補集合のHochschild理論：偏極復元と曲率変形},
+本研究の論文I, 2026年12月12日, 再開稿 v0.1.
+\path{papers/hochschild-polarization.tex}.
+\bibitem{CompanionII}
+\emph{重み付きFermat三次元多様体の因子補集合と鏡のKummer模型・整数モノドロミー},
+本研究の論文II, 2026年12月12日, 再開稿 v0.1.
+\path{papers/fermat-mirror-models.tex}.
+\bibitem{CompanionIII}
+\emph{五次鏡の整数生成と相対HMS：分岐変形・高次巡回作用・自然座標},
+本研究の論文III, 2026年12月12日, 再開稿 v0.1.
+\path{papers/integral-mirror.tex}.
+\end{thebibliography}
+\end{document}

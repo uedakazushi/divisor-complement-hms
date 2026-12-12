@@ -1,0 +1,65 @@
+# 因子補空間のHMS・圏論的復元・整数構造
+
+2026-12-12 / v0.1
+
+## 研究固有の目標
+
+[Lekili–Ueda, arXiv:2111.06541](https://arxiv.org/abs/2111.06541) の高次元化を出発点に、滑らかな豊富因子の補空間のFukaya圏から、コンパクト化・偏極・整数構造・Hodge構造をどこまで回収できるかを調べる。具体的な鏡の退化模型と、模型に依存しない圏論的不変量を相互に検証する。
+
+**当面の公表上の中心は、全次元の復元定理とCY4の整数識別を一つの自己完結した論文にすることである。** 主稿は [papers/divisor-complement-hms.tex](papers/divisor-complement-hms.tex)。既存の長い三次元の相対HMS・高次mixed比較を入力にせず、既知のlogスペクトル系列から短く導けるため、主張と依存関係を明瞭にできる。
+
+もとの三次元の目標では、Brieskorn–Pham型のstack HMSに既知の定理がある。既存原稿の追加部分は、有限商への同変化、compact生成、crepantな幾何模型、整数モノドロミーにある。その有効な証明と計算を独立稿に保持する。一般高次元の幾何学的HMS、整数HMS、圏の内在的なHodge実現は未解決である。
+
+## 再開の入口と正本
+
+この方針と [AGENTS.md](AGENTS.md) を最初に読み、[研究ノートの索引](research/notes.md) から着手する証明へ進む。[検証状態](research/verification.md) は、本文の証明・今回の点検・計算・形式証明・組版・保存を区別する正本である。旧bundleや会話の取得は再開条件にしない。
+
+現行ソースの正本は [divisor-complement-hms](https://github.com/uedakazushi/divisor-complement-hms) の `main`。全研究の入口は [research-hub](https://github.com/uedakazushi/research-hub)。
+
+## 主要到達点と確実性
+
+| 内容 | 仮定・範囲と証明の所在 |
+| --- | --- |
+| 全次元のlog退化 | 滑らかな連結射影 $X$、$K_X\simeq\mathcal O_X$、滑らかな豊富因子、$n\ge2$。任意可換係数環。主稿 `thm:all-dim-log-degeneration`。associated graded環を記述し、全cup分裂は主張しない。 |
+| 次元・全Betti数の復元 | 標数零の次数付きHH cup環から次元と $X,D$ の全Betti数を回収。socleは原始中間コホモロジーのベクトル空間。主稿 `thm:all-dim-betti-reconstruction`、`thm:all-dim-socle`、`cor:all-dim-intrinsic-dimension`。 |
+| 整数による識別 | $H_1(X;\mathbb Z)=0$ なら $\operatorname{Tors}SH^2=\mathbb Z/\operatorname{div}[D]$。CY4の $H=aA+bB+C$ では $\operatorname{Tors}SH^6=(\mathbb Z/2)^2\oplus\mathbb Z/(8(12ab+2a+2b+1))$。主稿 `cor:all-dim-integral-divisibility`、`prop:cy4-integral-sh-six`。整数HHへの比較は別途必要。 |
+| CY4の限界と回復 | 同一 $(2,2,4)$ 型CY4上の原始偏極の無限族が全標数零SH次元を共有し、Hilbert多項式は異なる。整数SHは区別し、この指定族内ではHilbert多項式を復元できる。主稿 `thm:cy4-hilbert-collision`、`cor:cy4-integral-hilbert`。幾何的Hodge構造も異なるが圏論的Hodge実現は未構成。 |
+| 最小モノドロミーの剛性 | 射影strictly semistable退化、$\operatorname{rank}N^n=1$。$\kappa=2$ または奇数 $n$ で $\kappa=n+2$ の最高cycleの支持と整数edge全射性。幾何模型論文 `thm:mr-extremal-support`。全複体の同定には連結閉向き付け可能PL多様体仮定。 |
+| 既存CY3・整数五次鏡 | 三つの別稿に詳細な証明・例・反例・再現資産を保持。既存67検算を再実行したが、長い一般証明の全件再検証はしていない。個別の仮定・依存は本文と検証記録を確認する。 |
+
+上の新しい結果は本文に完全な証明を記載し、主要な論理と一次資料の入力を今回点検した。CY4の交叉・Hilbert・Smith計算は独立な方法でも確認した。**初出性は未確定**であり、外部査読・形式証明器による検証とは区別する。幾何的HMS、全cup/BV同型、圏論的Hodge復元を未証明のまま追加しない。
+
+## 優先課題と具体的な着手方法
+
+1. **主稿の公表準備。** 一般の原始豊富境界について先行性を追加照合し、GPのprimitive unit、係数環、closed–openのgrading・強化を原文で確定する。非原始境界の退化はGP既知、射影超曲面の超平面補集合のスペクトル分裂はBlakey既知という比較を維持する。達成基準は、既知部分と追加の帰結が明確で、他の長い三原稿を未検証入力に使わない一篇である。
+2. **整数識別とHodge実現。** まずCY4の例に必要な整数closed–open比較を、向き付け・生成・係数環を含めて確認し、整数線型圏への移送範囲を定める。Hodge側では $\operatorname{Gr}^W_5H^4(U)=H^3(D)(-1)$ の $(4,1)$ 型が $56k-1,84k-29$ に分かれる例を使い、圏論的実現と必要な追加データを定義する。幾何的MHSの存在やnegative cyclic群の加法的一致を比較写像の代用にしない。最初のcup積 $N^2\otimes N^2\to\operatorname{socle}$ は両者で同じため、このrank検査を繰り返さず高次・整数・Hodge情報へ進む。
+3. **三次元の幾何模型。** 既知BP型HMSと有限商への同変化を分け、compact生成の仮定を保って幾何中心への比較を点検する。最小モノドロミーの剛性が五次と二重八次を特徴付ける範囲を明確にする。十次の指定局所模型のcrepant解消射の不存在を、全大域Kulikov模型の不存在へ拡張しない。
+4. **整数五次鏡のactual係数。** 論文III `v21:sec-finite-bar-model`、`v20:sec-finite-windows`、`v21:sec-character-coherence` から、原始markerを保つ有限bar/Koszul SDRで $c_5$ と整数mixed拡張を計算する。通常の二次微分の標的ではmod25を用い、mod5での零を $c_5=0$ の証明にしない。文字作用の一次homotopy補正を保持する。主稿の公表をこの独立課題の完了待ちにしない。
+
+## 現行一式と再現
+
+| パス | 役割 |
+| --- | --- |
+| `papers/divisor-complement-hms.tex` | 主公表稿：全次元復元、CY4の限界と整数・Hodge情報。 |
+| `papers/hochschild-polarization.tex` | 論文I：CY3のHH・BV・偏極・曲率変形。 |
+| `papers/fermat-mirror-models.tex` | 論文II：具体的鏡中心・有限商・Kummer・モノドロミー。 |
+| `papers/integral-mirror.tex` | 論文III：整数五次鏡・高次巡回・相対変形と自然座標。 |
+| `research/research-notes.tex` | 論文外の有効な計算・反例・障害・着想と辞書。 |
+| `verification/` | 数学的Pythonソース69本（68実行入口＋共用モジュール）、driver、六つのfan証明書。 |
+
+全五原稿をLuaLaTeX・latexmkで組版する。リポジトリ直下で `latexmk -norc -r .latexmkrc`。LuaTeX-jaとHarano AjiまたはNotoを要し、PDF・SyncTeXは `build/` に出る。Python 3.10以降と `verification/requirements.txt` の依存を用い、`python3 verification/run_checks.py --suite all` で全計算を再実行する。詳細はREADME・検証記録を参照する。依存の導入以外に旧資料・外部サービスは不要。pushとhub更新にはGitHub書込認証が必要。
+
+## 共通原則と保存許可
+
+以下は上の研究固有の計画と区別した一般原則である。実行指示は [AGENTS.md](AGENTS.md) にも記す。
+
+1. 数学的重要性・新規性・理解・応用・正確性・実現可能性から価値を最大化する。方針変更では現在の理由と元の目標の解決・未解決部分を簡潔に書き直し、変更履歴を蓄積しない。
+2. 証明済み・追加仮定付き・未完成・予想・計算的観察を区別し、仮定・出典・証明所在・残る点を記す。原稿中の証明、今回の点検、計算、形式証明、初出性を混同しない。誤りは依存する本文・要約・方針・hubまで訂正する。
+3. 公表原稿の重要な既知結果は一次資料を確認し、Introductionで本研究との関係を説明する。他研究の入力にも定理・仮定・出典を付す。未確認の文献情報を推測せず、外部PDFや検索結果を大量収録しない。
+4. 別指定がなければ日本語LuaLaTeX。主稿のパスを守り、独立した論文の役割を明記する。research-hubのテンプレート・ビルド設定を参照する。現在の成果を理解しやすい順序に統合し、価値ある証明を軽量化のために削らず、重複本文や版ごとの補遺を増やさない。
+5. ノートは有効な着想・計算・例・反例・失敗の本質的障害・再取得困難な情報を保持する。作業日誌・全試行履歴・更新ログは不要。論文の完全証明は重複せず参照する。
+6. 方針を入口とし、現行資料だけで再開できるよう名前・記法・状態を整合させる。詳細todo・証明・文献は各repoを正本とし、hubに重複しない。研究外の日常todoは分ける。
+7. 理解・検証・再生成に必要なソース・入力・証明書を保持する。旧版ZIP・旧原稿・バックアップ・ログ・キャッシュは現行一式に含めない。Git履歴は改変しない。容易な出力はコードと手順で代替し、不可欠な証明書・入力は残す。
+8. **通常コミットとmainへのpushは追加承諾なく行う。** 長時間作業は15〜30分を目安に保存する。他者の変更を保持し、force push・GitHub Actionsは追加/起動しない。PDFは原則追跡せず、GitHub管理中のLibrary二重保存・ZIP作成は不要。push不能時の緊急保存または別指示時にLibraryを使い、既存ファイルは勝手に削除しない。GitHub管理前は区切りごとにPDF入り現行bundleを承諾なく保存し、移行時には有効内容の反映を確認する。
+9. 日付・版を現行内容へ更新し、必要な組版・参照・計算を確認する。生成・論理点検・組版・保存を別に報告する。改名時はinput・文献・README・方針・エディタ/latexmk設定・root指定も同期する。
+10. 区切りには本repoを先に保存し、最新のresearch-hubを読み、到達点・確実性・核心・次の一手・依存・正本/再開先・実際の資料確認日を通常コミットで反映する。他研究と並行変更を保ち、日付だけを形式的に更新しない。hub失敗時も成果を保存し、未反映事項と理由を報告する。
