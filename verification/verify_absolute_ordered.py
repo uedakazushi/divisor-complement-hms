@@ -399,8 +399,8 @@ def test_families():
           f"{arrows} strict arrows in upper posets")
 
 
-def test_transport():
-    """零面積の二入力成分と正付値の一入力成分が共存する bar 輸送。"""
+def test_transport(nullary=False):
+    """零面積の二入力成分、正付値の一入力成分と零入力成分を使う bar 輸送。"""
     from collections import defaultdict
     from functools import lru_cache
 
@@ -408,6 +408,9 @@ def test_transport():
 
     def c(word):
         # 懸垂後次数零。c_1(x)=qy, c_1(y)=qx, c_2(x,y)=y, c_2(y,x)=-x.
+        if nullary:  # c_0 = qx を空語を含む全ての切れ目に挿入。
+            for i in range(len(word)+1):
+                yield 1, word[:i]+(0,)+word[i:], 1
         for i, a in enumerate(word):
             yield 1, word[:i]+(1-a,)+word[i+1:], 1
             if i+1 < len(word) and word[i+1] != a:
@@ -417,13 +420,13 @@ def test_transport():
     def transport(word, t):
         out = defaultdict(Fraction)
         layer = {(0, word): Fraction(1)}
-        for j in range(len(word)+bound+1):
+        for j in range(len(word)+2*bound+1):
             nxt = defaultdict(Fraction)
             for (e, x), v in layer.items():
                 out[e, x] += v
                 for de, y, s in c(x):
                     if e+de <= bound:
-                        assert (bound-e-de, len(y)) < (bound-e, len(x))
+                        assert 2*(bound-e-de)+len(y) < 2*(bound-e)+len(x)
                         nxt[e+de, y] -= t*v*s/(j+1)
             layer = nxt
         assert not layer
@@ -431,8 +434,10 @@ def test_transport():
 
     assert transport((0, 1), 1)[0, (1,)] == -1
     assert transport((0,), 1)[0, (0,)] == 1
+    if nullary:
+        assert transport((), 1)[1, (0,)] == -1
     count = 0
-    for n in range(6):
+    for n in range(4 if nullary else 6):
         for word in product(range(2), repeat=n):
             delta = defaultdict(Fraction)
             inv = defaultdict(Fraction)
@@ -451,7 +456,136 @@ def test_transport():
                             delta[e+f, left, right] -= a*b
             assert not any(delta.values())
             count += 1
-    print(f"bar transport: inverse and coproduct on {count} words modulo q^4")
+    print(f"bar transport (nullary={nullary}): inverse and coproduct "
+          f"on {count} words modulo q^4")
+
+
+def test_curved_twist():
+    """重みと零入力の符号を、次数 0,1,2 の三次元空間の自己射環で検算する。"""
+    from sympy import Rational, Symbol, expand, zeros
+
+    def weight(n, k):
+        return 2*n+k-1
+
+    insertions = nullary = 0
+    for n, k, m, j in product(range(7), range(1, 11), range(7), range(11)):
+        if m == j == 0:
+            continue
+        outer = tuple(range(k))
+        for i in outer:
+            inputs = outer[:i]+(None,)*j+outer[i+1:]
+            assert weight(n+m, len(inputs)) == weight(n, k)+weight(m, j)
+            insertions += 1
+            nullary += int(j == 0)
+
+    def unit(i, j):
+        a = zeros(3)
+        a[i, j] = 1
+        return a
+
+    q = Symbol('q')
+    x, y = unit(1, 0), unit(2, 1)
+    assert x*y == zeros(3) and y*x == unit(2, 0)
+
+    def beta(t, n):
+        # q/(1-q) と q/(2+q) の n 次までの和。
+        return x*sum(t**j for j in range(1, n+1)) + y*sum(
+            (-1)**(j-1)*(t/2)**j for j in range(1, n+1))
+
+    qpoly = {n: (q**(n+1)).as_poly(q) for n in range(1, 7)}
+
+    def mod(a, n):
+        return a.applyfunc(lambda v: expand(v).as_poly(q).rem(qpoly[n]).as_expr())
+
+    units = tests = solutions = 0
+    for n in qpoly:
+        b = beta(q, n)
+        op = x+b
+        curvature = mod(op*op, n)
+        assert curvature[2, 0].coeff(q, 1) == Rational(1, 2)
+
+        def diff(a, degree):
+            return mod(op*a-(-1)**(degree % 2)*a*op, n)
+
+        assert diff(curvature, 2) == zeros(3)
+        for i, j in product(range(3), repeat=2):
+            a = unit(i, j)
+            assert diff(diff(a, i-j), i-j+1) == mod(curvature*a-a*curvature, n)
+            units += 1
+        for c in (Rational(-2, 3), Rational(5, 4)):
+            chi = q+c*q**2
+            bc = mod(beta(chi, n+1), n)
+            assert bc == mod(b.subs(q, chi), n)
+            assert mod((x+bc)**2, n) == mod(curvature.subs(q, chi), n)
+            for r, s in product((-1, 0, 1), repeat=2):
+                # F^0=β, F^1=id で、曲がった側の a を a+β に送る。
+                original = q*(r*x+s*y)
+                a = original-b
+                mc = mod(curvature+diff(a, 1)+a*a, n)
+                assert mc == mod((x+original)**2, n)
+                assert (mc == zeros(3)) == (s == 0)
+                ac = mod(a.subs(q, chi), n)
+                assert ac+bc == mod(original.subs(q, chi), n)
+                assert mod((x+bc+ac)**2, n) == mod(mc.subs(q, chi), n)
+                tests += 1
+                solutions += int(s == 0)
+    print(f"2n+k-1: {insertions} insertions ({nullary} nullary); curved matrices "
+          f"through q^6: {units} commutators, {tests} MC substitutions ({solutions} solutions)")
+
+
+def test_lattice_gauges():
+    """矢の倍率の自由アーベル群で正方形関係を整数係数のまま消去する。"""
+    from itertools import combinations
+    from sympy import Symbol, gcd
+
+    s = Symbol('s')
+    for powers, _, _ in FERMAT_DATA:
+        h = powers[0]
+        size = tuple(a-1 for a in powers[1:])
+        vertices = sorted(product(*(range(a) for a in size)), key=sum)
+        edges = {}
+        tree = set()
+        squares = pivots = 0
+
+        def back(v, j):
+            return v[:j]+(v[j]-1,)+v[j+1:]
+
+        # 各辺の終点 v と軸 i を添字にする。最大軸方向 j を木の辺に取る。
+        # 各辺は木の辺の単項式。逆向きの負指数も許す。
+        def add(a, b, sign=1):
+            out = a.copy()
+            for key, c in b.items():
+                out[key] = out.get(key, 0)+sign*c
+                if out[key] == 0:
+                    del out[key]
+            return out
+
+        potentials = {vertices[0]: {}}
+        for v in vertices[1:]:
+            axes = [i for i, a in enumerate(v) if a]
+            j = max(axes)
+            tree.add((v, j))
+            edges[v, j] = {(v, j): 1}
+            potentials[v] = add(potentials[back(v, j)], edges[v, j])
+            for i in axes[:-1]:
+                # 頂点 v の (i,j) 正方形で新しい非木辺を係数 1 で解く。
+                path = add(edges[back(v, j), i], edges[v, j])
+                edges[v, i] = add(path, edges[back(v, i), j], -1)
+                pivots += 1
+            for i in axes:
+                assert add(potentials[back(v, i)], edges[v, i]) == potentials[v]
+            for i, j in combinations(axes, 2):
+                # P でも Q でも異方向の両経路は非零。余った関係を全て確認。
+                assert add(edges[back(v, i), j], edges[v, i]) == (
+                    add(edges[back(v, j), i], edges[v, j]))
+                squares += 1
+        assert len(edges)-pivots == len(tree) == len(vertices)-1
+        # s^e=s^h=1 の共通根を重複度込みで調べる。
+        e = 1 if h in (5, 6) else 2
+        common = gcd(s**e-1, s**h-1)
+        assert common == s**e-1 and gcd(common, common.diff(s)) == 1
+        print(f"h={h}, P/Q grid: {len(vertices)} vertices, {len(edges)} arrows, "
+              f"{squares} squares, {pivots} unit pivots, residual mu_{e}")
 
 
 def test_local_generators():
@@ -547,5 +681,8 @@ if __name__ == "__main__":
     test_two_coefficients()
     test_families()
     test_transport()
+    test_transport(nullary=True)
+    test_curved_twist()
+    test_lattice_gauges()
     test_local_generators()
     test_novikov()
