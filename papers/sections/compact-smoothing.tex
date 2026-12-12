@@ -1,5 +1,5 @@
 % !TeX root = ../divisor-complement-hms.tex
-% 2026-12-12 / v0.10
+% 2026-12-12 / v0.11
 \section{三次元の中心から一変数平滑化への延長判定}
 \label{sec:compact-smoothing}
 
@@ -249,4 +249,104 @@ twisted complexや直和因子しか得られない場合は、相対圏への�
 そのまま適用する定理ではない。
 $b_2(X)>1$では高次の差を一つのパラメータで消す議論は使えない。
 また別の定義による絶対Fukaya圏との比較、整数係数の同値、周期による$\psi$の規格化は含まない。
+\end{remark}
+
+\begin{proposition}[相対一次類を指定しない場合の二分法]
+\label{prop:compact-formal-dichotomy}
+定理\ref{thm:compact-smoothing-criterion}または
+系\ref{cor:alternate-brane-generators}で、A側の一次類に関する条件だけを外す。
+$Y_0$は特異とし、$\mathcal S_q$を指定した有限部分圏のbounding後の変形とする。
+このとき$\psi\in q\C[[q]]$が存在し、$\mathcal S_q$はB側の指定された
+有限部分圏の$t=\psi(q)$への引き戻しと準同値になる。さらに
+\begin{enumerate}
+\item $\psi\ne0$なら、分岐を許して同じコンパクトHMSの結論を得る。
+\item $\psi=0$なら、Novikov体上のこのbrane系のperfect包絡は
+$\Perf(Y_0\times_{\C}\Spec\Lambda^{\mathrm{sm}})$と同値で、homologically smoothでない。
+\end{enumerate}
+特に二つの場合は排他的である。$\psi\ne0$を示すには、
+ある有限次数でこの変形が定数変形と同値でないことを示せば十分である。
+$\psi'(0)\ne0$はA側の一次類が非零であることと同値である。
+\end{proposition}
+\begin{proof}
+定理の帰納法で差の類を消すにはB側の一次類だけが非零であればよい。
+A側一次類が零なら$\psi$の一次係数を零にして続行する。
+$\psi\ne0$なら$e=\operatorname{ord}_q\psi<\infty$で、
+$t$はNovikov体で付値$e\lambda$の可逆元に移る。
+従って滑らかな一般fiberへの基底変更になり、同じ生成定理を使える。
+$\psi=0$なら特殊fiberの生成系を体拡大したものになる。
+体拡大の射はaffineであり、導来直像が保守的なので生成性が保たれる。
+
+後者のperfect圏がsmoothであれば、全ての対象で値がperfectな右加群はperfectである。
+実際、対角を有限個の表現可能加群の外積からconeとretractで作り、
+その加群を一方の側でtensorすれば従う。
+一方、特異閉点を$\C$上で一つ取り体拡大する。
+その点層の制限Yoneda加群は各対象でperfectだが、表現対象である点層は
+正則局所環の判定からperfectでない。制限Yonedaの全忠実性と矛盾する。
+最後の主張は一次係数を選ぶ方程式から従う。
+\end{proof}
+
+\begin{theorem}[全空間の生成系を使う離散付値環上の比較]
+\label{thm:proper-relative-generation}
+命題\ref{prop:compact-formal-dichotomy}の設定で$R=\C[[q]]$、
+$Z=\mathcal Y\times_{t\mapsto\psi(q)}\Spec R$とする。
+B側の有限族が$\Perf(Z)$をsplit生成すると仮定する。
+$\mathcal C_R$を、実際のcompact exact braneに$qR$に値を持つbounding cochainを
+入れた小相対圏とし、通常の非曲率圏として有限coneと直和因子を取る。
+このとき、$\psi=0$も許して
+\[
+ D^\pi\mathcal C_R\simeq\Perf(Z)
+\]
+である。従って指数群$\lambda\Z$のとき、$\psi=0$なら小相対圏の一般fiber
+全体が特異な中心のperfect圏の体拡大になる。
+ここでの係数環は複素係数の離散付値環である。
+\end{theorem}
+\begin{proof}
+$D^\pi\mathcal S_q\simeq\Perf(Z)$を命題の比較で固定する。
+$B\in\mathcal C_R$に対し、制限Yoneda右加群
+$M_B=\Hom_{\mathcal C_R}(-,B)|_{\mathcal S_q}$を考える。
+その値は有限自由な有界Floer複体なので、有限coneと直和因子に延長しても
+$R$上perfectである。$\Perf(Z)$の準連接導来圏におけるcompact生成性から、
+この加群はある$E\in D_{\mathrm{qc}}(Z)$について
+$P\mapsto R\Hom_Z(P,E)$と書ける。ここではcompact生成系上の
+導来Morita同値を使う。以下の二段階で$E$がperfectであることを確かめる。
+
+\paragraph{有界性と連接性.}
+射影埋込み$i:Z\hookrightarrow\Pp^N_R$を取る。
+$R\Gamma(\Pp^N_R,i_*E(-j))$は全ての$j$で$R$上perfectである。
+射影空間の対角のKoszul解像を使うと$i_*E$もperfectである。
+実際、二つの普遍直線の一方から他方の普遍商への写像の零点が対角であり、
+その解像の項は$\mathcal O(-j)\boxtimes\Omega^j(j)$、$0\le j\le N$である。
+第一因子から$i_*E$を引き戻してtensorし第二因子へ押せば、
+上の有限個の大域切断複体とベクトル束から$i_*E$が得られる。
+閉埋込みなので$E$は有界連接である。
+
+\paragraph{特殊fiberでの検出.}
+$E_0=E\otimes_R^{\mathbf L}\C$は、各生成対象$P$上で
+\[
+ R\Hom_Z(P,E)\otimes_R^{\mathbf L}\C
+   \simeq R\Hom_{Y_0}(P_0,E_0)
+\]
+を満たす。両辺は乗法$q$のconeで比較できる。
+左辺は特殊化したFloer加群である。$B_0$はcompact exact圏にあり、
+$\mathcal S_0$でsplit生成されるので、この加群はperfectである。
+従って特殊fiberでのMorita同値により$E_0$はperfectである。
+$Z$は$R$上平坦であるから、特殊fiber上の各点$x$で
+$E\otimes^{\mathbf L}_{\mathcal O_Z}k(x)$は
+$E_0\otimes^{\mathbf L}_{\mathcal O_{Y_0}}k(x)$に等しく有界である。
+局所有限自由解像を最小化すれば、これは有界連接な$E$の$x$でのperfect性を与える。
+非perfect locusは閉で、その像はproper性により特殊点を含まない閉集合、
+従って空集合である。
+
+以上より$M_B$は$D^\pi\mathcal S_q$のある対象$P_B$で表される。
+Yonedaにより対応する射$P_B\to B$を取り、そのconeを$C$とする。
+$C_0$は$\mathcal S_0$の右直交にあり、かつ$\mathcal S_0$で生成されるから零である。
+$\Hom(C,C)$は$R$上perfectなので導来Nakayamaから$C=0$である。
+よって全生成を得る。離散指数群なら\cite[Definition 1.2]{GaSh25}の
+Novikov環が$R$であり、局所化と分裂閉包で最後の主張を得る。
+\end{proof}
+
+\begin{remark}
+定理の全空間の生成条件は、族がある射影族からaffineな基底変更で得られ、
+その上で既に生成していれば満たされる。引き戻しの右随伴が保守的だからである。
+一方、個別の持ち上げの一意性と特殊fiberの生成性からだけでは不十分である。
 \end{remark}

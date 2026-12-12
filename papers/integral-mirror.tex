@@ -8,7 +8,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 五次鏡の整数生成と相対HMS}\fancyhead[R]{\small 再開稿 v0.1}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 五次鏡の整数生成と相対HMS}\fancyhead[R]{\small 再開稿 v0.2}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -23,7 +23,7 @@
 \newcommand{\MF}{\operatorname{MF}}\newcommand{\End}{\operatorname{End}}
 \title{五次鏡の整数生成と相対HMS\\分岐変形・高次巡回作用・自然座標}
 \author{}
-\date{2026年12月12日\quad 再開稿 v0.1}
+\date{2026年12月12日\quad 再開稿 v0.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -87,7 +87,7 @@ freeな$d_3$方向とnorm対の拡張群$\Z/\gcd(5,m)$を計算する。
 全negative・periodic cyclic群および標数五での挙動を決定する。
 この有限模型を全MF圏と同定したとは主張しない。
 
-複素相対一次類の非零性を既存のsmooth-divisor判定から得た上で、
+単一の滑らかな因子の幾何的な一次比較を仮定し、複素相対一次類の非零性を導いて、
 実際の$256$消滅球面と代数的全族の生成対象を比較する。
 自動生成定理により、$\C((q))$上の全small relative Novikov圏のHMSと
 cyclic open--closed同型を得る。
@@ -101,7 +101,7 @@ $Q(-\psi(q))=q$、特に$\psi(q)=-q+770q^2-171525q^3+\cdots$と正規化する�
 \end{abstract}
 
 \begin{quote}\small
-\textbf{再開稿・検証状態（2026年12月12日、v0.1）。}
+\textbf{再開稿・検証状態（2026年12月12日、v0.2）。}
 本文には既存資料の数学的内容と証明を統合している。
 これは既存証明の全件再検証前の研究稿であり、本文に証明があること、
 本稿の個別点検、有限計算、形式証明、外部査読を区別する。
@@ -183,7 +183,7 @@ $\bar\kappa\in\Z\oplus\Z/5$であり、整数の高次作用$d_3$を記録する
 この三次数模型を全MF圏の自動的な切断とみなすことはできない。
 
 複素相対族については、Kellerの$B_\infty$比較\cite{Keller}による抽象的なwrapped延長を出発点とする。
-定理\ref{v15:thm-relative-nonzero}は、Sheridanのsmooth-divisor判定を適用して
+定理\ref{v15:thm-relative-nonzero}は、Sheridanのsmooth-divisor判定と相対一次類の比較を仮定して
 相対五重積の一次係数$\tau'(0)$の非零性を得る。
 選んだproper模型の比較は定理\ref{v15:thm-proper-relative-morita}、
 mixed・cyclic理論と接続の比較は系\ref{v15:cor-relative-cyclic-comparison}である。
@@ -7905,6 +7905,7 @@ $\mathcal S_q$の構成、各対象のbounding、および整数係数への精�
 
 \begin{theorem}[相対KSと五重積の一次係数]
 \label{v15:thm-relative-nonzero}
+注意\ref{v15:rem-relative-source}の幾何的な一次比較を仮定する。
 相対族の全Hochschild Kodaira--Spencer類は
 \[
  \kappa_{\rm rel}\in\HH^2(\mathcal S),\qquad
@@ -7936,7 +7937,7 @@ $z_E$を正の法方向の横断円板に対応するprimitive symbolとし、
 特に$d_E\ne0$である。
 Perutz--Sheridan \cite[\S9.4]{PSRel}は、実際に構成した相対圏が
 \cite[Assumption~5.2]{SheridanVersality20v15}を満たすこと、すなわち
-その一次変形類が$\mathsf{co}(z_E)$であることを確認している。
+その一次変形類が$\mathsf{co}(z_E)$であることを述べている。
 さらに\cite[\S6.1, (6.3)]{SheridanVersality20v15}の比較から
 \begin{equation}\label{v15:eq-relative-co-pss}
         \kappa_{\rm rel}
@@ -7974,7 +7975,13 @@ $\kappa_{\rm rel}\ne0$と$\tau'(0)\ne0$は同値である。
 前定理はこの公刊された判定を入力とするものであり、
 neck-stretchingとgluingの独立な完全証明をここで与えたものではない。
 smooth-divisorの場合のsphere bubblingの扱いは同論文Remark~4.10に記載される。
-また\cite[\S9.4]{PSRel}による一次類の確認は、同論文Proposition~57の変形として述べられている。
+また\cite[\S9.4]{PSRel}は一次類の比較を同論文arXiv版のProposition~7.1の変形として述べ、証明を省略している。
+そこで参照された\cite[Lemma~4.9]{SheridanVersality20v15}の球面バブル排除は
+単一の滑らかな因子には直接適用できない。Remark~4.10が要請する追加の
+正則性と、相対圏における補助標点を忘れる操作との整合が必要である。
+本稿では巻数一の先頭項と式\eqref{v15:eq-relative-co-pss}を解析的入力として仮定する。
+以下、非分岐性、全small relative一般ファイバーのHMSと自然座標の幾何的同定は
+この入力に依存する。形式級数自体についての算術的計算は独立である。
 ここでは正の単調性を仮定するcompactification定理や、
 別の境界成分の変数を$1$へ特殊化する操作を使用していない。
 \end{remark}
@@ -8987,7 +8994,7 @@ arXiv:1505.03698v2, Theorem~1.1 and Proposition~2.20.
 \url{https://arxiv.org/abs/1505.03698}.
 \bibitem{CompanionI}
 \emph{Calabi--Yau三次元補集合のHochschild理論：偏極復元と曲率変形},
-論文I, 2026年12月12日, 再開稿 v0.1.
+論文I, 2026年12月12日, 再開稿 v0.2.
 \path{papers/hochschild-polarization.tex}.
 
 \bibitem{Orlov05v15} D.~Orlov,

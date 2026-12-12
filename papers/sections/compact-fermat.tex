@@ -1,0 +1,227 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.11
+\section{五次と二重八次での全空間の比較}\label{sec:compact-fermat}
+
+滑らかな五次三次元多様体と滑らかな超平面切断、
+または滑らかな八次曲面に分岐する$\Pp^3$の二重被覆と滑らかな超平面逆像を
+$(X,D)$とする。$\lambda[D]$、$\lambda>0$でK\"ahler類を固定する。
+以下のデータを用いる。$a_iw_i=h$、$w_0=1$である。
+\[
+\begin{array}{c|c|c|r|r|r}
+ h &(a_1,a_2,a_3,a_4)&(w_1,w_2,w_3,w_4)&|G|&\mu&\text{四重点数}\\ \hline
+ 5 &(5,5,5,5)&(1,1,1,1)&125&256&5\\
+ 8 &(2,8,8,8)&(4,1,1,1)&128&343&2
+\end{array}
+\]
+ここで$G=\ker(\prod_{i=1}^4\boldsymbol\mu_{a_i}\xrightarrow{\prod}\boldsymbol\mu_h)$、
+$\mu=\prod_i(a_i-1)$である。$G$は$x_0$を固定して残りに対角的に作用する。
+$\mathfrak P=[\Pp(1,w_1,w_2,w_3,w_4)/G]$で重み付き射影空間にもstackを用いる。
+\[
+ F_t=\sum_{i=1}^4x_i^{a_i}+x_0x_1x_2x_3x_4+t x_0^h,\qquad
+ \mathfrak Z=(F_t=0)\subset\mathfrak P\times\A^1_t .
+\]
+$\mathcal Y$を論文II\cite[\S\S 3--5]{CompanionII}の射影的crepant細分上の
+$F_t$の全変換とする。族は必要に応じて$t=0$で完備化する。
+$Y_0$は五次では五成分、二重八次では四成分の被約SNCスキームである。
+
+\begin{theorem}[二つの最大退化と小相対圏]\label{thm:fermat-relative-disk}
+$R=\C[[q]]$とし、$q$は$D$との交点数を記録する。
+定理\ref{thm:proper-relative-generation}の小相対圏に対して、ある
+$\psi\in qR$と同値
+\[
+ D^\pi\mathcal C_R\simeq
+ \Perf(\mathcal Y\times_{t\mapsto\psi(q)}\Spec R)
+\]
+が存在する。特殊fiberで使うのは次の包含を保つ同値である。
+\[
+ (\W(X\setminus D),\F_{\mathrm{ex}}(X\setminus D))
+ \simeq (D^b_{\mathrm{coh}}(Y_0),\Perf(Y_0)).
+\]
+比較は$\mu$個の実際の消滅球面上で構成され、それらはbounding後に
+$D^\pi\mathcal C_R$をsplit生成する。次の三条件は同値である。
+\begin{enumerate}
+\item $\psi\ne0$。
+\item 指定球面の相対変形が、ある$R/(q^m)$上で定数変形と準同値でない。
+\item $\C((q))$上の小相対圏の分裂閉包がhomologically smoothである。
+\end{enumerate}
+いずれかの条件が成り立てば、任意の許されるNovikov体で
+\[
+ D^\pi\F^{\mathrm{sm}}(X,D;\Lambda^{\mathrm{sm}})^{\mathrm{bc}}
+ \simeq
+ \Perf(\mathcal Y\times_{t\mapsto\psi(T^\lambda)}\Spec\Lambda^{\mathrm{sm}})
+\]
+を得る。さらに定理\ref{thm:compact-smoothing-criterion}の巻数一の一次比較を
+この球面系上で仮定すれば、三条件が成り立ち、$\psi'(0)\ne0$である。
+\end{theorem}
+
+\subsection{解消と同時に基底変更できる生成対象}
+
+\begin{lemma}\label{lem:fermat-relative-ambient}
+$\Perf(\mathfrak Z)\simeq\Perf(\mathcal Y)$が$\A^1_t$上で成立し、
+特殊fiber、$\Spec R$への上記の引き戻し、体への係数変更と両立する。
+特殊fiberでは同じ構成が有界連接圏の同値に延びる。
+\end{lemma}
+\begin{proof}
+$\mathfrak P$の粗空間を$P$、細分後を$\widetilde P$とする。
+論文IIの格子と厳密支持関数の証明書により、$\widetilde P\to P$は同じトーラスを持つ
+射影的crepant解消である。$\mathfrak P$は余次元一で慣性のないcanonical stackで、
+$\mathcal O(h)$は$P$上の可逆層$L$から来る。
+実際、座標を固定する重み付きスカラーと群元$(z,g)$について、
+$x_0\ne0$なら$z=1$、$x_i\ne0$なら$z^{w_i}g_i=1$より$z^h=1$である。
+$x_0=0$の一般点ではさらに$z^{h-1}=1$、
+他の座標因子の一般点では積条件からも安定化群は自明である。
+
+Baranovsky--Pecharich\cite[Theorem 3.1]{BP10}を境界係数零で使う。
+$\mathfrak P\times_P\widetilde P$上の核の押し出しが与えるambientの同値は、
+両射影からの$P$上の複体の引き戻しが核の上で同じなので
+$\Perf(P)$線型である。より明示的には、この核を導来相対積に押し出して
+積分変換を取れば、射影公式がtensor積に関する整合性も与える。
+両ambientは滑らかなので有界連接圏はperfect圏であり、Ind完備化により
+$\mathrm{QC}(P)$線型な準連接導来圏の同値となる。
+
+$H\subset P\times\A^1_t$を$L$の切断$F_t$の零点とする。
+$\mathrm{QC}(H)$を$\mathrm{QC}(P)$上でtensorする。
+Ben-Zvi--Francis--Nadler\cite[Corollary 3.22, Theorem 4.7]{BFN}により
+\[
+ \mathrm{QC}(\mathfrak P\times_P^{\mathbf L}H)
+ \simeq\mathrm{QC}(\widetilde P\times_P^{\mathbf L}H).
+\]
+ここで準射影スキームと標数零の線型群商はいずれもperfect stackである。
+両積は通常の積である。実際、$\A^1_t$を加えた後の二項Koszul解像の微分は
+どちらのambientでも非零因子による乗法になる。
+各$t$でも同じことが成立し、族は$t$上平坦である。
+従ってさらに基底変更しても通常の族が得られる。tensor積の結合性から同値も
+引き戻しと可換である。完備環や体のスペクトルへの変更もaffineな変更であり、
+準連接代数の加群を取る同じ操作でよい。compact対象に制限すれば主張の同値を得る。
+
+$t=0$上の両閉埋込みによる引き戻しは上記tensorで単位を付ける関手なので、
+その右随伴である直像とも同値は可換である。有界連接性は閉埋込みによる
+直像で検出でき、ambientの同値は有界連接性を保つ。これで最後の主張も従う。
+二つのambientの絶対積の上で同じ方程式を二回切る操作は行っていない。
+\end{proof}
+
+\begin{lemma}\label{lem:fermat-simultaneous-generator}
+$\mathcal Y$上にperfect対象$\mathcal P$が存在し、全空間と上記各基底変更後に
+split生成する。中心の$\mathcal P_0$の総自己射$A_\infty$代数は
+$\mu$個の消滅球面の総自己射代数に準同型同値で、cohomologyは次数$0,3$だけにある。
+\end{lemma}
+\begin{proof}
+Lekili--Ueda\cite[Theorem 4.1, (4.11)の直前, \S8]{LU22}の
+普遍族上の生成対象を使う。五次では同論文の$(u_1,u_5)=(1,t)$に制限する。
+二重八次では$p=x_0x_2x_3x_4$と置き、
+\[
+ x_1^2+px_1=(x_1+p/2)^2-p^2/4
+\]
+とする。$p$と$x_1$は重みも$G$指標も同じである。
+新しい$x_0$を$\sqrt{-1}\,x_0/2$とすれば、同論文の
+$(u_2,u_8)=(1,256t)$の族となる。どちらも中心は$(1,0)$である。
+同論文の対角群で$x_0$への作用を重み付きスカラーで割り出せば残る群は$G$である。
+特に二重八次で$t$の平方根を取る必要はない。
+
+普遍族からこの一変数族への制限、および各fiberへの制限はaffineな基底変更である。
+$\mathcal G$を普遍生成対象、$f$をこうした射とすると、
+$R\Hom(Lf^*\mathcal G,M)=0$なら$R\Hom(\mathcal G,Rf_*M)=0$なので
+$Rf_*M=0$、従って$M=0$である。perfect stackのcompact生成性により
+$Lf^*\mathcal G$がperfect圏をsplit生成する。補題\ref{lem:fermat-relative-ambient}
+でこれを移したものが$\mathcal P$である。
+
+中心での総代数の比較は\cite[Theorem 1.7(i),(ii)の証明]{LU22}である。
+$C_j$をそこで用いる$A_j$型有向箙の道代数とし、
+五次で$C=C_4^{\otimes4}$、二重八次で$C=C_7^{\otimes3}$とすれば、
+cohomology代数は次数三の自明拡大$C\oplus C^\vee[-3]$となる。
+普遍族の同じ計算は基底上自由である。射影平坦な超曲面のperfect対象の
+導来Homは基底変更と可換であり、有限群の不変部分を取る操作も完全である。
+従って球面の個々の射影冪等元は中心の$\operatorname{End}^0(\mathcal P_0)$から
+定数の冪等元として持ち上がり、全族で直和分解できる。
+中心で総対象を対応させる同値の下で、これらの直和因子を選べばよい。
+個々の球面を特定の剰余体の指標捻りと同定する必要はない。
+\end{proof}
+
+\subsection{二通りの一次検出と生成}
+
+\begin{proof}[定理\ref{thm:fermat-relative-disk}の証明]
+論文IIの中心の中央chartで$t$はそれぞれ
+\[
+ -u_1u_2u_3u_4(1+u_1+u_2+u_3+u_4),\qquad
+ -u_2u_3u_4(u_1^2+u_1+u_2+u_3+u_4)
+\]
+である。従って一般の二重交叉で$xy=t$であり、一次非自明である。
+同論文の大域分割と交叉計算では全stratumが有理で、双対複体は順に
+$\partial\Delta^4$と二つの四面体を境界で貼った$S^3$である。
+構造層の交代解像から$H^1(\mathcal O_{Y_0})=H^2(\mathcal O_{Y_0})=0$を得る。
+反標準の平坦な半安定族で滑らかな一般fiberを持ち、$N^3\ne0$の最大退化である。
+従って補題\ref{lem:finite-window-ks}と系\ref{cor:alternate-brane-generators}
+のB側の議論を適用できる。
+
+A側ではFermat代表の補集合は$\sum_i x_i^{a_i}=1$のMilnor fiberである。
+滑らかな組の連結な変形に沿うLiouville同定は\cite[\S\S4--5]{CompanionII}による。
+Milnor fiberは$\mu$個の三次元球面のbouquetのホモトピー型を持つので
+$H^1(X\setminus D)=H^2(X\setminus D)=0$である。
+Gysin完全列と$D$の連結性から$b_2(X)=1$となる。
+\cite[Theorems 1.7, 6.11, \S8]{LU22}のcompactの同値を使い、
+wrappedの同値はcompact上の有限なYoneda加群による同定を通じて取る。
+このときcompact対象は表現可能加群に移るので包含と両立する。
+これと補題\ref{lem:fermat-relative-ambient}で所望の中心の同値を得る。
+
+\cite[Remark 1.1, Definition 1.2]{GaSh25}の円錐として$\mathbb R_{\ge0}D$を取る
+。豊富でsemiample、反標準類の持ち上げは零でよい。
+Liouville領域$W$は補集合の変形レトラクトで、
+Thom同型$H_2(X,W;\Z)\simeq H_0(D;\Z)$により係数は交点数一変数となる。
+体積形式による整数gradingで$q$の次数は零である。
+消滅球面はexactで、$H^1(S^3)=0$によりgradingを持ちspinである。
+有限個なのでcompletionの負のLiouville流で同時に$W$の内部に置ける。
+この流は原始形式を正定数倍し、コンパクトなexact対象上では
+exact Lagrangian isotopyを与えるから、中心の比較を変えない。
+
+以上と補題\ref{lem:fermat-simultaneous-generator}により
+命題\ref{prop:compact-formal-dichotomy}、定理\ref{thm:proper-relative-generation}
+を適用できる。特に条件1と3は同値であり、条件2は1を含意する。
+逆に$e=\operatorname{ord}_q\psi<\infty$なら、引き戻した最小模型の
+最初の変化は次数$e$にあり、類はB側一次類の非零倍である。
+これが$q^{e+1}$を法として定数族と同値なら、中心の自己同型を定数に延長して
+合成し、中心上恒等の同型とできる。両最小模型の微分は次数から恒等的に零である。
+bar構成上でこの同型の対数を取ると、$q$進冪零性と標数零により
+$q$で割り切れるcoderivationとなる。実際、同型の整数乗の余積保存式を
+冪指数の多項式として零で微分すればよい。
+共役による構造の変化が次数$e$からなら、対数と定数構造の交換子も
+次数$e$からであり、その次数$e$の項は同じである。
+これは$\exp(\operatorname{ad})-1$が$\operatorname{ad}$と
+定数項1の級数の積だからである。従って最初の変化はcoboundaryとなり矛盾する。
+条件2の同値は指定対象を保つ$R/(q^m)$線型準同値で判定した。
+最後の一次比較を置く場合は定理\ref{thm:compact-smoothing-criterion}から従う。
+\end{proof}
+
+\begin{remark}[商の方程式から見た検算]\label{rem:fermat-path-ks}
+解消前でもB側一次類を検出できる。$\mathfrak Z$上で各単項式の変数を
+順に掛けるときの部分積の重みと指標に対応する線束を全て取る。
+各道は$\mathcal O$から$\mathcal O(h)$までの切断の合成で、中心で
+$F_0$の五つの道の和が零になる。
+自己$\Ext^1$は零である。実際、射影超曲面の構造層完全列と
+重み付き射影空間の中間消滅、有限群の平均化を使えばよい。
+一次類が零なら補題\ref{lem:finite-window-ks}と同様に
+道の和を零のまま保つ矢の持ち上げがある。
+各矢は$x_i+t\delta$と書ける。ここで$t^2=0$で、
+補正は出現ごとに異なってよい。一次族で$F_0=-t x_0^h$なので、
+$t$倍による中心の切断の単射を使うと、中心の関係
+\[
+ -x_0^h+\sum_{\text{一つの矢を置換した道}}
+              x_{i_1}\cdots\delta\cdots x_{i_r}=0
+\]
+を得る。中心の幾何点$[1:0:0:0:0]$で各補正項は零であり、矛盾する。
+この点を一次族の点に持ち上げることは仮定していない。
+この有限族と普遍生成対象を併せたfull部分圏からの制限を用いれば、
+生成対象上の非零性も再確認できる。
+\end{remark}
+
+\begin{remark}[A側の残る入力]\label{rem:fermat-first-order-gap}
+論文III\cite{CompanionIII}の五次の非分岐比較は
+\cite[\S9.4]{PerSher}の記述と\cite[(6--3), Lemma 6.4]{SherVers}を入力とする。
+特に前者が省略した議論で参照する\cite[Lemma 4.9]{SherVers}は
+niceまたはamb-niceの場合の球面バブル排除であり、
+同論文Remark 4.10は単一の滑らかな因子の場合に追加の正則性の議論を求めている。
+本節の非分岐結論でも、この解析的入力を独立に証明済みとは扱わない。
+$\psi\ne0$だけでも十分だが、定数の場合を排除する証明は別途必要である。
+従って全空間の生成と、滑らかな一般fiberへの到達を区別する。
+本節は既知のMilnor fiber HMSを使い、最大退化の成分からの
+Weinstein貼り合わせを構成するものではない。また別定義の絶対圏との比較も含まない。
+\end{remark}

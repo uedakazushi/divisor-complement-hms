@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.10}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.11}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.10}
+\date{2026年12月12日\quad 研究草稿 v0.11}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -39,6 +39,8 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 全cup環のlog模型との分裂や、Hodge構造の圏論的実現は仮定しない。
 三次元で$b_2(X)=1$のとき、中心の同値と有限線束族のbrane実現、相対一次類の比較を
 仮定して、一次非自明な平滑化の一般fiberへのHMS延長判定を与える。
+五次と二重八次では、消滅球面から小相対圏全体を離散付値環上で比較し、
+平滑化への到達をこの有限部分圏の変形の非定数性に帰着する。
 
 一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
 Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
@@ -55,7 +57,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.10）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.11）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -160,6 +162,16 @@ Ganatra--Sheridan\cite[Theorem 1.12]{GaSh25}の生成判定との関係を
 一方、系\ref{cor:raw-quintic-obstruction}は五つの座標超平面の和そのものを
 滑らかな五次三次元多様体の超平面補集合の中心候補から除く。
 
+第\ref{sec:compact-fermat}節ではLekili--Ueda\cite{LU22}のMilnor fiber HMSと
+論文IIの最大退化を用いる。Baranovsky--Pecharich\cite{BP10}の相対核を
+Ben-Zvi--Francis--Nadler\cite{BFN}の導来基底変更で族全体に移す。
+論文IIIの五次の商stack上の比較に対し、ここでは二重八次も扱い、
+解消したスキーム上で定数の場合を含む比較を行う。
+命題\ref{prop:cy-threefold-generation-jump}により、特殊fiberでの生成から
+一般fiberでの生成への移行に追加の議論が必要なことも分かる。
+定理\ref{thm:fermat-relative-disk}の非分岐結論に必要な解析的入力は
+注意\ref{rem:fermat-first-order-gap}に明示した。
+
 \subsection{四次元で現れる限界と整数情報}
 
 定理\ref{thm:cy4-hilbert-collision}は、同一の四次元$X$上で
@@ -211,6 +223,8 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 
 \input{sections/all-dimensional-log-degeneration}
 \input{sections/compact-smoothing}
+\input{sections/compact-generation-example}
+\input{sections/compact-fermat}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
@@ -285,6 +299,21 @@ Geom. Topol. \textbf{24} (2020), 747--884, Remark~1.26, \S6.
 \bibitem{PerSher} T.~Perutz and N.~Sheridan,
 \emph{Constructing the relative Fukaya category}, \S9.4.
 \url{https://arxiv.org/abs/2203.15482v2}.
+\bibitem{LU22} Y.~Lekili and K.~Ueda,
+\emph{Homological mirror symmetry for Milnor fibers via moduli of $A_\infty$-structures},
+J. Topol. \textbf{15} (2022), 1058--1106.
+Theorems~1.7, 4.1, 6.11, (4.11), \S8.
+\url{https://arxiv.org/abs/1806.04345}.
+\bibitem{BP10} V.~Baranovsky and J.~Pecharich,
+\emph{On equivalences of derived and singular categories},
+Cent. Eur. J. Math. \textbf{8} (2010), 1--14.
+arXiv版Theorem~3.1.
+\url{https://arxiv.org/abs/0907.3717}.
+\bibitem{BFN} D.~Ben-Zvi, J.~Francis and D.~Nadler,
+\emph{Integral transforms and Drinfeld centers in derived algebraic geometry},
+J. Amer. Math. Soc. \textbf{23} (2010), 909--966.
+arXiv版Corollary~3.22, Theorem~4.7.
+\url{https://arxiv.org/abs/0805.0157v5}.
 \bibitem{GaSh25} S.~Ganatra and N.~Sheridan,
 \emph{The cyclic open--closed map and variations of Hodge structures},
 arXiv:2511.04498v1 (2025), Remark~1.1, Definition~1.2, Theorems~1.12, 1.17.
@@ -315,7 +344,7 @@ Publ. Math. IH\'ES \textbf{40} (1971), 5--57,
 \url{https://doi.org/10.1007/BF02684692}.
 \bibitem{CompanionI}
 \emph{Calabi--Yau三次元補集合のHochschild理論：偏極復元と曲率変形},
-本研究の論文I, 2026年12月12日, 再開稿 v0.1.
+本研究の論文I, 2026年12月12日, 再開稿 v0.2.
 \path{papers/hochschild-polarization.tex}.
 \bibitem{CompanionII}
 \emph{重み付きFermat三次元多様体の因子補集合と鏡のKummer模型・整数モノドロミー},
@@ -323,7 +352,7 @@ Publ. Math. IH\'ES \textbf{40} (1971), 5--57,
 \path{papers/fermat-mirror-models.tex}.
 \bibitem{CompanionIII}
 \emph{五次鏡の整数生成と相対HMS：分岐変形・高次巡回作用・自然座標},
-本研究の論文III, 2026年12月12日, 再開稿 v0.1.
+本研究の論文III, 2026年12月12日, 再開稿 v0.2.
 \path{papers/integral-mirror.tex}.
 \bibitem{RelativeModel}
 \emph{最初の三次元相対鏡模型：exact Lefschetz構造・相対dg模型・directed積の有限判定},

@@ -1,0 +1,158 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.11
+\subsection{平滑化で六線束の生成性が失われる例}
+
+系\ref{cor:alternate-brane-generators}では二つのfiberで生成を仮定した。
+各線束の変形が一意でも、それらから他の対象を作る直和分解は変形できないことがある。
+以下ではこの点を射影束と二重被覆で示す。
+
+\begin{proposition}[三次元での生成性の変化]
+\label{prop:cy-threefold-generation-jump}
+$R=\C[[t]]$上の射影平坦族$\mathcal Y$と、その上の六つの線束が存在して、
+次の条件を満たす。
+\begin{enumerate}
+\item 特殊fiber $Y_0$は滑らかな二成分がK3曲面に沿って交わる被約SNC三次元多様体であり、
+一般の二重交叉点で局所式$xy=t$を持つ一次非自明な平滑化である。
+一般fiber $Y_\eta$は滑らかな射影Calabi--Yau三次元多様体である。
+\item 両fiberで双対化層は自明で、各線束の自己$\Ext^1,\Ext^2$は零である。
+\item 六線束の制限は$\Perf(Y_0)$をsplit生成するが、
+$\Perf(Y_\eta)$では全ての線束から$\mathcal O_{Y_\eta}$への導来Homが零である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\paragraph{射影束の変形.}
+$B=\Pp^1_R$上で、$H^1(B,\mathcal O_B(-2))\simeq R$の元$t$に対応する拡大
+\[
+ 0\longrightarrow\mathcal O_B\longrightarrow E
+ \longrightarrow\mathcal O_B(2)\longrightarrow0
+\]
+を取る。$E_0=\mathcal O\oplus\mathcal O(2)$であり、
+$E_\eta\simeq\mathcal O(1)^{\oplus2}$である。
+実際、体上で非零拡大は端の定数倍を除いて一意であり、
+二つの斉次座標による$\mathcal O\to\mathcal O(1)^{\oplus2}$がその例である。
+商の規約で
+\[
+ \pi\colon P=\Pp_B(E)\longrightarrow B,\qquad Z=P\times_R\Pp^1_R
+\]
+とする。線束を加法的に書き、$H$を普遍商、$F$を$B$から、
+$T$を最後の因子からの$\mathcal O(1)$の引き戻しとする。
+$\det E=\mathcal O_B(2)$なので射影束の標準束公式から
+$A=-K_{Z/R}=2H+2T$である。
+
+\paragraph{二重被覆.}
+$A_0$は大域生成されるので、Bertiniの定理で滑らかな切断面
+$S=(s_0=0)$を選べる。$Z_0$は射影直線束と射影直線の積なので
+$H^{>0}(Z_0,\mathcal O)=0$である。
+$0\to K_{Z_0}\to\mathcal O_{Z_0}\to\mathcal O_S\to0$とSerre双対性から
+$S$は連結で$H^1(S,\mathcal O_S)=0$、随伴公式から$K_S$は自明である。
+従って$S$はK3曲面である。
+$j=1,2$について、$\pi_{0*}\mathcal O(2jH)=\operatorname{Sym}^{2j}E_0$
+は非負次数の線束の和で高次直像は零だから、
+K\"unneth公式により$H^1(Z_0,jA_0)=0$である。
+従って乗法$t$の完全列と有限生成性、Nakayamaの補題により
+これらの線束の切断は$Z$上に持ち上がる。
+
+$s_0$の持ち上げを$s$とし、$G\in H^0(Z,2A)$を、
+$G_0|_S$が恒等的には零でなく、かつ$(s^2+tG)_\eta$の零点が滑らかになるように選ぶ。
+実際、第一条件は$2A_0$の大域生成と持ち上げから実現できる。
+そのような$G$を一つ固定して$tH^0(Z,2A)$の元を加えると、
+一般fiberの切断空間で$s^2+tG$の動く範囲はZariski稠密である。
+これは局所化で切断空間の全体を張る$R$格子の平行移動だからである。
+$Z_\eta\simeq(\Pp^1_\eta)^3$で$2A_\eta$は次数$(4,4,4)$を持つので、
+再びBertiniの定理を適用できる。
+
+線束$A$の全空間内に
+\[
+ p\colon\mathcal Y=\{w^2=s^2+tG\}\longrightarrow Z
+\]
+を取る。モニックな二次式なので有限平坦であり、
+$p_*\mathcal O_{\mathcal Y}=\mathcal O_Z\oplus\mathcal O_Z(-A)$となる。
+従って$\mathcal Y$は$R$上射影平坦である。
+一般fiberは分岐因子の滑らかさから滑らかであり、
+特殊fiberは$w=\pm s_0$で与えられる二つの$Z_0$が$S$に沿って横断する。
+$G$が単元の二重交叉点では$x=w-s,\ y=(w+s)/G$が局所座標の一部をなし、
+$xy=t$となる。補題\ref{lem:finite-window-ks}の最後の議論で一次非自明性が従う。
+随伴公式で$\omega_{\mathcal Y/R}=p^*(K_{Z/R}+A)$は自明である。
+各$b\in\{0,\eta\}$で$H^{>0}(Z_b,\mathcal O_{Z_b})=0$なので、
+上の直像分解と三次元Serre双対性から、各$Y_b$の構造層のcohomologyは
+次数$0,3$で基礎体、他では零である。これは幾何的連結性と各線束の自己Extの主張を与える。
+
+\paragraph{特殊fiberでの生成.}
+$P$上の三線束の集合を$\mathcal L=\{H,H+F,3H-2F\}$とする。
+求める六線束は
+\[
+ p^*(L-T),\quad p^*(-L+T)\qquad (L\in\mathcal L)
+\]
+である。まず$\mathcal L$が$P_0$上で全ての$aH+bF$をsplit生成することを示す。
+以下、特殊fiberへの制限を省略する。
+$H,H+F$から、基底の二座標のKoszul完全列を捻って
+全ての$H+bF$を得る。また完全列
+\[
+ 0\longrightarrow\pi^*(E\otimes\det E)(-2F)
+ \longrightarrow\pi^*\operatorname{Sym}^2 E\otimes\mathcal O(H-2F)
+ \longrightarrow\mathcal O(3H-2F)\longrightarrow0
+\]
+がある。実際、$\pi^*E\to\mathcal O(H)$の核は$\pi^*\det E\otimes\mathcal O(-H)$で、
+対称二乗の核はこの直線と$\pi^*E$の積である。
+中央項は既に生成した線束の和なので、左端の
+$\mathcal O\oplus\mathcal O(2F)$も得られる。
+基底上で相異なる二点に消える切断$\mathcal O\to\mathcal O(2)$の余核は
+二つの点層の直和である。一方の点層と$\mathcal O$から$\mathcal O(1)$を得る操作を
+引き戻すと、直和因子を許して$\mathcal O(F)$が得られる。
+よって全ての$bF$を得る。最後に普遍商の完全列を捻った
+\[
+ 0\to\mathcal O((a-1)H+(b+2)F)\to
+ \pi^*E\otimes\mathcal O(aH+bF)\to\mathcal O((a+1)H+bF)\to0
+\]
+で$a$について両方向に帰納すればよい。
+
+双対を取ると$-\mathcal L$も同じ線束を全てsplit生成する。
+従って$Z_0$上で被覆に引き戻す前の六線束から全ての$aH+bF\pm T$を得る。
+最後の$\Pp^1$上でも上の二点の議論を捻って使えば、
+$\mathcal O(-1),\mathcal O(1)$から全ての捻りが得られる。
+よって全ての$aH+bF+cT$を得る。特に$H+F+T$は非常に豊富である。
+実際、$E_0$の大域生成が$P_0$の基底と射影空間の積への閉埋込みを与える。
+従って$H+F+T$の全ての冪は$\Perf(Z_0)$をsplit生成し、
+$p_0$が有限なのでその引き戻しも$\Perf(Y_0)$をsplit生成する。
+ここで最後の主張は、準連接導来圏で$p_{0*}$が保守的であることと随伴から
+引き戻しがcompact生成系になることによる
+\cite[Theorems 2.1.2, 3.1.1]{BVdB03}。
+
+\paragraph{一般fiberの直交対象.}
+$Z_\eta$の三因子を基底、射影束のfiber、最後の因子の順に取ると
+$H=(1,1,0),\ F=(1,0,0),\ T=(0,0,1)$である。
+従って六線束の引き戻し前の次数は
+\[
+ \pm(1,1,-1),\quad\pm(2,1,-1),\quad\pm(1,3,-1)
+\]
+であり、各々に$1$と$-1$が現れる。
+このいずれかを$D$と書くと、$-D$と$K_{Z_\eta}-D$はともに
+少なくとも一つの座標が$-1$なので、K\"unneth公式により全cohomologyが零である。
+直像分解と射影公式から
+\[
+ R\Hom_{Y_\eta}(p_\eta^*\mathcal O(D),\mathcal O_{Y_\eta})
+ \simeq R\Gamma(Z_\eta,\mathcal O(-D)\oplus\mathcal O(K_{Z_\eta}-D))=0.
+\]
+非零対象$\mathcal O_{Y_\eta}$が右直交に残るので、生成は成立しない。
+\end{proof}
+
+この例が否定するのは、各対象の自己$\Ext^1,\Ext^2$の消滅と特殊fiberでの
+split生成から一般fiberの生成を導く推論である。
+ここでの双対複体は一区間であり、最大退化ではない。さらに
+\[
+ \dim\HH^2(\Perf(Y_0))\ge98.
+\]
+実際、$Z_0$を固定して$w^2=s_0^2+\epsilon g$と置き、
+$g\in H^0(Z_0,2A_0)$を動かす。有限平坦な二重被覆なので、
+$Z_0$上の豊富線束の引き戻しの十分高い冪を共通に用いて
+補題\ref{lem:finite-window-ks}を適用できる。
+系\ref{cor:raw-quintic-obstruction}と同様に、全係数の普遍一次族で転送すれば、
+Hochschild一次類は$g$に線形である。
+$g|_S\ne0$ならその非零点で局所式は$xy=\epsilon$に直せるので、
+この線形写像の核は$s_0H^0(Z_0,A_0)$に含まれる。
+$\operatorname{Sym}^k E_0=\bigoplus_{i=0}^k\mathcal O(2i)$より
+$h^0(Z_0,kH+kT)=(k+1)^3$であり、下界は$5^3-3^3=98$となる。
+従って系\ref{cor:central-hh-rank}の$b_2(X)=1$での中心の同値も成立しない。
+定理\ref{thm:compact-smoothing-criterion}の連続した豊富線束の冪による生成は、
+両fiberでKoszul複体が使えるため、この問題を避けている。

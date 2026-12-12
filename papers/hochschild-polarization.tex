@@ -8,7 +8,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small CY三次元補集合のHochschild理論}\fancyhead[R]{\small 再開稿 v0.1}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small CY三次元補集合のHochschild理論}\fancyhead[R]{\small 再開稿 v0.2}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -22,7 +22,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau三次元補集合のHochschild理論\\偏極復元と曲率変形}
 \author{}
-\date{2026年12月12日\quad 再開稿 v0.1}
+\date{2026年12月12日\quad 再開稿 v0.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -60,7 +60,7 @@ Fermat五次の$256$個のcompact vanishing $S^3$には、
 では整数生成、四次分岐後の持上げ、および五対象間の五重積による変形検出を扱う。
 五次のcompactからwrappedへの全Hochschild変形類の抽象的延長は
 double-centralizer定理から従う。
-単一の滑らかな因子のlog PSS--closed--open比較から、
+単一の滑らかな因子に対する幾何的な一次比較を仮定して、
 複素相対polygon族のKodaira--Spencer類も非零と示す。
 従って五重積の係数は$\tau(q)=cq+O(q^2)$、$c\ne0$で、
 鏡の全curved族との抽象的形式比較は非分岐である。
@@ -81,7 +81,7 @@ cyclic open--closedと既存のperiod比較により、自然な座標は$Q(-\ps
 \clearpage
 
 \begin{quote}\small
-\textbf{再開稿・検証状態（2026年12月12日、v0.1）。}
+\textbf{再開稿・検証状態（2026年12月12日、v0.2）。}
 本文には既存資料の数学的内容と証明を統合している。
 これは既存証明の全件再検証前の研究稿であり、本文に証明があること、
 本稿の個別点検、有限計算、形式証明、外部査読を区別する。
@@ -350,7 +350,7 @@ $HF^2=0$によって曲率を全次数で除去する。
 整数HMSやderived moduliの表示ではない。
 
 相対polygon族との一次比較には、Sheridanのsmooth-divisorの場合の幾何的判定と、
-Perutz--Sheridanによる実際の相対圏の一次類の同定を用いる。
+Perutz--Sheridanが述べる実際の相対圏の一次類の同定を仮定する。
 定理\ref{v15:thm-relative-ks-nonzero}は、複素Fermat五次で
 \[
  \kappa_{\rm rel}\ne0,\qquad \tau'(0)\ne0
@@ -7441,7 +7441,7 @@ $P_j=M_t(-j e_0)$、$0\leq j\leq4$の間の五つの矢印を$a_j$とすると
 標数五を含む全係数で非零である。
 五次の複素相対Fukaya族では、対応するcompact対象の五重積を
 $\tau(q)\operatorname{id}$と書けば、相対KSの非零性は$\tau'(0)\ne0$に帰着する。
-次節では既存の幾何的比較からこの非零性を証明する。
+次節では幾何的比較を仮定してこの非零性を証明する。
 事前に固定した矢印とorientationに対する複素数$\tau'(0)$の値は計算しない。
 
 \section{相対Kodaira--Spencer類の非零性と非分岐の形式比較}
@@ -7462,7 +7462,11 @@ Sheridanは\cite[Remark~1.26]{SheridanVersality20v15}で、
 以下はそこで公刊された結果を入力とする帰結であり、
 neck-stretchingとgluingの独立な解析的証明を本稿で追加したという意味ではない。
 実際の相対polygon圏の一次類については、Perutz--Sheridan
-\cite[\S9.4]{PSRel}が同論文Assumption~5.2の成立を確認している。
+\cite[\S9.4]{PSRel}は\cite[Assumption~5.2]{SheridanVersality20v15}の成立を述べ、証明を省略している。
+そこで挙げられたLemma~4.9は単一の滑らかな因子に直接は使えない。
+\cite[Remark~4.10]{SheridanVersality20v15}は球面バブルを除く追加の正則性の議論を要請している。
+以下、相対一次類と巻数一のclosed--open像の比較、およびその規格化を幾何的入力として仮定する。
+非分岐性、一般fiberのHMSと座標の幾何的同定にもこの仮定が伝わる。
 \end{remark}
 
 \subsection{一般のstrict CY補集合におけるwrapped一次類}
@@ -7513,7 +7517,7 @@ $\operatorname{PSS}_{\log}$を定め、
 $U$はWeinsteinなのでclosed--openは同型
 \cite[Theorem~1.1]{Gan13}\cite[Theorem~6.3]{LU22}であり、$\alpha_E\ne0$を得る。
 
-\cite[\S9.4]{PSRel}による一次類の同定から、
+注意\ref{v15:rem-geometric-source}で仮定した一次類の同定から、
 実際の相対圏の$q$係数は$\mathsf{co}(z_E)$を表す。
 compact対象のfull inclusionに沿うclosed--openの自然性を用いれば
 \eqref{v15:eq-relative-log-ks}が従う。
@@ -8086,7 +8090,7 @@ Lemma~3.26, Theorem~3.32, Corollary~4.13.
 
 \bibitem{IntegralMirrorIII}
 \emph{五次鏡の整数生成と相対HMS：分岐変形・高次巡回作用・自然座標},
-本研究の別稿（論文III）, 2026年12月12日, 再開稿 v0.1.
+本研究の別稿（論文III）, 2026年12月12日, 再開稿 v0.2.
 \path{papers/integral-mirror.tex}.
 \bibitem{KellerV14} B.~Keller,
 \emph{Derived invariance of higher structures on the Hochschild complex},
