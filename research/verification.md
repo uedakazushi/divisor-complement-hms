@@ -15,8 +15,8 @@
 | 相対模型の厳密計算 | 現行 `relative_model` 5/5が終了コード0。既存4入口に巡回対称性・PBW不変量・固定被覆・二因子保存幾何・adapted metricの有限式を追加して全5入口を実行。 | Floer多角形のcount、解析的完備性・Floer traceの形式検証、一般証明を有限計算だけで証明したこと。 |
 | 形式証明器 | 未実施。 | Python・SymPyのassert成功を形式証明として扱わない。 |
 | LuaLaTeX組版 | v0.8相対模型61頁・主稿20頁をLuaLaTeX・latexmkで組版。終了コード0、PDF・SyncTeX生成、未解決参照・引用・欠落文字・overfull・LaTeX警告なし。変更節・導入・文献の選択頁を表示点検。 | 変更していない三独立稿・旧来のTeX研究ノートを再組版したとはしない。 |
-| GitHub mainへの反映 | 現行v0.8の本文・方針・再現資産を通常コミットで保存し、main取得後の内容照合を行う。確定した反映先は保存後に記す。 | ローカル生成だけを保存の証拠としない。PDF・中間生成物はGitで追跡しない。 |
-| research-hubの更新 | 対象repo保存後に最新READMEの該当行を更新する。新しい幾何と条件付き剛性、残る三入力、再開先を反映し、成否を別に確認する。 | 対象repo保存とhub更新を同一操作と扱わない。他研究の並行変更を上書きしない。 |
+| GitHub mainへの反映 | 現行v0.8の本文・方針・再現資産14ファイルを [c9cb615](https://github.com/uedakazushi/divisor-complement-hms/commit/c9cb61597b5589855a36e6636c6d127b9dd9aff6) に通常コミットで保存。mainをfetchし、全14ファイルの内容一致、ローカルindexとremote treeの一致、作業treeのclean状態を確認した。 | ローカル生成だけを保存の証拠としない。PDF・中間生成物はGitで追跡しない。 |
+| research-hubの更新 | 対象repo保存後に [b6122a3](https://github.com/uedakazushi/research-hub/commit/b6122a3e9a8d05589877135510d5e6eb70faa27c) で、新しい幾何・条件付き剛性・残る三Floer入力・再開先を反映。直前の最新READMEの該当行と版だけを変更し、mainの全内容を再取得して一致を確認した。 | 対象repo保存とhub更新を同一操作と扱わない。他研究の並行変更を上書きしない。 |
 
 ## 新しい幾何と巡回剛性の点検
 
