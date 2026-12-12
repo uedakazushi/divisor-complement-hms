@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.2}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.3}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.2}
+\date{2026年12月12日\quad 研究草稿 v0.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -53,7 +53,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.2）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.3）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -69,9 +69,17 @@ Lekili--Ueda \cite{LU24}は、K3曲面の滑らかな豊富因子補集合の
 wrapped/compact Fukaya圏を、鏡のtype~III退化の中心の
 coherent/perfect圏と比較する予想を提案し、次数二・四の場合を証明した。
 Hacking--Keating \cite[Theorem~1.1]{HK25}によるK3の場合の解決を背景に、
-本研究は高次元の因子補空間に対して、圏が保持するコンパクト化の情報を問う。
-具体的な三次元の鏡模型は別稿\cite{CompanionII}に置き、
-本稿では特定のHMS同値の構成に依存しない復元問題を扱う。
+研究全体では三次元の因子補空間HMSを目指す。
+その幾何的な課題は、最大正規交叉Calabi--Yau曲面を境界に持つ
+log Calabi--Yau三次元対の相対HMSと、その境界関手を保つ貼り合わせである。
+二次元でこの役割を果たすのが\cite[Lemma~2.18, Theorem~2.22]{HK25}である。
+三次元の一般構成、貼り合わせた空間の所望の因子補空間との同定は未解決である。
+具体的な三次元の鏡模型は別稿\cite{CompanionII}に保持する。
+
+本稿の独立した役割は、こうしたHMS構成を検証するために、
+圏が保持するコンパクト化・偏極の情報を調べることである。
+以下の復元定理は特定のHMS同値の構成を入力とせず、
+それら自体を三次元の相対HMSの証明とは扱わない。
 
 \subsection{復元の肯定的結果}
 
@@ -170,7 +178,7 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 同じ具体例で整数$\SH^6$は偏極を区別する。
 さらに全ての正のmultidegreeについて整数加法群から数値的な偏極を復元でき、
 標数三ではwrapped圏の非同値も得られた。
-境界のHodge構造も異なるため、残る主な問題は複素係数の圏から
+境界のHodge構造も異なるため、本稿の復元問題に残る核心は複素係数の圏から
 どの情報を回収できるかである。
 
 第一に、整数closed--open比較を必要な係数・向き付け・生成仮定の下で確認し、
@@ -184,6 +192,11 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 追加データがどのように対応するかを調べることが有用である。
 これらはいずれも本稿の定理とは区別した未解決問題である。
 
+研究全体の幾何的な次の課題は、境界の既知の四実次元Weinstein鏡を
+六実次元sectorの境界に実現し、cup関手と境界pushforwardを対応させることである。
+重なりの全strataの整合性、sectorial gluing、特定の因子補空間との同定を
+順に構成する必要がある。局所的な圏同値だけでこれらの工程は完了しない。
+
 \begin{thebibliography}{99}
 \bibitem{LU24} Y.~Lekili and K.~Ueda,
 \emph{On homological mirror symmetry for the complement of a smooth ample divisor in a K3 surface},
@@ -191,7 +204,8 @@ arXiv:2111.06541 (2021), Conjecture~1 and Theorem~2.
 \url{https://arxiv.org/abs/2111.06541}.
 \bibitem{HK25} P.~Hacking and A.~Keating,
 \emph{Homological mirror symmetry for projective K3 surfaces},
-arXiv:2503.05680 (2025), Theorem~1.1.
+arXiv:2503.05680 (2025), Theorem~1.1, Lemma~2.18,
+Theorems~2.22 and~2.52.
 \url{https://arxiv.org/abs/2503.05680}.
 \bibitem{GP20} S.~Ganatra and D.~Pomerleano,
 \emph{Symplectic cohomology rings of affine varieties in the topological limit},

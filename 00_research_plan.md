@@ -1,14 +1,18 @@
 # 因子補空間のHMS・圏論的復元・整数構造
 
-2026-12-12 / v0.2
+2026-12-12 / v0.3
 
 ## 研究固有の目標
 
-[Lekili–Ueda, arXiv:2111.06541](https://arxiv.org/abs/2111.06541) の高次元化を出発点に、滑らかな豊富因子の補空間のFukaya圏から、コンパクト化・偏極・整数構造・Hodge構造をどこまで回収できるかを調べる。具体的な鏡の退化模型と、模型に依存しない圏論的不変量を相互に検証する。
+[Lekili–Ueda, arXiv:2111.06541](https://arxiv.org/abs/2111.06541) の二次元の因子補空間HMSを三次元へ拡張する。滑らかなCalabi–Yau三次元多様体 $X$ と滑らかな豊富因子 $H$ に対し、補空間 $X\setminus H$ のwrapped／compact Fukaya圏を、適切な最大退化の中心 $Y_0$ のcoherent／perfect圏と比較することが研究の主目標である。
 
-**当面の公表上の中心は、全次元の復元定理、CY4の整数による偏極数値の復元、有限標数の圏の非同値を一つの自己完結した論文にすることである。** 主稿は [papers/divisor-complement-hms.tex](papers/divisor-complement-hms.tex)。既存の長い三次元の相対HMS・高次mixed比較を入力にせず、既知のlogスペクトル系列と体係数closed–open同型を使うため、主張と依存関係を明瞭にできる。整数構造による識別は全正multidegreeの復元へ強まり、有限標数では圏の非同値まで到達した。複素係数の圏からの偏極・Hodge復元を、次の核心として残す。
+**当面の中心課題は、最大正規交叉Calabi–Yau曲面境界を持つlog Calabi–Yau三次元対の相対HMSを構成し、その境界関手と全strataの整合を保って貼り合わせることである。** 二次元の一般構成 [Hacking–Keating, arXiv:2503.05680](https://arxiv.org/abs/2503.05680) の部品・境界・sectorial descentを三次元で実現する。部品の圏同値、境界pushforwardとcup関手の対応、貼り合わせ、得られたWeinstein多様体と $X\setminus H$ の同定をそれぞれ証明課題として分ける。ここでtype III境界とは双対複体が $S^2$ の最大正規交叉Calabi–Yau曲面を指し、各境界自身にKulikovのd-semistabilityを追加要求しない。
 
-もとの三次元の目標では、Brieskorn–Pham型のstack HMSに既知の定理がある。既存原稿の追加部分は、有限商への同変化、compact生成、crepantな幾何模型、整数モノドロミーにある。その有効な証明と計算を独立稿に保持する。一般高次元の幾何学的HMS、整数HMS、圏の内在的なHodge実現は未解決である。
+最初の対象は $Y=\operatorname{Bl}_C\mathbb P^3$、$C=\{x_0=0,\ x_1+x_2+x_3=0\}$、$D$ を四座標平面のstrict transformの和とする対である。その開部分 $U=\{uv=1+x+y\}\subset\mathbb A^2\times\mathbb G_m^2$ は、相対HMSの**入力となる代数的な開部分**である。この $U=X_{1,2}$ の開鏡は既知であり、[Gammage, *Local mirror symmetry via SYZ*, arXiv:2105.12863v2](https://arxiv.org/abs/2105.12863v2), Theorem 1.2により、$M=X_{2,1}=\{(a,b,c,t)\in\mathbb A^3\times\mathbb G_m:abc=1+t\}\simeq\mathbb A^3\setminus\{abc=1\}$ と同論文のstable polarizationのもとで $\mathcal W(M)\simeq\operatorname{Coh}(U)$ を得る。
+
+[Argüz, *Equations of mirrors to log Calabi–Yau pairs via the heart of canonical wall structures*, arXiv:2109.08664v3](https://arxiv.org/abs/2109.08664v3), §5, equation (5.2)の $d=1$・曲線パラメータ1への特殊化も同じ開鏡を与える。theta関数の和 $W=a+b+c+(abc-1)^{-1}$ をLGポテンシャル候補とし、**指定した境界 $D$ に対応するstop、またはこの候補の適切なLG完成を、既知の $M$ 上に構成する**。未解決なのは、この相対構造におけるcup–$i_*$対応、Hacking–Keatingの境界鏡との幾何的同定、全strataの互換と大域的な貼り合わせである。相対構成の新規性は未確認。詳細と文献の適用範囲は [研究ノート「三次元の相対HMSと貼り合わせ」](research/notes.md#三次元の相対hmsと貼り合わせ) を正本とする。
+
+Brieskorn–Pham型のstack HMSと、五次・二重八次などの具体的な退化模型は既存の出発点として保持する。元の目標に対して残る核心は、これらの特殊模型を越える関手的な部品構成と大域的な貼り合わせである。全次元の復元、CY4の整数による偏極数値の復元、有限標数の非同値は有効な独立成果であり、本文のある主公表稿 [papers/divisor-complement-hms.tex](papers/divisor-complement-hms.tex) に保持する。不変量の計算は鏡およびHMS関手の構成を完了させないため、主たる研究の優先順位は相対HMSへ置く。一般高次元の幾何学的HMS、整数HMS、圏に内在的なHodge実現は未解決である。
 
 ## 再開の入口と正本
 
@@ -20,6 +24,9 @@
 
 | 内容 | 仮定・範囲と証明の所在 |
 | --- | --- |
+| 最初のlog CY3対と境界 | $Y=\operatorname{Bl}_C\mathbb P^3$、$C=\{x_0=0,x_1+x_2+x_3=0\}$、$D$ は四座標平面のstrict transform。$K_Y+D=0$、境界の双対複体は四面体の境界。整数Picard格子による計算で $H^2(D;\mathbb Z)\simeq\mathbb Z(0)\oplus\mathbb Z(-1)^2$ の分裂を確認。研究ノート「三次元の相対HMSと貼り合わせ」。 |
+| 既知の開鏡とopen HMS | $U=X_{1,2}$ に対して $M=X_{2,1}\simeq\mathbb A^3\setminus\{abc=1\}$。Gammage, arXiv:2105.12863v2, Theorem 1.2のstable polarizationのもとで $\mathcal W(M)\simeq\operatorname{Coh}(U)$。Argüz, arXiv:2109.08664v3, §5, equation (5.2)も同じ開鏡を与える。方程式とopen HMSは既知成果。 |
+| 境界の既知HMSと残る相対比較 | Hacking–KeatingのTheorems 2.22, 2.52を境界 $D$ に適用できる。未構成なのは、既知の $M$ 上で指定境界に対応するstopまたはLG完成、cup–$i_*$対応、境界鏡との幾何的同定、全strataの互換、三次元の貼り合わせ。$W=a+b+c+(abc-1)^{-1}$ はLGポテンシャル候補であり、この相対比較は未証明、新規性も未確認。 |
 | 全次元のlog退化 | 滑らかな連結射影 $X$、$K_X\simeq\mathcal O_X$、滑らかな豊富因子、$n\ge2$。任意可換係数環。主稿 `thm:all-dim-log-degeneration`。associated graded環を記述し、全cup分裂は主張しない。 |
 | 次元・全Betti数の復元 | 標数零の次数付きHH cup環から次元と $X,D$ の全Betti数を回収。socleは原始中間コホモロジーのベクトル空間。主稿 `thm:all-dim-betti-reconstruction`、`thm:all-dim-socle`、`cor:all-dim-intrinsic-dimension`。 |
 | 整数による識別 | $H_1(X;\mathbb Z)=0$ なら $\operatorname{Tors}SH^2=\mathbb Z/\operatorname{div}[D]$。CY4の $H=aA+bB+C$ では $\operatorname{Tors}SH^6=(\mathbb Z/2)^2\oplus\mathbb Z/(8(12ab+2a+2b+1))$。主稿 `cor:all-dim-integral-divisibility`、`prop:cy4-integral-sh-six`。整数HHへの比較は別途必要。 |
@@ -29,24 +36,26 @@
 | 最小モノドロミーの剛性 | 射影strictly semistable退化、$\operatorname{rank}N^n=1$。$\kappa=2$ または奇数 $n$ で $\kappa=n+2$ の最高cycleの支持と整数edge全射性。幾何模型論文 `thm:mr-extremal-support`。全複体の同定には連結閉向き付け可能PL多様体仮定。 |
 | 既存CY3・整数五次鏡 | 三つの別稿に詳細な証明・例・反例・再現資産を保持。既存67検算を再実行したが、長い一般証明の全件再検証はしていない。個別の仮定・依存は本文と検証記録を確認する。 |
 
-上の新しい結果は本文に完全な証明を記載し、主要な論理と一次資料の入力を今回点検した。CY4の交叉・Hilbert・Smith計算は独立な方法でも確認した。**初出性は未確定**であり、外部査読・形式証明器による検証とは区別する。幾何的HMS、全cup/BV同型、圏論的Hodge復元を未証明のまま追加しない。
+不変量に関する新しい結果は本文に完全な証明を記載し、主要な論理と一次資料の入力を今回点検した。CY4の交叉・Hilbert・Smith計算は独立な方法でも確認した。最初のlog CY3対の幾何と境界格子の確認、既知のopen HMSと境界HMSの適用は、未構成の三次元相対HMSと区別する。**初出性は未確定**であり、外部査読・形式証明器による検証とは区別する。一般の幾何的HMS、全cup/BV同型、圏論的Hodge復元を未証明のまま追加しない。
 
 ## 優先課題と具体的な着手方法
 
-1. **主稿の公表準備。** GPのprimitive unitと任意係数への変更、Ganatra/CDRGGの任意標数・spin・gradingの適用は確認済み。一般の原始豊富境界の復元と具体的な整数格子による偏極復元について、先行性の照合を続ける。非原始境界の退化はGP既知、射影超曲面の超平面補集合のスペクトル分裂はBlakey既知という比較を維持する。達成基準は、既知部分と追加の帰結が明確で、他の長い三原稿を未検証入力に使わない一篇である。
-2. **複素係数での識別と整数圏への移送。** 複素wrapped圏が $L_k,M_k$ を区別するかが核心である。Hodge側では $\operatorname{Gr}^W_5H^4(U)=H^3(D)(-1)$ の $(4,1)$ 型が $56k-1,84k-29$ に分かれる例を用い、圏論的実現と必要な追加データを定義する。幾何的MHSやnegative cyclic群の加法的一致を比較写像の代用にしない。最初のcup積 $N^2\otimes N^2\to\operatorname{socle}$ は両者で同じなので、同じrank検査を繰り返さず、全cup・BV・高次演算の比較へ進む。別に、整数closed–open比較の向き付け・生成・係数環を確認し、全multidegree復元とBocksteinを整数線型圏へ移す。Ganatraの体係数定理だけから整数拡張を推論しない。
-3. **三次元の幾何模型。** 既知BP型HMSと有限商への同変化を分け、compact生成の仮定を保って幾何中心への比較を点検する。最小モノドロミーの剛性が五次と二重八次を特徴付ける範囲を明確にする。十次の指定局所模型のcrepant解消射の不存在を、全大域Kulikov模型の不存在へ拡張しない。
-4. **整数五次鏡のactual係数。** 論文III `v21:sec-finite-bar-model`、`v20:sec-finite-windows`、`v21:sec-character-coherence` から、原始markerを保つ有限bar/Koszul SDRで $c_5$ と整数mixed拡張を計算する。通常の二次微分の標的ではmod25を用い、mod5での零を $c_5=0$ の証明にしない。文字作用の一次homotopy補正を保持する。主稿の公表をこの独立課題の完了待ちにしない。
+1. **既知の開鏡に相対構造を付ける。** 上の $\operatorname{Bl}_C\mathbb P^3$、開鏡 $M=\mathbb A^3\setminus\{abc=1\}$ とopen HMS、既知の境界鏡を固定する。指定した $D$ に対応するstop、または $W=a+b+c+(abc-1)^{-1}$ の適切なLG完成を構成し、その境界sectorをHacking–Keatingの境界鏡と幾何的に同定する。達成基準は、境界の各曲面・曲線・点を含む相対図式の同値と、cup関手が $i_*:\operatorname{Coh}(D)\to\operatorname{Coh}(Y)$ に対応することの証明である。開鏡の方程式とopen HMSは既知成果として使い、指定コンパクト化との相対比較と区別する。候補 $W$ の有限臨界点は六つで全てMorse、臨界値も相異なることを確認したが、無限遠の制御・生成は未確認なので、次はLG完成と境界fiber・vanishing cyclesを調べる。既知のtoric／clusterの関手的HMSは対象の仮定と境界データを確認して利用し、この相対構成自体の先行性も調べる。
+2. **実際の五次模型の部品と貼り合わせ。** 論文IIの五次節とfan証明書から、五つの三次元成分・十個の二重曲面・十個の三重曲線・五つの四重点を持つ $\partial\Delta^4$ の図式を抽出する。各成分の境界鏡を整合させ、sectorial descentで貼り、得られたWeinstein多様体を五次超曲面の滑らかな超平面補空間と同定する。座標平面内の四曲線に沿うweighted graph模型との同定は未証明であり、既存の幾何模型の検証と分けて扱う。
+3. **Brieskorn–Pham型を越える三次元HMS。** 上の相対構成が扱える曲線中心・boundary修正・貼り合わせを定め、BP型の既知のstack HMSだけに依存しないクラスへ広げる。compact生成、有限群への同変性、grading、normal bundleと高重交叉の整合を確認する。五次・二重八次の模型と最小モノドロミーの剛性は比較に使うが、十次の指定局所模型のcrepant解消射の不存在を全大域Kulikov模型の不存在へ拡張しない。
+4. **独立した不変量論文の公表準備。** 全次元復元・CY4整数復元・有限標数非同値の有効な証明と検算を保持し、先行性を照合する。GPのprimitive unitと係数変更、Ganatra/CDRGGの任意標数・spin・gradingの適用は確認済み。非原始境界の退化はGP既知、射影超曲面の超平面補集合のスペクトル分裂はBlakey既知という比較を維持する。複素wrapped圏による $L_k,M_k$ の識別、整数closed–open比較、圏論的Hodge実現は独立した未解決課題として残す。Hodge側の $(4,1)$ 型 $56k-1,84k-29$ や、最初のcup積が両者で同じであるという障害を保存し、同じrank検査を繰り返さない。
+5. **整数五次鏡のactual係数。** 論文III `v21:sec-finite-bar-model`、`v20:sec-finite-windows`、`v21:sec-character-coherence` から、原始markerを保つ有限bar/Koszul SDRで $c_5$ と整数mixed拡張を計算する。通常の二次微分の標的ではmod25を用い、mod5での零を $c_5=0$ の証明にしない。文字作用の一次homotopy補正を保持する。主たる三次元相対HMSの構成を、この独立課題の完了待ちにしない。
 
 ## 現行一式と再現
 
 | パス | 役割 |
 | --- | --- |
-| `papers/divisor-complement-hms.tex` | 主公表稿：全次元復元、CY4の全正multidegreeの整数復元、有限標数の非同値、Bockstein、Hodge情報。 |
+| `papers/divisor-complement-hms.tex` | 本文のある主公表稿。不変量についての独立論文として、全次元復元、CY4の全正multidegreeの整数復元、有限標数の非同値、Bockstein、Hodge情報を保持する。三次元相対HMSの完成稿ではない。 |
 | `papers/hochschild-polarization.tex` | 論文I：CY3のHH・BV・偏極・曲率変形。 |
-| `papers/fermat-mirror-models.tex` | 論文II：具体的鏡中心・有限商・Kummer・モノドロミー。 |
+| `papers/fermat-mirror-models.tex` | 論文II：具体的鏡中心・有限商・Kummer・モノドロミー。五次の既存模型を相対HMSと貼り合わせの試験に使う。 |
 | `papers/integral-mirror.tex` | 論文III：整数五次鏡・高次巡回・相対変形と自然座標。 |
 | `research/research-notes.tex` | 論文外の有効な計算・反例・障害・着想と辞書。 |
+| `research/notes.md` | 現在の証明と課題の索引。「三次元の相対HMSと貼り合わせ」が主目標の再開先。 |
 | `verification/` | 数学的Pythonソース71本（70実行入口＋共用モジュール）、driver、六つのfan証明書。 |
 
 全五原稿をLuaLaTeX・latexmkで組版する。リポジトリ直下で `latexmk -norc -r .latexmkrc`。LuaTeX-jaとHarano AjiまたはNotoを要し、PDF・SyncTeXは `build/` に出る。Python 3.10以降と `verification/requirements.txt` の依存を用い、`python3 verification/run_checks.py --suite all` で全計算を再実行する。詳細はREADME・検証記録を参照する。依存の導入以外に旧資料・外部サービスは不要。pushとhub更新にはGitHub書込認証が必要。
