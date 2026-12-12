@@ -1,0 +1,183 @@
+% !TeX root = ../relative-threefold-model.tex
+% 2026-12-12 / v0.8
+\section{追加因子を保つ完全な平行移動}
+\label{sec:divisor-transport}
+
+六つのvanishing spheresを全て$T=\{ab\ne0\}$内に置くという幾何的な入力を構成する。
+標準toric primitiveとのexactな包含や、toric HMSの六線束との対応は主張しない。
+全空間の因子を$\mathcal C_a=\{a=0\}$、$\mathcal C_b=\{b=0\}$と書く。
+
+\begin{lemma}[因子に適合する閉埋込み]
+\label{lem:adapted-affine-embedding}
+$t=(abc-1)^{-1}$、$s=W$、$r=abc$と置く。
+射
+\[
+ \Phi:M\longrightarrow\C^7,\qquad \Phi=(a,b,s,r,ra,rb,rc)
+\]
+は閉埋込みである。そのEuclidean exhaustion
+\begin{equation}
+ \rho=|a|^2+|b|^2+|W|^2+|r|^2+|ra|^2+|rb|^2+|rc|^2
+ \label{eq:adapted-exhaustion}
+\end{equation}
+に対し、$dd^c\rho$の$W$-horizontal distributionと、
+$\rho$のfiberwise gradientは、$\mathcal C_a,\mathcal C_b$の双方に接する。
+\end{lemma}
+\begin{proof}
+座標環内で
+\[
+ c=1+rc-(s-a-b)(r-1),\qquad t=s-a-b-c
+\]
+となる。$s-a-b=c+t$、$t(r-1)=1$を代入すればよい。
+従って$a,b,c,t$は$\Phi$の成分の多項式であり、座標環の射は全射である。
+これで閉埋込み、$\rho$のpropernessとstrict plurisubharmonicityを得る。
+$\mathcal C_a\cup\mathcal C_b$上では$\partial_cW=1$なので、
+近傍で$(a,b,s)$を局所複素座標に取れる。
+$a=0$上では$dr=bc\,da$であり、$d(ra),d(rb),d(rc)$も$da$の倍数である。
+従ってこの因子上のmetricは
+$A|da|^2+|db|^2+|ds|^2$ $(A>0)$というblock diagonal形となり、
+$d\rho$のnormal成分は零である。
+horizontal liftは$\partial_s$方向、vertical gradientは$b$方向である。
+$b=0$上も$a,b$を交換した同じ議論が成り立ち、交叉でも整合する。
+\end{proof}
+
+\begin{lemma}[有限基底上の一様なfiberwise finite type]
+\label{lem:adapted-relative-finite-type}
+任意のcompact集合$K\subset\C$に対し、$W$の臨界点と、
+正則点における$\rho|_{F_s}$の臨界点で$s\in K$を満たすものは、
+$M$の一つのcompact集合に含まれる。
+\end{lemma}
+\begin{proof}
+命題\ref{prop:k3-boundary}と命題\ref{prop:no-finite-infinity}の相対解消を用いる。
+境界近傍で$\sigma=\log(1+\rho)$が
+\begin{equation}
+ \sigma=-\sum_j m_j\log|z_j|^2+h,
+ \qquad m_j>0,\quad h\text{ smooth}
+ \label{eq:adapted-log-expansion}
+\end{equation}
+となることを直接確認する。$z_j$はfiber方向の境界座標である。
+射影座標を$[A:B:C:d]$、$\ell=A+B+C-sd$と書くと
+\[
+ a=A/d,\quad b=B/d,\quad c=C/d,\qquad r=1-d/\ell.
+\]
+四直線の一般点では、$L_a,L_b,L_c$でpole orderは1、$L_\ell$で4である。
+後者では$r$のpole orderが3、$rA/d,rB/d,rC/d$の少なくとも一つのpole orderが4となる。
+$A_2$点では$\ell$と残る射影座標がunitであり、$r$もunitである。
+式\eqref{eq:an-chart}で$d$は$uv$のunit倍なので、最大poleは$(1,1)$であり、
+分母を払った$1+\rho$は正のsmooth関数となる。
+
+$A_3$点では$x,y,w$を式\eqref{eq:an-chart}に合わせて取り、
+$y=-\ell$、$w=d$、$xy=w^4$とする。
+二つの射影座標はunitであり、
+\[
+ r=1+w/y=1+u^{i-2}v^{i-3},\qquad
+ r/w=u^{-1}v^{-1}+u^{i-3}v^{i-4}.
+\]
+$rA/d,rB/d,rC/d$にはunitを掛けた$r/w$が含まれる。
+全成分を同時に正則化する最大poleは
+\[
+\begin{array}{c|cccc}
+ i&0&1&2&3\\ \hline
+ (m_u,m_v)&(3,4)&(2,3)&(1,2)&(1,1)
+\end{array}
+\]
+である。$i=0,1$ではその係数は$1+u^2v^3,1+uv^2$というunitである。
+$i=2$では$r/w=u^{-1}v^{-2}(v+1)$となるが、$v=-1$でこの係数が消えても、
+$a$または$b$の分母を払った係数がunitの$v$倍になるため、normの和は零にならない。
+ここで$A_3$点では$A,B$の少なくとも一方がunitである。
+$i=3$でも$a$または$b$が非零の最大pole係数を与える。
+従って各chartで式\eqref{eq:adapted-log-expansion}を得る。
+$s\in K$について相対境界の有限atlasを取れる。
+fiber方向の微分に$-m_j/z_j$が現れるため、境界に十分近いところで
+$d(\sigma|_{F_s})$は零にならない。$d\rho=(1+\rho)d\sigma$なので$\rho$も同様である。
+残る部分と内部の六つの臨界点は、相対compactificationのpropernessから
+一つのcompact集合に含まれる。
+\end{proof}
+
+\begin{lemma}[凸な再パラメータ化による完全性]
+\label{lem:convex-reparametrized-transport}
+$F'>0$, $F''>0$を満たすsmooth関数$F:[0,\infty)\to\R$を選び、
+$\lambda_F=d^cF(\rho)$により次を同時に実現できる。
+\begin{enumerate}
+ \item 全空間と全正則fiberはcomplete finite typeである。
+ \item compact区間$[0,1]$上の正則値の区分的$C^1$ pathに沿うparallel transportは全fiber上で完全かつexactである。
+ \item horizontal distributionは$\mathcal C_a,\mathcal C_b$を保つ。
+ \item この構造は$\Phi$のEuclidean Stein構造とcomplete finite-type Stein deformationで結ばれる。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$\omega_0=dd^c\rho$とし、$h_0$を単位base vectorのhorizontal lift、
+$Z_v=\nabla_v\rho$、$a_v=|Z_v|^2$、$q=d\rho(h_0)$、$p=d^c\rho(h_0)$と書く。
+$\beta=F''/F'$に対して変更後のliftは
+\begin{equation}
+ h=h_0-\frac{\beta}{1+\beta a_v}(qZ_v+pJZ_v),\qquad
+ d\rho(h)=\frac{q}{1+\beta a_v}.
+ \label{eq:adapted-horizontal-lift}
+\end{equation}
+式\eqref{eq:horizontal-rank-one-correction}と同じ直接計算による。
+前補題により、各整数$j\ge1$に対し、$|s|\le j$、$\rho\ge R_j$では
+$W$はsubmersionで$a_v>0$となる。
+$\rho$のcompactなannuli上で、単位base vectorについて$|q|/a_v$の上界を取る。
+$R_j$を単調増加させ、$j$を$\rho$とともに十分ゆっくり増加させる対角的な選択により、
+smooth関数$\beta(\rho)\ge1$を、各$j$について十分大きい$\rho$では
+\[
+ |s|\le j\quad\Longrightarrow\quad\beta(\rho)a_v\ge|q|
+\]
+となるように選べる。各annulusで有限個の上界を支配する正数を取り、
+それらより大きいsmoothなmajorantを選べばよい。
+$F'=\exp(\int_0^\rho\beta(x)\,dx)$を積分して$F$を定める。
+すると式\eqref{eq:adapted-horizontal-lift}は、有限基底の各compact集合上で
+無限遠における$|d\rho(h)|\le1$を与える。
+正則値のcompact集合上では残るcompact部分でも有界なので、
+$\rho$のpropernessからparallel transportは有限時間に逃げない。
+逆pathとCartan公式により全fiber上のexact symplectomorphismを得る。
+
+全空間の$\omega_0$-gradientを$Z_0$、$a_0=|Z_0|^2$と書けば、Liouville場は
+\[
+ Z_F=\frac{Z_0}{1+\beta a_0},\qquad
+ 0\le d\rho(Z_F)=\frac{a_0}{1+\beta a_0}\le1.
+\]
+これもpropernessからcompleteであり、fiberにも同じ計算を適用できる。
+critical setは$\rho$のものと変わらない。全空間の$\rho$のcritical valuesは有限個である。
+実際、$\rho$は閉埋込み像$\Phi(M)$上のEuclidean多項式の制限であり、properである。
+そのcritical locusは実半代数的で有限個の連結成分を持ち、
+各成分上で値が一定となる。fiberの有限型は前補題から従う。
+$h_0,Z_v,JZ_v$は追加因子に接しているので、変更後の$h$も接する。
+
+最後に$F_u(\rho)=(1-u)\rho+uF(\rho)$を取る。
+$F\ge\rho$となるように積分定数を選ぶと、この族は一様properでcritical setは一定である。
+$\rho$はEuclidean normの制限だから、誘導metricについて$|\nabla\rho|^2\le C\rho$。
+$F_u''/F_u'\ge0$より全$u$で$d\rho(Z_{F_u})\le C\rho$となる。
+Gronwall評価からこの族のLiouville場はcompleteであり、所望のdeformationを得る。
+\end{proof}
+
+\begin{theorem}[六つのthimbleをトーラス内に置く]
+\label{thm:all-thimbles-in-torus}
+$M$のcanonical algebraic Stein deformation class内に、任意に選んだ六つの
+distinguished vanishing pathsのcompact exact thimbleと基点fiberのvanishing spheresが、
+全て$T=\{ab\ne0\}$に含まれる模型がある。
+これらのthimble全体を保持するcompact exact Lefschetz coreも取れる。
+特に各sphereと各thimble上で$a,b,z$のsmooth logarithmを選べる。
+\end{theorem}
+\begin{proof}
+前補題の構造を取る。六つの臨界点は$a=b=c\ne0$なので、各Morse局所模型を$T$内に取れる。
+$\mathcal C_a,\mathcal C_b$はparallel transportで保たれ、逆pathも同様である。
+従って補集合$T$も保たれ、局所vanishing sphereから出発するthimble全体が$T$内に留まる。
+有限path上の完全性とcompactな局所模型からtraceはcompactである。
+$S^2,D^3$の$H^1$が零なのでexact性とlogarithmの存在を得る。
+命題\ref{prop:compact-lefschetz-core}のend cutoffを、
+本節のproper exhaustion $\rho$と水平微分の上界に適用し、
+このcompact traceの外だけで行えばcoreを得る。
+proper holomorphic embeddingからのStein構造はcanonicalなalgebraic classを与える
+\cite[\S2.2]{AS21}。凸な変更については前補題が明示的なdeformationを与える。
+\end{proof}
+
+\begin{remark}[二因子の保存と置換対称性]
+\label{rem:divisor-symmetry-incompatibility}
+このprimitiveは$a,b$を選ぶため、$a,b,c$の全置換に不変ではない。
+全有限基底上で三因子$\{a=0\},\{b=0\},\{c=0\}$を同時に保つconnectionは存在しない。
+それらの三重交叉は一点$(0,0,0)$で$W=-1$に写り、ここは$W$の正則点である。
+三因子に接するvectorは零なので非零base vectorのhorizontal liftにはなれない。
+二因子を保つ本節の模型と、全置換に不変な模型を無条件に同一視しない。
+また本定理は標準toric模型との比較、六線束の標識、Floer積や生成を含まない。
+命題\ref{prop:liouville-obstacle}の非exact性の障害は残る。
+\end{remark}

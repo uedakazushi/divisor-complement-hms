@@ -1,6 +1,6 @@
 # 因子補空間のHMS・圏論的復元・整数構造
 
-2026-12-12 / v0.7
+2026-12-12 / v0.8
 
 ## 研究固有の目標
 
@@ -8,7 +8,7 @@
 
 | 段階 | 目標と完成条件 | 現在の状態 |
 | --- | --- | --- |
-| 局所の一般定理 | toric対と境界内の曲線のblow-upから得る幾何的なクラスについて、指定境界の鏡、cup–pushforward、stop removal–restriction、全surface/curve/point strataを比較する。正種数の中心にはdg ambient圏を許す。 | 任意種数の横断的な曲線blow-upに対するB側の補正三角・全strata restrictionを証明。最初の例のFloer比較は条件付き二係数判定まで。相対HMSは未証明。 |
+| 局所の一般定理 | toric対と境界内の曲線のblow-upから得る幾何的なクラスについて、指定境界の鏡、cup–pushforward、stop removal–restriction、全surface/curve/point strataを比較する。正種数の中心にはdg ambient圏を許す。 | 任意種数の横断的な曲線blow-upに対するB側の補正三角・全strata restrictionを証明。最初の例では六thimbleのtorus内配置と、double-star経路のFloer代数がPBW型であれば無補正となる剛性を証明。相対HMSは未証明。 |
 | 研究の中心 | 最大NC CY3中心 $Y_0$ から実際のWeinstein空間 $M(Y_0)$ を貼り、指定された $X\setminus H$ と同定する。wrapped/coherentとcompact/perfectの同値を証明する。 | 局所相対関手、実際のsector cover、補空間同定が未完成。 |
 | 平滑化と族 | 相対Fukaya変形とlog smoothing $\mathcal Y/R$ のKodaira–Spencer類・障害・高次変形を比較し、基底変更と生成のもとで $\mathcal F(X;\Lambda)\simeq\operatorname{Perf}(\mathcal Y_\eta)$ へ延長する。 | 長期目標。中心の圏同値だけからは従わない。 |
 | Hodge理論 | cyclic realizationの接続とpairingを比較し、整数markingとlog nearby cyclesを加えてミラーの周期・monodromy・LMHS・mirror map・Yukawa結合を記述する。 | 未構成。compact relative VSHSの既知一般定理と、NC貼り合わせ・整数・極限への拡張を区別する。 |
@@ -48,12 +48,14 @@ Brieskorn–Pham型のstack HMSと、五次・二重八次などの具体的な�
 | 相対群と積分消滅格子 | 同ノート `prop:no-finite-infinity`, `thm:relative-comparison`, `sec:vanishing-lattice`, `thm:vanishing-isometry`。有限の追加位相分岐なし、torus-to-M相対整数MHS同型。実際の包含が $K_T\simeq K\simeq\langle0\rangle\oplus U\oplus N$ を与える。六消滅サイクルはrank5・原始関係一つ。順序付き交叉行列・関係係数・Floer積は未同定。 |
 | 境界の数値的比較 | 同ノート `prop:boundary-kzero`。$\ker(K_0(V)\to K_0(\operatorname{Perf}D))=\mathbb Z[\mathcal O_p]$、六線束基底で $v=(-1,1,2,-2,-1,1)$。rank5のrestriction像の負のEuler形式は $K$ と抽象的に等長。実際の消滅基底との対応やHMS関手は含まない。 |
 | 完全なexact transportとcompact Lefschetz core | 同ノート `thm:exact-transport`, `prop:compact-lefschetz-core`。正係数ample境界によるcomplete finite-type convex構造は標準の代数的Stein構造とdeformation同値。六つのcompact exact球面・thimbleと、それら全体を保持するcompact exact convex Lefschetz coreを構成。指定stop・全空間のcompletion・HK・生成の比較は別問題。 |
+| 六thimbleのtorus内配置 | 同ノート `thm:all-thimbles-in-torus`。明示的閉埋込みと凸再パラメータ化により二因子を保存する完全な接続を構成。全六thimbleが $T_M$ 内にありsmooth logarithmを持つ。標準toric primitiveとのexact比較や六線束の標識は含まない。 |
+| 正実生成元・固定被覆・Floer trace | 同ノート `prop:positive-real-thimble`, `prop:fixed-cover-double-star`, `lem:cyclic-fixed-sheet-trace`。正実部分はactual thimbleで既知AS生成元に一致。$C_3$に整合するbrane、double-star経路、generic dataのcontinuationによる固定点supertraceを構成。degree-zeroとPBW次元が得られれば四traceが決まる。全六対象の対応とcup互換は未証明。 |
 | 境界pencil・quiver・非零の高次積 | 同ノート `prop:boundary-pencil`, `prop:tilting`, `prop:cox-quiver`, `thm:section-m4`, `thm:nonformal-boundary`。toric五成分から非toric四成分へのpencil、16矢・14関係・84次元の $A$、境界Koszul dg模型。一つのdual入力を持つ $m_4$ のbar類は $s_\tau\in H^0(-K_V)=\mathbb C^{30}$、非零切断では非formal。 |
 | 標識付き境界高次構造の一意性 | 同ノート `cor:boundary-uniqueness`。Seidelの既知定理の消滅仮定を全て確認し、固定した $A,P=A^\vee[-3]$ 上のnoncommutative divisorはsection classで標識を保つ同型まで決まる。canonicalなCY構造、非標識の圏の分類、Fukaya側の入力構成は含まない。 |
 | Orlov生成元の明示化 | 同ノート `thm:orlov-six-generators`。二つのconeと三項Koszul複体により、六線束から $(\mathcal O,\mathcal O(H),\mathcal O(2H),\mathcal O(3H),Q_1,Q_2)$ へのfull exceptional collectionを構成。唯一の正次数cross Extは $\operatorname{Ext}^1(\mathcal O(3H),Q_1)=\mathbb C$。点関係は $(-1,3,-3,1,0,0)$。実際のthimble対応は未構成。 |
 | 曲線blow-upの相対公式 | 同ノート `thm:blowup-section-compatibility`。滑らかな射影三次元対のSNC反標準境界内の曲線が二重曲線と横断し三重点を避ける場合に、境界pushforwardとambient pullbackの差をOrlov成分で表す自然な三角、法方向の一次jet、全strata restrictionを証明。種数・Fano・tilting仮定不要。既知Orlov・Koszulの帰結として整理し、鏡側のsurgeryは未証明。 |
 | 切断族の圏論的KS核 | 同ノート `thm:section-ks-kernel`。最初の例の任意の非零反標準切断について、核は $\mathbb Cs+\mathcal L_{H^0(T_V)}s$。族の像はtoric境界21次元、指定境界19次元、滑らかなK3で18次元。smooth部分は固定Picard格子の幾何的変形。全HH変形空間の次元・一般のunobstructednessは含まない。 |
-| 正交叉重みの二係数PBW分類 | 同ノート `thm:directed-two-parameter`。固定頂点・Cox重みを持つ平坦な結合代数変形で、二因子の交叉重みが非負の場合、二つのcubic補正係数 $c_a,c_b$ で分類。二つの一次重みのHH²が各一次元であり、weight rigidityは成立しない。実Floer模型への適用はtoric対象対応・平坦な重み付き模型・compact coreへの特殊化の三入力付き。係数は未計算。 |
+| 正交叉重みのPBW分類と巡回剛性 | 同ノート `thm:directed-two-parameter`, `thm:cyclic-directed-rigidity`。固定頂点・Cox重み・非負交叉重みを持つ平坦変形は二係数で分類。double-star経路のdegree-zero directed代数がこのPBW型なら、$C_3$固定点traceが $c_a=c_b=0$ を強制する。実際のPBW型との比較には三Floer入力が残る。重みだけによるrigidityではない。 |
 | 全次元のlog退化 | 滑らかな連結射影 $X$、$K_X\simeq\mathcal O_X$、滑らかな豊富因子、$n\ge2$。任意可換係数環。主稿 `thm:all-dim-log-degeneration`。associated graded環を記述し、全cup分裂は主張しない。 |
 | 次元・全Betti数の復元 | 標数零の次数付きHH cup環から次元と $X,D$ の全Betti数を回収。socleは原始中間コホモロジーのベクトル空間。主稿 `thm:all-dim-betti-reconstruction`、`thm:all-dim-socle`、`cor:all-dim-intrinsic-dimension`。 |
 | 整数による識別 | $H_1(X;\mathbb Z)=0$ なら $\operatorname{Tors}SH^2=\mathbb Z/\operatorname{div}[D]$。CY4の $H=aA+bB+C$ では $\operatorname{Tors}SH^6=(\mathbb Z/2)^2\oplus\mathbb Z/(8(12ab+2a+2b+1))$。主稿 `cor:all-dim-integral-divisibility`、`prop:cy4-integral-sh-six`。整数HHへの比較は別途必要。 |
@@ -65,9 +67,11 @@ Brieskorn–Pham型のstack HMSと、五次・二重八次などの具体的な�
 
 不変量に関する新しい結果は本文に完全な証明を記載し、主要な論理と一次資料の入力を今回点検した。CY4の交叉・Hilbert・Smith計算は独立な方法でも確認した。最初のlog CY3対の幾何と境界格子の確認、既知のopen HMSと境界HMSの適用は、未構成の三次元相対HMSと区別する。**初出性は未確定**であり、外部査読・形式証明器による検証とは区別する。一般の幾何的HMS、全cup/BV同型、圏論的Hodge復元を未証明のまま追加しない。
 
+**現在の進路を選ぶ理由。** 二係数PBW分類だけでは非自明変形が残るが、巡回対称性と固定点traceを加えると、所定のPBW型への比較そのものが無補正を強制する。六thimbleをtorus内へ置く段階と一つのopen生成元の認識は進んだ。従って優先作業を、独立の二係数countから、同じ経路・brane・exact模型を保つ三Floer入力の構成へ置く。元の相対HMS、境界関手と大域gluingの目標は依然未完成である。
+
 ## 優先課題と具体的な着手方法
 
-1. **directed Floer代数の二係数と境界section classの比較。** [相対三次元模型ノート](research/relative-threefold-model.tex) の `sec:remaining` と `sec:floer-comparison` から始める。まずtoric模型と六thimbleの順序・grading・Cox重みを同定し、二因子 $C_a,C_b$ への交叉で重み付けた平坦なminimal模型と、$q_a=q_b=1$ からcompact coreへの比較を構成する。この三入力が揃えば `thm:directed-two-parameter` によって二つの係数 $c_a,c_b$ の計算へ帰着する。三つのminimal積の係数差から各定数を抽出する式は本文に固定した。重みだけで両者の消滅を推論しない。両者が零ならCox代数 $A$ に同定でき、Fukaya側のnoncommutative divisor・quotient $P[1]$ を構成して、一dual入力の $m_4$ のclassを $euvyz-uy^2z-uyz^2$ と比較する。固定した $A,P$ のもとで一致すれば既知の一意性が使える。compact coreの全completionと指定stop・polarization、HK境界鏡、生成、cup–$i_*$、stop removal–restriction、全strataの自然性は別工程である。自然なtorus inclusionの非exact性を無視しない。
+1. **同じdouble-star経路に対する三Floer入力。** [相対三次元模型ノート](research/relative-threefold-model.tex) の `thm:cyclic-directed-rigidity`, `sec:remaining` から始める。固定被覆の分岐transposition $(01),(01),(02),(02),(03),(03)$ を持つ経路を共通に選び、(i) toric六対象の順序・grading・Cox重みを同定し、(ii) 二因子への交叉で重み付けた平坦なminimal模型を作り、(iii) $q_a=q_b=1$ を対称なcompact coreへ移送する。二因子保存模型と対称模型のbrane比較も(iii)に含む。これができれば四つのtrace $(2,1,2,1)$ が二係数を消すため、個別のpolygon countだけに依存せずdirected代数を $A$ に同定できる。正実thimbleのopen image $\mathcal O_U$ を基準点とし、Hanlonのadapted divisionへの有限metric証明書を使って(i)を進める。標準toric primitiveの非exact性は未解消。その後にFukaya側のnoncommutative divisorとquotient $P[1]$ を構成し、30次元空間内のsection classを $euvyz-uy^2z-uyz^2$ と比較する。指定stop、HK境界鏡、生成、cup–$i_*$、stop removal、全strataの自然性は別工程とする。
 2. **B側で得た曲線操作とKS公式の鏡側実現。** `thm:blowup-section-compatibility` の補正三角とfirst normal jet、全strata restrictionをWeinstein surgeryの比較目標にする。最初の例では `thm:orlov-six-generators` の二cone・Koszul複体・cross RHomを実際のthimble図式へ対応させる。`thm:section-ks-kernel` により固定markingの30方向と非標識の族の像21/19/18次元を区別できたので、鏡側でそのKS像を実現する。全derived変形の同値やcyclic pairingは別に構成する。正種数中心には曲線のdg圏を保持し、CY構造・normal data・整数marking・log平滑化方向を局所段階から指定する。
 3. **実際の五次模型の部品と貼り合わせ。** 論文IIの五次節とfan証明書から、五つの三次元成分・十個の二重曲面・十個の三重曲線・五つの四重点を持つ $\partial\Delta^4$ の図式を抽出する。各成分の境界鏡を整合させ、sectorial descentで貼り、得られたWeinstein多様体を五次超曲面の滑らかな超平面補空間と同定する。座標平面内の四曲線に沿うweighted graph模型との同定は未証明であり、既存の幾何模型の検証と分けて扱う。
 4. **Brieskorn–Pham・Batyrev型の既知定理と比較した三次元HMS。** 上の相対構成が扱える曲線中心・boundary修正・貼り合わせを定め、BP型の既知のstack HMSだけに依存しないクラスへ広げる。compact生成、有限群への同変性、grading、normal bundleと高重交叉の整合を確認する。五次・二重八次の模型と最小モノドロミーの剛性は比較に使うが、十次の指定局所模型のcrepant解消射の不存在を全大域Kulikov模型の不存在へ拡張しない。
@@ -82,11 +86,11 @@ Brieskorn–Pham型のstack HMSと、五次・二重八次などの具体的な�
 | `papers/hochschild-polarization.tex` | 論文I：CY3のHH・BV・偏極・曲率変形。 |
 | `papers/fermat-mirror-models.tex` | 論文II：具体的鏡中心・有限商・Kummer・モノドロミー。五次の既存模型を相対HMSと貼り合わせの試験に使う。 |
 | `papers/integral-mirror.tex` | 論文III：整数五次鏡・高次巡回・相対変形と自然座標。 |
-| `research/relative-threefold-model.tex` | 主目標の証明ノート。K3開fiber・整数格子・exact Lefschetz幾何・境界高次構造に、Orlov生成元、曲線blow-upの補正三角、切断族のKS核、二係数PBW比較と残るFloer入力を統合。 |
+| `research/relative-threefold-model.tex` | 主目標の証明ノート。K3開fiber・整数格子・exact Lefschetz幾何・境界高次構造に、Orlov生成元、曲線blow-upの補正三角、切断族のKS核、二因子保存接続、正実生成元、固定被覆・巡回trace・条件付きPBW剛性と残るFloer入力を統合。 |
 | `research/research-notes.tex` | 論文外の有効な計算・反例・障害・着想と辞書。 |
 | `research/literature-review.md` | 三次元の相対HMS・境界・貼り合わせの一次資料、版・定理・適用範囲と残る具体的な比較。 |
 | `research/notes.md` | 現在の証明と課題の索引。「三次元の相対HMSと貼り合わせ」が主目標の再開先。 |
-| `verification/` | 数学的Pythonソース75本（74実行入口＋共用モジュール）、driver、六つのfan証明書。 |
+| `verification/` | 数学的Pythonソース76本（75実行入口＋共用モジュール）、driver、六つのfan証明書。 |
 
 四論文・二研究ノートの全六原稿をLuaLaTeX・latexmkで組版する。リポジトリ直下で `latexmk -norc -r .latexmkrc`。LuaTeX-jaとHarano AjiまたはNotoを要し、PDF・SyncTeXは `build/` に出る。Python 3.10以降と `verification/requirements.txt` の依存を用い、`python3 verification/run_checks.py --suite all` で全計算を再実行する。詳細はREADME・検証記録を参照する。依存の導入以外に旧資料・外部サービスは不要。pushとhub更新にはGitHub書込認証が必要。
 

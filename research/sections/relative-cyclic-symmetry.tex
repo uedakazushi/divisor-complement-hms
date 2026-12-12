@@ -1,0 +1,348 @@
+% !TeX root = ../relative-threefold-model.tex
+% 2026-12-12 / v0.8
+\section{三巡回対称性による二係数の消滅判定}\label{sec:cyclic-floer-criterion}
+\label{subsec:cyclic-symmetry-criterion}
+
+二係数の消滅は、polygonを個別に数える代わりに、少数の射空間の
+有限群表現から判定できる。ここで必要なのは特殊化後の代数への作用であり、
+$T=\{ab\ne0\}$を保たない三巡回置換をformalな二変数族に作用させることではない。
+以下、$q_a=q_b=1$とした代数を$A_h$、$h=c_a y+c_b z$と書く。
+
+\begin{proposition}[少数の表現による消滅判定]
+\label{prop:coefficient-symmetry-vanishing}
+$A_h$に、六頂点を固定する群$G$の代数自己同型作用があるとする。
+$\operatorname{Hom}(0,1)$と$\operatorname{Hom}(2,3)$上の作用は、それぞれ
+一次元指標$\chi_0,\chi_2$の二コピーとし、$\operatorname{Hom}(1,2)=\C e_1$
+上の指標を$\chi_e$とする。
+商表現
+\[
+ Q=\operatorname{Hom}(1,3)/
+       \bigl(e_1\operatorname{Hom}(2,3)\bigr)
+\]
+が指標$\chi_e\chi_2$を持つ非零の固有元を含まなければ、
+$c_a=c_b=0$である。
+特に、$G=S_3$で$Q$が標準二次元表現なら、この条件を満たす。
+\end{proposition}
+
+\begin{proof}
+式\eqref{eq:deformed-cubic-relations}は
+\[
+ C:=u_0e_1v_2-v_0e_1u_2=u_0h_1,
+ \qquad h_1=c_a y_1+c_b z_1
+\]
+を与える。左辺は指標$\chi_0\chi_e\chi_2$の固有元である。
+$u_0$による左乗写像
+$\operatorname{Hom}(1,3)\to\operatorname{Hom}(0,3)$は単射である。
+実際、CoxのPBW基底で$\operatorname{Hom}(1,3)$の基底を
+$eu,ev,y,z$とすると、その像は相異なる単項式
+$eu^2,euv,uy,uz$であり、$u$は式\eqref{eq:cox-star-product}の左因子として
+補正を生じない。
+従って$h_1$は指標$\chi_e\chi_2$の固有元になる。
+仮定からその$Q$への像は零であり、
+$h_1\in e_1\operatorname{Hom}(2,3)$である。
+一方、PBW基底において
+\[
+ e_1u_2=eu,\qquad e_1v_2=ev+h
+\]
+だから
+\[
+ \operatorname{span}\{y,z\}\cap
+ \operatorname{span}\{eu,ev+h\}=0.
+\]
+よって$h=0$であり、二つの係数は共に零である。
+\end{proof}
+
+\begin{corollary}[三巡回置換のtraceによる判定]
+\label{cor:order-three-trace-criterion}
+$A_h$に六頂点を固定する位数三の自己同型$\sigma$があるとする。
+次の四つの射空間におけるtraceが
+\[
+\begin{array}{c|rrrr}
+(i,j)&(0,1)&(1,2)&(2,3)&(1,3)\\ \hline
+\dim\operatorname{Hom}(i,j)&2&1&2&4\\
+\operatorname{tr}(\sigma)&2&1&2&1
+\end{array}
+\]
+ならば$c_a=c_b=0$である。
+\end{corollary}
+\begin{proof}
+位数三の線型変換は対角化可能であり、最初の三つのtrace条件から
+これら三空間への作用はidentityである。
+従って$e_1\operatorname{Hom}(2,3)$は二次元自明表現である。
+商$Q$は二次元でtraceが$-1$となるため、その固有値は
+$\omega,\omega^2$、$\omega=\exp(2\pi\sqrt{-1}/3)$である。
+よって$Q^\sigma=0$であり、命題を適用できる。
+\end{proof}
+
+通常のCox代数$A$では、これらのtraceは指定境界を保つ幾何的な$S_3$作用で
+実現する。実際、
+\[
+ x_0=eu,\qquad x_1=ev-y-z,\qquad x_2=y,\qquad x_3=z
+\]
+と置くと、$S_3$は$x_1,x_2,x_3$を置換し、$x_0$と
+$x_1+x_2+x_3=ev$を固定する。$\operatorname{Hom}(0,1)$と
+$\operatorname{Hom}(2,3)$は$u,v$による二次元自明表現、$e$も固定される。
+$\operatorname{Hom}(1,3)$は$x_0$による自明表現と三次元置換表現の和であり、
+三巡回置換のtraceは$1$である。
+
+この判定は、Fukaya側で上の四つのtraceを証明したという意味ではない。
+$M,W$上の三巡回対称性は、命題\ref{prop:symmetric-thimbles}と
+系\ref{cor:cyclic-branes}により六thimbleとそのbraneへ作用する。
+そのFloer作用の四つのtraceは、同じpathsでの次数集中・次元が得られれば
+系\ref{cor:four-traces-from-sheets}により決まる。既存のtoric対応との整合は未完成である。
+また、三巡回置換は$T=\{ab\ne0\}$を保たない。
+従って$A_h$の幾何的同定と特殊化後のtrace条件を明示的に検証してから、
+この命題を適用する。
+
+\subsection{標識を忘れた二つの通常代数型}
+
+\begin{proposition}[非零補正の通常代数不変量]
+\label{prop:pbw-two-unmarked-types}
+$(q_a,q_b)=(1,1)$へ特殊化し、Cox weightと矢印の標識を忘れる。
+$A_{c_a,c_b}$の通常の$\C$代数としての同型類は、
+$(c_a,c_b)=(0,0)$の場合と$(c_a,c_b)\ne(0,0)$の場合のちょうど二つである。
+Jacobson radicalを$J$とすると、
+\[
+ \dim J^3=
+ \begin{cases}
+  38,&(c_a,c_b)=(0,0),\\
+  40,&(c_a,c_b)\ne(0,0).
+ \end{cases}
+\]
+従って非零補正は、矢印の標識を変えることによっても通常代数から消えない。
+導来Morita同値の分類はこの命題には含まない。
+\end{proposition}
+\begin{proof}
+$u,v,e$を固定した$\operatorname{GL}_2(\C)$による$y,z$の線型変換は
+式\eqref{eq:cox-star-product}を対応する$h$の線型変換へ移す。
+この群は非零線型形式$h=c_a y+c_b z$に推移的なので、非零の場合は$h=y$へ帰着する。
+
+全ての非対角射の直和はnilpotent idealであり、その商は$\C^6$なので$J$に等しい。
+$J^3$は長さ三以上の矢印道の像で張られる。
+非零となり得る六つの射空間について、PBW基底で直接計算すると
+\[
+\begin{array}{c|rrrrrr}
+(i,j)&(0,3)&(0,4)&(0,5)&(1,4)&(1,5)&(2,5)\\ \hline
+\dim J^3(i,j)\quad(h=0)&3&7&16&2&7&3\\
+\dim J^3(i,j)\quad(h=y)&4&7&16&2&7&4
+\end{array}
+\]
+を得る。ここで$J^3(i,j)$は$J^3$の$\operatorname{Hom}(i,j)$成分である。
+変化する最初の成分は、四つの道$ueu,uev,veu,vev$の像
+\[
+ eu^2,\quad euv+uh,\quad euv,\quad ev^2+vh
+\]
+から確認できる。$h=0$ならrank三、$h=y$なら$uy$が独立に加わってrank四であり、
+$(2,5)$も同じである。
+$(1,4)$は$eue,eve$の二つで張られる。
+$(0,4)$では
+\[
+ euy,euz,evy,evz,e^2u^2,e^2uv,e^2v^2+evh
+\]
+を、$(1,5)$では
+\[
+ euy,euz,(ev+h)y,(ev+h)z,e^2u^2,e^2uv+euh,
+ e^2v^2+3evh+h^2
+\]
+を取れる。長さ三以上の全道はこれらで張られ、
+$e$の個数で見ると七つの相異なる先頭単項式を持つので独立である。
+$(0,5)$の全ての道は長さ三以上なので全射空間十六次元を得る。
+表の和が$38$と$40$となる。radicalの冪の次元は通常代数同型で不変なので、
+二つの型は同型でない。
+\end{proof}
+
+% Independent exact calculation and elementary covering argument, 2026-12-12.
+% The covering statements below are unconditional. Floer trace statements
+% explicitly assume a geometric equivariant Floer cochain model.
+% Additional algebraic strengthening, 2026-12-12.
+% No actual S3 Floer action is assumed constructed by this snippet.
+\subsection{非零補正が有限対称性に課す制約}
+
+\begin{proposition}[非零型における$S_3$作用]
+\label{prop:nonzero-pbw-s3-trivial}
+$h=c_a y+c_b z\ne0$とし、$A_h$に六頂点を固定する$S_3$作用があるとする。
+このとき交代部分群$A_3\simeq C_3$は$A_h$全体に自明に作用する。
+従って、三巡回置換が一つでも射空間に非自明に作用するような頂点固定$S_3$作用が
+$A_h$にあれば、必ず$h=0$である。
+\end{proposition}
+\begin{proof}
+$y,z$の線型変換で$h=y$としてよい。
+$J$をJacobson radicalとし、
+\[
+ U_{01}=\operatorname{Hom}(0,1),\quad
+ U_{23}=\operatorname{Hom}(2,3),\quad
+ U_{45}=\operatorname{Hom}(4,5),\qquad
+ Q_{i,i+2}=\operatorname{Hom}(i,i+2)/J^2(i,i+2)
+\]
+と書く。全ての$U,Q$は二次元であり、$Q$は$y,z$の像で張られる。
+頂点を保つ群作用はこれら全てとradical filtrationを保つ。
+
+$\operatorname{Hom}(0,3)/J^3(0,3)$への合成は、二つの全射
+\[
+ U_{01}\otimes Q_{13}\longrightarrow
+       \operatorname{Hom}(0,3)/J^3(0,3),\qquad
+ Q_{02}\otimes U_{23}\longrightarrow
+       \operatorname{Hom}(0,3)/J^3(0,3)
+\]
+を与える。それぞれの核は一次元で、
+\[
+ \C(u_0\otimes\overline y_1),\qquad
+ \C(\overline y_0\otimes u_2)
+\]
+である。
+これをPBW基底で確認するには、$J^3(0,3)$が
+\[
+ eu^2,\quad euv,\quad uy,\quad ev^2+vy
+\]
+で張られることを用いればよい。$uy,uz,vy,vz$の四つの像のうち、
+零となる線型結合は$uy$の倍数だけである。
+$Q$のliftを$J^2$だけ変えても、合成は$J^3$だけしか変わらないので写像はwell-definedである。
+
+両核は群作用で不変なdecomposable tensor lineなので、それぞれの二つの因子のlineも
+不変である。従って$U_{01},Q_{13},Q_{02},U_{23}$は全て一次元不変部分空間を持つ。
+同じ計算を頂点$2,3,4,5$で行うと、$U_{45},Q_{24},Q_{35}$にも一次元不変部分空間を得る。
+標数零の有限群表現は半単純なので、これら七つの二次元表現は全て一次元指標の和である。
+残りのarrow spaces $\C e_1,\C e_3$も一次元である。
+$S_3$の一次元指標は全て$A_3$上で自明なので、$A_3$は$J/J^2$に自明に作用する。
+
+三巡回置換を$\sigma$とする。$\sigma$は頂点を固定し、$J/J^2$でidentityなので、
+各$J^k/J^{k+1}$でもidentityである。実際、$J^k/J^{k+1}$は$k$個のarrow classesの積で
+張られる。従って$\sigma-1$はradical filtrationを上げ、$\sigma$はunipotentである。
+一方$\sigma^3=1$であり、標数零では有限位数のunipotent変換はidentityである。
+これが結論を与える。
+\end{proof}
+
+この命題は少数のCox表現を指定する判定より強いが、$S_3$全体の作用を必要とする。
+幾何的には$S_3$のtranspositionはvanishing $2$-sphereの向きを反転し得るため、
+$C_3$のbrane作用があるという事実だけから$S_3$の作用を推論しない。
+Pin／spin profile、grading lift、三巡回部分群へのrestrictionを含めて比較する。
+
+例えば、実際のdirected categoryが$A_h$に同定され、頂点固定$S_3$作用が構成され、
+三巡回置換のcohomological traceを固定交点から計算できると仮定する。
+二つのvanishing sphereの三巡回固定点は、それぞれ四点のfiberの中の二点集合なので、
+共通固定点数は高々二である。
+orientation-line模型におけるsupertraceの絶対値も高々二となる。
+一方$h\ne0$なら命題から$\sigma$は全射空間でidentityであり、
+$\operatorname{Hom}(0,3)$は次数零の七次元空間なのでtraceは七となり矛盾する。
+この条件付き論法は、double-star basisとCox basisの一致を要求しない。
+実際の$S_3$作用と固定交点trace比較は、その適用に必要な幾何的入力である。
+
+\subsection{三巡回固定被覆の分岐と消滅する零次元球面}
+\label{subsec:fixed-cover-double-star}
+
+$\sigma(a,b,c)=(b,c,a)$と置く。その固定部分は
+\[
+ M^\sigma=\{a=b=c=t,\ t^3\ne1\}
+       \simeq\A^1\setminus\mu_3
+\]
+であり、$W$の制限は
+\[
+ R_1(t)=3t+\frac{1}{t^3-1}
+\]
+である。正則値$s$上の固定点は
+$3t^4-st^3-3t+s+1=0$の相異なる四根である。
+全てのcritical pointがこの固定部分にあるという事実と、
+六つのcritical valuesが相異なることも、以下の変形で同時に確認できる。
+
+\begin{proposition}[三組の同じtranspositionを持つvanishing paths]
+\label{prop:fixed-cover-double-star}
+$R_1:\PP^1\to\PP^1$は次数四であり、六つの単純分岐値を持つ。
+有限の正則基点の四sheetを$0,1,2,3$と標識し、
+六つのdistinguished vanishing pathsを選ぶと、順序付きmonodromy tupleを
+\[
+ (01),(01),(02),(02),(03),(03)
+\]
+にできる。従って、それぞれのvanishing zero-sphereの二点集合は
+\[
+ \{0,1\},\{0,1\},\{0,2\},\{0,2\},\{0,3\},\{0,3\}
+\]
+となる。この命題は固定被覆についての主張であり、
+full Floer categoryのCox基底との対応を含まない。
+\end{proposition}
+
+\begin{proof}
+$0<\tau\le1$について
+\[
+ R_\tau(t)=3t+\frac{\tau}{t^3-1},\qquad
+ P_\tau(t,s)=3t^4-st^3-3t+s+\tau
+\]
+を考える。分子と分母は互いに素である。$\mu_3$の三点と$\infty$は全て
+単純極なので、これらに分岐はなく、写像の次数は四である。
+直接の判別式計算により
+\begin{align*}
+ \operatorname{disc}_t(P_\tau)&=-27D_\tau(s),\\
+ D_\tau(s)&=s^6+2\tau s^5+\tau^2s^4-54s^3
+             -378\tau s^2-576\tau^2s+729-256\tau^3,\\
+ \operatorname{disc}_s(D_\tau)&=-2^{12}\tau^3(4\tau-27)^2
+ (16\tau^3-729)^3(16\tau^2+108\tau+729)^2.
+\end{align*}
+最後の式は$0<\tau\le1$で非零であり、$D_\tau$は全区間で六つの相異なる根を持つ。
+従って全ての分岐が単純で、分岐値の衝突もない。
+これらの恒等式は多項式のresultantとして再現可能である。
+
+小さい正の$\tau$について局所被覆を記述する。$r^3=1$の各点の近傍で
+$R_\tau'(t)=0$は
+\[
+ (t^3-1)^2=\tau t^2
+\]
+であり、implicit function theoremにより二つのcritical pointsとその値は
+\[
+ t_{r,\pm}=r\pm\frac{\sqrt\tau}{3r}+O(\tau),\qquad
+ R_\tau(t_{r,\pm})=3r\pm\frac{2\sqrt\tau}{r}+O(\tau)
+\]
+となる。
+三点$3r$の互いに素な小円板$B_r$と、それらの外の基点$s_*$を取る。
+$\tau$を十分小さくすれば、各$B_r$にちょうど二つの分岐値がある。
+円板を避ける固定compact path上の四逆枝は、$\tau=0$の四単純根
+\[
+ t=s/3,\qquad t=r_1,r_2,r_3
+\]
+から摂動される。第一の枝をsheet $0$、三つの極の近傍の枝をsheet $1,2,3$と標識する。
+$B_{r_i}$に近付くと衝突し得るのはsheet $0$と$i$だけであり、
+他の二つの枝はその円板上で互いに素なunramified sectionsである。
+従って$B_{r_i}$内の二つの単純分岐のlocal monodromyは、どちらも$(0i)$である。
+
+$s_*$から三円板へ、内部が互いに素な三本のarcを取り、各円板内で二つの分岐値へ
+分かれるようにする。共有部分を近接する平行な二本へ微小摂動し、
+基点以外で交わらないdistinguished path systemを作る。
+二本ずつを連続した順序にし、三円板を$i=1,2,3$の順に標識すれば、
+monodromy tupleは表示したものになる。
+任意に小さい固定$\varepsilon>0$から$\tau=1$までは分岐値の衝突がないので、
+区間$[\varepsilon,1]$に沿ってこのpath systemとsheet標識を連続的に移せる。
+局所monodromyはこの移動で変わらない。これが$R_1$における結論を与える。
+\end{proof}
+
+基点の四点の零次元ホモロジー基底を$e_0,e_1,e_2,e_3$とし、
+各zero-sphereを$\delta_{2i-2}=\delta_{2i-1}=e_0-e_i$と向き付ける。
+通常の内積に対して、同じ組では$\delta_j\cdot\delta_k=2$、
+異なる組では$\delta_j\cdot\delta_k=1$となる。
+これは固定被覆の$\widetilde H_0$における有限計算であり、
+$F_s$の$H_2$の交叉形式やFloer Euler形式を同定したという意味ではない。
+
+
+\subsection{同じvanishing pathsに対するdirected比較}
+
+\begin{theorem}[PBW候補に属すれば補正は消える]
+\label{thm:cyclic-directed-rigidity}
+命題\ref{prop:fixed-cover-double-star}の順序のpathsと、
+命題\ref{prop:symmetric-thimbles}の対称なexact模型を使う。
+対応する六sphereのdirected Fukaya圏のcohomology代数が、
+頂点を保って$A_{c_a,c_b}$に同定されると仮定する。
+ここでは$A_{c_a,c_b}$を次数零に置く。
+このとき$c_a=c_b=0$であり、directed圏は$A$と対象を保つ$A_\infty$同値を持つ。
+\end{theorem}
+\begin{proof}
+系\ref{cor:cyclic-branes}とCho--Hongの構成により、cohomology代数に
+六頂点を固定する$C_3$作用がある。PBW仮定から四つの射空間は次数零に集中し、
+次元は$2,1,2,4$である。系\ref{cor:four-traces-from-sheets}により
+対応するtraceは$2,1,2,1$となる。
+系\ref{cor:order-three-trace-criterion}が$c_a=c_b=0$を与える。
+次数零だけのminimal模型には$m_2$以外の積はないので、最後の結論も従う。
+\end{proof}
+
+この定理は、係数を個別に計算する課題を、同じpathsにおけるPBW比較の構成へ吸収する。
+系\ref{cor:conditional-directed-floer}の三入力を、この順序とbraneの移送を保って証明できれば、
+その後に二つのraw polygon countを別途求める必要はない。
+ただし三入力は未完成であり、本定理から実際のdirected代数が$A$であると
+無条件に結論してはならない。特に、因子適合模型と対称模型を結ぶ際には
+同じpathsのthimbleとFloer圏の移送を確認し、単なるStein deformation classの一致で代用しない。

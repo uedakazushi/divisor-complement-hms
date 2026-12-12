@@ -7,7 +7,7 @@
 \usepackage{fancyhdr}
 \setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small 最初の三次元相対鏡模型}\fancyhead[R]{\small 研究ノート v0.7}
+\fancyhead[L]{\small 最初の三次元相対鏡模型}\fancyhead[R]{\small 研究ノート v0.8}
 \fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
@@ -18,7 +18,7 @@
 \newtheorem{remark}[theorem]{注意}
 \renewcommand{\proofname}{証明}
 \numberwithin{equation}{section}
-\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
 \newcommand{\A}{\mathbb A}\newcommand{\PP}{\mathbb P}\newcommand{\Gm}{\mathbb G_m}
 \newcommand{\OO}{\mathcal O}\newcommand{\Perf}{\operatorname{Perf}}
 \newcommand{\Coh}{\operatorname{Coh}}\newcommand{\NS}{\operatorname{NS}}
@@ -28,7 +28,7 @@
 \newcommand{\diag}{\operatorname{diag}}\newcommand{\disc}{\operatorname{disc}}
 \title{最初の三次元相対鏡模型\\exact Lefschetz構造・相対dg模型・directed積の有限判定}
 \author{}
-\date{2026年12月12日\quad 研究ノート v0.7}
+\date{2026年12月12日\quad 研究ノート v0.8}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -44,6 +44,9 @@ $0\oplus\mathbb U\oplus\left(\begin{smallmatrix}0&3\\3&4\end{smallmatrix}\right)
 境界の同時解消により有限の位相的分岐値を六つのMorse臨界値に限定し、
 通常のalgebraic Stein deformation class内でcompleteなexact transportと、
 六つのexact vanishing spheres・thimblesを保持するcompact convex Lefschetz模型を構成する。
+二つの追加因子を保つ別の完全な接続により、六thimble全てをトーラスchart内へ置く。
+対称な模型では、正実部分が既知のopen HMSの生成元となる実際のthimbleであり、
+巡回群$C_3$の固定被覆から六消滅経路のdouble-star配置を構成する。
 
 B側では、境界の最初の本質的な高次積$m_4$の不変類を30次元の反標準切断空間に同定する。
 固定したambient代数と双対bimoduleのもとでは、Seidelの既知の一意性定理が適用できる。
@@ -53,9 +56,11 @@ B側では、境界の最初の本質的な高次積$m_4$の不変類を30次元
 滑らかなK3 locusでの像は18次元となる。
 
 さらに固定した正weightを持つdirected代数の変形を二係数のPBW模型に分類する。
-この代数的分類は証明済みだが、実際のFloer模型への適用には
-toric生成元のweight付き同定、交叉数を記録する模型、幾何的な特殊化の三入力と、
-未計算の二係数$c_a,c_b$の決定が残る。
+double-star経路のdirected Floer代数がこのPBW型に対象を保って同定されるなら、
+$C_3$作用の固定点traceが両係数$c_a,c_b$の消滅を強制する。
+この条件付き剛性は証明したが、実際のFloer模型への適用に必要な
+同じ経路でのtoric生成元のweight付き同定、交叉数を記録する平坦模型、
+対称なcompact coreへの幾何的な特殊化の三入力は未証明である。
 境界section classの同定、HK境界鏡とのWeinstein比較、Floer生成、
 cup--pushforwardおよび複数部品の貼り合わせは未完成である。
 \end{abstract}
@@ -140,6 +145,11 @@ Hanlon--Hicks\cite[Corollary D, Remark 1.1]{HanlonHicks22}のtoric HMSは既知�
 本書の六thimbleの順序・grading・character weightを同定する定理ではない。
 第\ref{sec:floer-comparison}節のPBW分類は通常代数について証明し、
 Floer側には系\ref{cor:conditional-directed-floer}の三つの入力を明示して適用する。
+第\ref{sec:divisor-transport}節では二因子を保つ完全な接続により六thimbleを$T$内へ置く。
+第\ref{sec:cyclic-real-geometry}節では対称な模型の$C_3$作用と固定点traceを構成し、
+第\ref{sec:cyclic-floer-criterion}節の定理\ref{thm:cyclic-directed-rigidity}で、
+同じdouble-star経路のdirected代数がPBW型なら両係数は零であると示す。
+二因子保存模型と対称模型の比較、および標準toric primitiveとの比較は未完成である。
 二係数$c_a,c_b$はambientの積の補正であり、
 境界の30次元のsection classとは別の比較対象である。
 以下の結果はこの区別を保った相対HMSのための比較資料であり、
@@ -601,6 +611,8 @@ ample pencilの仮定は、horizontal boundaryを持つ今回のgraph compactifi
 stop・stable polarizationを含む模型との比較は別途残る。
 
 \input{sections/relative-exact-geometry}
+\input{sections/relative-divisor-transport}
+\input{sections/relative-cyclic-geometry}
 
 \section{Hacking--Keating境界鏡の整数ホモロジー}
 \label{sec:hk-homology}
@@ -849,12 +861,16 @@ $0\to\OO_V\to\OO_V(D_\tau)\to i_{\tau*}\OO_{D_\tau}(D_\tau)\to0$
 \input{sections/relative-blowup-compatibility}
 \input{sections/relative-section-deformations}
 \input{sections/relative-floer-comparison}
+\input{sections/relative-cyclic-symmetry}
 
 \section{相対HMSへ残る比較}
 \label{sec:remaining}
 complete transport、六つの実際のexact vanishing spheresとthimbles、
 それらを保持するcompact convex Lefschetz模型は
 定理\ref{thm:exact-transport}と命題\ref{prop:compact-lefschetz-core}で構成した。
+定理\ref{thm:all-thimbles-in-torus}は、二因子保存模型で全六thimbleを$T$内へ置く。
+対称模型では正実thimbleを既知のopen HMSの生成元と認識し、
+$C_3$固定点による四つのtraceとPBW剛性を得た。
 次の中心課題は、この幾何に第\ref{sec:floer-comparison}節の有限な代数判定を適用し、
 さらに境界restrictionのsection classを比較することである。
 
@@ -864,14 +880,18 @@ $A[[q_a,q_b]]$の結合的変形を、二本のcubic関係だけを変える
 二係数$c_a,c_b$の84次元PBW模型に分類する。
 同型とその逆は全次数2以下の多項式であり、
 これは代数としての証明済みの結果である。
-実際の六thimbleに対しては、
-toric模型での対象・grading・weightの同定、
+実際の六thimbleに対しては、固定被覆のdouble-star経路を共通に選び、
+toric模型での対象・順序・grading・weightの同定、
 $C_a,C_b$の交叉数を記録するFloer模型、
-$(q_a,q_b)=(1,1)$を指定したcompact coreへ移す幾何的な特殊化、
+$(q_a,q_b)=(1,1)$を対称なcompact coreへ移す幾何的な特殊化、
 という系\ref{cor:conditional-directed-floer}の三入力を確認しなければならない。
 distinguished paths、摂動、compactness、生成元の移送もこの確認に含まれる。
-式\eqref{eq:two-floer-coefficients}の二係数は未計算である。
-三入力のもとで両係数が零なら、対象を保つdirected $A_\infty$同値を得る。
+この比較が成立すれば、定理\ref{thm:cyclic-directed-rigidity}によって
+$c_a=c_b=0$となり、対象を保つdirected $A_\infty$同値を得る。
+従って個別のpolygon係数計算を唯一の進路とする必要はない。
+式\eqref{eq:two-floer-coefficients}は比較を直接点検するための代替的な検出式として残す。
+二因子を保つ接続は$S_3$不変な接続ではない
+（注意\ref{rem:divisor-symmetry-incompatibility}）。
 formalな代数比較の多項式性から、幾何的な特殊化を自動的に推論しない。
 
 \paragraph{boundary section classの比較.}
@@ -881,7 +901,8 @@ quotient bimodule $P[1]=A^\vee[-2]$の標識を構成する必要がある。
 境界の全高次構造の比較は30次元空間内のsection classの一致へ帰着する。
 指定境界の標的は$euvyz-uy^2z-uyz^2$である。
 $c_a,c_b$はambientの積の補正であり、このsection classを表す二係数ではない。
-いずれのFloer計算も本書ではまだ実行していない。
+ambient係数の消滅は上記三入力を仮定した結論であり、
+境界のsection classそのもののFloer側での同定は未実行である。
 
 \paragraph{曲線blowupからの関手的な比較.}
 定理\ref{thm:orlov-six-generators}は、$\PP^3$由来の四対象と
@@ -980,6 +1001,16 @@ Definition 2.9, Lemmas 2.12, 2.14, \S2(h).
 \emph{Reconstruction of Fano manifolds from the orthogonal to an exceptional coherent sheaf},
 \href{https://arxiv.org/abs/2610.21904v2}{arXiv:2610.21904v2}, 2026-10-21,
 Corollary 2.2, Lemmas 3.1, 3.2.
+\bibitem{ChoHong13} C.-H. Cho and H. Hong,
+\emph{Finite group actions on Lagrangian Floer theory},
+J. Symplectic Geom. \textbf{15} (2017), 307--420,
+\href{https://doi.org/10.4310/JSG.2017.v15.n2.a1}{doi:10.4310/JSG.2017.v15.n2.a1};
+\href{https://arxiv.org/abs/1307.4573v1}{arXiv:1307.4573v1},
+Definition--Theorem 6.3, Lemmas 6.5, 6.11, \S13.1.
+\bibitem{Hanlon19} A. Hanlon,
+\emph{Monodromy of monomially admissible Fukaya--Seidel categories mirror to toric varieties},
+\href{https://arxiv.org/abs/1809.06001v2}{arXiv:1809.06001v2},
+\S4.4, Conjecture 4.12, Proposition 4.17.
 \bibitem{AS21} M. Abouzaid and Z. Sylvan,
 \emph{Homological mirror symmetry for local SYZ singularities},
 \href{https://arxiv.org/abs/2107.05068}{arXiv:2107.05068}, Theorem 1.2.

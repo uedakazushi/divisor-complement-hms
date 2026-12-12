@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.7
+2026-12-12 / v0.8
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -26,6 +26,8 @@
 $$W=a+b+z+\frac1{ab}+\frac1{abz}.$$
 
 これは既知のtoric Fano LG模型である。$\{ab\ne0\}\subset M$ の外には各fiberに交わる二本の $\mathbb A^1$ が加わる。したがって、未知の中心は方程式の発見よりも**この部分コンパクト化と指定境界の相対的な比較**である。この完全な指定図式を直ちに与える文献は今回確認できなかったが、文献の不存在や初出性を証明したとはしない。
+
+本例では、二因子を保存して六thimbleをtorus内に置く模型と、$S_3$ 不変な模型をそれぞれ構成した。後者の固定四sheet被覆からdouble-star型の六pathsを選び、同じpathsのdirected代数が次数零の二係数PBW候補に属せば、三巡回作用によって両補正係数が消えると証明した（`thm:all-thimbles-in-torus`, `prop:fixed-cover-double-star`, `thm:cyclic-directed-rigidity`）。既知のtoric HMSからその対象・順序・weightを保つPBW比較はまだ得られていない。以下では、この条件付き消滅と相対HMSの完成を区別する。
 
 ## 1. 二次元で完成した構成と境界の意味
 
@@ -78,6 +80,10 @@ Theorem 1.2 は $X_{m,n}\leftrightarrow X_{n,m}$ の wrapped HMS、Theorem 1.6 �
 Mohammed Abouzaid and Zack Sylvan, **Homological Mirror Symmetry for local SYZ singularities**, [arXiv:2107.05068v1](https://arxiv.org/abs/2107.05068), 2021-07-11, 39 pp.; [PDF](https://arxiv.org/pdf/2107.05068)。arXiv metadata は Zachary Sylvan。journal publication は今回未確認。
 
 Theorem 1.2 は同じ open HMS を独立に証明。Theorem 1.4 は skyscraper と immersed Lagrangian。Proposition 3.1 と §3.1 は local sectorial gluing、cup/Orlov と algebraic pullback/pushforward を比較する。この局所的な関手比較を、本例の compact $V$、指定された $W$、四成分境界の全 cup の定理と同一視しない。
+
+Theorem 1.2直後、Definition 2.12、Lemma 2.13、Remark 2.17と§3は、正実Lagrangianのwrapped endomorphismと生成、およびstructure sheafへの対応を与える。本例の $L_+=\{a,b,c>0,abc>1\}$ はその $L^+_{2,1}$ であり、[正実thimbleの同定](sections/relative-cyclic-geometry.tex)、`prop:positive-real-thimble` により、同じ実構造を保つ模型で $W$ の最小実臨界点のthimbleでもある。従って既知open HMSで $\mathcal O_U$ に対応する一対象を具体的に固定できる。正実toric thimbleの一般論自体はHanlon §4.4にも現れ、この接続の初出性は主張しない。compact directed対象の $\mathcal O_V$ との同定や残り五対象の標識は含まない。
+
+§3.2、Lemma 3.9の証明は、product potential $\prod x_i$ のcup transformationを零fiberの成分 $\{x_i=0\}$ との交点数で分解し、各成分のdisk countを1、合計を $1+\sum y_i$ と計算する。これは成分別に重みを付けた $1+q_a x+q_b y$ を構成する直接の入口である。次に必要なのは、この局所計算の重み付きsectorial gluingとrestrictionの互換を示し、本例の同じ六thimble・境界切断に接続すること。この拡張は未構成であり、cupの係数1をPBW commutatorの係数 $c_a,c_b$ と同一視しない。[研究ノート](notes.md#asのcup計算を使う相対構成の次の手順)に再開手順を置く。
 
 **それ以前の結果：** AS Introduction は Chan–Pomerleano–Ueda と Pomerleano の先行研究を挙げる。CPU, *Lagrangian torus fibrations and homological mirror symmetry for the conifold*, [arXiv:1305.0968v4](https://arxiv.org/abs/1305.0968v4), Comm. Math. Phys. 341 (2016), 135–178, Theorem 1.2 は指定した二対象の wrapped subcategory と resolved-conifold complement 側を比較し、Theorems 1.3–1.4 は球面と例外曲線を扱う。この幾何を今回の $U$ と未確認のまま同一視しない。
 
@@ -133,7 +139,23 @@ Andrew Hanlon and Jeff Hicks, **Aspects of functoriality in homological mirror s
 - Theorem B / Theorem 5.1：toric divisor の Lagrangian correspondence と $K_0$ 上の対応。完全な derived pushforward functor は Introduction と Remark 5.2 で expected functoriality を仮定する。
 - Proposition 6.8、Corollary 6.17：toric strata/blowdown に関する stop removal。本例の ambient inclusion $T\subset M$ への適用は自動ではない。
 
-Corollary D、Theorem A、Corollary Cを合わせると、FLTZ模型のtropical sectionsと線束の比較・生成が得られる。Remark 1.1と脚注1はFanoの場合のpartially wrapped LG模型を扱い、従来のFukaya–Seidel模型との技術的比較を区別する。従って、この文献から本研究の**実際の六thimbleの順序、grading、Cox character weight**まで同定済みとはしない。[有限判定](sections/relative-floer-comparison.tex)、`cor:conditional-directed-floer`が要求する三つのFloer入力は、現時点では本例について未証明である。
+Corollary D、Theorem A、Corollary Cを合わせると、FLTZ模型のtropical sectionsと線束の比較・生成が得られる。Remark 1.1と脚注1はFanoの場合のpartially wrapped LG模型を扱い、従来のFukaya–Seidel模型との技術的比較を区別する。従って、この文献から本研究の**同じdouble-star pathsの六thimbleの順序、grading、Cox character weight**まで同定済みとはしない。[有限判定](sections/relative-floer-comparison.tex)、`cor:conditional-directed-floer`が要求する三つのFloer入力は、本例について未証明である。
+
+### Hanlon：line bundleをthimbleで表す条件
+
+Andrew Hanlon, **Monodromy of monomially admissible Fukaya–Seidel categories mirror to toric varieties**, [arXiv:1809.06001v2](https://arxiv.org/abs/1809.06001v2), 2019-03-16; *Adv. Math.* **350** (2019), 662–746; [一次PDF](https://arxiv.org/pdf/1809.06001)。
+
+Theorem 4.5はadapted monomial divisionのsection部分圏でcoefficient monodromyを線束tensorへ対応させる。§4.4、Conjecture 4.12は一般のline bundleのthimble表現を予想として述べる一方、Proposition 4.17は **Fano、互いに十分近い正係数、Lefschetz性、標準 $\mu=\operatorname{Log}$ で $k_\alpha=1$ のadapted division** という仮定下でそれを証明する。正実sectionが正実方向の最小臨界点thimbleであることも同節に明記される。
+
+本例では係数条件は満たすが、元の標準metricのadapted条件には障害がある。$Q=\left(\begin{smallmatrix}2&0&-1\\0&2&-1\\-1&-1&3\end{smallmatrix}\right)$ と $\mu=Q^{-1}\operatorname{Log}$ なら有限fan条件を満たすことを、四代表と二つの対称性で全十二caseについて厳密に確認した。完全な証明書は[研究ノート](notes.md#toric-thimble比較に使う有限fan証明書)に保持する。**Proposition 4.17の解析的構成をこの定係数metricへ拡張する部分は未証明であり、同命題を直接適用したとはしない。** 拡張後も、個々のthimble表現から六本の指定double-star paths・Cox weight・$T\subset M$ の比較までを推論しない。
+
+### Cho–Hong：有限群作用と本例のtrace判定
+
+Cheol-Hyun Cho and Hansol Hong, **Finite group actions on Lagrangian Floer theory**, [arXiv:1307.4573v1](https://arxiv.org/abs/1307.4573v1), 2013-07-17; *J. Symplectic Geom.* **15** (2017), no. 2, 307–420, DOI [10.4310/JSG.2017.v15.n2.a1](https://doi.org/10.4310/JSG.2017.v15.n2.a1); [一次PDF](https://arxiv.org/pdf/1307.4573)。
+
+Definition 6.1とDefinition–Theorem 6.3は、共通spin profileと不変gradingを持つexact branesの有限群作用を構成する。Lemma 6.11は一般のFloer dataからcontinuationを介したcohomology圏の作用を与え、同変regular dataの存在を一律に仮定しない。§13.1、Lemma 13.1は不変exact Lefschetz fibrationの同じpath上のthimbleへの作用を扱う。
+
+本例では [対称な幾何模型](sections/relative-cyclic-geometry.tex) の `prop:symmetric-thimbles`・`cor:cyclic-branes` が、$C_3$ に対しこれらのbrane条件を確認する。$S_3$ 全体はsphereの向きを反転する元を含むので、同じspin版の作用を無条件に要求しない。固定sheetのsigned countによるsupertrace、modulo 3の合同、double-star pathsに対する四traceは本例の直接計算である（`lem:cyclic-fixed-sheet-trace`, `cor:four-traces-from-sheets`）。四射空間の次数零への集中と次元 $2,1,2,4$ は未構成のPBW比較から得る入力であり、Cho–Hongの一般構成がその次元やCox対応を与えるわけではない。
 
 ### Yekutieli：HKRと二係数分類の適用範囲
 
@@ -150,7 +172,7 @@ Paul Seidel, **Fukaya $A_\infty$-structures associated to Lefschetz fibrations. 
 - §2(h)の有限直積の半単純基底環への拡張を用い、六objectの $\mathbb Z$-graded代数として扱う。2-periodic化して負Ext条件を省略しない。Remark 2.11のcyclic symmetryは別条件であり、canonicalなCalabi–Yau enhancementまで一意と主張しない。
 - Lemma 2.14は二つの切断類が非可換pencilを同型まで決める。本例では共通Čech–Koszul模型の有限homological perturbationによりpencil構造を構成した上で用いる。
 
-これは本研究のhigher-product比較の既知基盤である。今回具体化したのは16矢印・14関係の $A$、30個のCox単項式、$m_4$ のone-dual bar類としての $s_\tau$、nonformalityと固定marking下の一意性。Floer側のdirected代数と切断類は未計算であり、この文献から相対HMSが完成したとはしない。
+これは本研究のhigher-product比較の既知基盤である。今回具体化したのは16矢印・14関係の $A$、30個のCox単項式、$m_4$ のone-dual bar類としての $s_\tau$、nonformalityと固定marking下の一意性。Floer側のdirected代数には同じpathsのPBW比較を仮定する条件付き同定があるが、その比較と境界切断類の同定は未完成である。この文献から相対HMSが完成したとはしない。
 
 切断族のKoszul模型によるArtin基礎上の実現と、標識を忘れた一次Hochschild classの核は[切断変形](sections/relative-section-deformations.tex)で別に証明する。Seidelの同型類の一意性だけから、全変形groupoid・derived moduli・cyclic構造の同値を推論しない。
 
@@ -198,7 +220,9 @@ Kenji Fukaya, Paul Seidel and Ivan Smith, **Exact Lagrangian submanifolds in sim
 
 Mark McLean, **Lefschetz fibrations and symplectic homology**, *Geom. Topol.* **13** (2009), 1877–1944, DOI [10.2140/gt.2009.13.1877](https://doi.org/10.2140/gt.2009.13.1877), [出版社PDF](https://msp.org/gt/2009/13-4/gt-v13-n4-p02-p.pdf), [arXiv:0709.1639v4](https://arxiv.org/abs/0709.1639v4)。Definition 2.12のhorizontal collar、Definition 2.14、Theorem 2.15の大きなbase formによるconvex性、Lemma 8.6の証明Step 1を一次資料で確認した。本例ではpositive ample boundaryから $\psi=e^\phi$ とcomplete transportの評価を直接構成し、Step 1のprimitive cutoffを**cofinalなend上だけ**で再現する。変更しないcoreは全六thimbleを含み、それらのconnectionを保つ。Theorem 8.5のample-pencil仮定をgraph compactificationに未確認のまま適用しない。
 
-$(0,1,s)\in F_s$ の小さなholomorphic diskは、境界が $F_s\cap T$ にあり中心が追加divisorに入るので、自然な包含についてTheorem 1.3のno-escapeをそのまま使えない。標準toric primitiveもsmoothな $M$ のprimitiveにexactには延びない。通常のalgebraic Stein class内のcomplete transportとcompact convex Lefschetz模型は構成済みだが、その全空間completionと指定open-HMS stop・polarizationの比較、HK鏡とのWeinstein同定は別途残る。Lemma 8.6の全statementを引用してこれらを一括して解決済みとはしない。
+本例の [因子を保つtransport](sections/relative-divisor-transport.tex) は、$r=abc$ として $\Phi=(a,b,W,r,ra,rb,rc)$ の閉埋込み、相対解消上の正のlog-pole係数、凸再パラメータ化を直接使う。`thm:all-thimbles-in-torus` は任意の六distinguished pathsのcompact exact thimbleを $T$ 内に配置する。この証明は上記の一般的なcomplete transport/cutoffの方法を具体化したもので、標準toric模型とのexact比較を主張するものではない。
+
+実際、$(0,1,s)\in F_s$ の小さなholomorphic diskは、境界が $F_s\cap T$ にあり中心が追加divisorに入るので、自然な包含についてTheorem 1.3のno-escapeをそのまま使えない。標準toric primitiveもsmoothな $M$ のprimitiveにexactには延びない。また二因子を保つconnectionと $S_3$ 不変connectionを同時に要求すると、三重交点 $(0,0,0)$、$W=-1$ で矛盾する。このため因子適合模型と対称模型の同じpaths・braneを保つ比較が必要である。全空間completionと指定open-HMS stop・polarizationの比較、HK鏡とのWeinstein同定も残る。Lemma 8.6の全statementやStein deformation classの一致でこれらを一括して解決済みとはしない。
 
 ### 消滅格子の整数同定
 
@@ -464,7 +488,7 @@ $$i^!=Li^*(-)\otimes\det N_{Z/V}[-c],\qquad
 
 したがって、単に「境界関手が対応する」と書くのでなく、採用する adjoint と grading を指定する。全境界の cup–$i_*$ の規約と、Hlavinka の個別 strata の shifted end functor はそのまま同じではない。
 
-相対MHS・整数消滅格子・complete transport・六thimbleを保つcompact convex Lefschetz模型・B側の切断類による一意性を基礎に、現在は四つの比較入力を具体化した。
+相対MHS・整数消滅格子・complete transport・compact convex Lefschetz模型・B側の切断類による一意性を基礎に、比較に使う現在の結果を次のように整理する。
 
 | 現行の証明 | 既知の基盤と、完成していない比較 |
 | --- | --- |
@@ -472,10 +496,15 @@ $$i^!=Li^*(-)\otimes\det N_{Z/V}[-c],\qquad
 | 許容境界曲線blowupのsection・補正三角・全strataの互換 | OrlovとCartier/Koszulの導出。一般Weinstein surgery、stop、Floer sectionへの対応は未証明。 |
 | 切断族の圏的KSの核と、滑らかなK3での18方向の比較 | Beauville・Todaの既知変形論との具体比較。derived moduli全体やfamily mirror mapの同値は未証明。 |
 | 正weightを持つ84次元代数の二係数PBW分類 | normal formとstar productによる直接証明。HKRは一次方向の照合。Floerへの適用は下記三入力を仮定する。 |
+| 二因子を保つ完全なtransportとtorus内の六thimble | 閉埋込みと凸再パラメータ化による本例の直接構成。標準toric primitiveとのexact比較は含まない。`thm:all-thimbles-in-torus` |
+| 正実thimbleと既知open HMSの生成対象 | ASの正実Lagrangianを本例の $W$ のthimbleとして認識する。compact directed対象・全六対象の同定は含まない。`prop:positive-real-thimble` |
+| 三巡回固定被覆と条件付きdirected rigidity | double-star pathsとbrane作用を構成し、四traceからPBW補正を消す。同じpathsのPBW比較は未証明。`thm:cyclic-directed-rigidity` |
 
-次に証明すべきFloer入力は、(i) toric模型の六対象と $A$ の順序・grading・character weightを保つ同定、(ii) 二つの追加因子との交叉を記録し、そのweightに従うrelative Floer模型、(iii) $(q_a,q_b)=(1,1)$ への特殊化と指定compact coreの六thimbleとの比較、の三つである。**三入力はいずれも未証明であり、二つの障害係数 $c_a,c_b$ も未計算である。** 係数の代数的な抽出式と有限検算はraw polygonの計算ではない。
+次に証明すべきFloer入力は、**全て同じdouble-star paths**について、(i) toric模型の六対象と $A$ の順序・grading・character weightを保つ同定、(ii) 二つの追加因子との交叉を記録し、そのweightに従う平坦なrelative minimal Floer模型、(iii) $(q_a,q_b)=(1,1)$ への特殊化と指定compact coreの六thimbleとの比較、の三つである。三番目には因子適合模型から対称模型への同じpaths・brane・積を保つ移送を含める。**三入力はいずれも未証明だが、それらが得られれば $c_a=c_b=0$ は対称性から従い、別途二つのraw polygon countを求める必要はない。**
 
-この条件のもとで二係数が零と分かればdirected代数を $A$ に同定できる。その後にquotient bimoduleと境界切断類 $s_1=euvyz-uy^2z-uyz^2$ を比較し、Seidel Lemma 2.12を全高次構造の同定に用いる。生成・stop・HK境界鏡・cup関手は別途必要であり、六臨界点、整数格子、または一次HKR方向の一致だけから相対HMSを結論しない。上の具体結果の初出性は未確認である。
+この条件付き消滅は `prop:fixed-cover-double-star`、`cor:cyclic-branes`、`cor:four-traces-from-sheets` と代数的な `cor:order-three-trace-criterion` を組み合わせたものである。四つの次数集中と次元をPBW比較から得ればtraceは決まり、追加の独立なtrace仮定は要らない。$C_3$ は $T$ を保たないため、作用は特殊化後の代数に用い、formal二変数族への作用は仮定しない。通常代数として非零補正が矢印の取り直しで消えないことも、$\dim J^3=38,40$ の二型として確認した（`prop:pbw-two-unmarked-types`）。導来同型の分類ではない。
+
+directed代数を $A$ と比較した後には、quotient bimoduleと境界切断類 $s_1=euvyz-uy^2z-uyz^2$ を同定し、Seidel Lemma 2.12を全高次構造の比較に用いる。AS Lemma 3.9の成分別cup計算を重み付きgluingへ移すことが、その具体的な着手点となる。生成・stop・HK境界鏡・cup関手は別途必要であり、六臨界点、整数格子、固定被覆、一次HKR方向の一致だけから相対HMSを結論しない。上の具体結果の初出性は未確認である。
 
 ### 大域化の達成基準
 

@@ -1,6 +1,6 @@
 # 研究ノートの入口
 
-2026-12-12 / v0.7
+2026-12-12 / v0.8
 
 最初に [研究方針](../00_research_plan.md) を読む。本書は現行の数学的資料と証明の所在を示す。再開に旧bundleや過去の会話は必要ない。研究の主目的・優先課題は研究方針、実際に確認した範囲は [検証状態](verification.md) を正本とする。
 
@@ -12,7 +12,7 @@
 | [fermat-mirror-models.tex](../papers/fermat-mirror-models.tex)（幾何模型・論文II） | 四つの滑らかな重み付きFermat CY3、八種類の座標境界、有限商とKummer変更、fan・SNC中心・整数モノドロミーと全次元の等号剛性。`sec:BP`、`sec:DM`、`sec:octic-nine-flops`、`thm:mr-extremal-support` と証明書付録へ進む。 |
 | [hochschild-polarization.tex](../papers/hochschild-polarization.tex)（論文I） | 一般のstrict CY3に対するHochschild環・BV構造、整数・有理・実係数の偏極復元、複素係数での情報消失、有限Borel/Thom模型、変形障害。序論と「Calabi–Yau類の指定を要しないBV不変量」の節から必要部分へ進む。 |
 | [integral-mirror.tex](../papers/integral-mirror.tex)（論文III） | 五次鏡の整数生成・分岐変形・全Hom、ordinary HHとConnes作用、整数負巡回群、文字格子、高次作用、相対HMS・自然鏡座標。未解決の係数を扱う入口は `v20:sec-finite-windows`、`v21:sec-finite-bar-model`、`v21:sec-character-coherence`。 |
-| [relative-threefold-model.tex](relative-threefold-model.tex) | 主目標の証明。K3・整数格子・exact幾何・境界高次構造から、`sec:orlov-generators`・`sec:blowup-compatibility` の局所操作、`sec:section-deformations` のKS、`sec:floer-comparison` の二係数分類へ進む。残る比較は `sec:remaining`。 |
+| [relative-threefold-model.tex](relative-threefold-model.tex) | 主目標の証明。K3・整数格子・境界高次構造、Orlov・blowup・KSの具体化を保持する。現在の入口は `sec:divisor-transport` のトーラス内thimble、`sec:cyclic-real-geometry` の対称性と固定点、`sec:floer-comparison` のPBW分類、`sec:cyclic-floer-criterion` の条件付き消滅。残る比較は `sec:remaining`。 |
 | [research-notes.tex](research-notes.tex) | 論文を使うための辞書、反例・障害、位相的K理論の適用限界、整数模型、未構成の比較関手、算術データだけからは決まらない高次作用の実現例。論文IIIと重なる完全証明は論文を参照する。 |
 
 四つの論文と二つの研究ノートは、本文と文献を持つ独立した日本語LuaLaTeX原稿である。論文I・II・IIIは上表の現行ファイルを指し、全次元の主稿とは分担している。定理の識別子は参照の安定性のため固定している。
@@ -332,6 +332,36 @@ $$
 
 であり、右辺のgrading用volume formは左辺として $M$ 全体に非零に延びる。これは座標による直接計算であり、Liouville構造、stop、Fukaya–Seidel圏の同値までは示さない。Seidel, arXiv:1504.06317v2, §1(a), Question 1.1, Remark 5.3はfiberwise compactificationによる圏の不変性を一般原理とすることへの反例を説明する。そこでのTheorem 1.2はanticanonical Lefschetz pencilと適切なbulk termに関するformalな主張であり、当該稿では主結果の証明を省略している。本例の係数1・bulkなしの同値に直接適用しない。
 
+#### toric thimble比較に使う有限fan証明書
+
+Hanlon, [arXiv:1809.06001v2](https://arxiv.org/pdf/1809.06001), Proposition 4.17は、Fano、互いに十分近い正係数、Lefschetz性に加え、標準moment map $\mu=\operatorname{Log}$ に対する $k_\alpha=1$ のadapted monomial divisionを仮定して、各線束のmonomial sectionをthimbleで表す。本例の係数は全て1だが、元の標準metricでは $r_4=(-1,-1,0)$ 上に $r_5=(-1,-1,-1)$ の最大領域が接するため、このadapted条件は成立しない。
+
+定係数Kähler metricについては、次の有限証明書を得ている。rayを $r_1=e_1,r_2=e_2,r_3=e_3,r_4=(-1,-1,0),r_5=(-1,-1,-1)$ とし、maximal conesを $123,125,134,145,234,245$ と書く。
+
+$$
+Q=\begin{pmatrix}2&0&-1\\0&2&-1\\-1&-1&3\end{pmatrix},\qquad
+\mu=Q^{-1}\operatorname{Log},\qquad
+G=(r_i^{\mathsf T}Qr_j)=
+\begin{pmatrix}
+2&0&-1&-2&-1\\
+0&2&-1&-2&-1\\
+-1&-1&3&2&-1\\
+-2&-2&2&4&2\\
+-1&-1&-1&2&3
+\end{pmatrix}.
+$$
+
+$Q$ の主小行列式は $2,4,8$。各cone $\sigma$ と $\alpha\notin\sigma$ に対し、$\sigma$ のrayの凸結合 $\beta$ が全 $j\in\sigma$ について $(\beta-r_\alpha)^{\mathsf T}Qr_j>0$ を満たせば、$\sigma\setminus\{0\}$ 上で $r_\alpha$ は最大monomialにならない。四つの代表は次の通りである。
+
+| $\sigma$ | $\alpha$ | $\sigma$ 順の凸結合係数 | 各ray上の正の差 |
+| --- | --- | --- | --- |
+| $123$ | $4$ | $(0,0,1)$ | $(1,1,1)$ |
+| $123$ | $5$ | $(1/3,1/3,1/3)$ | $(4/3,4/3,4/3)$ |
+| $134$ | $2$ | $(5/7,2/7,0)$ | $(8/7,8/7,8/7)$ |
+| $134$ | $5$ | $(3/10,0,7/10)$ | $(1/5,21/10,1/5)$ |
+
+$r_1\leftrightarrow r_2$ と $r_3\leftrightarrow r_5$ は $G$ とfanを保つため、六coneそれぞれの二つの除外ray、計十二caseを覆う。unit sphere上のcompactnessにより、最大monomial領域を固定幅だけ厚くしても十分遠方では対応するstarの内部に入る。従ってこのmetricには $k_\alpha=1$ のadapted divisionがある。**この有限fan条件は証明済みだが、Hanlon Proposition 4.17の解析的構成を標準metricからこの定係数metricへ移す部分は未証明である。** その拡張が得られても、六本を後述の同じdouble-star pathsへ同時に対応させること、grading・Cox weight、$T_M\subset M$ の比較は別に残る。
+
 #### potentialの有限臨界点
 
 この候補の有限臨界点は直接計算できる。$q=abc-1$ とすると
@@ -367,7 +397,7 @@ $$
 
 の根である。これは $t^3\mp t-1=0$ と $z=3t\pm1/t$ から消去して得られる。各判別式は $-23^3,-31^3$、二式のresultantは $1255616\ne0$ なので臨界値も相異なる。
 
-臨界点数六はOrlovのblowup公式による $\operatorname{rank}K_0(V)=4+2=6$ と整合する。有限臨界点の計算を出発点として、[相対模型の証明ノート](relative-threefold-model.tex) で境界の同時解消と有限の追加topological bifurcationの不存在を証明した。さらに、標準の代数的Stein構造とdeformation同値なcomplete finite-type convex構造、完全なexact平行移動、六つのcompact exact球面とthimble、それらを保持するcompact exact convex Lefschetz coreを構成した。**全空間のcompletionと指定open-HMS stopの比較、Fukaya–Seidel圏の生成、相対HMSは未証明である。**
+臨界点数六はOrlovのblowup公式による $\operatorname{rank}K_0(V)=4+2=6$ と整合する。[相対模型の証明ノート](relative-threefold-model.tex) は境界の同時解消、有限の追加topological bifurcationの不存在、canonical algebraic Stein class内のcomplete finite-type構造、完全なexact平行移動とcompact Lefschetz coreを与える。二つの追加因子を保つ別の模型では任意の六distinguished pathsのthimbleを全て $T_M$ 内に置ける。対称な模型では三巡回作用と固定四sheet被覆を用い、同じdouble-star pathsのdirected代数がPBW候補に属すれば補正が消えることまで得た。**そのPBW比較の三つのFloer入力、指定open-HMS stopとの比較、生成、相対HMSは未証明である。**
 
 トーリック相対HMSにはGammage–Jeffs Proposition 3.4.1およびGHHPS §4.2 Theorem 4.14があり、cup–$i_*$だけでなく法束に対応するmonodromyも比較できる。一方、Hanlon–Hicks Theorem B/5.1のLagrangian correspondenceの主張は $K_0$ 上で、完全なfunctorialityは同論文Remark 5.2では追加の期待される構成に依存する。この差を混同しない。$V$ 単独のトーリックHMSを非トーリック境界 $D$ の相対HMSへ自動的に延長しない。$C^\circ\simeq\mathbb P^1\setminus\{3\text{点}\}$ はsubtorusではなく、binomial中心の定理を直接引用するだけでは足りない。
 
@@ -388,12 +418,16 @@ $$
 | 境界の数値的比較 | $\ker(K_0(V)\to K_0(\operatorname{Perf}D))=\mathbb Z[\mathcal O_p]$、六線束基底の原始点関係は $(-1,1,2,-2,-1,1)$。rank5のrestriction像の負のEuler格子は $K$ と抽象的に等長。順序付きvanishing basisの同定は含まない。`prop:boundary-kzero` |
 | 完全なexact transport | 正係数ample境界からcomplete finite-type convex構造を構成し、標準の代数的Stein構造とのdeformationを与える。正則値の有限経路に沿う平行移動は完全かつexactで、六つのcompact exact $S^2$ とthimble $D^3$ を得る。`thm:exact-transport` |
 | compact exact Lefschetz core | 六thimbleとtransport traceの全体を含むcompact集合を固定し、その外のcofinal endのみを積にして切り取る。convex Lefschetz completionの存在まで得るが、指定open-HMS模型の全completion・stopとの比較は含まない。`prop:compact-lefschetz-core` |
+| 二因子を保つtransport | $\Phi=(a,b,W,r,ra,rb,rc)$、$r=abc$ の閉埋込みと凸再パラメータ化から構成。任意のdistinguished pathsの六thimble・sphereは全て $T_M$ 内にあり、$a,b,z$ のlogarithmを選べる。`lem:adapted-affine-embedding`, `lem:adapted-relative-finite-type`, `thm:all-thimbles-in-torus` |
+| 対称な模型とbrane | 別の $S_3$ 不変模型で各sphereは置換表現の単位球面。$C_3$ に対し整数grading、零spin profile、自明な実局所系を整合できる。二因子適合模型との同一視はしない。`prop:symmetric-thimbles`, `cor:cyclic-branes` |
+| 正実thimbleとopen HMS | $L_+=\{a,b,c>0,abc>1\}$ は最小実臨界点のthimbleであり、ASの正実生成対象と一致する。既知open HMSで $\mathcal O_U$ に対応するが、compact directed対象の $\mathcal O_V$ との同定は含まない。`prop:positive-real-thimble` |
+| 固定被覆と係数消滅 | 四sheet被覆に $(01),(01),(02),(02),(03),(03)$ のpathsがある。同じpathsのdirected cohomology代数を次数零の $A_{c_a,c_b}$ と頂点を保って同定できれば $c_a=c_b=0$。`prop:fixed-cover-double-star`, `cor:four-traces-from-sheets`, `thm:cyclic-directed-rigidity` |
 | HKとの比較 | HK §2.3.4のhandlebodyから $\pi_1(F_D)=\mathbb Z,H_2(F_D)=\mathbb Z^7$。Weinstein同定は未証明。`prop:hk-homology`, `sec:vanishing-lattice` |
 | B側の通常代数 | 境界pencil $s_\tau=uyz(ev-\tau(y+z))$、六直線束のtilting代数 $A$ は16矢・14関係・84次元。境界Koszul dg模型 $B_\tau$ のcohomologyは $A\ltimes A^\vee[-2]$。`sec:pencil`, `sec:dg`, `prop:cox-quiver` |
 | 非零の $m_4$ と非形式性 | 一つのdual入力を持つ $m_4$ のbar類は $\theta_{s_\tau}=s_\tau\in\operatorname{Ext}^3_{A^e}(A^\vee,A)\simeq H^0(-K_V)=\mathbb C^{30}$。非零切断ではこの類を消せず、境界代数は非formal。`thm:section-m4`, `thm:nonformal-boundary` |
 | 境界高次構造の一意性 | 固定した $A,P=A^\vee[-3]$ 上の $\mathbb Z$-graded、uncurved、strictly unitalなnoncommutative divisorはsection classで標識を保つ同型まで決まる。Seidelの既知定理の仮定を確認した適用である。`cor:boundary-uniqueness` |
 
-自然なtorus inclusionには小さなholomorphic diskが入り、標準toric primitiveの積分が $2\pi\log\varepsilon+O(\varepsilon^2)$ となるため、smoothな $M$ のprimitiveとのexact inclusionにはならない。新しいsector embeddingやdeformationを排除する主張ではない。標準の代数的Stein classにおける完全なtransportとcompact coreの存在は上記で解決したが、自然なtorus inclusionにはこのprimitiveの障害が残るため、そのままstop removalを適用できない。全空間のcompletionと指定stop・polarizationの比較、HKのhandlebodyとのWeinstein同定、生成は引き続き必要である。
+自然なtorus inclusionには小さなholomorphic diskが入り、標準toric primitiveの積分が $2\pi\log\varepsilon+O(\varepsilon^2)$ となるため、smoothな $M$ のprimitiveとのexact inclusionにはならない。新しいsector embeddingやdeformationを排除する主張ではない。六thimbleを $T_M$ 内に配置しても、この標準primitiveとの障害は消えない。また二因子を保つconnectionと $S_3$ 不変connectionは同一にできない。両方を要求すると三因子を保存することになり、正則点 $(0,0,0)$、$W=-1$ で非零horizontal vectorが存在しなくなる（`rem:divisor-symmetry-incompatibility`）。従って同じpathsとbraneを保つ模型間の比較、指定stop・polarization、HKのhandlebodyとのWeinstein同定、生成を別々に確認する。
 
 境界の高次積については、graded Ext代数に加えて何を同定すべきかが明確になった。$P=A^\vee[-3]$、$I=P[1]=A^\vee[-2]$ を固定すると、bimodule三角 $P\xrightarrow{\theta_s}A\to B_s$ の類は切断 $s$ であり、一つの $I$ 入力を持つ $m_4$ のbar類がこれを表す。Cox次数
 
@@ -407,13 +441,13 @@ $$
 \theta_D=euvyz-uy^2z-uyz^2\in H^0(V,3H+F).
 $$
 
-Seidelの一意性を使うには、Fukaya側のdirected代数と $A$ の同定、quotientと $P[1]$ の同定、およびnoncommutative divisor構造を先に構成する。この条件のもとでsection classが一致すれば、全高次積の各構造定数を列挙せずに境界の $A_\infty$ 構造を比較できる。directed代数は下記の交叉重み付き比較を構成した上で二係数を計算する。境界側では上記の三単項式で表される切断を30次元空間内のclassとして同定する必要があり、他の27座標の消滅を自動的に仮定しない。全境界圏の生成、cup–$i_*$、stop removal–restriction、全strataの自然性はこの代数的判定とは別の課題である。
+Seidelの一意性を使うには、Fukaya側のdirected代数と $A$ の同定、quotientと $P[1]$ の同定、およびnoncommutative divisor構造を先に構成する。この条件のもとでsection classが一致すれば、全高次積の各構造定数を列挙せずに境界の $A_\infty$ 構造を比較できる。directed代数については、下記の三つのFloer入力を同じdouble-star pathsとbraneの移送を保って構成すれば、三巡回対称性から二係数の消滅が従う。境界側では上記の三単項式で表される切断を30次元空間内のclassとして同定する必要があり、他の27座標の消滅を自動的に仮定しない。全境界圏の生成、cup–$i_*$、stop removal–restriction、全strataの自然性はこの代数的判定とは別の課題である。
 
 ここでの一意性は固定した $A,P$ の標識を保つ同型についてのもので、canonicalな同型・cyclic pairing・Calabi–Yau類の比較や、非標識の圏のmoduliを主張しない。quotientの標識だけを忘れるとその自己同型は $\mathbb C^\times$ であり、section classはscalar倍までになる。異なる $\tau$ の $s_\tau$ は比例しない一方、全ての $\tau\ne0$ の幾何学的な対は $e$ のscaleで同型となる。この同型は $A$ に非自明に作用するので、固定した $A$ の比較と矛盾しない。
 
 DHKOP, arXiv:2307.15607v2, §5.2/B.33は同じtoric Laurent polynomialとK3格子鏡対称性を扱う。B.33の判別形式は今回と一致する。§5.2の直交分解表示とB.33の形式には符号の不整合があるため、当該直交分解は使用しない。研究ノートの直接計算と一次資料比較を参照する。今回の開模型に関する主張の初出性は未確認である。
 
-### directed Floer代数の二係数判定
+### directed Floer代数の交叉重み付き分類と三巡回判定
 
 証明は [relative-floer-comparison.tex](sections/relative-floer-comparison.tex) の `thm:directed-two-parameter` に置く。二つの追加因子 $C_a=F_s\cap\{a=0\}$、$C_b=F_s\cap\{b=0\}$ と、$z=(abc-1)^{-1}$ に対し、境界上でlogを選べるholomorphic polygonは
 
@@ -446,9 +480,29 @@ $$
 \qquad HH^2(A)_{(r,s,0)}=0\quad(r+s\ge2)
 $$
 
-であり、非負交叉重みだけからrigidityを得る方法には実際の障害がある。有限bar複体と198個の合成可能な三入力でこれを独立検算した。$c_a,c_b$ の抽出には、それぞれ三つのminimal $m_2$ の係数差を用いる式を本文に固定した。この式をrawな三角形countとして直ちに読まない。
+であり、非負交叉重みだけではrigidityは得られない。有限bar複体と198個の合成可能な三入力でこれを独立検算した。三つのminimal $m_2$ の係数差から $c_a,c_b$ を抽出する `eq:two-floer-coefficients` は、一般の模型を調べるための有効な式として保持するが、同じdouble-star pathsでの比較では以下の対称性判定が消滅を与える。抽出式や有限bar計算をraw polygon countと同一視しない。
 
-実際の六thimbleへ適用する未証明の入力は、(i) toric模型との対象・grading・Cox重みの対応、(ii) 交叉数で重み付けした平坦なminimal Floer模型、(iii) $q=(1,1)$ とcompact coreのFloer圏の比較である。これらを構成して $c_a,c_b$ を求め、両者が零なら $A$ と同定する。零でなければ同じmarkingでの同定は得られず、ambientの非可換変形や別の幾何的比較を検討する。全Hochschild変形が二次元という主張ではない。
+三巡回置換の固定曲線上では $W$ は次数四の被覆 $R_1(t)=3t+(t^3-1)^{-1}$ となる。[三巡回判定](sections/relative-cyclic-symmetry.tex) の `prop:fixed-cover-double-star` は、$R_\tau$ の分岐判別式と $\tau\to0^+$ の局所被覆から、順序付きtranspositionが $(01),(01),(02),(02),(03),(03)$ となる六pathsを構成する。このdouble-star表示は固定被覆の $\widetilde H_0$ の記述であり、full fiberの $H_2$ の交叉行列やCox基底の同定ではない。
+
+同じpathsを対称なexact模型で使い、`cor:cyclic-branes` のbraneを選ぶ。四つの射空間 $(0,1),(1,2),(2,3),(1,3)$ が次数零に集中し、次元が $2,1,2,4$ なら、共通固定sheet数とmodulo $3$ のsupertrace合同からtraceは $2,1,2,1$ に決まる（[固定点の幾何](sections/relative-cyclic-geometry.tex)、`lem:cyclic-fixed-sheet-trace`, `cor:four-traces-from-sheets`）。この四つのtraceを持つ頂点固定 $C_3$ 作用が $A_{c_a,c_b}$ にあれば、二次元商表現に不変vectorがないため $c_a=c_b=0$ となる（`cor:order-three-trace-criterion`）。従って **同じpathsのdirected cohomology代数が次数零のPBW候補と頂点を保って同定されれば、補正は消え、directed圏は $A$ と対象を保つ $A_\infty$ 同値を持つ**（`thm:cyclic-directed-rigidity`）。この結論は条件付きであり、実際の代数がPBW候補に属すことは未証明である。
+
+残る `cor:conditional-directed-floer` の三入力は、全てこの同じdouble-star pathsについて構成する。
+
+1. $q=0$ のtoric directed模型を、六対象の順序・整数grading・Cox character weightを保って $A$ に同定する。
+2. 二つの追加因子との交叉を記録し、argument-principleのweightとCox weightの符号・基底を照合した、平坦なrelative minimal Floer模型を構成する。
+3. $q=(1,1)$ の特殊化をcompact coreの六thimbleのdirected圏へ移し、因子適合模型と対称模型の間で同じpaths・brane・積を保つ比較を与える。
+
+三入力が得られれば、四traceや二つのraw polygon countをさらに独立の仮定として要求しない。単に両模型が同じalgebraic Stein deformation classにあることでは、三番目の対象付き比較の代用にならない。また $C_3$ は $T_M$ を保たないため、作用を二変数formal族へ無条件に持ち上げず、特殊化後のdirected代数に適用する。全Hochschild変形が二次元という主張でもない。
+
+通常代数としての障害も保持する。`prop:pbw-two-unmarked-types` により、特殊化後にweight・矢印標識を忘れても、$h=0$ と $h\ne0$ はちょうど二つの同型型を与える。Jacobson radicalの三乗の次元はそれぞれ $38,40$ である。非零補正は単なる矢印の取り直しでは消えないが、この計算は導来Morita同値の分類ではない。
+
+さらに無条件の代数命題 `prop:nonzero-pbw-s3-trivial` は、$h\ne0$ のPBW型への任意の頂点固定 $S_3$ 作用が、交代部分群 $C_3$ 上で全代数に自明となることを示す。従って全 $S_3$ のbrane作用を構成できれば、非自明な三巡回作用を検出することで、double-star基底との一致を要求しない消滅判定へ進める可能性がある。現状で構成済みなのは $C_3$ のspin brane作用であり、向きを反転するtranspositionを含む全 $S_3$ 作用、Pin／spin profile、grading liftと既存 $C_3$ 作用へのrestrictionは未完成である。この追加の方向によって上の三Floer入力を解決済みとしない。
+
+### ASのcup計算を使う相対構成の次の手順
+
+Abouzaid–Sylvan [§3.2, Lemma 3.9](https://arxiv.org/html/2107.05068v1) は、product potentialのcup transformationを零fiberの各成分との交叉数で分け、各成分のdisk countを1、合計を $1+x+y$ と計算する。次はこの局所計算に二成分の重みを付けて $1+q_a x+q_b y$ を得る模型を作り、sectorial gluing・restrictionとの互換を保って、上の同じ六対象と境界切断へ移す。この成分別の計算は具体的な着手点だが、重み付きgluingと本件の全cup関手は未構成である。cupの係数1をPBW commutatorの $c_a,c_b$ と同一視しない。
+
+族の比較を検査する補助的な標的として、$U_q=\{uv=1+q_a x+q_b y\}$ の $(q_a,q_b)$-adic completionでは右辺がunitなので $u,v$ が可逆になり、環は $\mathbb C[u^{\pm1},x^{\pm1},y^{\pm1}][[q_a,q_b]]$ となる。この形式的な可換性はweighted wrapped localizationとの互換を調べる手掛かりであり、単一fiberのopen HMSからその互換を推論しない。
 
 ### Orlov生成元と曲線blow-upの相対公式
 

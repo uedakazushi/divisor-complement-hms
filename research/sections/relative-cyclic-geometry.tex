@@ -1,0 +1,212 @@
+% !TeX root = ../relative-threefold-model.tex
+% 2026-12-12 / v0.8
+\section{対称性・正実thimbleと固定点によるtrace}
+\label{sec:cyclic-real-geometry}
+
+\begin{proposition}[$S_3$同変な幾何模型]
+\label{prop:symmetric-thimbles}
+座標$a,b,c$の置換群$S_3$を考える。
+定理\ref{thm:exact-transport}と命題\ref{prop:compact-lefschetz-core}の模型は、
+$S_3$がprimitiveと$W$を保つように選べる。
+任意のdistinguished vanishing pathsに対する六つのthimbleとsphereは、
+それぞれ$S_3$で集合として保たれる。
+各sphere上の作用は、置換表現$\mathbb R^3$の単位球面上の作用と
+$S_3$同変微分同相である。従って$H^2(S^2;\Z)$上の作用はsignであり、
+transpositionの固定集合は$S^1$、3-cycleの固定集合は$S^0$である。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:quartic}の族とその無限遠の六特異sectionは$S_3$同変である。
+各軌道の互いに交わらないsectionを同時に吹き上げれば、有限基底上の相対SNC解消も同変になる。
+graph compactificationと無限遠での解消も、境界上の不変中心を用いる同変解消として選ぶ。
+正係数ample境界の軌道和を取ると、不変な正係数ample境界を得る。
+そのpositive Hermitian metricの対数を群で平均すれば、
+曲率の正値性と境界の正係数を保った不変metricとなる。
+定理\ref{thm:exact-transport}の$\phi,\psi,\lambda,\omega$は全て不変であり、
+同定理の評価・完備性もそのまま成立する。
+$W$は不変なのでsymplectic connectionと平行移動も同変である。
+
+六臨界点は$(t,t,t)$であり全て固定される。
+その複素接表現は$\C\mathbf1\oplus\mathrm{Std}_{\C}$である。
+Hessianは各既約成分上で非零のscalar倍の標準対称形式となる。
+vanishing pathの末端を直線に取り、対応する$\operatorname{Re}(e^{-i\theta}W)$の
+gradientを用いると、その局所thimbleの接表現は
+$\mathbb R\mathbf1\oplus\mathrm{Std}_{\mathbb R}$となる。
+実際、各複素既約成分上で正・負の実固有空間は、それぞれ標準実形のscalar回転である。
+不変gradientのstable manifoldの一意性により、局所thimbleをこの実表現のdiskと
+同変に同定できる。小levelのsphereを同変な平行移動で運ぶことで結論を得る。
+置換行列の実行列式はsignであり、その球面上のdegreeもsignである。
+固定線形空間の次元から二種類の固定集合も従う。
+
+選んだthimbleとtransport traceの和集合は不変である。
+命題\ref{prop:compact-lefschetz-core}のradial trivialization、fiberのcutoffと
+regular sublevelを不変に選べるので、compact coreも同変に構成される。
+\end{proof}
+
+\begin{remark}[二つの幾何模型の区別]
+$S_3$不変connectionと、$\{a=0\},\{b=0\}$を全有限基底上で保存するconnectionは、
+同じものとして要求しない。もし両者が成立すれば$\{c=0\}$も保存されるが、
+三重交点$(0,0,0)$、$W=-1$においてhorizontal vectorが三接空間の交叉$0$に
+属することになり矛盾する。
+因子に適合する模型と本命題の対称な模型は、別々の選択として用いる。
+またsphereの集合としての不変性だけから、Floer射のCox表現は得られない。
+\end{remark}
+
+\begin{corollary}[$C_3$に対するbraneの整合]
+\label{cor:cyclic-branes}
+$G=\langle(a\ b\ c)\rangle\simeq\Z/3$に制限すると、
+上の六sphereは同じ零のspin profileを持つ$G$同変graded exact branesにできる。
+各thimble上の自明な実rank一局所系と自明な作用を選べる。
+\end{corollary}
+\begin{proof}
+$\Omega_{F_s}$は一般の$g\in S_3$に対して$g^*\Omega_{F_s}=\operatorname{sgn}(g)\Omega_{F_s}$
+となり、$G$では固定される。
+各sphereは単連結なのでphase mapを実数へliftできる。
+$\alpha\circ g-\alpha$は整数値の定数であり、$g^3=1$から零である。
+$G$はsphereの向きを保存し、そのspin構造は一意である。
+spin構造への作用の持ち上げの障害は$H^2(G;\Z/2)$にあり、
+$3$が$\Z/2$上で可逆なのでこの群は零である。
+全thimbleはdiskであり、同じ議論が境界と整合する。
+Cho--Hongのexact equivariant Fukaya/FS構成
+\cite[Definition 6.1, Definition--Theorem 6.3, Lemma 13.1, \S13.1]{ChoHong13}
+のbrane条件が満たされる。
+$S_3$全体には向きを反転する元があるので、このspin版の結論をそのまま拡張しない。
+\end{proof}
+
+\begin{proposition}[正実部分のthimbleとしての同定]
+\label{prop:positive-real-thimble}
+\[
+ L_+=\{a,b,c>0,\ abc>1\}\subset M
+\]
+とする。複素共役で不変なstrictly psh potentialを用いると、
+$L_+$は臨界値$s_+=3r+r^{-1}$から正実方向へのLefschetz thimbleである。
+ここで$r>1$は$r^3-r-1=0$の実根である。
+$s>s_+$について$L_+\cap F_s$はcompact exact Lagrangian $2$-sphere、
+$L_+\cap W^{-1}([s_+,s])$はexact thimble diskとなる。
+\end{proposition}
+\begin{proof}
+$L_+$上では$z=(abc-1)^{-1}>0$であり、$(a,b,z)\in\mathbb R_{>0}^3$が大域座標となる。
+$x=(\log a,\log b,\log z)$と置くと
+\[
+ W=e^{x_1}+e^{x_2}+e^{x_3}+e^{-x_1-x_2}+e^{-x_1-x_2-x_3}.
+\]
+五指数vectorは$\mathbb R^3$を張るため、Hessianは
+$\sum_v e^{\langle v,x\rangle}vv^{\mathsf T}$という正定値行列である。
+また、$W\le R$なら$x_1,x_2,x_3\le\log R$、
+$x_1+x_2\ge-\log R$、$x_1+x_2+x_3\ge-\log R$であるから、
+各$x_i$は上下に有界であり$W$はproperとなる。
+従って唯一の非退化最小点があり、critical equationsから表示した$(r,r,r)$となる。
+各非空regular sublevelは滑らかなcompact convex bodyであり、境界は$S^2$である。
+
+複素共役を$\kappa$とすると、$\kappa^*\lambda=-\lambda$、
+$\kappa^*\omega=-\omega$なので、固定実部分$L_+$上で$\lambda=0$となる。
+$\operatorname{Re}W$のgradientは$L_+$に接し、
+$\operatorname{Im}W=0$上の正実方向のhorizontal liftは、
+正のscalar倍を除きこのgradientに一致する。
+下向きgradient flowはcompactな$W$-sublevelに留まり、全ての極限点は唯一の最小点である。
+従って全点がそこへ収束する。
+局所Morse模型での正実diskを正実rayに沿って平行移動したものが、正確に$L_+$である。
+有限区間のtraceは上のpropernessによりcompactであり、exact性は$\lambda|_{L_+}=0$から従う。
+\end{proof}
+
+\begin{remark}[既知のopen HMSにおける位置]
+Abouzaid--Sylvanの$X_{2,1}$では$y=abc-1$なので、上の$L_+$は同論文の正実Lagrangianそのものである。
+同論文\cite[Theorem 1.2直後, Definition 2.12, Lemma 2.13, Remark 2.17, \S3]{AS21}は、
+この対象のwrapped endomorphismと生成を用い、$\mathcal O_U$への対応を与える。
+従って既知のopen HMSの規約のもとで
+\[ HW^*(L_+,L_+)\simeq
+ \C[u,v,x^{\pm1},y^{\pm1}]/(uv-1-x-y)
+\]
+は次数零に集中し、$L_+$は$\mathcal W(M)$をsplit生成する。
+positive toric thimble自体の一般的記述はHanlon\cite[\S4.4]{Hanlon19}の既知結果とも重なり、初出性は主張しない。
+本命題が固定するのは本例の$W$との直接の関係である。
+本命題の正実部分での議論は、ASの実構造を保つKähler模型にも適用できる。
+従ってこの一対象は、同論文のopen HMSと同じ模型で$W$の正実thimbleとして認識できる。
+六対象の相対模型との同時比較は、別の問題として保つ。
+ただし、これからcompact directed objectが$\mathcal O_V$であること、
+指定cup関手と$i_*$の整合、残る五対象の同定は結論しない。
+\end{remark}
+
+\begin{lemma}[固定sheetによるFloer supertrace]
+\label{lem:cyclic-fixed-sheet-trace}
+$S_3$不変なexact模型の正則fiberで、$V_i,V_j$を上の二つのvanishing sphereとする。
+係数は$\C$とし、系\ref{cor:cyclic-branes}の実局所系と作用を用いる。
+$G$の生成元を$g$とすると
+\begin{equation}
+ \sum_k(-1)^k\operatorname{tr}\bigl(g\mid HF^k(V_i,V_j)\bigr)
+   =\sum_{x\in V_i^G\cap V_j^G}(-1)^{|x|}.
+ \label{eq:cyclic-supertrace}
+\end{equation}
+右辺の次数は、$G$不変Hamiltonianでpairを横断的にして求める。
+特に$n_{ij}=|V_i^G\cap V_j^G|$とすれば、supertraceは
+$\{-n_{ij},-n_{ij}+2,\ldots,n_{ij}\}$に属し、
+$\chi HF(V_i,V_j)$とmodulo $3$で一致する。
+\end{lemma}
+\begin{proof}
+固定曲線は$a=b=c=t$であり、正則fiberの固定点は
+\begin{equation}
+ 3t^4-st^3-3t+s+1=0
+ \label{eq:diagonal-fixed-fiber}
+\end{equation}
+の四つの相異なる根である。$t^3=1$はこの式の根ではない。
+従って固定fiberは離散的である。
+固定点での接表現には自明な実成分がなく、不変Hamiltonian vector fieldはそこで零となる。
+よって不変Hamiltonian perturbationは四固定点を各々保つ。
+固定点の同変Darboux chartで、compatible $J$による小rotationは$G$と可換であり、
+二Lagrangian接平面を横断的にできる。
+固定点以外では作用が自由なので、軌道ごとの小摂動で全交点を横断的にできる。
+この操作は各sphereの固定点集合を変えない。
+
+Floer data全体を不変にしてtransversalityを仮定する必要はない。
+横断化後に通常のgeneric $J$を選び、$g$が与えるchain map
+$CF(V_i,V_j;J)\to CF(V_i,V_j;gJ)$と、$gJ$から$J$へのcontinuationを合成する。
+Hamiltonianは零に保ち、exact primitivesは$G$不変に正規化する。
+continuation stripのenergyは両端のactionの差であり、
+同じactionを持つ異なる交点間には非定数stripがない。
+$g$はactionを保つので、この合成のchain traceへ寄与するのは$g$固定交点だけである。
+各固定交点のreal orientation lineへの作用は、三乗が恒等の実一次元作用なので恒等となる。
+constant continuation stripの線型化はindex $0$で正則である。
+実際、両端の接平面は固定した横断的な線型Lagrangianであり、
+$J$を結ぶ経路のどの時点でもasymptotic operatorのkernelはその交叉$0$に等しい。
+従って経路全体でasymptotic operatorは可逆で、spectral flowは零、
+continuation operatorのFredholm indexも零となる。
+実際、そのkernelの元$\xi$の線型energyは、両境界が横断的な線型Lagrangianであるため零となり、
+$\xi$は両接平面の交叉に属する定数、従って零である。
+index $0$なのでcokernelも零であり、通常のcoherent orientationでその係数は$1$となる。
+これによりchain supertraceが右辺になり、有限複体のsupertraceのホモロジー不変性から式を得る。
+作用のcoherentな定義は上で確認した零spin profileを用い、
+exact continuationの群則は\cite[Lemma 6.11]{ChoHong13}と同じ構成である。
+
+非固定交点は長さ$3$の軌道に分かれ、同じ軌道内の次数は等しい。
+従って全交点の次数符号和と固定交点だけの和はmodulo $3$で一致する。
+これは$\chi HF$とsupertraceの合同式である。
+\end{proof}
+
+\begin{corollary}[四つのtraceの有限判定]
+\label{cor:four-traces-from-sheets}
+六つのvanishing pathsの固定被覆におけるbranch transpositionが
+\[
+ (01),(01),(02),(02),(03),(03)
+\]
+であるとする。対応するsphereを$V_0,\ldots,V_5$と書く。
+$HF(V_0,V_1)$、$HF(V_1,V_2)$、$HF(V_2,V_3)$、$HF(V_1,V_3)$が
+全てdegree $0$に集中し、その次元が順に$2,1,2,4$であるなら、
+$g$のtraceは順に$2,1,2,1$となる。
+\end{corollary}
+\begin{proof}
+$G$不変connectionは固定曲線上に接し、そこで$W$は正則値の上で局所同型である。
+従ってsphereの二固定点は、固定被覆のvanishing pathに沿う二sheetの端点に一致する。
+四組の共通sheet数は順に$2,1,2,1$である。
+共通sheetが二つの場合、補題\ref{lem:cyclic-fixed-sheet-trace}のtraceは$-2,0,2$のいずれかであり、
+$\dim HF=2$とmodulo $3$で一致するから$2$となる。
+共通sheetが一つの場合は$-1,1$のいずれかであり、
+$\dim HF=1$または$4$とmodulo $3$で一致するので$1$となる。
+\end{proof}
+
+\begin{remark}[このtrace判定に残る入力]
+上のdouble-star形のpathsの存在は命題\ref{prop:fixed-cover-double-star}で証明する。
+この特定のpathsで、toric directed categoryを六線束の$A$へ対応させることは未証明である。
+四つのdegree集中と次元は、その対象を保つ同定が得られれば満たされる。
+従って本系は無条件のdirected HMSではないが、
+同じpathsでの既存Floer比較入力が得られた後に、四つのtraceを新たな仮定として要求しない。
+因子適合模型と本対称模型の間で、指定したpathsとbraneを移す比較も確認する必要がある。
+\end{remark}

@@ -1,6 +1,6 @@
 # 現行資料の検証状態
 
-2026-12-12 / v0.7
+2026-12-12 / v0.8
 
 本書は現行の主張について、何がどの方法で確認されたかを示す。作業履歴や過去の成功ログの集積ではない。数学の方針は [研究方針](../00_research_plan.md)、証明の入口は [研究ノート](notes.md)、計算の再現方法は [verification/README.md](../verification/README.md) を参照する。
 
@@ -8,15 +8,23 @@
 
 | 対象 | 現在確認した状態 | この確認に含まれないこと |
 | --- | --- | --- |
-| 原稿の存在と内容の統合 | 主稿・三つの独立論文・二つのTeX研究ノートに有効な成果を保持。主目標を因子補空間HMSから平滑化・整数log Hodge比較まで定め、相対ノートに四つの局所代数・変形の節を統合。 | 長い既存原稿の全証明を今回再検証したこと。 |
-| 相対三次元模型の証明 | 既存のK3・整数格子・exact幾何・境界高次構造を保持。今回はOrlov生成元・曲線blow-upの補正三角と全strata・切断のKS核・正交叉重みの二係数PBW分類を証明し、下記の範囲を点検。 | 実際のFloer積と二係数の値、HKとのWeinstein同定、指定stop・生成・相対HMS、初出性の確定。 |
+| 原稿の存在と内容の統合 | 主稿・三つの独立論文・二つのTeX研究ノートに有効な成果を保持。相対ノートへ二因子保存接続、対称な幾何と正実生成元、固定被覆・巡回trace・条件付きPBW剛性を統合。 | 長い既存原稿の全証明を今回再検証したこと。 |
+| 相対三次元模型の証明 | 新しい完全な二因子保存transport、六thimbleのtorus内配置、正実生成元、C3固定点traceとPBW剛性を作成担当と別担当が独立に点検。既存のK3・格子・B側変形公式を保持。 | 同じdouble-star経路の三Floer比較入力、境界section class、HKとのWeinstein同定、指定stop・生成・相対HMS、初出性の確定。 |
 | 既存不変量の数学的点検 | 全次元結果、CY4の全正multidegreeの整数復元、有限標数・Bockstein・最高モノドロミーについて、下記の仮定と論理の点検を保持した。今回は本文を変更していない。 | 既存の全証明を今回改めて再検証したこと、外部査読、形式証明。 |
-| 既存計算 | 統合時の既存67本、CY4の拡張時の3本の成功を保持。今回この70本は変更せず再実行していない。 | 現行 `all` 74本の一括再実行。 |
-| 相対模型の厳密計算 | 現行 `relative_model` 4/4が終了コード0。境界格子・Cox代数に加え、Koszulの三chartの収縮、Cox微分作用のrank、五つの正重みのbar複体、198三入力のPBW結合則を厳密計算。 | Floer多角形のcount、解析的完備性、一般KS核・変形分類を有限計算だけで証明したこと。 |
+| 既存計算 | 統合時の既存67本、CY4の拡張時の3本の成功を保持。今回この70本は変更せず再実行していない。 | 現行 `all` 75本の一括再実行。 |
+| 相対模型の厳密計算 | 現行 `relative_model` 5/5が終了コード0。既存4入口に巡回対称性・PBW不変量・固定被覆・二因子保存幾何・adapted metricの有限式を追加して全5入口を実行。 | Floer多角形のcount、解析的完備性・Floer traceの形式検証、一般証明を有限計算だけで証明したこと。 |
 | 形式証明器 | 未実施。 | Python・SymPyのassert成功を形式証明として扱わない。 |
-| LuaLaTeX組版 | v0.7相対模型50頁・主稿20頁をLuaLaTeX・latexmkで組版。終了コード0、PDF・SyncTeX生成、最終ログに未解決参照・引用・欠落文字・overfull・LaTeX警告なし。新節と序論・文献の選択頁を表示点検。 | 変更していない三独立稿・旧来のTeX研究ノートを再組版したとはしない。 |
-| GitHub mainへの反映 | 研究目標を先に保存した上で、v0.7の原稿・ノート・方針・再現資産16ファイルを [7021940](https://github.com/uedakazushi/divisor-complement-hms/commit/7021940d4c92daaabed6fc0f371b4e9c7fbe6e8a) に保存。mainをfetchし、全16ファイルのbyte一致、ローカルindexとremote treeの一致、作業treeのclean状態を確認した。 | ローカル生成だけを保存の証拠としない。PDF・中間生成物はGitで追跡しない。 |
-| research-hubの更新 | 対象repo保存後に [aaa781f](https://github.com/uedakazushi/research-hub/commit/aaa781f391abc9150215898bf49d90ed8a634f5a) で目標・四つの到達点・確実性・残る三入力と二係数・再開先を更新。保存直前の最新READMEに対して該当行と版だけを変更し、mainのREADME全内容を再取得して一致を確認した。 | 対象repo保存とhub更新を同一の操作と扱わない。他研究の並行変更を上書きしない。 |
+| LuaLaTeX組版 | v0.8相対模型61頁・主稿20頁をLuaLaTeX・latexmkで組版。終了コード0、PDF・SyncTeX生成、未解決参照・引用・欠落文字・overfull・LaTeX警告なし。変更節・導入・文献の選択頁を表示点検。 | 変更していない三独立稿・旧来のTeX研究ノートを再組版したとはしない。 |
+| GitHub mainへの反映 | 現行v0.8の本文・方針・再現資産を通常コミットで保存し、main取得後の内容照合を行う。確定した反映先は保存後に記す。 | ローカル生成だけを保存の証拠としない。PDF・中間生成物はGitで追跡しない。 |
+| research-hubの更新 | 対象repo保存後に最新READMEの該当行を更新する。新しい幾何と条件付き剛性、残る三入力、再開先を反映し、成否を別に確認する。 | 対象repo保存とhub更新を同一操作と扱わない。他研究の並行変更を上書きしない。 |
+
+## 新しい幾何と巡回剛性の点検
+
+- **二因子保存transport**：[証明](sections/relative-divisor-transport.tex) の閉埋込み復元式、因子上のKähler metricのblock分解、相対K3 compactificationの $A_3$ pole表とcancellationを独立に確認した。凸再パラメータ化の水平lift式、compact annulusごとのmajorant、fiberwise critical locusの一様有界性、Liouville完全性を手計算で点検した。全六thimbleがtorus内にありsmooth logarithmを持つ結論を含む。標準toric primitiveとのexact比較は含まない。
+- **対称なbraneと正実生成元**：[証明](sections/relative-cyclic-geometry.tex) のS3同変模型とC3 grading・spin、正実部分のproper strict convexityとreal gradient flowを点検した。Abouzaid–Sylvan §2.2の正実生成元と同定し、open imageが $\mathcal O_U$ であることを一次資料で照合した。compact側の $\mathcal O_V$ や六対象全体の認識は結論していない。
+- **Floer trace**：三者で、通常のgeneric dataに対するpushforwardとcontinuation、actionを保つ群作用、diagonal項のenergy零、constant stripの線型正則性、実orientation line上の位数三作用を確認した。Cho–Hong, arXiv:1307.4573v1, Lemma 6.11のcanonical cohomology作用と積の互換を原文で確認した。未構成のequivariant regular moduliを仮定していない。
+- **固定被覆とPBW剛性**：[証明](sections/relative-cyclic-symmetry.tex) の $R_\tau(t)=3t+\tau/(t^3-1)$ の分岐値非衝突、三組のtransposition、四traceによる代数消滅を点検した。PBW型へのvertex-preserving同定とdegree-zeroの条件は残る三Floer入力に依存する。非零PBW型のradical三乗の次元40と零型の38も確認し、通常代数の同型では非零補正を隠せないことを区別した。非零型の頂点固定S3作用がC3上自明となる純代数命題も証明したが、全S3のbrane liftへの適用は保留する。derived Morita非同値は主張しない。
+- **模型の限界**：二因子保存接続とS3不変接続を同一視しない。全三座標因子を保つ接続は正則点 $a=b=c=0,\ W=-1$ で存在しない。今回の成果は相対HMSの完成や、境界の30次元section classの計算ではない。初出性は未確認であり、外部査読・形式証明器による検証は行っていない。
 
 ## 三次元の相対HMSへの再開
 
@@ -52,7 +60,7 @@
 - **四対象と曲線二対象のOrlov模型**：[生成元の節](sections/relative-orlov-generators.tex) は、二つのcone、$\mathcal O(3H)$ の三項Koszul複体、cross RHom、fullness、唯一の正次数Extを証明する。導出担当と別の読み手が法束 $\mathcal O_E(1,-1)$、Cartier双対性、六線束の回収を独立に確認した。三つのunit chartで明示的なcontracting homotopy、Cox次数、整数行列式 $-1$、Euler形式と点関係を検算。Orlovの原文の負twistの左成分と、本例のtwist 0の右成分の順序を区別した。Hurwitz変換と実際のthimble対応は未構成。
 - **曲線blow-upの相対公式**：[互換性の節](sections/relative-blowup-compatibility.tex) の仮定はsmooth projective三次元、reduced SNC反標準境界、smooth curveが一成分に含まれ二重曲線と横断し三重点を避けること。種数・Fano・tilting仮定はない。作成担当と統合担当が、total transform $D'+E$ の完全列からの補正三角、法方向の一次jet、Orlov gluingのshift、各stratumのrestriction、$K_C$ を持つpushforwardを確認した。strict transformの正方形をCartesianとせず、一般のpushforwardのperfect性も仮定していない。幾何的surgeryと新規性は未確認。
 - **圏のKS写像の核**：[切断変形の節](sections/relative-section-deformations.tex) について作成・統合担当に加え、第三の読み手がnormalized relative Hochschild複体のarity/degree、$f_1$ のderivation性、一dual入力のarity4、inner derivationとscalar、幾何的Lie作用の同定を独立に点検した。全ての非零切断で核をscalarとambient無限小自己同型に同定し、singular/nonreduced切断を含む。Cox軌道rank9/11と厳密小行列、pencilの軌道恒等式と特殊点の非零接方向を検算。滑らかなK3ではnormal sequenceから18次元の像と二つのPicard条件を独立に確認した。30方向のmarked liftと全非可換変形のunobstructednessを区別する。
-- **正交叉重みの二係数分類**：[有限判定の節](sections/relative-floer-comparison.tex) について作成・統合担当に加え、第三の読み手が重みbound、14関係、重なり $v_0e_1u_2y_3$ による二箇所の係数一致、84基底の三角性、二定数の一意性、有限な同型と逆を独立に確認した。固定頂点上の $\mathbb C[[q_a,q_b]]$-双線型・strictly unital・Cox重みを満たす平坦な結合代数変形の分類であり、全HH変形の分類ではない。bar複体とPBW積を作成担当・点検担当・統合担当で実行し、二つの一次重みのHH²が各一次元、二次重みが零となることを確認した。polygonのargument principleと、実際のperturbed Floer模型・compact性・特殊化の三つの未証明入力を分けた。二係数は未計算で、重みだけから消滅させない。
+- **正交叉重みの二係数分類**：[有限判定の節](sections/relative-floer-comparison.tex) について作成・統合担当に加え、第三の読み手が重みbound、14関係、重なり $v_0e_1u_2y_3$ による二箇所の係数一致、84基底の三角性、二定数の一意性、有限な同型と逆を独立に確認した。固定頂点上の $\mathbb C[[q_a,q_b]]$-双線型・strictly unital・Cox重みを満たす平坦な結合代数変形の分類であり、全HH変形の分類ではない。bar複体とPBW積を作成担当・点検担当・統合担当で実行し、二つの一次重みのHH²が各一次元、二次重みが零となることを確認した。polygonのargument principleと、実際のperturbed Floer模型・compact性・特殊化の三つの未証明入力を分けた。この分類だけから二係数の消滅は従わない。下記の巡回剛性は同じdouble-star経路との比較を追加して消滅を導く。
 
 一次資料ではDHKOP v2 §5.2・Appendix B.33、Schütt–Shioda Corollary 7.2・Lemmas 7.3, 7.8、Orlov Theorem 2.6、Bondal–Van den Berghの生成定理、Fukaya–Seidel–Smith Lemma 2・Remark 18、McLean Theorem 1.3の仮定を確認した。整数格子・exact幾何・境界代数の入力として、Nikulin 1.6.1・1.6.2・1.9.4・1.14.2、McLean Definitions 2.12・2.14、Theorem 2.15、Lemma 8.6の証明Step 1、Seidel Definition 2.9・Lemmas 2.12, 2.14・§2hを一次資料で確認した。McLeanのample-pencil仮定を今回のgraph compactificationへ無条件に移さず、必要な完備性とcutoffを本文で証明している。MaのCorollary 2.2、Lemmas 3.1・3.2のsection–bimodule比較との関係も確認したが、その直交圏の復元定理を本例の証明の入力にはしていない。
 
@@ -83,12 +91,12 @@ DHKOP §5.2の直交分解表示とB.33の判別形式の不一致は別担当�
 python3 verification/run_checks.py --suite restart   # 8本
 python3 verification/run_checks.py --suite new_math  # CY4の3本
 python3 verification/run_checks.py --suite relative_model  # 相対模型の4本
-python3 verification/run_checks.py --suite all       # 67+3+4の計74本
+python3 verification/run_checks.py --suite all       # 67+3+5の計75本
 ```
 
-`relative_model` は境界格子・Cox代数、Orlov生成元、切断の変形、二係数PBW比較の4本からなる。実行結果は `build/verification/relative_model/summary.json` に生成される。一次重みのbar複体の次元・微分rankは $(24,102,129)$ と $(24,77)$、二次重みでは $(4,18,28)$ と $(4,14)$。二つの変数を保ったPBW結合則は198三入力を全て確認し、二つのcubic関係のみが補正されることも確認した。これらは有限な代数計算であり、実Floer多角形のcountではない。
+`relative_model` は境界格子・Cox代数、Orlov生成元、切断の変形、PBW比較、巡回対称性の5本からなる。実行結果は `build/verification/relative_model/summary.json` に生成される。一次重みのbar複体の次元・微分rankは $(24,102,129)$ と $(24,77)$、二次重みでは $(4,18,28)$ と $(4,14)$。二つの変数を保ったPBW結合則は198三入力を全て確認し、二つのcubic関係のみが補正されることも確認した。これらは有限な代数計算であり、実Floer多角形のcountではない。
 
-既存67本とその部分集合 `restart` 8本、CY4の `new_math` 3本には現行資料への統合・拡張時の成功確認がある。この70本は今回変更も再実行もしていない。現在の登録数74本を一つの `all` 実行で再完走したとは報告しない。`integral_hh_compute.py` は共用モジュールであり、数学的Pythonソース75本・実行入口74本となる。必要な六つのfan証明書を保持し、結果JSONは再生成する。
+既存67本とその部分集合 `restart` 8本、CY4の `new_math` 3本には現行資料への統合・拡張時の成功確認がある。この70本は今回変更も再実行もしていない。現在の登録数75本を一つの `all` 実行で再完走したとは報告しない。`integral_hh_compute.py` は共用モジュールであり、数学的Pythonソース76本・実行入口75本となる。必要な六つのfan証明書を保持し、結果JSONは再生成する。
 
 有限範囲の行列計算、整数恒等式、特定の証明書の検査が成功したことは、無限個の未計算例や解析的構成まで機械的に確認したことを意味しない。各検算の実際の射程はソースに記す。
 
@@ -193,8 +201,8 @@ $74k-45\equiv3^{e-1}\pmod{3^e}$ は任意の $e\ge1$ に対して解を持ち、
 
 ## 組版・参照の確認
 
-現行v0.7では、相対模型ノートにOrlov生成元・境界blow-up・切断変形・directed積の四節を統合し、主稿の導入と参照先を更新した。変更した二原稿をLuaLaTeX・latexmkで組版し、相対模型50頁・主稿20頁、終了コード0、PDF・SyncTeX生成を確認した。最終ログに未解決参照・引用・欠落文字・overfull・LaTeX警告はない。相対模型1・29・35・39・44・46・50頁と主稿2・20頁を表示し、配置を点検した。独立した不変量の証明本文は変更していない。変更していない三つの独立稿と旧来のTeX研究ノートの従来の組版成功を、今回の再実行と扱わない。
+現行v0.8では相対模型ノートに二因子保存接続、対称な幾何と正実生成元、巡回剛性の三節を統合し、主稿の導入と参照先を更新した。二原稿をLuaLaTeX・latexmkで組版し、相対模型61頁・主稿20頁、終了コード0、PDF・SyncTeX生成を確認した。最終ログに未解決参照・引用・欠落文字・overfull・LaTeX警告はない。相対模型1・21・23・26・53・57・58・61頁と主稿2頁を表示点検した。独立した不変量の証明本文は変更していない。変更していない三つの独立稿と旧来のTeX研究ノートの従来の組版成功を、今回の再実行と扱わない。
 
 この環境では標準TeX LiveにLuaTeX-ja・Harano Ajiと必要なfont mapを補った実行環境を使用した。リポジトリの再現手順は通常のTeX Liveと同パッケージを前提とし、この作業環境だけの絶対パスを依存として追加しない。PDFとSyncTeXは `build/` に出力し、Gitで追跡しない。latexmkとVS Code設定の既存の有効な内容を保持し、VS Code UIの操作は行っていない。
 
-変更したMarkdown六ファイルの81個のローカルリンク先を確認した。再帰的に読んだ相対模型九ソースの171ラベル・20文献、主稿八ソースの43ラベル・15文献に参照切れ・重複はない。変更したPython三ソースとdriverの構文、登録74入口・数学的ソース75本の構成、`git diff --check`も確認した。これらは数学的な一般証明の全件再検証や形式証明ではない。
+変更したMarkdown六ファイルの91個のローカルリンク先を確認した。再帰的に読んだ相対模型12ソースの197ラベル・22文献、主稿8ソースの43ラベル・15文献に参照切れ・重複はない。新しいPythonソースとdriverの構文、登録75入口・数学的ソース76本の構成、`git diff --check`も確認した。これらは数学的な一般証明の全件再検証や形式証明ではない。
