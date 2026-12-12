@@ -15,8 +15,8 @@
 | 相対模型の厳密計算 | `relative_model` 1/1が終了コード0。resultant、楕円判別式、Gram/Smith、判別形式の証明書、Cox単項式によるHom行列を検算した。 | 行列計算による原始埋込みやFloer解析の証明。 |
 | 形式証明器 | 未実施。 | Python・SymPyのassert成功を形式証明として扱わない。 |
 | LuaLaTeX組版 | v0.5相対模型ノート13頁、主稿20頁を再組版。最終ログに未解決参照・引用、欠落文字、overfull、LaTeX警告なし。ノート1・4・7・10・13頁と主稿2・19・20頁の表示を点検。 | 他の四原稿の今回の再組版。従来の幾何模型85頁、論文I 111頁、論文III 125頁、旧来の研究ノート83頁の成功は保持。 |
-| GitHub mainへの反映 | 今回のv0.5ソースは作成・点検済み。mainへの保存確認はこの時点で未了。 | ローカル生成を保存済みと扱わない。 |
-| research-hubの更新 | v0.5の到達点・限界・次の比較を対象repo保存後に反映する。現時点では未確認。 | 対象repo保存とhub更新を同一の操作と扱わない。 |
+| GitHub mainへの反映 | v0.5の原稿・ノート・方針・再現資産を [1bc10c2](https://github.com/uedakazushi/divisor-complement-hms/commit/1bc10c225c575eb7ea98d5635e86f92884383abf) に保存。mainのcommit/treeを再取得し、公開repoをfetchしてローカルindexとremote treeの全内容一致を確認した。 | ローカル生成を保存済みと扱わない。 |
+| research-hubの更新 | 対象repo保存後に [9ddc643](https://github.com/uedakazushi/research-hub/commit/9ddc6431062e1f9efcfdf2add1258e590ae14563) でv0.5の到達点・証明状態・symplectic比較の障害・次の一手・再開先を反映。最新READMEの他研究の並行変更を保持し、保存後にmainのREADME全内容を再取得して一致を確認した。 | 対象repo保存とhub更新を同一の操作と扱わない。 |
 
 ## 三次元の相対HMSへの再開
 
