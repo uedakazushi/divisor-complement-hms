@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.22}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.23}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.22}
+\date{2026年12月12日\quad 研究草稿 v0.23}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -60,6 +60,11 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 四例で生成圏の一次Hochschildコホモロジーの消滅を用い、
 全ての許容有限族を普遍Novikov体上の一つの圏で同時に実現する。
 相対圏との比較に必要な変数変換はこの体の付値を保つ自己同型に延びる。
+また滑らかな対の変形に沿い、有限個のcompact exact braneの
+小相対圏どうしを全次数で、因子変数を保って比較する。
+指定した生成系上で二つの形式変形を結ぶ一次まで恒等な変数変換は一意である。
+各有限精度でその係数を決める関手方程式は有限個で足り、
+必要な入力数は順に五次で17、六次で20、二重八次で26、十次で32以下である。
 
 一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
 Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
@@ -76,7 +81,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.22）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.23）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -93,6 +98,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 命題\ref{prop:stack-selection}で変形分類による別証を与えた。
 第\ref{sec:compact-global}節は有限族での結論を使う体上の構成である。
 付値環上で全対象に一斉に摂動を選ぶことは扱わない。
+同節末の変数変換の一意性は有限族の形式模型での主張である。
 依存関係・検証範囲は\path{research/verification.md}に記す。
 \end{quote}
 
@@ -273,6 +279,10 @@ wrapped側の比較も得る。
 定理\ref{thm:global-absolute}では全ての台の本質像を同じ生成圏の中で取り、
 定理\ref{thm:global-extension}で四例のコンパクトHMSを得る。
 同じ許容族を実現する別の模型にも生成を移せる。
+さらに定理\ref{thm:formal-coordinate-rigidity}では、有限長の半線型自己同型の
+冪単部分を使い、比較に現れる基底変更の一意性を一次係数に帰着させる。
+命題\ref{prop:formal-coordinate-bound}は生成で使った導来traceの下界を
+Hochschildコホモロジーに移し、四例で全精度に共通な入力数の上界を与える。
 
 \subsection{四次元で現れる限界と整数情報}
 

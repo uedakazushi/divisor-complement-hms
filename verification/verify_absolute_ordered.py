@@ -164,6 +164,84 @@ def test_signs():
     print("normalized signs through arity 12: exactly two scalar gauges")
 
 
+def test_energy_length():
+    # (a,b) means a + b sqrt(2). The positive generators have relations.
+    generators = ((2, 0), (3, 0), (1, 1), (0, 2))
+    lengths = {(0, 0): {0}}
+    for a, b in product(range(17), repeat=2):
+        for i, j in generators:
+            if (a-i, b-j) in lengths:
+                lengths.setdefault((a, b), set()).update(
+                    k+1 for k in lengths[a-i, b-j])
+    assert lengths[6, 0] == {2, 3}
+    assert all(max(v) <= (a+b)//2 for (a, b), v in lengths.items())
+    tested = 0
+    for (a, b), u in lengths.items():
+        for (c, d), v in lengths.items():
+            if (a+c, b+d) in lengths:
+                assert max(lengths[a+c, b+d]) >= max(u)+max(v)
+                tested += 1
+    print(f"energy lengths: {len(lengths)} elements, {tested} sums")
+
+
+def test_formal_coordinate():
+    """§9.5. Check the linear obstruction in the independent six-object example."""
+    from sympy import Matrix, Symbol, cancel, diag, eye, zeros
+    q = Symbol('q')
+    paths = (Matrix([1, 0]), Matrix([0, 1]), Matrix([1, 1]), Matrix([1, 2+q]))
+
+    def ratio(p):
+        def det(i, j):
+            return p[i].row_join(p[j]).det()
+        return cancel(det(0, 3)*det(1, 2)/(det(0, 2)*det(1, 3)))
+
+    h = Matrix([[1+q, q**2], [q, 2-q]])
+    shifted = [h*p*(i+1-q) for i, p in enumerate(paths)]
+    assert ratio(shifted) == ratio(paths) == 2+q
+    # Infinitesimal basis changes: eight arrows and a 2 by 2 matrix.
+    block = zeros(8, 12)
+    for i, p in enumerate(paths):
+        for j in range(2):
+            row = 2*i+j
+            block[row, 2*i] = block[row, 2*i+1] = -p[j]
+            for k in range(2):
+                block[row, 8+2*j+k] = p[k]
+    constant = block.subs(q, 0)
+    linear = block.diff(q)
+    assert constant.rank() == 7
+    for n in range(1, 9):
+        coeff = diag(*([constant]*(n+1)))
+        for j in range(1, n+1):
+            coeff[8*j:8*j+8, 12*(j-1):12*j] = linear
+        target = zeros(8*(n+1), 1)
+        target[-1, 0] = 1
+        assert coeff.rank() == 7*(n+1)
+        assert coeff.row_join(target).rank() == 7*(n+1)+1
+
+    # Nontrivial semisimple reduction on a free rank-two truncated module.
+    for n in range(2, 9):
+        shift = zeros(n+1)
+        for i in range(n):
+            shift[i+1, i] = 1
+        mul = diag(shift, shift)
+        change = eye(2*n+2)
+        change[:n+1, n+1:] = shift
+        scal = diag(2*eye(n+1), 3*eye(n+1))
+        delta = zeros(n+1)
+        delta[n, 1] = 5
+        deriv = diag(delta, delta)
+        unipotent = change*(eye(2*n+2)+deriv)*change.inv()
+        semi = change*scal*change.inv()
+        f = semi*unipotent
+        assert f*mul == (mul+5*mul**n)*f
+        assert semi*unipotent == unipotent*semi
+        log_u = unipotent-eye(2*n+2)
+        assert (log_u**2).is_zero_matrix
+        v = log_u-deriv
+        assert not v.is_zero_matrix and v*mul == mul*v
+    print("formal coordinate: cross-ratio, 8 inconsistent systems, 7 Jordan tests")
+
+
 def test_interpolation():
     # §9.1. D = T I + T^(-2) J, J lowers length by one, J^(N+1)=0.
     # Compare the binomial power sum_s (1+D)^s on the J^k diagonal
@@ -268,5 +346,7 @@ if __name__ == "__main__":
     test_orientation()
     test_signs()
     test_interpolation()
+    test_energy_length()
+    test_formal_coordinate()
     test_families()
     test_novikov()

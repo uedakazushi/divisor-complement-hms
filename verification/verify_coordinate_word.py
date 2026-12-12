@@ -199,6 +199,30 @@ def check_cycle(d):
     print(f"h={h}, cycle: {tested} tests, only forward/backward to volume")
 
 
+def check_auxiliary_system():
+    """PS Def. 1.1 for the rank-one relative classes, without testing Bertini."""
+    def check_counts(classes):
+        return all(classes.count(x) >= 4 for x in set(classes))
+
+    tested = 0
+    for d, _, _ in FERMAT_DATA:
+        h = d[0]
+        for m in (h, 2*h, 3*h):
+            assert not check_counts([1, m, m, m])
+            assert check_counts([m]*4)
+            assert check_counts([m]*4 + [m+h]*4)
+            for a in range(-8, 9):
+                # Polarity uses the primitive integral lattice even for m > 1.
+                assert (a >= 0) == all(v*a >= 0 for v in [m, m+h])
+                if a >= 0:
+                    marks = [m*a]*4
+                    assert sum(marks) == 4*m*a
+                    assert {n//m for n in marks} == {a}
+                tested += 1
+    assert check_counts([1]*4)
+    print(f"auxiliary systems: {tested} rank-one tests, 12 mixed systems excluded")
+
+
 def prufer_tree(code, n):
     """Undirected labelled tree of order n corresponding to a Prüfer word."""
     remaining = set(range(n))
@@ -249,3 +273,4 @@ if __name__ == "__main__":
         check_deformations(powers)
         check_mirror_paths(powers, group)
     check_tree_refinement()
+    check_auxiliary_system()

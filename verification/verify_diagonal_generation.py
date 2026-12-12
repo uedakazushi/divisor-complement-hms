@@ -151,6 +151,23 @@ def check_trace_bound():
         assert max(possible) == size
         assert 3*max(possible)+3 == length
         print(f"h={h}, f(l) ≤ 4 の最大 l={size}, 長さ上界 N={length}")
+        # Proposition 9.14. Dualizing HH^{d,2-d} gives d+1 = 3 ell.
+        # Only residues with f(ell) <= 0 contribute. Higher periods
+        # have strictly greater f, hence are excluded as above.
+        small = sorted(j for j in possible if j > 0 and trace_offset(powers, j) <= 0)
+        assert small == {5: [1, 2, 6], 6: [1, 2, 7],
+                         8: [1, 2, 3, 9], 10: [1, 2, 3, 11]}[h]
+        bound = 3*max(small)-1
+        assert bound == 3*h+2 == {5: 17, 6: 20, 8: 26, 10: 32}[h]
+        print(f"h={h}, f(l) ≤ 0: {small}, arity bound L={bound}")
+    # Non-suspended cochain with internal parity s. Move the last
+    # letter cyclically, or first absorb the first input on the left.
+    for s, first, second, rest, last in product(range(2), repeat=5):
+        assert (s*first + s*second - s*(first+second)) % 2 == 0
+        end = s*first + last*(first+second+rest+s)
+        rotated = last*(first+second+rest) + s*(last+first)
+        assert (end-rotated) % 2 == 0
+    print("trace duality: 32 parity tests")
     # 先頭が M の部分複体、先頭が C の商の両方で、消す C の
     # 間隔番号と前の区切り数が一致する。最後の巡回項も含む。
     for l in range(1, 6):

@@ -1,5 +1,5 @@
 % !TeX root = ../divisor-complement-hms.tex
-% 2026-12-12 / v0.22
+% 2026-12-12 / v0.23
 \section{有限族の比較から全対象を含む絶対圏へ}\label{sec:compact-global}
 
 固定した球面族に接するLagrangianを含めると、前二節で得た有限族を
@@ -399,3 +399,270 @@ $\bigl((\chi(q)/q)\cdot\chi^{-1}(\chi(q))/\chi(q)\bigr)^{r/\lambda}=1$となる�
 非横断な対象間の射を独立の摂動方程式で計算した模型との鎖レベルでの一致、
 全ての台を同時に扱う付値環上のfiltered構成、$\chi(q)=q$、
 任意の相対braneを同じ台の絶対braneに送る関手は結論に含めていない。
+
+\subsection{生成系を保つ変数変換の一意性}\label{subsec:formal-coordinate-rigidity}
+
+注意\ref{rem:word-gauge}では一つの値を測るだけでは二次係数を決められなかった。
+ここでは複数の積と関手の式を同時に使う。
+特殊fiberの比較関手そのものを固定する必要はない。
+
+\begin{theorem}[一次係数と有限個の関手方程式]\label{thm:formal-coordinate-rigidity}
+$R=\C[[q]]$上の二つの非曲率な整数次数付き$A_\infty$圏
+$\mathcal A,\mathcal B$を取る。対象は同じ有限集合で添字付けし、
+各射空間は有限自由、法$q$で極小とする。
+$\mathcal A$の構造を$\mu(q)=\mu_0+q\mu_1+\cdots$と書き、
+\[
+        \HH^1(\mathcal A_0)=0,\qquad
+       [\mu_1]\ne0\quad\text{in }\HH^2(\mathcal A_0)
+\]
+を仮定する。$q$を$\gamma(q)$に移す基底変更$\gamma$は一次係数が非零とする。
+$\gamma^*\mathcal A$から$\mathcal B$へ、対象を保ち零入力を持たない、
+特殊fiberで準同値となる$R$線型関手が存在するとき、次が成り立つ。
+\begin{enumerate}
+\item $\gamma$は一次係数$\gamma'(0)$で一意に決まる。
+\item 各$N\ge1$について有限の$L_N$が存在し、
+法$q^{N+1}$で入力数$L_N$までの関手方程式と線型項の可逆性だけで、
+同じ一次係数のもとで$\gamma\bmod q^{N+1}$が一意に決まる。
+\item 可能な一次係数の集合は$\C^\times$の有限巡回部分群の剰余類である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$R_n=\C[q]/(q^{n+1})$とする。各Homに基底を取り、
+単位も含む懸垂した射の対象列ごとのtensorからなるbar余代数を使う。
+長さ零には各対象の余単位のための成分を置く。
+曲率と関手の零入力がないので長さ$\le l$は保存される。
+法$q$で極小なので関手の線型項は法$q$で可逆であり、
+有限長でも全長でも関手は長さに関する三角性から逆を持つ。
+
+\paragraph{有限長で検出できる線型障害.}
+$n\ge1$を固定し、$R_n$上の次数零の$R_n$線型coderivation $V$に対し、
+零入力成分を零として
+\begin{equation}\label{eq:formal-coordinate-obstruction}
+             [\mu,V]=q^n\partial_q\mu \pmod {q^{n+1}}
+\end{equation}
+を考える。右辺は$q^n\mu_1$である。全長での解は存在しない。
+実際、$V$が$q^k$から始まり$k<n$ならその係数$V_k$は
+$[\mu_0,V_k]=0$を満たす。$\HH^1=0$により
+$V_k=[\mu_0,W_k]$で、$W_k$はbar次数$-1$、零入力も許す。
+$W_k$を定数に延ばし$V$から$[\mu,q^k W_k]$を引くと、
+$[\mu,[\mu,q^kW_k]]=0$により式は変わらず、次数$k$を消せる。
+この操作は全Hochschild複体で行い、途中の$V$にも零入力を許してよい。
+次数$n$に達すると$[\mu_0,V_n]=\mu_1$となり矛盾する。
+
+従ってある有限長$l_n$で既に式\eqref{eq:formal-coordinate-obstruction}は
+解を持たない。実際、最初の未知数$V$は零入力を持たないので、
+入力数$l$以下の式はその範囲で閉じた有限アフィン線型系である。
+どの段階でも解けるなら、各段階で高い段階からの像が安定し、
+補題\ref{lem:global-rigidity}の逆極限の議論で全長の解を得てしまう。
+従って$l=1,2,\ldots$と増やし係数行列と拡大行列の階数を比べれば、
+いつか$l_n$が得られる。以下$L_N=\max_{1\le n\le N} l_n$とする。
+
+\paragraph{半線型な自己同型.}
+同じ一次係数を持つ二つの候補と比較関手が長さ$L_N$まであり、
+最初の差が$n\le N$に現れると仮定する。$n\ge2$である。
+各関手は係数への代入を先に行えば、$\mathcal A$から$\mathcal B$への
+半線型同型となる。一方の逆と合成し、$R_n$に落とすと、
+$\mathcal A$の長さ$L_N$以下のbar構成上で$\mu$と可換な
+$\rho$半線型余代数自己同型$F$が得られる。ここで
+\[
+                  \rho(q)=q+cq^n,\qquad c\ne0 .
+\]
+$F$の特殊fiberが恒等とは限らないので、そのまま$q$進対数を取ることはできない。
+
+有限次元複素ベクトル空間上で$F$の乗法的Jordan分解を取り、
+その冪単部分を$U$とする。$U$も$\rho$半線型余代数自己同型である。
+これを一般固有空間から確認する。有限bar空間を$B$として、
+スカラー乗法$R_n\otimes_\C B\to B$は$\rho\otimes F$と$F$を絡める。
+$\rho$が冪単なので$F$の各一般固有空間$B_\alpha$は$R_n$部分加群である。
+また余積は$B_\alpha$を
+$\bigoplus_{\beta\gamma=\alpha}B_\beta\otimes_{R_n}B_\gamma$に送る。
+実際、対象の両端を合わせたこのtensor積は複素数上のtensor積の商であり、
+$F\otimes F$の一般固有値は二つの固有値の積となる。
+各$B_\alpha$で$\alpha$倍する半単純部分$S$は従って
+$R_n$線型余代数自己同型である。$S$は長さと次数を保ち$\mu$と可換であり、
+長さ零の各対象成分では恒等である。ゆえに$U=S^{-1}F$は求める性質を持つ。
+
+$\sum_j\binom{s}{j}(U-1)^j$は有限和で、非負整数$s$では
+$\rho^s$半線型の余代数写像である。$\rho^s(q)=q+scq^n$なので、
+これらの恒等式を多項式として$s=0$で微分できる。
+$D=\log U$は$\mu$と可換で、スカラーに$cq^n\partial_q$として作用し、
+余積の両側の和のLeibniz則を満たす。tensor上の微分は
+二因子での作用の和として商に降りる。
+固定基底の語の係数だけに作用する$\delta=cq^n\partial_q$も
+同じスカラー則と余積の式を満たす。従って
+\[
+ V=(D-\delta)/c,\qquad
+ [\mu,V]=-[\mu,\delta]/c=q^n\partial_q\mu
+\]
+となる。$V$は$R_n$線型で零入力を持たず、長さ$l_n$までに制限すると
+式\eqref{eq:formal-coordinate-obstruction}に反する。
+これで第二項を得る。全ての$N$に適用すると第一項が従う。
+
+\paragraph{一次係数の有限性.}
+法$q^2$、長さ$l_1$の半線型自己同型とその基底の作用$q\mapsto a q$の組は、
+有限次元の複素線型群の閉代数部分群である。
+実際、可逆性を課した上で、半線型性、余積、余増大、次数、対象、
+長さと$\mu$の保存は全て行列の多項式条件である。
+この群から$\C^\times$へ$a$を取る準同型の単位元での微分は零である。
+もし微分が$b\ne0$の接ベクトルがあれば、そのbar作用から
+$bq\partial_q$を引き$b$で割ることで、
+上と同様に$n=1$の禁止された解を得る。
+複素代数群の各連結成分で微分は零なので射は定数で、成分は有限個しかない。
+よって全長の自己同型から来る一次係数も有限群をなす。
+一つの比較関手を固定すると他の関手は半線型自己同型との合成で得られる。
+$\C^\times$の有限部分群は巡回群なので第三項が従う。
+\end{proof}
+
+\begin{corollary}[四例で規格化された変数変換]\label{cor:formal-coordinate-unique}
+定理\ref{thm:global-extension}で指定された消滅球面の有限族上の
+二つの形式模型について、対象を保つ比較を与える
+$\chi(q)=q+O(q^2)$はただ一つである。
+従って任意の有限精度まで、この$\chi$は有限個の演算と関手方程式で決まる。
+滑らかな対の変形に沿って指定球面を一緒に運ぶと、この級数は変わらない。
+\end{corollary}
+\begin{proof}
+ここで必要なのは補題\ref{lem:global-hh}で計算した一般fiberの群とは
+別の、特殊fiberの群である。定理\ref{thm:fermat-relative-disk}と
+命題\ref{prop:weighted-central}による中心での生成と包含の同定を使う。
+命題\ref{prop:gorenstein-hh-restriction}とその有限群商での証明、
+命題\ref{prop:all-field-closed-open}および
+定理\ref{thm:all-dim-betti-reconstruction}の$j=1$から
+\[
+ \dim_\C \HH^1(\mathcal S_{\mathrm{sm}}/q)
+   =\dim_\C\SH^1(X\setminus D)=b_1(X)=0 .
+\]
+最後はこれらの滑らかな三次元超曲面での$H^1(\mathcal O_X)=0$とHodge対称性による。
+相対一次類は定理\ref{thm:coordinate-extension}と
+定理\ref{thm:weighted-comparison}で非零である。
+自己射の次数一が零となるよう両側を特殊fiberで極小な模型に移せば、
+対象を保つ比較には零入力がない。
+系\ref{cor:absolute-base}、定理\ref{thm:absolute-tangent}と
+定理\ref{thm:weighted-comparison}が規格化された比較を与えるから、
+定理\ref{thm:formal-coordinate-rigidity}で一意性が従う。
+
+対の変形では補題\ref{lem:coordinate-transport}で小相対側を全次数で運ぶ。
+球面の持ち上げは同型を除き一意なので、この比較は有限族の対象を保つ。
+絶対側では同じMoser同定で台とデータを運べば$D$との交点数を保ち、
+補助データの変更には命題\ref{prop:absolute-weights}を使える。
+どちらも$q$を変えないので、比較を合成して一意性を適用できる。
+\end{proof}
+
+この系は二つの有限族の形式変形の関係である。
+任意のMorita同値や体上だけで与えた同値まで量化していない。
+また$\chi$の一意性は$\chi(q)=q$や独立な周期座標との一致を意味しない。
+具体的な次数での計算には、線型系で必要な長さを決めた後、
+両側のその長さまでの幾何的な演算が必要になる。
+
+\begin{example}[二項積で全係数を読む場合]\label{ex:formal-coordinate-cross-ratio}
+次数零の圏で、対象を$0,1,2,3,4,\infty$とする。
+単位以外の射は$0\to i$と$i\to\infty$に各一本、
+$0\to\infty$には二本$x,y$だけとし、四つの合成を順に
+\[
+                p_1=x,\quad p_2=y,\quad p_3=x+y,\quad
+                p_4=x+(2+q)y
+\]
+と置く。特殊fiberの導分は、末端の二次元空間で四直線を保つのでスカラーである。
+従って二辺の導分の係数の和は各道で同じであり、六頂点のスカラーの差に書ける。
+すなわち$\HH^1=0$である。これは対象ごとの単位で正規化した複体で計算した。
+一方、
+\[
+ \frac{\det(p_1,p_4)\det(p_2,p_3)}
+      {\det(p_1,p_3)\det(p_2,p_4)}=2+q
+\]
+は各辺の基底変更と末端の基底変更で不変である。
+法$q^2$で既に定数化できないので一次類は非零である。
+次数から関手には線型項しかなく、この比は入力数二で全ての精度の係数を決める。
+四例において入力数二で足りるという例ではない。
+\end{example}
+
+\subsection{四例で全精度に共通の入力数の上界}
+
+\begin{proposition}[有限個の演算からの延長]\label{prop:formal-coordinate-bound}
+系\ref{cor:formal-coordinate-unique}の四例で、消滅球面のshiftを
+補題\ref{lem:fermat-simultaneous-generator}または
+命題\ref{prop:weighted-central}に合わせ、特殊fiberで極小な模型を使う。
+定理\ref{thm:formal-coordinate-rigidity}の$L_N$には全ての$N$で
+次の同じ値$L$を取れる。
+\[
+\begin{array}{c|rrrr}
+h&5&6&8&10\\ \hline
+L=3h+2&17&20&26&32
+\end{array}
+\]
+より正確には、$R$または$R_N$上で、候補となる変数変換の後、
+入力数$L$までの関手方程式を満たす、零入力を持たず線型項が可逆な
+対象を保つ関手の成分があれば、入力数$L-1$までの成分を保って
+全入力数の同型へ延長できる。いずれも上界であり最小性は主張しない。
+\end{proposition}
+\begin{proof}
+\paragraph{二項積のHochschildコホモロジー.}
+中心の総代数を$B=C\oplus C^\vee[-3]$と書く。
+六次と十次ではここでの$C$は命題\ref{prop:weighted-central}の$C'$である。
+射は次数零と三だけなので、変形後の全ての次数で一項演算が零であり、
+二項積は結合的である。まず中心の二項積について、入力数$d$、
+内部次数$s$のHochschildコホモロジーを$H^{d,s}_{(2)}$とする。
+次数三の元を$1_C$で評価し、それ以外で零とするtraceは完全な
+次数付き対称積を与える。従って
+\[
+             H^{d,2-d}_{(2)}(B)
+           \ \simeq\ \big(\HH^{(2)}_{d,d+1}(B)\big)^\vee .
+\]
+実際、非懸垂の表示で$s$次のcochain $f$を
+\[
+ (b_0,\ldots,b_d)\longmapsto
+ (-1)^{s|b_0|}\operatorname{tr}\big(b_0 f(b_1,\ldots,b_d)\big)
+\]
+に送る。内部次数の和は$3-s$である。
+左乗法の$(-1)^{s|b_1|}$は先頭を$b_0b_1$とする符号に含まれ、
+右乗法では最後の文字をtraceの先頭に動かすと、
+内部次数の巡回符号と先頭の変更による$(-1)^{s|b_{d+1}|}$が生じる。
+従って二つの微分は双対である。頂点冪等元に関する相対barを使ってよい。
+実際、頂点代数は体の有限直積であり、その上の両側加群は射影的なので、
+相対barも対角の射影解像である。単位を除く正規化でも同じcohomologyを得る。
+
+\paragraph{traceの下界の適用.}
+鎖の内部次数は$3l$なので$d=3l-1$、$l\ge1$である。
+命題\ref{prop:dynkin-length}と命題\ref{prop:weighted-central}の
+導来traceの下界を使うと、非消滅には
+\[
+ 3l-1\ \ge\ l-1+\sum_i b_{a_i}(l),
+ \qquad f(l)=\sum_i b_{a_i}(l)-2l\ \le\ 0
+\]
+が必要である。生成に必要だった$d=3l+3$とはここで定数が変わる。
+$f(l+h)=f(l)+2$と一周期の値から、正の$l$の候補は
+\[
+ \begin{array}{c|l}
+ h & f(l)\le0\\ \hline
+ 5&1,2,6\\
+ 6&1,2,7\\
+ 8&1,2,3,9\\
+ 10&1,2,3,11
+ \end{array}
+\]
+であり、$d>3h+2$なら$H^{d,2-d}_{(2)}(B)=0$である。
+
+\paragraph{入力数による帰納.}
+この消滅は変形後の二項積にも成立する。実際、各入力数のcochainは
+有限自由で、閉元から法$q$での原始元を持ち上げたものの微分を引く。
+各$q^j/q^{j+1}$上で同じ消滅を用い、$R_N$では有限回、
+$R$では完備性により原始元が得られる。
+ここで変形後のtraceの存在は使わない。
+
+与えた成分の残りを零としたbar写像で一方の演算を共役する。
+線型項が可逆なのでこれは余代数同型であり、二つの構造は入力数$L$まで一致する。
+$d>L$として$d-1$まで一致したとき、入力数$d+1$の構造方程式の差を取る。
+一項演算も曲率も零なので、$d$項の差は共通の二項積に関する
+内部次数$2-d$の閉元である。上の消滅により入力数$d-1$、内部次数
+$2-d=1-(d-1)$の原始元がある。その成分を適切な符号で
+恒等bar写像に加えて共役すると、入力数$d$の差を消し、
+それ以下の演算を変えない。従って各入力数で有限回で安定する
+同型の合成から全入力数の比較を得る。
+法$q^{N+1}$でもこれが成立するので、定理\ref{thm:formal-coordinate-rigidity}の
+第二項に全長の比較を使って所望の一意性を得る。
+\end{proof}
+
+従って四例では、特殊fiberで極小化した後、
+演算は$2,5,\ldots,3h+2$入力、関手は$1,4,\ldots,3h+1$入力だけを
+連立方程式に使えばよい。他の入力数は次数から零である。
+例えば二次係数を決めるにはこの範囲の演算を法$q^3$で得ればよい。
+この上界は各入力数での係数の幾何的な計算を含まない。
