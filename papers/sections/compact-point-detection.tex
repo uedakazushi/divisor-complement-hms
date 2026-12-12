@@ -1,0 +1,135 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.38
+\subsection{対象の同型を検出する四次の積と二周の反例}
+\label{subsec:point-detection}
+
+系\ref{cor:old-height-classes}の整数類から対象へ移るのに必要な追加情報を
+一つの合成に絞る。商スタックの中心に戻り、
+$P=K_0$を自明指標の剰余体、$i:\mathfrak Z_0\hookrightarrow\mathfrak Z$
+を中心の埋め込み、$\mathcal S=\Dsg(\mathfrak Z_0)$とする。
+$\Hom_{\mathcal S}^j$では$j=0,1$を使い、二周期の同定は
+補題\ref{lem:tube-singular-colimit}の$\kappa$による。
+
+\begin{lemma}[剰余体の二周期の射と積]\label{lem:point-products}
+$K_\alpha$から$K_\beta$への二周期の射には
+\[
+   A\subset\{1,2,3,4\},\qquad
+           \beta=\alpha-\sum_{j\in A}\chi_j
+\]
+で添字付けられる基底がある。次数は$|A|\bmod2$であり、
+合成は外積で与えられる。特に座標順に四つの一次の射を合成した
+$\theta:P\to P[4]$に対し
+\[
+       \operatorname{End}_{\mathcal S}(P)
+                =\C[\epsilon]/(\epsilon^2),\qquad
+       \epsilon=\kappa_P^{-2}\theta .
+\]
+\end{lemma}
+\begin{proof}
+全空間では原点のKoszul解像により同じ添字で次数$|A|$の基底を得る。
+実際、座標関数の指標は$-\chi_j$で、解像の外積因子の縮約が
+一次の射を持ち上げる。従って合成は外積である。
+閉埋め込みによる直像への射を含む長完全列は
+\[
+ E^{a-2}\xrightarrow{\ \kappa\ }E^a\longrightarrow
+ \Ext^a_{\mathfrak Z}(i_*K_\alpha,i_*K_\beta)
+              \longrightarrow E^{a-1}\xrightarrow{\ \kappa\ }E^{a+1},
+ \qquad E^a=\Ext^a_{\mathfrak Z_0}(K_\alpha,K_\beta)
+\]
+である。二つの異なる部分集合が同じ指標差を与えるのは
+空集合と全体のときだけである。従って固定した二指標について
+全空間の射は一方の偶奇にしかない。負次数から帰納すると
+$E^*$も同じ偶奇だけを持ち、$\kappa$は単射で、
+その余核は全空間の射である。
+これで各部分集合の基底を持ち上げて$\C[\kappa]$上の自由基底を得る。
+
+一次の射は一意に持ち上がり、二つの一次の射の積では
+終点と始点の指標が異なる。従って$E^0=0$であり、二次の射は
+全空間への写像で単射に写る。よって一次の射の反交換と平方零
+（指標を順に移して合成する意味）は中心でも成立する。
+各部分集合の積は全空間の基底を与えるから、これらを自由基底に使える。
+$\kappa$は自然であり、その逆を入れれば
+式\eqref{eq:tube-singular-colimit}により主張が従う。
+\end{proof}
+
+\begin{theorem}[一つの四次の積による判定]\label{thm:point-detection}
+$B\in D^b_{\mathrm{coh}}(\mathfrak Z_0)$の像が$\mathcal S$で直既約とする。
+十分大きい偶数$n$について、次の二条件は同値である。
+\begin{enumerate}
+\item $\mathcal S$で$B\simeq P$である。
+\item 次の写像は零でない。
+\begin{equation}\label{eq:point-detection}
+ \Ext^n_{\mathfrak Z_0}(P,B)\longrightarrow
+       \Ext^{n+4}_{\mathfrak Z_0}(P,B),\qquad
+                 a\longmapsto a[4]\circ\theta .
+\end{equation}
+\end{enumerate}
+ここで$n$は$\Ext_{\mathfrak Z}^j(i_*P,i_*B)=0$が全ての$j>n$で
+成り立つ偶数に取ればよい。
+\end{theorem}
+\begin{proof}
+$\operatorname{End}_{\mathcal S}(P)$上で$\epsilon$の係数を取る線型形式を
+$\lambda$とする。全ての$C\in\mathcal S$に対し
+\[
+  \Hom_{\mathcal S}(P,C)\otimes\Hom_{\mathcal S}(C,P)
+            \longrightarrow\C,\qquad a\otimes b\longmapsto\lambda(ba)
+\]
+は完全な対である。実際、$C=K_\alpha[j]$では
+補題\ref{lem:point-products}で補集合の対を取ればよい。
+全てのshiftでの完全性は合成の自然性と長完全列により三角で保たれ、
+直和因子にも移る。系\ref{cor:thimble-sky-lattice}の生成から結論を得る。
+
+長完全列と式\eqref{eq:tube-singular-colimit}により、
+指定した$n$から先では$\kappa$倍が同型である。
+従って式\eqref{eq:point-detection}は二周期の射上で$a\mapsto a\epsilon$となる。
+$B\simeq P$なら非零である。逆に$a\epsilon\ne0$なら、上の完全性から
+$\lambda(ba\epsilon)\ne0$となる$b:B\to P$がある。
+すなわち$ba$は定数項が非零の単元であり、$P$は$B$の直和因子となる。
+直既約性から同型を得る。
+\end{proof}
+
+系\ref{cor:old-height-classes}で使った重み一の候補は
+$U(P)$と書ける。ここで$U$は解消への同値と選んだ移送の合成である。
+$B=U^{-1}N_{(I,k)}$と取れば、定理\ref{thm:single-root}により
+別の同値でこの指定層も$P$の像になるので、直既約性が成り立つ。
+従ってこの候補について定理\ref{thm:replace-one}の重み一の同型を調べるには、
+式\eqref{eq:point-detection}の非零性だけを調べればよい。
+ここでは八十組についてその非零性までは得ていない。
+
+\begin{proposition}[整数作用では消える二周の移送]\label{prop:point-square}
+$Q=K_{-\chi_1}$、$R=K_{-\chi_2}$とし、
+$P$を与える節点を正に一周する移送を$\Psi$とする。
+$\Psi^2$は$K_0(\mathcal S)$で恒等だが、$\mathcal S$では
+\[
+ \begin{aligned}
+  \big(\dim\Hom^0_{\mathcal S}(R,Q),\dim\Hom^1_{\mathcal S}(R,Q)\big)&=(0,0),\\
+  \big(\dim\Hom^0_{\mathcal S}(R,\Psi^2Q),\dim\Hom^1_{\mathcal S}(R,\Psi^2Q)\big)&=(1,1).
+ \end{aligned}
+\]
+特に同じ整数類を持つ二つの消滅円板の像が特異圏で非同型となる。
+\end{proposition}
+\begin{proof}
+整数作用は反射の二乗である。$Q_j=\Psi^j Q$と書く。
+全空間では$i_*P$から$i_*Q$への射は一次の一つで、
+その球面捻りは非分裂拡大を与える。
+中項も$t$で消える。実際、$t$倍は$i_*P$から$i_*Q$への
+層の射を経由するが、そのような非零射はない。
+定理\ref{thm:meridian-action}により$i_*Q_1$はこの中項であり、
+直像の完全忠実性を層について使えば中心で同じ非分裂拡大を得る。
+系\ref{cor:meridian-action-reflection}で$\Psi P=P[-3]$なので
+次の二つの三角がある。
+\[
+     P[-1]\longrightarrow Q\longrightarrow Q_1\longrightarrow P,\qquad
+     P[-4]\longrightarrow Q_1\longrightarrow Q_2\longrightarrow P[-3].
+\]
+第一の三角の境界射は補題\ref{lem:point-products}の一次の射なので
+特異圏でも非零である。従って$Q_1\to P$は分裂全射でない。
+$P[-4]\to Q_1\to P$を二周期性で自己射とみると、
+これは単元でなく、$\epsilon$の倍数である。
+
+同補題より$R$から$Q$への射はなく、$R$から$P$への射は奇次数の
+一つだけである。後者には冪零な$\epsilon$は零で作用する。
+第一の三角で$Q_1\to P$は$R$からの射に同型を誘導するから、
+第二の三角の最初の射は$R$からの射に零を誘導する。
+その長完全列で偶奇それぞれ一次元を得る。
+\end{proof}

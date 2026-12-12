@@ -1,0 +1,168 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.38
+\subsection{線束による作用を一つのループで実現する}
+\label{subsec:point-heights}
+
+$Y=Y_H$の五成分を$E_1,\ldots,E_5$とする。
+$L$の部分群$F_j$を、台の次元が$j$以下の連接層の類で生成する。
+$F_1$の飽和を$P=L\cap(F_1\otimes\Q)$と置く。
+
+\begin{lemma}[台の次元と等方部分格子]\label{lem:old-isotropic}
+$F_0=0$であり、$P$は階数四の全等方部分格子で、
+$F_2=P^\perp$である。線束$H$によるテンソル積の作用を$g_H$とすると
+$g_H$は$P$と$P^\perp/P$に恒等に作用する。
+特に$H$が旧全空間の相対的に非常に豊富な線束の制限なら
+\begin{equation}\label{eq:old-height-rank}
+    (g_H-1)^3=0,\qquad
+    \operatorname{rank}(g_H-1)^2=4 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\paragraph{Euler対の消滅.}
+命題\ref{prop:tube-singular-euler}により、対は正則な全空間$V=\Y_H$で
+中心への台を持つ直像同士のEuler対で与えられる。
+第一変数を任意の直像とすると、これは階数零のperfect複体であり、
+閉点との対は零となる。従って非退化性により$F_0=0$である。
+第一変数が台の次元二以下の層の直像なら、行列式線束も自明である。
+実際、余次元二以上の閉集合の外の自明化は正則全空間上に延びる。
+
+このとき次元一以下の台を持つ第二変数との対は零になる。
+曲線の一般点で組成列を取って延長すれば、点の類を除いて
+整曲線の構造層に帰着する。構造層は正規化の構造層の直像とも
+有限長の差しかない。随伴により、滑らかな射影曲線へ第一変数を
+導来引き戻ししてその双対のEuler数を取ればよい。
+階数と次数がともに零だからこの値は零である。
+従って$F_2\subset P^\perp$、特に$P$は全等方である。
+
+\paragraph{四方向の検出.}
+$F_2$を法として、成分の一般点での階数から
+$L/F_2$は$[\mathcal O_{E_j}]$で生成される。
+$\mathcal O_Y$はperfectなので、これらの和は$F_2$に属する。
+従って$\Z^5/\Z(1,1,1,1,1)$から$L/F_2$への全射がある。
+
+相対的に非常に豊富な線束の制限を一つ選び、ここでは$H$と書く。
+$E_i$上の一般の二つの超平面切断の交わりを$C_i$とする。
+全空間での$\mathcal O_{E_j}$の二項解像により
+\begin{equation}\label{eq:old-height-laplacian}
+ (\,[\mathcal O_{E_j}],[\mathcal O_{C_i}]\,)
+   = \chi(\mathcal O_{C_i})-\chi(\mathcal O_{C_i}(E_j))
+   = -\deg_{C_i}\mathcal O_V(E_j).
+\end{equation}
+この行列の行和は$\sum_j E_j=\operatorname{div}(t)$より零である。
+$i\ne j$の項は$-\deg_{E_i\cap E_j}H^2$であり、
+双対複体が四単体の境界なので全て負である。
+従って対応する二次形式は正の重みを掛けた$(a_i-a_j)^2$の和で階数四である。
+先の全射は同型であり、$F_2$は飽和で余階数四となる。
+同時に$F_1$の階数は四以上で、$F_2\subset P^\perp$より四以下でもある。
+これで$F_2=P^\perp$を得る。
+
+\paragraph{線束による作用.}
+任意の線束について、各台の一般点の近傍で自明化できるので
+$(g_H-1)F_j\subset F_{j-1}$である。ここで$F_3=L$である。
+飽和を取っても$P$を点ごとに固定し、$F_2/P$上の作用も恒等である。
+最後に上記の非常に豊富な場合、
+$(g_H-1)^2[\mathcal O_{E_i}]=[\mathcal O_{C_i}(2H)]=[\mathcal O_{C_i}]$
+である。第一の等号は二つの切断のKoszul解像、第二は$F_0=0$による。
+式\eqref{eq:old-height-laplacian}から式\eqref{eq:old-height-rank}が従う。
+\end{proof}
+
+\begin{theorem}[線束の整数作用の幾何的実現]\label{thm:old-height-action}
+$Y$上の任意の線束$H$について$g_H\in W$である。
+従って、全ての類に同時に$g_H$として作用する旧対のループが存在する。
+\end{theorem}
+\begin{proof}
+$P$の基底を$e_1,\ldots,e_4$とする。$P$、$P^\perp$、$L$の順に
+基底を延長すると、Gram行列は
+\[
+     \begin{pmatrix}
+      0&0&A\\0&B&*\\ A^{\mathsf t}&*&*
+     \end{pmatrix}
+\]
+となる。従って$(\det A)^2$は五を割り、$A$は単模である。
+$(e_i,f_j)=\delta_{ij}$となる$f_j$を取る。
+行列$((f_i,f_j))$は対称で対角が偶数なので、整数行列$C$を用いて
+$C+C^{\mathsf t}$と書ける。$f_j$から$\sum_i C_{ij}e_i$を引けば
+$(f_i,f_j)=0$にもできる。これら四組の双曲基底の直交補を$K$とする。
+
+$g=g_H$から始めて$i=1,\ldots,4$の順に$f_i$を固定する。
+$g$は$P$を点ごとに固定するので$g f_i=f_i+b_i$、$b_i\in P^\perp$である。
+これまでの$f_j$、$j<i$を固定していれば$(b_i,f_j)=0$であり、
+また$2(b_i,f_i)+b_i^2=0$である。
+従って$T_{e_i,-b_i}g$は$f_i$も固定し、前の$f_j$も動かさない。
+式\eqref{eq:old-eichler}によりこの変換は引き続き
+$P$と$P^\perp/P$上で恒等である。四段の後には$K$が保たれ、
+$K\to P^\perp/P$は同型なので$K$上でも恒等となる。
+定理\ref{thm:old-eichler}により四段で使った全ての変換は$W$に属する。
+従って$g_H$も$W$に属し、反射を与えるループの連結で実現できる。
+\end{proof}
+
+非常に豊富な場合には、上記の四段は同じ形の変換一つにまとめられない。
+実際、$(T_{u,a}-1)^2$の像は$\Z u$に含まれ、
+式\eqref{eq:old-height-rank}と両立しない。
+
+\paragraph{必要な反射の個数.}
+実際、$H$が上のように非常に豊富なら、
+$g_H$を平方二のベクトルによる反射だけで表すには少なくとも十個が必要である。
+$N=g_H-1$とする。$N(F_2)\subset P$で$F_2$の余階数は四なので、
+$N$の階数は高々八である。一方、$N^2$の像の基底を$N^2z_i$と書くと、
+$Nz_i,N^2z_i$の八本は独立である。実際、一次関係に$N$を施せば
+$Nz_i$の係数が零になり、残りも零になる。
+従って$\operatorname{rank}N=8$である。
+$N^*=g_H^{-1}-1=-N+N^2$から
+\[
+                  (Nz,Nz)=-(z,N^2z)\le0
+\]
+となる。不等号は、右辺の負号を除いた対が$L/F_2$上で
+式\eqref{eq:old-height-laplacian}の半正定値行列で与えられることによる。
+従って$\operatorname{im}N$に平方二のベクトルはない。
+一方、反射の積と恒等写像との差の像は、使った反射ベクトルの張る空間に含まれる。
+八個ならこの空間が有理数上で像と一致して矛盾する。
+最後に$g_H$の行列式は一なので、反射の個数は偶数である。
+
+\subsection{二次切断の二つの重みと高さ}
+
+\begin{corollary}[全指標と全ての高さに対する整数類]\label{cor:old-height-classes}
+第\ref{sec:meridian-lifts}節の二次切断で、
+一つの旧比較と滑らかな二次切断を固定できる。
+その下で全ての二元集合$I\subset[5]$と$k\in\Z$について、
+中間球面$S_{I,k}$、外側の完成円板$L_{I,k}$を取り、
+$V_G(S_{I,k})=F^0_{I,k}\oplus(F^1_{I,k}\otimes\xi)$、
+$V_G(L_{I,k})=F^0_{I,k}$と書くと
+\begin{equation}\label{eq:old-height-classes}
+      [F^0_{I,k}]=[M_{(I,k)}],\qquad [F^1_{I,k}]=[N_{(I,k)}]
+                    \quad\text{in }K_0(\Dsg(Y))
+\end{equation}
+となる。高さを一つ増す移送は全ての$I$で共通に取れる。
+さらに各$L_{I,k}$は定理\ref{thm:point-ideals}の自己射の式を満たす。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:point-ideals}で$\alpha=0$、$\ell=\mathbf1$とし、
+一つの解消への同値を選ぶ。このとき重み一の像の類は$r_0$で、
+重み零の像の類は$-r_0$である。実際、この二つを結ぶ三角の
+残りの項はperfectである。指定した二つの層も
+\[
+       M_{(I,k)}\longrightarrow H^k(E_I)|_Y
+                          \longrightarrow N_{(I,k)}
+\]
+という短完全列で結ばれる。核の同定には
+$\mathcal O_{E_{I^c}}(-E_I)\otimes\mathcal O_Y(E_I)$を使う。
+従って指定した二つの類の和も零である。
+
+式\eqref{eq:point-height}で$k=l=0$とすれば$[N_{(I,0)}]^2=2$である。
+定理\ref{thm:old-eichler}により$r_0$をこの類に移す反射の積を
+各$I$について選べる。対応する十個の旧ループと、
+定理\ref{thm:old-height-action}による一つの高さのループを
+補題\ref{lem:pair-loops}で同じ二次切断を基点とするループに持ち上げる。
+最初の移送の後に高さの移送の$k$乗を施せば、
+制限と重みを保つ式\eqref{eq:pair-loops}により
+式\eqref{eq:old-height-classes}が従う。負の冪には逆向きの道を用いる。
+ここでは有限個の自己同値を選んで反復するだけでよい。
+自己射の式は移送が巻数一の作用を保つことから従う。
+\end{proof}
+
+特に$0\le k\le7$の八十組の両重みについて、異なる指標の間も含めた
+全ての特異圏のEuler対が指定した層のものと一致する。
+ただし式\eqref{eq:old-height-classes}から
+定理\ref{thm:replace-one}の要請する対象の同型は従わない。
+制限後の有界連接圏での同型、式\eqref{eq:lift-test}の混合射の条件、
+線束を掛ける関手と実際の移送関手の自然同型もここでは主張しない。
