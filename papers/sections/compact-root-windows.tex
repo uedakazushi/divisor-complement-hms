@@ -1,0 +1,300 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.32
+\section{旧成分の根による全次数の生成代数と延長判定}
+\label{sec:root-windows}
+
+第\ref{sec:subdivision}節の五次鏡を使う。
+旧成分を一つずつ分岐させ、その積の根だけは指定した基底の座標$s$に固定する。
+こうすれば、細分後の中心を生成する対象間の射と積を旧成分上で記述できる。
+定理\ref{thm:cap-algebra}での二次切断に対する計算を、全ての$d$に拡張する。
+肝心なのは、各列で細分を取り替えることなく、旧成分に付けた
+三種類以上の値をも許して、同じ細分上で線束を指定できる点である。
+
+\subsection{積を固定した根と半安定細分}
+
+$\mathfrak R_d$を次のスタックとする。$\Y_H$上で有効因子$E_i$の
+線束と標準切断の組の$d$乗根$(N_i,z_i)$を取り、さらに
+$\bigotimes_i N_i$の自明化を取る。その$d$乗は
+$\sum_i E_i=\operatorname{div}(t)$による自明化とする。
+この自明化で$\prod_i z_i=s$と置く。$s^d=t$だから
+$Z_d$への射があり、$\Y_H$への射を$p$と書く。
+局所方程式$\prod_i x_i=t$を選べば
+\[
+  \mathfrak R_d=
+  \left[\Spec\big(\mathcal O_{\Y_H}[z_1,\ldots,z_5]/(z_i^d-x_i)_{i=1}^5\big)
+     \ \big/\ K_d\right],\qquad
+  K_d=\ker\left(\boldsymbol\mu_d^5\xrightarrow{\prod}\boldsymbol\mu_d\right).
+\]
+局所の不変環は$\mathcal O_{Z_d}$である。
+任意の一つの$z_i$を$\zeta z_i$にする作用は$K_d$を除いて同じで、
+$s\mapsto\zeta s$を与える。
+
+以下の比較の背景はScherotzke--Sibilla--Talpo
+\cite[Propositions~4.12, 5.5, 6.12]{SSTLog}の対数的導来McKay対応である。
+ここでは指定した各$d$で根線束の像を同時に決めるため、
+トーリック文字の消滅と生成を直接示す。
+
+\input{sections/compact-root-tilting}
+
+\subsection{全ての混合射を旧中心で計算する}
+
+$\Gamma_d=(\Z/d)^5/\langle\mathbf1\rangle$とする。
+$\alpha,\beta\in\Z^5$と$j\in\Z$に対して
+\[
+ D_j^{\alpha\beta}=\sum_i
+   \left\lfloor\frac{j+\beta_i-\alpha_i}{d}\right\rfloor E_i,\qquad
+ S_j^{\alpha\beta}=\{i:j\equiv\alpha_i-\beta_i\bmod d\}
+\]
+と置く。$D_{j+d}=D_j+Y_H$、$D_j-D_{j-1}=E_{S_j}$である。
+以下で$E_S$は添字集合$S$の成分の和で、空集合では空な閉部分とする。
+
+\begin{theorem}[中心と各有限精度の生成代数]\label{thm:root-algebra}
+$C\subset\Gamma_d$は各四元部分集合$J$について
+$(\Z/d)^J/\langle\mathbf1\rangle$へ全射とし、$0\in C$とする。
+各元に整数代表を選び、零には零を選ぶ。
+$\mathcal H$を$\Y_H$上の相対的に非常に豊富な線束、
+$P=\bigoplus_{a=0}^3\mathcal H^a$とする。線束の直和
+\[
+       \mathcal B=\bigoplus_{\alpha\in C}\pi^*P\otimes T_\alpha
+\]
+は中心、$s^n=0$の各有限近傍および一般fiberでsplit生成する。
+法$s^n$での導来自己射代数は
+\[
+ \begin{split}
+ B_{d,n}&= R\Gamma\big(\Y_H,\mathcal E nd(P)\otimes\mathcal B_{d,n}\big),\\
+ (\mathcal B_{d,n})_{\alpha\beta}
+  &=\bigoplus_{j=0}^{d-1}s^j
+     \left(\mathcal O(D_j^{\alpha\beta})/
+                      \mathcal O(D_{j-n}^{\alpha\beta})\right).
+ \end{split}
+\]
+行列の添字は始点、終点の順である。積は代表の積と$s^d=t$で、
+$R\Gamma$は積を持つ\v{C}ech模型を使える。
+特に
+\[
+ (\mathcal B_{d,1})_{\alpha\beta}=
+     \bigoplus_{j=0}^{d-1}s^j
+       \mathcal O_{E_{S_j^{\alpha\beta}}}(D_j^{\alpha\beta}),\qquad
+ \Perf(Y_d)\simeq\Perf(B_{d,1}).
+\]
+ここで$s^j$は剰余の直和成分の印であり、法$s$でのスカラー倍を表さない。
+\end{theorem}
+
+\begin{proof}
+ある旧点を通る成分の添字を$J'$とする。その他の根の切断は近傍で可逆で、
+積の自明化を使うと、$\alpha|_{J'}$に定数を加えても、
+旧線束からの捻りを除いて同じ根線束となる。
+$d$の倍数の変更についても同様である。
+$J'$は四元集合に含まれるから、$C$には全ての局所指標が現れる。
+従って定理\ref{thm:root-tilting}の局所生成と同じく、
+$\alpha\in C$の束と旧perfect対象からの捻りで生成できる。
+実際、右直交を取って各束の双対で捻った直像の消滅を使えば、
+この判定を旧アフィン開集合に制限できる。
+有限近傍の旧底は$t^{\lceil n/d\rceil}=0$としてよい。
+その上では一般の四切断に共通零点がないので、
+Koszul複体により$P$から$\mathcal H$の全ての冪が得られる。
+一般fiberでは全ての垂直因子が消え、同じ四冪が生成する。
+
+全空間の直像の$j$成分は定理\ref{thm:root-tilting}により
+$s^j\mathcal O(D_j^{\alpha\beta})$である。$s$倍では指数を一つ進める。
+$d$を越えて戻るときの$t$倍は$D_{j+d}=D_j+Y_H$で吸収される。
+従って$s^n$倍の像は書いた分母である。
+$s$は非零因子だから導来剰余にも他の次数は残らない。
+旧アフィン開集合の逆像でこの計算ができ、積も保つので、
+射影公式と\v{C}ech複体で主張を得る。
+$n=1$では有効因子$E_{S_j}$の完全列を使った。
+\end{proof}
+
+特に旧部分と一つの指標の間だけでなく、任意の二指標の間の射が
+旧成分の分割から得られる。$d=2$で$\alpha=\mathbf1_I,\beta=\mathbf1_J$なら、
+偶成分は$I,J$の所属が一致する成分の和上の$\mathcal O(-E_{I\setminus J})$、
+奇成分は所属が異なる成分の和上の$\mathcal O(E_{J\setminus I})$である。
+
+\begin{corollary}[四重点だけを使う指標の選択]\label{cor:root-cover}
+定理\ref{thm:root-algebra}で必要な線束は$d$が奇数なら$4d^3$個、
+偶数なら高々$6d^3$個でよい。二次では44個でよい。
+奇数での指標数$d^3$は旧perfect対象による捻りと根線束の組を使う限り最小である。
+\end{corollary}
+\begin{proof}
+$w=(1,1,1,-1,-2)$は成分の和が零である。
+$C_0=\{\alpha\in\Gamma_d:w\cdot\alpha=0\}$は$d^3$元を持つ。
+最初の四成分のどれかを落とした局所指標は一意に補える。
+第五成分を落とすと、奇数ならやはり一意、偶数なら
+ちょうど半数の局所指標が二通りに補える。
+後者では欠ける$d^3/2$元に一つずつ持ち上げを加える。
+二次の場合は空集合と十個の二元集合で足りる。
+実際、四元集合上の二元集合はそのまま、一元集合には欠けた添字を追加し、
+残りは補集合を使う。
+
+いずれの四重点でも、根の側のその点の残留スタックは
+積一の$\boldsymbol\mu_d^4$の部分群の分類スタックである。
+必要な指標が一つ欠けると、その一次元表現の直像は、
+旧perfect対象で捻った全ての選択対象からの導来射が零となる非零の準連接層である。
+実際、残留スタックへの引き戻しと有限群の完全可約性を使えばよい。
+根の側のperfect圏全体からは欠けた根線束で検出できる。
+よって少なくとも$d^3$指標が要る。一般のperfect複体の個数の下界ではない。
+\end{proof}
+
+\subsection{中心の全忠実な部分だけを使う延長}
+
+定理\ref{thm:period-quintic}では中心の二圏の同値を仮定した。
+次は、鏡のperfect圏が補空間のcompact圏の一部として実現できたときの判定である。
+変形の向きは、補空間の中心からこの部分へ制限する向きである。
+
+\begin{lemma}[最初の非零次数と引き戻し]\label{lem:root-order}
+有限個の対象を持つ極小圏$A_0$で$\HH^1(A_0)=0$、
+各自己射の次数一、二は零とする。
+形式変形$A(s)$の定数変形からの最初の差で、
+より低次を自明化した後にHochschild類が非零となる次数を$k(A)$とする。
+全次数で自明化できるときは$\infty$とする。
+これは選択によらず、$\varphi\in q\C[[q]]$に対し
+\[
+         k(A(\varphi(q)))=\operatorname{ord}_q(\varphi)\,k(A)
+\]
+である。右辺のいずれかが無限大なら積も無限大とする。
+さらに$k(A)=1$のとき、$A(\varphi(q))$と$A(\varphi'(q))$の間に
+中心で恒等の形式同型があれば二つの級数は等しい。
+ここで$\varphi'$は別の級数を表す。
+\end{lemma}
+\begin{proof}
+差が完全なら定理\ref{thm:compact-smoothing-criterion}と同じく
+正規化余鎖による基底変換でその係数を消せる。
+二つの構造が次数$n$未満で一致し、中心で恒等の同型で結ばれているとする。
+この同型の次数$j<n$での最初の非恒等項は次数一の閉余鎖である。
+$\HH^1=0$なので$[\mu_0,h]$と書ける。
+始域の全構造を$\mu$とすると、$[\mu,h]$は$\mu$と可換な余導分である。
+その零入力は自己次数一の消滅により零で、
+$\exp(-q^j[\mu,h])$を右から合成してこの項を取り去れる。
+これを繰り返せば次数$n$での差は完全となる。
+中心で恒等でない同型は定数項で共役すればよく、非零性は保存される。
+よって$k(A)$は定まり、最初の非零項への代入で積の式が従う。
+最後の主張は、二級数の最初の差の次数で構造の差が
+一次類の非零倍となってしまうことによる。
+\end{proof}
+
+\begin{theorem}[旧球面族を含む充満部分からの延長]\label{thm:root-extension}
+五次の次数$d\ge2$の滑らかな切断、旧球面族$G$、
+$\lambda,\chi_d$および超平面の入力を定理\ref{thm:subdivision-compact}の通りとする。
+$R_s$上の射影的狭義半安定な相対Calabi--Yau三次元の族$\Y'$を取り、
+一般fiberは滑らかで幾何的に連結、中心$Y'$には二重交叉があり、
+\[
+  H^1(\mathcal O_{Y'})=H^2(\mathcal O_{Y'})=0,\qquad
+  \dim\HH^2(\Perf(Y'))=1
+\]
+とする。次を仮定する。
+\[
+      J:\Perf(Y')\longrightarrow D^\pi\F_{\mathrm{ex}}(X\setminus D)
+\]
+は増強された全忠実関手で、像が$G$を含む。
+右辺には小相対圏で使える埋め込み型compact exact graded spin brane
+（自明な定数接続）のsplit閉包を使う。
+$J$で$G$に移る対象を$\Y'$へ持ち上げたfull部分圏を$A(s)$とする。
+このとき持ち上げは存在し、$k=k(A)$は有限で$d$を割る。
+正付値の級数$\psi$で$\operatorname{ord}_q\psi=d/k$となるものがあり、
+\[
+ \begin{aligned}
+ D^\pi\F^{\mathrm{sm}}(X,D;\C((q)))^{\mathrm{bc}}
+    &\simeq\Perf(\Y'\times_{s\mapsto\psi(q)}\Spec\C((q))),\\
+ \mathcal M_{\mathrm{sm}}\otimes_{\Lambda,\sigma_{\chi_d}}\Lambda
+    &\simeq D^\pi\F_{\mathrm{abs}}^{\mathrm{all}}(X;\Lambda)\\
+    &\simeq\Perf\big(\Y'\times_{s\mapsto\psi(\chi_d(T^\lambda))}
+                        \Spec\Lambda\big).
+ \end{aligned}
+\]
+$\Y'=\Y_d$で$J$が旧部分において定理\ref{thm:subdivision-compact}の
+中心の比較の逆を与えるなら、
+\[
+                k=d,\qquad \psi(q)^d=\psi_H(q^d).
+\]
+ここで旧部分の一致は$G$上で関手の同型まで指定する。
+この場合$J$の仮定は、定理\ref{thm:root-algebra}の$B_{d,1}$を
+旧部分の指定を保って、右辺の有限個の対象の導来射代数として
+実現することに置き換えられる。補空間全体での生成は不要である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{全忠実な像への制限.}
+$G$の逆像を$G'$とする。自己射の次数一、二が零なので、
+命題\ref{prop:lift-generation-steps}により各対象は持ち上がる。
+自己$\Ext^1$の消滅で各段の持ち上げの同型類は一意で、
+同型も前段に整合させられる。
+中心において$G'$と補題\ref{lem:finite-window-ks}の有限生成線束族を
+合わせたfull部分圏を$\mathcal T$とする。
+$J(\mathcal T)$の全ての対象を作るための有限個の実際のbraneを選び、
+$G$も加えて$\mathcal S$とする。必要な横断性は
+定理\ref{thm:period-quintic}と同じく小移動で取る。
+$\mathcal S$と$J(\mathcal T)$の和集合において、
+$\mathcal S$は定義によりsplit生成する。
+従って補題\ref{lem:period-curved}で小相対変形を和集合に延長し、
+$J(\mathcal T)$だけに制限できる。$G$の添字を両者で共用する。
+ここで自己次数二が零なので極小中心に転送した制限には曲率がなく、
+$G$上では元の小相対変形である。$J(\mathcal T)$から
+$\mathcal S$を生成することは使っていない。
+
+\paragraph{基底変更の位数.}
+一般fiberの幾何的連結性と正則全空間、固有性から
+$\Y'$の大域関数環は$R_s$であり、Stein分解で中心も連結である。
+族の二重交叉で補題\ref{lem:finite-window-ks}を使うと、
+$\mathcal T$の幾何的持ち上げは一次類が非零である。
+しかも$\HH^2(\mathcal T)=\C$である。
+従って定理\ref{thm:compact-smoothing-criterion}の次数ごとの比較により、
+$s=\psi(q)$を決めて$J(\mathcal T)$上の変形を幾何的持ち上げに同定できる。
+この帰納では$\psi$の一次係数が零でもよい。
+各段で未知の係数に掛かるのは幾何側の一次類であり、
+逆級数を使っていないからである。自己次数一の消滅で零入力の変換は不要である。
+
+$G$上では補題\ref{lem:subdivision-relative}と超平面での一次非零性により、
+小相対変形の最初の非零次数は$d$となる。
+また$G$の中心は旧中心を生成するので、
+定理\ref{thm:subdivision-hh}の$d=1$により$\HH^1(G)=0$である。
+従って補題\ref{lem:root-order}を$A(s)$に使えて
+\[
+             d=k(A(\psi(q)))=\operatorname{ord}_q(\psi)\,k(A).
+\]
+特に両因子は正の有限整数である。
+$J$の像に命題\ref{prop:period-product}の二球面も含まれるなら、
+初めからそれらを$G$と共に$\mathcal T$の比較に加えられる。
+その場合は二球面への制限で一次非零性が従い、$\operatorname{ord}_q\psi=1$である。
+
+\paragraph{一般fiber.}
+$G$の比較を$\C((q))$へ移すと、$G'$の持ち上げの生成部分が
+小相対圏の$G$の生成部分に同値となる。
+後者は定理\ref{thm:subdivision-compact}により非零でsmoothであり、
+小相対圏全体をsplit生成する。
+前者は定理\ref{thm:period-quintic}の直交分解の議論により一般鏡をsplit生成する。
+すなわちsmooth性と固有性で右随伴を得て、Serre関手が三次のshiftであるため
+両側直交となり、幾何的連結性により$\HH^0$に非自明な冪等元がない。
+これで第一式が従う。続いて$G$上の規格化された小相対側と絶対側の比較を
+定理\ref{thm:subdivision-compact}から使う。
+$\chi_d$による体自己同型を施して$G$上の比較を合成すれば第二式となる。
+$\psi$自体を体の自己同型に延ばす必要はない。
+
+\paragraph{旧部分を指定したとき.}
+$\Y_d$は命題\ref{prop:subdivision-family}と
+定理\ref{thm:subdivision-hh}により仮定を満たす。
+$G'$の持ち上げを旧持ち上げの引き戻しに取れる。
+従って$A(s)$は旧変形$A_H(t)$を$t=s^d$で読んだもので、
+$k(A_H)=1$なので$k=d$である。
+$\mathcal T$の中心を小相対側に合わせる際には、
+$G$上で旧比較の代表そのものを使える。
+実際、極小模型で同型な対象を移しておき、二つの関手の自然同型の
+零入力成分で線型な共役を施せば、その成分を単位にできる。
+単位を先頭成分に持つ自然同型での変更は他の添字を加えても可能である。
+正入力の成分を$G$以外の語で零とし、自然変換の閉条件を長さ順に
+新しい関手成分について解く。未知項の係数は単位との二項積である。
+一段下までの関手方程式と自然変換の微分を二度取る恒等式から
+同じ長さの関手方程式も従う。正規化したbarでこの操作を行えばよい。
+以上より$A_H(\psi(q)^d)$と$A_H(\psi_H(q^d))$の比較を
+中心で恒等に取れる。補題\ref{lem:root-order}の最後の主張から
+$\psi(q)^d=\psi_H(q^d)$である。従って$\psi$の選択の差は
+定理\ref{thm:subdivision-compact}の根の選択だけである。
+最後に$B_{d,1}$の零指標の部分は旧$P$の代数であり、
+定理\ref{thm:root-algebra}の同値とこの部分の指定から、
+生成対象上の全忠実関手をperfect包絡に延長すれば所要の$J$を得る。
+\end{proof}
+
+この判定は$J$の存在を示していない。特に$B_{d,1}$の実現には、
+異なる指標の全ての混合射について積と高次演算を同時に比較する必要がある。
+また$\mathcal T$上へ曲率付き構造を延ばす操作だけで、その対象を
+実際の相対圏のbraneに持ち上げたことにはならない。
+一般fiberに移す比較には、実際の解を持つ$G$を使った。

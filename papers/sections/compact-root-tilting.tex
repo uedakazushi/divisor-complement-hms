@@ -1,0 +1,386 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.32
+\subsection{全指標に対応する細分上の線束}
+\label{subsec:root-tilting}
+
+根の側で線束を指定すると、細分の側でもその像を同時に線束に取れる。
+以下では命題\ref{prop:subdivision-family}の一つの細分を固定する。
+$\rho:\mathfrak R_d\to Z_d$を積の根$s$による射、
+$u:Z_d\to\Y_H$を有限射と書く。従って$p=u\rho,\ \pi=uh$である。
+$\alpha\in\Z^5$に対し$N^\alpha=\bigotimes_iN_i^{\alpha_i}$とし、
+$\sum_i v_i=d$上で
+\begin{equation}\label{eq:root-min}
+ \begin{aligned}
+  g_\alpha(c,v)&=c+\sum_i\left\lceil\frac{\alpha_i-c}{d}\right\rceil v_i,
+       & A_\alpha(v)&=\min_{c\in\Z/d\Z}g_\alpha(c,v),\\
+  A_\alpha&=\sum_v A_\alpha(v)D_v,
+       & T_\alpha&=\mathcal O_{\Y_d}(A_\alpha)
+ \end{aligned}
+\end{equation}
+と置く。$g_\alpha$は整数$c$について周期$d$である。
+関数は実単体上で考え、因子の和には細分の頂点だけを使う。
+整数$b$と$m\in\Z^5$について
+\begin{equation}\label{eq:root-shift}
+ A_{\alpha+b\mathbf1+dm}(v)=A_\alpha(v)+b+m\cdot v,\qquad
+ A_\alpha(de_i)=\alpha_i .
+\end{equation}
+実際、第一式では最小値の添字を$b$だけずらせばよい。
+因子での差は$\operatorname{div}(s^b)+\pi^*\sum_i m_iE_i$であり、
+根の側でも積の自明化と$N_i^d=p^*\mathcal O(E_i)$が同じ関係を与える。
+また$0\le k\le d$では
+\[
+       A_{k\mathbf1_I}(v)=\min(v_I,k),\qquad
+       T_{k\mathbf1_I}=\mathcal L_{I,k}
+\]
+となる。これは$c$を$0,\ldots,d-1$に取って直接分かる。
+
+\begin{theorem}[全指標の線束による相対tilting]\label{thm:root-tilting}
+$d\ge2$とする。任意の$\alpha,\beta\in\Z^5$について
+\begin{equation}\label{eq:root-push}
+ \begin{aligned}
+ R\pi_*(T_\alpha^\vee\otimes T_\beta)
+   &\simeq Rp_*(N^{\beta-\alpha})\\
+   &\simeq\bigoplus_{a=0}^{d-1}s^a
+       \mathcal O_{\Y_H}\left(\sum_i
+         \left\lfloor\frac{a+\beta_i-\alpha_i}{d}\right\rfloor E_i\right)
+ \end{aligned}
+\end{equation}
+は次数零に集中する。右辺を有理関数で表したとき、全ての合成は
+$s^d=t$による積である。
+
+$K_d$の指標群$(\Z/d\Z)^5/\langle\mathbf1\rangle$の代表系
+$\mathcal C\subset\Z^5$を零を含むように取り、
+\[
+        M=\bigoplus_{\alpha\in\mathcal C}N^\alpha,\qquad
+        T=\bigoplus_{\alpha\in\mathcal C}T_\alpha
+\]
+と置く。これらは$Z_d$上の共通の自己準同型代数層を持つ相対生成対象であり、
+$Z_d$線型なdg Morita同値
+\[
+          \Phi:\Perf(\mathfrak R_d)\xrightarrow{\ \sim\ }\Perf(\Y_d)
+\]
+で、任意の$\alpha\in\Z^5$について関手の自然同型
+\begin{equation}\label{eq:root-functor}
+    \Phi\big(N^\alpha\otimes L\rho^*(-)\big)
+                    \simeq T_\alpha\otimes Lh^*(-)
+             \quad\text{on }\Perf(Z_d)
+\end{equation}
+を持つものがある。これは全ての$s^n=0$への制限と両立する。
+各段で直像代数は$s^n$による剰余となり、制限した線束による同値と
+式\eqref{eq:root-functor}が成り立つ。特に旧全空間からの引き戻し関手を同定し、
+中心では$\Perf(Y_H)$からの引き戻し関手を同定する。
+$s$を逆にすると共通の一般fiber上の恒等関手となる。
+またこの同値は$s\mapsto\zeta s$を覆う$\boldsymbol\mu_d$作用と両立する。
+\end{theorem}
+
+まず直像計算に必要な組合せを二段階に分けて示す。
+局所で旧成分を通る添字だけに限り、元の順に$1,\ldots,r$と書く。
+$1\le r\le4$である。残りの$v_i$は零であり、
+式\eqref{eq:root-min}はこの$r$添字だけで定まる。
+
+\begin{lemma}[最小値の比較]\label{lem:root-star}
+$\Delta=\{v\in\mathbb R_{\ge0}^r:\sum v_i=d\}$とする。
+$\alpha,\gamma\in\Z^r$に対し
+$\{v\in\Delta:A_\gamma(v)<A_\alpha(v)\}$は空または星形である。
+空であるための必要十分条件は全ての$i$で$\gamma_i\ge\alpha_i$となることである。
+\end{lemma}
+
+\begin{proof}
+空であるための条件は単調性と旧頂点での値から従う。負の集合は
+\[
+ P_c=\{v:g_\gamma(c,v)<A_\alpha(v)\},\qquad c\in\Z/d\Z
+\]
+の和集合である。各$P_c$は有限個の厳密な一次不等式で定まる凸集合である。
+空でないもの全ての共通点を構成する。
+
+$q_i(c)=\lceil(\gamma_i-c)/d\rceil-\lceil(\alpha_i-c)/d\rceil$
+と置く。$q_i(c)<0$であることは、
+$\gamma_i\le c+\ell d<\alpha_i$となる$\ell\in\Z$があることに等しい。
+このとき$g_\gamma(c,de_i)<\alpha_i$なので$de_i\in P_c$である。
+逆に全ての$q_i(c)$が非負なら$g_\gamma(c,v)\ge g_\alpha(c,v)$である。
+従って$P_c$が空でない添字の集合は、$\gamma_i<\alpha_i$のときの
+半開区間$[\gamma_i,\alpha_i)$の整数点を周期$d$で写したものの和である。
+
+長さが$d$以上の区間があれば対応する旧頂点が共通点となる。
+以下、和集合が空でなく、各区間の長さが$d$未満とする。
+同じ和集合を与える極小の部分族を取り、周期的に持ち上げた右端を
+\[
+       \cdots < b_0<b_1<\cdots<b_l=b_0+d< b_{l+1}<\cdots
+\]
+と並べる。右端が同じ二区間は一方が他方に含まれるから重複しない。
+右端$b_j$に対応する添字を$i_j$とし、
+$v_{i_j}=b_j-b_{j-1}$（$1\le j\le l$）、残りを零と置く。
+この点では
+\[
+     g_\alpha(c+1,v)-g_\alpha(c,v)
+         =1-\sum_{\alpha_i\equiv c+1\bmod d}v_i
+\]
+なので、$g_\alpha$は各右端で同じ最小値を取り、
+$b_{j-1}\le c<b_j$なら$g_\alpha(c,v)-A_\alpha(v)=c-b_{j-1}$である。
+
+この範囲で$P_c$が空でなければ、$c$は右端$b_j$の区間に含まれる。
+実際、$c$を含む選択区間を実直線上に持ち上げると、その右端は$b_j$以上である。
+もし右端$b_j$の区間の左端が$c$より大きければ、この区間は先の区間に
+含まれてしまう。よって$q_{i_j}(c)\le-1$であり、
+選択した他の添字でも$q_i(c)\le0$である。従って
+\[
+     g_\gamma(c,v)-A_\alpha(v)
+          \le c-b_{j-1}-(b_j-b_{j-1})=c-b_j<0 .
+\]
+これが求める共通点である。
+\end{proof}
+
+\begin{lemma}[固定した細分での負の頂点]\label{lem:root-link}
+命題\ref{prop:subdivision-family}の$\Delta$の細分で、
+$A_\gamma(v)-A_\alpha(v)<0$となる頂点の誘導部分複体は空または可縮である。
+\end{lemma}
+
+\begin{proof}
+実単体上で$F=A_\gamma-A_\alpha$と置く。
+$A_\alpha$を定める各一次式の傾きは、
+一つの共通の整数ベクトルを引けば
+$\{i:\alpha_i\bmod d>c\}$の指示ベクトルである。
+ここで剰余と$c$を$0,\ldots,d-1$に取った。
+従って二式の等値の壁は部分集合和が整数となる壁に限る。
+$A_\gamma$にも同じことが成り立つ。
+
+\paragraph{八面体の中心を加えた細分.}
+座標が整数となる壁で切ると、各最大の胞体は整数平行移動を除き
+$0\le v_i\le1,\ \sum v_i=j$である。
+$r=1$は一点であり、$r\ge2$で$j=1,r-1$なら単体で、
+どの部分集合和の整数壁もその内部を切らない。
+残る$r=4,\ j=2$では
+\[
+     \nu+\operatorname{conv}\{e_i+e_j:i<j\},\qquad
+        \nu_i\in\Z_{\ge0},\quad \sum\nu_i=d-2
+\]
+という八面体を得る。原稿の連続和の細分はこの八面体を対角$13,24$で
+四つの四面体に分ける。全ての部分集合和を使うと、さらにこの対角の中点
+$o=\nu+\tfrac12\mathbf1$を加えて、八つの三角形の面を$o$と結ぶ。
+実際、内部を切る壁は相補的な二元集合の三組から来る三つの中央平面である。
+よってこの細分で$F$は区分線型になる。
+負の集合は各単体で負の頂点の重心座標だけを残して規格化することで
+負の頂点の誘導部分複体へ変形収縮する。補題\ref{lem:root-star}がこの複体に使える。
+
+\paragraph{対角に沿う補間との比較.}
+八面体の三組の対頂点を$p_j,q_j$（$1\le j\le3$）と書く。
+次の等式を用いる。
+\[
+ A_\alpha(p_j)+A_\alpha(q_j)=2A_\alpha(o)-\epsilon_{\alpha j},
+ \qquad \epsilon_{\alpha j}\in\{0,1\},\qquad
+              \sum_j\epsilon_{\alpha j}\le1 .
+\]
+実際、中心で最小の一次式を一つ選んで他の式と比べる。
+傾きの差が符号を除いて一元または三元集合の指示ベクトルなら、
+差は中心で半整数（非整数）で、八面体上でそこから高々$1/2$しか動かない。
+二元集合なら中心で整数で、変動は高々一である。
+空集合または全体なら差は定数となる。
+従って中心で厳密に大きい式を捨ててよい。
+中心で最小の二つの異なる式の傾きは二元集合だけ異なる。
+実際、$c$の異なる二式が定数差を持つ場合、その差は$d$を法として
+二つの$c$の差に等しく零にならない。傾きの集合は入れ子なので
+最小の式は高々二つである。二つならその差が$1,-1$を取る一組の対頂点以外で
+両式は一致する。二式の最小値を取るとこの組だけ和が一減る。
+これで等式が従う。
+
+指定対角を$p_1,q_1$とする。指定細分での頂点値の線型補間は、
+中心の値を$F(o)$から$(F(p_1)+F(q_1))/2$に替えたものとなる。
+この変更で中心が負か否かが変わるとき、必ずある組で
+$F(p_j)+F(q_j)=-1$である。実際、
+\[
+ F(p_1)+F(q_1)=2F(o)-\epsilon_{\gamma1}+\epsilon_{\alpha1}
+\]
+で、両辺の比較に使う$2F(o)$も整数である。
+$2F(o)=0$から和が$-1$となる場合には指定対角を使う。
+$2F(o)=-1$から和が零になる場合には、両方の$\epsilon$が零である組が
+三組中に少なくとも一つあるから、それを使う。
+
+頂点での値は整数なので、この組の一方だけが負である。
+中心のリンクは三組の二点集合のjoinであり、負の頂点に限ったリンクは、
+一組から一点だけが残るため空でない錐である。
+従って中心を負の複体に加える操作は可縮な部分複体に沿ってその錐を貼る操作で、
+ホモトピー型を変えない。除く操作も同じである。
+異なる八面体の中心を同時に含む単体はなく、順次変更してよい。
+最後に指定細分の線型補間についても負の集合の変形収縮を使えば結論を得る。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:root-tilting}の証明]
+\paragraph{細分側の直像.}
+旧$r$重開交叉の横断方向の局所模型で、トーラスの文字を
+$s^a x^m$（$0\le a<d,\ m\in\Z^r$）と書く。
+$D_v$に沿って$T_\alpha^\vee\otimes T_\beta$の切断となる条件は
+\[
+         a+m\cdot v+A_\beta(v)-A_\alpha(v)
+                        =A_\gamma(v)-A_\alpha(v)\ge0,\qquad
+         \gamma=\beta+a\mathbf1+dm
+\]
+である。ここでも添字は交叉する成分に限っている。
+
+この文字のコホモロジーを、極大単体のアフィンチャートの
+\v{C}ech複体で計算する。各有限交叉は対応する共通面のチャートであり、
+その全頂点で条件を満たせばこの文字の項が一次元現れ、他では現れない。
+従ってこれは極大単体を頂点とする一つの全単体と、
+共通面に負の頂点を一つ以上持つ添字族の部分複体との相対コチェインである。
+空の共通面に対応するトーラスには条件がない。
+後者の部分複体は負の頂点の誘導部分複体を各極大単体で切った被覆の神経である。
+空でない有限交叉は単体なので、補題\ref{lem:root-link}によりこの神経は
+空または可縮である。よって高次コホモロジーは零となる。
+次数零に文字が現れるのは負の頂点がない場合に限り、
+補題\ref{lem:root-star}と旧頂点での値から、その条件は
+\[
+       a+dm_i+\beta_i-\alpha_i\ge0\qquad(1\le i\le r)
+\]
+である。これが式\eqref{eq:root-push}の床関数を与える。
+滑らかな方向の積、エタール局所化および基底の完備化を経ても
+平坦基底変更によりこの計算は保たれる。
+交叉しない成分の局所方程式は単元であり、一般fiberでは有限射の計算になる。
+次数零は有理関数の部分加群として求めたから、大域的に貼り合わさり積も保つ。
+
+\paragraph{根の側の直像.}
+旧アフィン開$U=\Spec R$上で各$E_i$の方程式$x_i$を積が$t$となるように選び、
+$B=R[z_1,\ldots,z_5]/(z_i^d-x_i)_{i=1}^5$と置く。
+局所商表示での直像は有限射の直像と$K_d$不変部分であり、完全である。
+$N^{\beta-\alpha}$の有理切断$\prod_i z_i^{\beta_i-\alpha_i}$を基準にする。
+その$s^a x^m$倍が正則である条件は、消える各$z_i$の指数
+$a+dm_i+\beta_i-\alpha_i$が非負となることである。
+実際、$B$の$R$基底は$z_i$の指数が$0,\ldots,d-1$の単項式であり、
+この有理切断の倍として不変な正則切断を表すとき、
+各指数はある共通の$a$に対して$a+\beta_i-\alpha_i$と$d$を法として合同になる。
+これは$K_d$上で自明な指標が対角の指標に限られるためである。
+各$a$で最小の非負剰余を取ると式\eqref{eq:root-push}の各直和因子が得られる。
+有理切断が添字の加法と両立するので、ここでも合成は有理関数の積である。
+
+\paragraph{共通の代数層.}
+$u$は有限で、式\eqref{eq:root-push}の同定は$s$倍とも両立する。
+従って$Z_d$上で代数層の同型
+\[
+    \mathcal D:=\rho_*\mathcal E nd(M)
+          \simeq h_*\mathcal E nd(T),\qquad
+       R^{>0}\rho_*\mathcal E nd(M)=R^{>0}h_*\mathcal E nd(T)=0
+\]
+を得る。各直和因子への射影も保たれる。
+$u^{-1}U$上の切断の環を$D$とする。局所商表示で$M$は各指標を
+一回ずつ含む自由$B$加群であり、$K_d$同変加群として
+$B\otimes_\C\C[K_d]$と同型である。これは歪群環$B\rtimes K_d$の
+左正則加群なので、$D$はその反対環と同型である。
+従って$M$は$p^{-1}U$上でperfect複体をsplit生成する。
+実際、同変perfect複体は同変性を忘れた$B$上のperfect複体から
+誘導した複体の直和因子である。誘導から元の複体への射の分裂は
+群の平均で得られる。
+
+さらに$D$は有限大域次元を持つ。
+$B$は正則である。各点で消える$x_i$は正則パラメータ系の一部であり、
+根を取るとそれらが$z_i$に替わる。単元の根を取る部分はエタールである。
+従って$B$の大域次元は有限であり、任意の同変加群に先の誘導と平均を適用しても、
+誘導は射影加群を射影加群に移すので同じ上界が使える。
+
+\paragraph{細分側での生成.}
+$W=\pi^{-1}U$とする。$T|_W$の高次自己Extが消え、自己準同型環が$D$であるから、
+右$D$加群からの関手
+\[
+       -\otimes_D^L T|_W:\Perf(D)\longrightarrow\Perf(W)
+\]
+は全忠実である。右随伴は$R\Hom_W(T|_W,-)$である。
+実際、$\pi$の固有性からその値は有界で各コホモロジーは$R$上有限である。
+$D$は$R$上有限で、上記の有限大域次元によりこの値は$D$上perfectとなる。
+
+この像の右直交は左直交にも入る。これには
+$\pi^!\mathcal O_{\Y_H}\simeq\mathcal O_{\Y_d}$を使う。
+両全空間の相対双対化層は命題\ref{prop:subdivision-family}により自明で、
+基底環の有限自由拡大でも
+$\Hom_{\C[[t]]}(R_s,\C[[t]])\simeq R_s$である。
+実際、$s^{d-1}$の係数を取る写像と積の作る対は完全である。
+従って双対化複体の推移性で相対次元三のシフトが相殺される。
+$G$が右直交にあるとき、固有射の双対性から
+\[
+ R\Hom_W(G,T|_W)
+       \simeq R\Hom_R\big(R\Hom_W(T|_W,G),R\big)=0
+\]
+となる。従って右随伴による分解は直交直和分解である。
+$W$は正則なので各閉点$y$の剰余体はperfectであり、
+自己準同型環が体なので分解できない。
+$T_0=\mathcal O_W$からこの剰余体への非零射があるので、
+剰余体は全て像に入る。非零のperfect複体は台の閉点で非零の導来fiberを持ち、
+その点の剰余体へのある次数の射が非零となる。
+よって直交は零であり、生成が従う。
+
+\paragraph{大域的な関手と旧部分.}
+$\Perf(Z_d,\mathcal D)$を局所的に有限生成射影右$\mathcal D$加群の
+有界複体で表される導来圏とする。
+\[
+ \begin{aligned}
+     \Perf(\mathfrak R_d)&\longrightarrow\Perf(Z_d,\mathcal D),
+        &G&\longmapsto R\rho_*(M^\vee\otimes G),\\
+     \Perf(\Y_d)&\longrightarrow\Perf(Z_d,\mathcal D),
+        &G&\longmapsto Rh_*(T^\vee\otimes G)
+ \end{aligned}
+\]
+はいずれも同値である。実際、逆向きにはそれぞれ
+$\rho^{-1}\mathcal D$上の$M$との導来テンソル積、
+$h^{-1}\mathcal D$上の$T$との導来テンソル積を、加群の逆像に適用する。
+随伴の単位と余単位は上のアフィン局所計算で同型となる。
+これらは複体の導来関手であり、共通の代数層を介して
+$Z_d$線型なdg Morita同値$\Phi$を定める。
+
+任意の$\alpha$について
+$\rho_*(M^\vee\otimes N^\alpha)$と$h_*(T^\vee\otimes T_\alpha)$は、
+式\eqref{eq:root-push}の全ての対の積の同定から同じ右$\mathcal D$加群となる。
+代表系以外の$\alpha$でもこの議論が使える。
+両側の射影公式を適用して式\eqref{eq:root-functor}の関手としての同定を得る。
+$\alpha=0$に取り$Lu^*$と合成すれば、旧全空間からの二つの引き戻し関手が一致する。
+$s$を逆にすると$h,\rho$は同型で、$T_\alpha$は$1$、
+$N^\alpha$は$\prod z_i^{\alpha_i}$で自明化される。
+両関手は同じ行列代数によるMorita同値になるから、$\Phi$はここでは恒等である。
+
+根のスタックでは積の自明化を$\zeta$倍し、
+各$(N_i,z_i)$を保つ作用を使う。細分上では各$D_v$を保つ作用により、
+$T_\alpha$を有理関数の層の部分層として線型化する。
+両側とも式\eqref{eq:root-push}での関数の引き戻しは
+$s^a f\mapsto\zeta^a s^a f$（$f$は旧全空間の関数）である。
+従って共通の代数層の同定は同変であり、それぞれの線型化と合わせて
+二つの関手は群の積と両立する同変構造を持つ。
+
+\paragraph{各有限次数での制限.}
+添字$(n)$を$s^n=0$への制限とする。
+$\Y_d$と$\mathfrak R_d$は$R_s$平坦である。
+根の側では$B$が$R$上自由で$s^d=t$が非零因子であることを使う。
+両側の線束間の導来直像に$s^n$倍のconeを取ると、
+式\eqref{eq:root-push}の加群は有理関数の部分加群で$s$捩れがないので、
+制限後の導来直像は次数零に集中し、各項と積は$s^n$による剰余である。
+従って共通の代数層は$\mathcal D/s^n\mathcal D$となる。
+
+生成については、細分側で$W$上の豊富な線束の全冪が$T|_W$から作れる。
+その制限は$W_{(n)}$でも豊富なので、その全冪による生成から
+$T_{(n)}$による局所生成が従う。根の側では$B/s^nB$に対しても
+誘導と平均の証明が使える。従って制限後の空間の正則性を仮定せずに、
+両側の生成対象と上の代数層を使って同値を得る。
+導来制限と二つの関手との自然な基底変更射は、
+各アフィン開の逆像で生成対象について上記の剰余の同型となるので、
+全てのperfect複体について同型である。下の段への更なる導来制限でも、
+上の段の自己準同型代数は$R_s/(s^n)$上平坦であり同じ証明が使える。
+実際、制限前の代数は$R_s$上捩れがなく平坦であった。
+これらの基底変更射は合成と両立する。
+各段で式\eqref{eq:root-functor}は$Z_{d,(n)}$上の任意のperfect複体に対し
+同じ加群の計算と射影公式から成り立つ。
+$n=1$では$Z_{d,(1)}=Y_H$なので、主張した旧中心の比較を得る。
+\end{proof}
+
+\begin{corollary}[全次数における中心の有限生成系]\label{cor:root-generators}
+$P$を$\Perf(Y_H)$のsplit生成対象とする。
+\[
+        \left\{\, L\pi_0^*P\otimes T_\alpha|_{Y_d}:
+                       \alpha\in\mathcal C\,\right\}
+\]
+は$\Perf(Y_d)$をsplit生成する。特に$4d^4$個の線束で足りる。
+\end{corollary}
+\begin{proof}
+$D_{\mathrm{qc}}(Y_d)$でこの族の右直交にある複体$G$は、随伴から
+$R\pi_{0*}(T^\vee|_{Y_d}\otimes G)=0$を満たす。
+実際、$\Perf(Y_H)$は$D_{\mathrm{qc}}(Y_H)$をcompact生成する。
+アフィン開に制限すると定理\ref{thm:root-tilting}の局所生成から$G$は零である。
+従ってcompact生成の判定により結論を得る。
+定理\ref{thm:cap-window}と同じく旧中心上の非常に豊富な線束の連続する四冪が使える。
+$d=2$では代表を$|I|\le2$の$\mathbf1_I$に取れる。
+$d\ge3$では三種類以上の値を取る指標も含まれ、
+命題\ref{prop:cap-obstruction}で非生成を示した族より広い範囲の捻りを使っている。
+\end{proof}

@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.31
+2026-12-12 / v0.32
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -608,6 +608,13 @@ Remark 1.2(1)(2)、(9.25)、(9.32)、(9.36)、(11.1)、Condition 12.2 と §12.3
 [主稿第14節](../papers/sections/compact-chain-formality.tex) では、第3節の導来traceの分解と第9節のFrobenius双対の鎖上の符号を使う。双対加群の両端による解像、列の形式性、異なる順序の共通細分の比較は本文中に証明を記した。[混合射の比較](../papers/sections/compact-chain-mixed.tex) は第12節の多変数交点数模型を使う。異なる列の同時実現はこの議論から従わない。
 
 [Deligne, La conjecture de Weil. I](https://www.numdam.org/item/PMIHES_1974__43__273_0/), Publ. Math. IHÉS 43 (1974), 273–307, (4.1), (5.1)–(5.4) の複素数上のPicard–Lefschetz公式と消滅類の符号を除く共役性を [定理14.14](../papers/sections/compact-sphere-span.tex) に使う。消滅類が原始格子を整数で張ることは、軸のblow-upと局所相対群から別途確認する。旧超平面のBrieskorn–Pham消滅球面には前記のFutaki–UedaとLekili–Uedaを使う。新しい整数格子の初出性は未確認である。
+
+### 旧部分への貼り合わせと有限次数の根
+
+- [Ganatra, arXiv:1912.13510v2](https://arxiv.org/abs/1912.13510v2) Theorem 2、§3.3.2 (3)、Remarks 34, 43、§5.6.2、§6 Lemma 15 を確認した。Liouville多様体内のcompact exact braneの圏にはproper Calabi–Yau構造があり、通常のHochschild鎖への制限が非退化となる。主稿の [定理14.19](../papers/sections/compact-endpoint-trace.tex) では和集合の球面が全て命題11.3の円板条件を満たすので、中心の比較後にこの結果を使う。必要なのはこの一つの中心のtraceを二つの充満部分に制限できることだけで、形式変形の巡回性は仮定しない。両端の自己同型の余鎖とshuffle鎖の検出は本文で証明した。
+- [Scherotzke–Sibilla–Talpo, arXiv:1612.08961v3](https://arxiv.org/abs/1612.08961v3) Proposition 4.12 は局所で任意の単模三角形分割について導来McKay対応を記す。Propositions 5.5, 6.12 では指定された整合的な細分列での大域化とfiberへの制限を扱う。Theorems 3.8, 6.6 は極限での比較である。[定理15.1](../papers/sections/compact-root-tilting.tex) は五次鏡で固定された各次数の細分と、積を自明化した根の商を比較する。根線束の像の指定、合成と旧部分の同定、全ての非被約な $s^n=0$ 上の比較を直接証明した。同文献のFourier–Mukai核と本稿の関手の一致は主張しない。
+
+[定理15.8](../papers/sections/compact-root-windows.tex) は中心に旧球面族を含む全忠実な像があるとき、主稿の曲率付き比較、超平面での入力および定理12.4を使う。一般の最大退化からこの像を与える先行定理を確認したという主張は含まない。十列の共通二切断による構成とその適用限界、指標の被覆数、基底変更の位数の判定についても初出性は未確定。
 
 ### 変数変換の一意性
 
