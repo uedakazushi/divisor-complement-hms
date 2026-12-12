@@ -1,0 +1,187 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.37
+\subsection{一つの旧比較で同時に実現できる点に台を持つ加群}
+\label{subsec:point-ideals}
+
+商スタック$\mathfrak Z_0$上で旧比較を一つに固定する。
+全空間の閉埋め込みを$i:\mathfrak Z_0\hookrightarrow\mathfrak Z$とする。
+$x_0=1$で全空間の方程式から$t$を消去でき、
+点$p$の近傍は$\A^4$の$G$による商である。以下の有限長の層は
+完備化の前後で同じである。座標関数$x_j$の指標を$-\chi_j$とする。
+
+\begin{theorem}[点に台を持つ商とその核の同時実現]\label{thm:point-ideals}
+$\ell=(\ell_1,\ldots,\ell_4)\in\{1,2,3,4\}^4$、
+$\min_j\ell_j=1$、$\alpha\in\widehat G$とする。
+次の$\mathfrak Z_0$上の層を使う。
+\[
+ \begin{aligned}
+ Q_{\alpha,\ell}
+  &=\C[x_1,\ldots,x_4]/(x_1^{\ell_1},\ldots,x_4^{\ell_4})\otimes\C_\alpha,\\
+ B_\alpha&=\mathcal O_{\mathfrak Z_0}\otimes\C_\alpha,\qquad
+ R_{\alpha,\ell}=\ker(B_\alpha\twoheadrightarrow Q_{\alpha,\ell}).
+ \end{aligned}
+\]
+商は$p$に台を持ち、$x_0=1$の近傍で定義したものを零で延長する。
+$\min\ell_j=1$のため積$x_1x_2x_3x_4$も各$x_j^5$も零である。
+
+一つの滑らかな二次切断と一つの旧比較で、全ての$(\alpha,\ell)$に対し
+中間球面$M_{\alpha,\ell}$と外側の完成円板$L_{\alpha,\ell}$を取れ、
+\begin{equation}\label{eq:point-ideals}
+ \begin{aligned}
+   V_G(M_{\alpha,\ell})&=
+         R_{\alpha,\ell}\oplus (Q_{\alpha,\ell}\otimes\xi),\\
+   V_G(L_{\alpha,\ell})&=R_{\alpha,\ell},\qquad
+   HW^*(L_{\alpha,\ell},L_{\alpha,\ell})
+                 \simeq\C[m]\oplus\C[m][-4]
+ \end{aligned}
+\end{equation}
+となる。最後の同型は次数付き加群としてのものである。
+また各$Q_{\alpha,\ell}$は旧消滅円板の対のループによる移送像で、
+全空間で$i_*Q_{\alpha,\ell}$は四次の球面対象である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{出発点と使える作用.}
+定理\ref{thm:rotation-action}の旧比較に、必要な共通のshiftと
+$\mathcal O(-1)$による捻りを施す。これは指標捻りと可換である。
+定理\ref{thm:single-root}の証明で、
+補題\ref{lem:point-component}の解消に移る直前を取れば、
+$B$は$B_0$、$F_1$は$K_0$であり、
+$F_0$は$B_0\to K_0$の核である。
+実際、解消後にshiftは零と決定されている。
+また補題\ref{lem:replace-push}の三角$F_0\to B_0\to F_1$の
+第二射は随伴で全空間の非零な商に対応する。
+これで$\ell=\mathbf1,\alpha=0$を得る。
+
+定理\ref{thm:meridian-action}を同じ解消の同値で戻すと、
+$i_*K_0$における球面捻りの中心への制限が旧対のループで得られる。
+従って定理\ref{thm:rotation-action}により
+$i_*K_\alpha$における捻りも全て使える。
+ここで、これらの全空間上の同値と逆とを合成して得た$U$について、
+$Ui_*K_0$における捻りは元の捻りの$U$による共役として取る。
+実際、増強同値は評価の射を保つ。
+その基底上の構造を共役で与えれば、中心に誘導する作用も共役であり、
+やはり旧対のループで得られる。補題\ref{lem:pair-loops}によって
+各語を同じ$D$を基点とする移送に持ち上げられる。
+
+\paragraph{一つの指数を増やす.}
+$\sum_i(\ell_i-1)$について帰納する。
+$\ell_j=r\le3$で、$j$以外の少なくとも一つの指数が一のときに、
+$\ell_j$を一つ増やす。$e_j$を標準基底とし、
+$\ell'$を$\ell$の$j$成分だけ一に替えたものとして
+\[
+       Q=Q_{\alpha,\ell},\qquad
+       S=Q_{\alpha-r\chi_j,\ell'}
+\]
+と置く。どちらも帰納的に旧対のループの像である。
+乗法$x_j^r$により
+\begin{equation}\label{eq:point-increase}
+          0\to S\longrightarrow Q_{\alpha,\ell+e_j}
+              \longrightarrow Q\to0
+\end{equation}
+がある。これは全空間に押し出しても非分裂である。
+実際、中央の加群では$x_j^r$が零でなく、両端では零である。
+
+全空間上で
+\[
+       R\Hom(i_*Q,i_*S)=\C[-1],\qquad
+       R\Hom(\widetilde B_\alpha,i_*S)=0
+\]
+である。$\widetilde B_\alpha$は全空間の同じ指標の自明線束とする。
+第一式には$x_i^{\ell_i}$のKoszul分解を使う。
+$i_*S$に値を取ると全微分は零である。
+部分集合$A$に対応する項から$x^p$への射が同変である条件は
+\[
+      \ell_i\mathbf1_{i\in A}-p_i-r\mathbf1_{i=j}
+                  \quad(1\le i\le4)
+      \qquad\text{が法五で一定}
+\]
+である。ここで$p_j=0$、他では$0\le p_i<\ell_i$である。
+$j$成分は零か$-r$で、他の指数一の成分は零か一なので、
+共通の剰余は零である。従って$A=\{j\}$、$p=0$だけである。
+第二式では$A=\varnothing$の判定になり何も残らない。
+
+逆球面捻り$T_{i_*S}^{-1}$は、対象$P$と
+$R\Hom(P,i_*S)^\vee\otimes i_*S$の間の余評価のfiberを取る。
+これは評価のconeの左随伴を取ったものである。
+従って$\widetilde B_\alpha$を固定し、
+$i_*Q$を式\eqref{eq:point-increase}の中項の直像へ送る。
+一次元の拡大空間において、余評価と上の非分裂拡大は
+非零定数倍だけ異なるからである。
+中心でも、閉埋め込みへの直像で層とその同型を検出できるので
+$B_\alpha$を固定して$Q$を$Q_{\alpha,\ell+e_j}$に送る。
+$B_\alpha$から後者への零次の射は一に行く標準商で張られる。
+実際、指数一の座標で剰余が零となるから、不変な単項式は定数だけである。
+よって核も所定の核に移る。
+
+指数一の座標を一つ残して他を増やせば全ての指定が得られる。
+帰納の各段階で実際の移送を使い、旧比較は変えない。
+定理\ref{thm:lift-geometric}と式\eqref{eq:pair-loops}を適用すれば
+二次切断での主張が従う。ここで円板は完成したexact braneの移送像を指す。
+有限個の移送で得た対象を一つの圏に置くのであり、
+その全てを一つのpencilの放射状の消滅路にする必要はない。
+\end{proof}
+
+例えば、$\ell=(4,4,4,1)$では長さ$64$の商が得られる。
+上の$\ell$は$4^4-3^4=175$通りで、指標を含めて$21875$個の商となる。
+消滅イデアルと原点での剰余の指標からこれらは有界連接圏で互いに非同型である。
+特異圏での相異性はここでは主張しない。
+またこの同時実現は、解消の上の所定の八十の根の加群を
+同じ比較で実現したことを意味しない。
+
+\begin{proposition}[同じ指標の二つの高さに対する障害]\label{prop:point-height}
+定理\ref{thm:point-ideals}の商二つの特異圏のEuler対の絶対値は
+高々二である。共通の同値、個別のshift、あるいはそれぞれの
+$R_{\alpha,\ell}$への置き換えを許しても同じである。
+一方、$I\subset[5]$を空でない真部分集合、
+$H$を旧全空間の相対的に非常に豊富な線束とし、
+$S_I=E_I\cap E_{I^c}$、$h_I=\deg_{S_I} H^2$と置く。
+$N_{I,k}=\mathcal O_{E_I}(E_I)\otimes H^k$について
+\begin{equation}\label{eq:point-height}
+     \chi_{\mathrm{sg}}(N_{I,k},N_{I,l})
+              =2+\frac{h_I}{2}(l-k)^2 .
+\end{equation}
+従って同じ$I$に対する異なる二つの高さは、上記の有限族から
+補題\ref{lem:replace-square}の旧対象による補正だけでは同時に実現できない。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:tube-singular-colimit}と命題\ref{prop:tube-singular-euler}の
+証明の通り、全空間上の直像のEuler対を計算する。
+$Q_{\alpha,\ell}$から$Q_{\beta,r}$への場合、
+$-\sum_i b_i\chi_i=\beta-\alpha$と書く。
+Koszul分解で部分集合$A$から標的の単項式$x^p$への同変射の条件は
+$\ell_i\mathbf1_{i\in A}-p_i-b_i$が法五で一定となることである。
+従って$[a]_5$を$0,\ldots,4$での剰余とすればEuler数は
+\[
+ \sum_{c=0}^4\ \prod_{i=1}^4
+     \left(\mathbf1_{\{[-b_i-c]_5<r_i\}}
+                  -\mathbf1_{\{[\ell_i-b_i-c]_5<r_i\}}\right).
+\]
+各因子の絶対値は高々一で、$r_i=1$の座標では高々二つの$c$でしか
+非零でない。核への置き換えは特異圏でのshiftである。
+
+次に$n=l-k$とし、$E=E_I$と書く。
+全空間上の$0\to\mathcal O\to\mathcal O(E)\to i_*\mathcal O_E(E)\to0$を
+使うと、対は
+\[
+           \chi(E,H^n)-\chi(E,\omega_E\otimes H^n)
+                      =\chi(S_I,H^n)
+\]
+に等しい。ここで$E$はCartier因子で、随伴により
+$\omega_E=\mathcal O_E(-E_{I^c})$である。
+$S_I$は二因子の局所完全交叉であり$\omega_{S_I}=\mathcal O_{S_I}$である。
+$E$の構造層の導来大域切断は$\C$なので、三次元双対性から
+$\chi(S_I,\mathcal O)=2$を得る。Hilbert多項式は二次であり、
+双対性で偶関数、最高次係数は$h_I/2$だから式を得る。
+$S_I$は空でなく、$h_I>0$である。
+最後に旧部分でのconeによる補正は特異圏での像を変えないので結論を得る。
+\end{proof}
+
+一方、移送の語を長く取るときにはこの上界は使えない。
+例えば、各対象を定理\ref{thm:point-ideals}の商のいずれかでの
+反射と指標捻りの合成で移し、二つの語の中の反射の総数を$u$とすると、
+対の絶対値は高々$2\cdot3^u$となる。
+実際、指標捻りは有限族を保ち、系\ref{cor:meridian-action-reflection}の反射は
+有限族の類の整数結合の係数の絶対値の和を高々三倍にする。
+従ってこの方法で二つの高さを実現するための必要条件は
+$3^u\ge 1+h_I(l-k)^2/4$である。

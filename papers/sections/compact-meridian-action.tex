@@ -1,0 +1,182 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.37
+\subsection{節点のまわりの移送と旧中心の自己同値}
+\label{subsec:meridian-action}
+
+ここでのmeridianは超平面のpencilの基底で、節点を持つ切断の値を
+正向きに一周する。補空間で因子の法方向に一周する巻きとは区別する。
+この移送による関手を、定理\ref{thm:single-root}の比較のもとで決定する。
+
+\begin{lemma}[旧中心で各球面を固定する自己同値]\label{lem:meridian-vertex-rigidity}
+定理\ref{thm:thimble-skyscraper}の証明で使った五次の$256$個の
+$V_{\mathbf i}$を、それぞれ同型を除いて固定する旧compact圏の
+$\C$線型増強自己同値は、恒等関手に自然同型である。
+旧compact部分を保つ旧wrapped圏の自己同値にも同じ結論が成り立つ。
+\end{lemma}
+\begin{proof}
+球面の個別のshiftは固定条件を変えない。第\ref{sec:compact-two}節の
+shiftの後で、極小模型の二項積は
+\[
+             C\oplus C^\vee[-3],\qquad C=Q_4^{\otimes4}
+\]
+である。補題\ref{lem:period-finite}の証明の最初の段落により、
+球面の充満部分圏で対象を固定する自己関手を取ればよい。
+その線型項は補題\ref{lem:two-slice}の証明により頂点スカラーの共役と、
+$C$上で恒等で次数三だけを$s\in\C^\times$倍する$D_s$の積である。
+実際、異方向の各正方形の積が非零なので矢の倍率は頂点スカラーの比になり、
+残る双対部分での両側加群自己同型は$Z(C)^\times=\C^\times$に属する。
+頂点の共役は自然同型で除ける。
+
+次数から三、四入力の積と二、三入力の関手成分は零である。
+関手式の五入力の部分によれば
+\[
+       D_s^{-1}\mu^5 D_s^{\otimes5}-\mu^5=(s-1)\mu^5
+\]
+は二項積のHochschild微分で完全である。実際、残る項は線型項を
+取り除いた四入力の関手成分の微分である。単位で正規化しても
+同じコホモロジーを計算する。
+補題\ref{lem:two-weights}より中心で$[\mu^5]\ne0$なので$s=1$を得る。
+
+定理\ref{thm:subdivision-hh}の$d=1$とMorita不変性で、
+球面の充満部分圏の$\HH^1$は零である。従って
+補題\ref{lem:period-finite}の証明の「線型項の核」により、
+関手は恒等に自然同型である。これをperfect包絡に延ばせる。
+最後に旧wrapped圏は旧compact部分への制限Yonedaで全忠実に
+右加群の圏に入る。自己同値で対象を移したときの右加群は、
+元の加群にcompact部分の逆関手を前合成したものと自然に同型である。
+従ってこの部分での自然同型はwrapped側の自然同型をも与える。
+\end{proof}
+
+$Y=Y_H,\ V=\Y_H,\ i:Y\hookrightarrow V$とする。
+定理\ref{thm:single-root}の証明で、成分和への変更の前に得た
+旧比較を$\Phi$とする。この段階では
+\[
+      (\widetilde A,\widetilde B)=(\mathcal O_V(-E_j),\mathcal O_V),
+         \qquad F=\Phi(\Delta)=\mathcal O_{E_j}
+\]
+である。$S=i_*F$の球面捻りを
+\[
+  T_S(P)=\operatorname{Cone}\big(
+       R\Hom_V(S,P)\otimes_\C S\longrightarrow P\big)
+\]
+とする。基底上の構造を以下の証明のように取り、中心に誘導する
+自己同値を$\Psi_S$と書く。
+
+\begin{theorem}[一つの正のmeridianの作用]\label{thm:meridian-action}
+定理\ref{thm:single-root}の配置で、$-r$を基点とする正のmeridianの
+移送を$T_H$とする。gradingは$X$でのHamiltonian同位で運ぶ。
+旧compact圏と旧wrapped圏で、増強関手の自然同型
+\begin{equation}\label{eq:meridian-action}
+                   \Phi T_H\Phi^{-1}\simeq\Psi_S
+\end{equation}
+が成り立つ。式\eqref{eq:single-root-ends}の各比較に移れば、
+右辺はそこでの$S=i_*F_1$による球面捻りの中心への制限となる。
+\end{theorem}
+
+\begin{proof}
+\paragraph{幾何的移送で固定される球面.}
+切断の移送を実現する$X$のHamiltonian同位を使う。
+終点の写像は切断を保ち、補空間の一次コホモロジーは零なので
+原始形式の差は完全である。compact側では切断に適合したデータを
+押し出し、補空間内の演算を比較すれば増強自己同値を得る。
+実際、押し出しは切断との交点数零の円板の方程式と向きを同定し、
+逆の写像が逆関手を与える。wrapped側では制限Yonedaによる
+有限値の右加群への延長を使う。
+
+定理\ref{thm:thimble-branch}の下半円を逆にたどり、上半円を進む
+合成は正のmeridianである。従って$T_H(A)\simeq B$である。
+他の球面の位置も確認する。
+定理\ref{thm:single-root}の証明で$H_{-s_0}$から$H_{-r}$へ
+$V_{\mathbf0}$と一緒に移す球面族を、同じ記号$V_{\mathbf i}$で書く。
+$V_{\mathbf0}$はshiftを除いて$B$である。
+$\mathbf i\ne\mathbf0$の球面は初めに$\Delta^-_{s_0}$と交わらない。
+ここでこの非交叉は式\eqref{eq:thimble-sky-corner}の証明で得た
+台についての事実である。
+負の実軸に沿う移送には、定理\ref{thm:thimble-branch}の証明の
+局所Hamiltonianを、$f$を$-f$に、$z$を$\sqrt{-1}\,z$に替えて使う。
+同証明の$R_z-s$の単調性と初期値への連続依存によれば、
+消滅円板と交わらないコンパクト集合の像は節点から一様に離れる。
+従ってこれらの球面は$s=0$まで動き、
+極限は$H_0$と交わらない。節点の外では逆の流が切断を戻すからである。
+
+有限個の球面なので、$r$が十分小さければ$|s|=r$での切断の和を
+これら全ての球面から離せる。meridianの移送は切断のこの軌跡の近傍に
+台を持つHamiltonianで取れ、各$V_{\mathbf i}$、$\mathbf i\ne\mathbf0$を
+gradingも含めて固定する。移送を実現するHamiltonianを替えても、
+二つの移送の差は基点の切断を保つHamiltonian同位である。
+球面上ではその軌跡の近くで切れば補空間内のHamiltonian同位になる。
+よって$A$の像の計算と他の球面の固定は同じ移送に対して成立する。
+また二つの移送は生成球面を個別に同型な対象へ移すので、
+補題\ref{lem:meridian-vertex-rigidity}をその比に使えば
+増強関手の自然同型類も移送の選択に依存しない。
+
+\paragraph{球面捻りとの比較.}
+定理\ref{thm:component-twists}で$b=j$とし、他の一成分からなる
+$J$を取る。$I=J\cup\{j\}$として、同定理の全空間上の関手を
+$\mathcal O_V(-E_I)$のtensor積で共役する。
+すると球面対象は$S=\mathcal O_{E_j}$になり、基底上の構造と
+\[
+          T_S(\mathcal O_V(-E_j))\simeq\mathcal O_V
+\]
+を得る。従って$\Psi_S\Phi(A)\simeq\Phi(B)$である。
+この基底変更は$T_S$を中心で同じ形の評価のconeとして
+作り直す操作ではない。定理\ref{thm:component-twists}の相対核を使う。
+
+他の各球面の像$Q_{\mathbf i}=\Phi(V_{\mathbf i})$を$V$上へ
+$\widetilde Q_{\mathbf i}$と持ち上げる。
+定理\ref{thm:single-root}の証明と同じく旧比較をこの有限族でも使える。
+個々の持ち上げには自己射の次数二と一の消滅による
+形式的存在と一意性だけでもよい。ここでは基底を完備化している。
+$\mathbf i\ne\mathbf0$に対して随伴と式\eqref{eq:thimble-sky-corner}より
+\[
+    R\Hom_V(\widetilde Q_{\mathbf i},S)
+        \simeq R\Hom_Y(Q_{\mathbf i},F)\simeq 0 .
+\]
+固有な台での双対性により逆向きも零である。
+従って球面捻りはこれらの持ち上げを固定し、
+$\Psi_S$はその制限を固定する。
+
+以上から$\Phi T_H\Phi^{-1}\Psi_S^{-1}$は$\Phi(B)$と他の
+$255$個の球面の像を個別に固定する。
+補題\ref{lem:meridian-vertex-rigidity}を適用すれば
+式\eqref{eq:meridian-action}を得る。
+最後に、定理\ref{thm:single-root}の成分和と捻りの変更は
+全空間上の基底線型な自己同値とその中心への制限による。
+自己同値で共役した評価は移した球面対象の評価と自然に同型である。
+従って共役で基底上の構造を移せば、各比較についての主張も従う。
+\end{proof}
+
+\begin{corollary}[圏上の位数と特異圏の反射]\label{cor:meridian-action-reflection}
+旧wrapped圏で$T_H(\Delta)\simeq\Delta[-3]$であり、
+$T_H$は旧wrapped圏でも旧compact圏でも無限位数である。
+一方、$\Phi$で移した$K_0(\Dsg(Y))$上の作用は
+\[
+             x\longmapsto x-\chi_{\mathrm{sg}}(F,x)[F]
+\]
+である。これは命題\ref{prop:tube-singular-euler}の数値群でも
+ノルム二のベクトルによる反射を与える。
+\end{corollary}
+\begin{proof}
+$i_*\Psi_S(F)\simeq T_S(S)\simeq S[-3]$である。
+閉埋め込みの直像は層で完全かつ全忠実なので
+$\Psi_S(F)\simeq F[-3]$となる。非零の有界連接複体は
+非自明なshiftで固定されないので無限位数が従う。
+compact部分の有限回の反復が恒等関手に同型なら、
+制限Yonedaによる延長もそうなるから、compact部分でも無限位数である。
+
+$P\in D^b_{\mathrm{coh}}(Y)$に対し、$i_*P$での球面捻りの定義三角は
+$Y$に台を持つ有界連接複体の間の三角である。
+この台を指定した圏のGrothendieck群は$i_*$によって
+$G_0(Y)$と同型である。実際、コホモロジー層の交代和を取り、
+各層を$t$倍が零となる商を持つ有限濾過で分ければ逆写像を得る。
+二つの濾過は交叉による細分で同じ和を与え、
+完全列には部分層と商層に誘導した濾過を使える。
+よって$G_0(Y)$で
+\[
+       [\Psi_S(P)]=[P]-\chi_V(i_*F,i_*P)[F]
+\]
+となる。右辺のEuler数は命題\ref{prop:tube-singular-euler}の
+証明により$\chi_{\mathrm{sg}}(F,P)$に等しい。
+商へ移せば所望の式となり、$S$の球面条件から
+$\chi_{\mathrm{sg}}(F,F)=2$である。
+\end{proof}

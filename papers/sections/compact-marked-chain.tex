@@ -1,0 +1,149 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.37
+\subsection{任意の次数で旧部分と一列を同時に比較する}
+\label{subsec:marked-chain}
+
+第\ref{sec:chain-formality}節では旧比較に両端の像を仮定していた。
+定理\ref{thm:single-root}の両端は超平面の補空間にある。
+従って二枚の間に一個の球面を置く構成を、
+同じ両端の間でより多くの球面を使う構成に置き換えられる。
+
+\begin{theorem}[旧部分と指定された一列の延長]\label{thm:marked-chain}
+定理\ref{thm:subdivision-compact}の設定で五次の$d\ge2$とする。
+旧全空間の線束$P$と、空でない真部分集合$I\subset[5]$を一組固定する。
+ある旧比較のもとで、$G$と埋め込み型compact exact三球面の列
+$L_0,\ldots,L_d$を次のように取れる。
+\begin{enumerate}
+\item 中心で$G$の生成する部分を$L\pi_0^*\Perf(Y_H)$に、
+各$L_j$を$(\pi^*P\otimes\mathcal L_{I,j})|_{Y_d}$に送る
+両部分の和集合の準同値がある。ここで生成部分については
+分裂閉包を取る。
+\item $R=\C[[q]]$とし、この球面族の解を入れた小相対圏と
+絶対側の交点数模型のperfect包絡をそれぞれ$\mathcal A_R,\mathcal A'_R$とする。
+$\mathcal B$を$\Perf(\Y_d)$の中で
+\[
+          L\pi^*\Perf(\Y_H),\qquad
+          \pi^*P\otimes\mathcal L_{I,j}\quad(0\le j\le d)
+\]
+から生成される厚い部分圏とする。
+補題\ref{lem:old-marking}による標識での変数を使い、
+球面と線束を上記の通り対応させる同値
+\begin{equation}\label{eq:marked-chain}
+  \mathcal A_R\simeq\mathcal B|_{s=\psi_d(q)},\qquad
+  \mathcal A'_R\simeq\mathcal B|_{s=\psi_{\mathrm{abs},d}(q)}
+\end{equation}
+がある。変数の関係は$\psi_{\mathrm{abs},d}=\psi_d\circ\chi_d$である。
+\item 中心の像は$\Perf(Y_d)$の真部分圏であり、
+一般fiberでは分裂閉包が全体になる。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\paragraph{同じ両端を持つ列.}
+定理\ref{thm:single-root}の超平面$H_{-r}$、球面$M$と
+関数$g$を使う。同定理の証明で最後に掛ける線束を$P$にすれば、
+$A,B$は旧全空間で$P,P(E_I)$に対応する。
+実際、系\ref{cor:component-orbit}の合成は任意の空でない真部分集合に使える。
+この同定は超平面でのもので、二次切断を以後に固定する必要はない。
+
+$M_c=\operatorname{graph}(-c\,dg)$とする。襟では$x=2cy$であり、
+$w=f+r$と書けば
+\[
+       w=r-(1-4c^2)|y|^2+4\sqrt{-1}\,c|y|^2,\qquad
+       \operatorname{Im}w|_{\operatorname{Re}w=0}
+                      =\tau(c)=\frac{4cr}{1-4c^2}.
+\]
+小さい$a>0$で$M_a=A,\ M_{-a}=B$であり、
+$\tau$は$[-a,a]$上狭義増加である。
+$a$を十分小さくして、全ての$M_c$が一つの滑らかな補助超平面
+$H'$を避けるようにできる。実際、$M$と$H_{-r}$の交わりは
+襟の中央だけなので、そこで$w$を小さい非零の純虚数に固定した
+pencilの一枚は$M$を避ける。先にこの一枚を固定してから$a$を小さくする。
+
+$G,A,B$を含む旧領域を取り、$h=h_0+r h_\infty$とする。
+実数$\eta_\ell$を互いに異なり十分零に近く、
+\[
+  \tau(a)>\eta_1>\tau(c_1)>\eta_2>\cdots>
+       \tau(c_{d-1})>\eta_d>\tau(-a)
+\]
+となるように中間の$c_i$と合わせて選ぶ。
+$s_\ell=h-\sqrt{-1}\eta_\ell h_\infty$の零点$H_\ell$は旧領域を避ける。
+$L_i=M_{c_i}$、$c_0=a,\ c_d=-a$とし、
+$\prod_\ell s_\ell$に十分近い一般の切断で$D$を定める。
+このとき全ての$L_i$と旧領域を避け、直線ホモトピー中もそれを保つ。
+実際、襟の外では$H_{-r}$から一様に離れ、襟では上の厳密不等式を使える。
+各対の交点は$g$の両極だけで、次数は零と三である。
+最後に微小移動で二交点を保ち、全ての台を横断的で三重点のない配置にする。
+
+\paragraph{交点数と混合射.}
+定理\ref{thm:graph-chain}と定理\ref{thm:chain-mixed}の証明に必要な
+巻数と整数重みを確かめる。$H'$の切断を$h'$と書く。
+$i<j$とし、微小移動の前に両極を結び襟を一度だけ横断する
+$M$の弧を選ぶ。その$M_c$上のグラフを$c_j\le c\le c_i$で動かす。
+両端が一定のこの帯は$H'$を避け、$H_\ell$とは
+$i<\ell\le j$のとき一回、それ以外では交わらない。
+実際、襟で$\operatorname{Re}w=0$を横切ったときの虚部は$\tau(c)$であり、
+$\tau'(c)>0$である。弧を法座標に沿って選べば、
+交点は全て横断的で符号も一定である。
+従って二つの交点を往復する境界上での$s_\ell/h'$の巻数は、
+全体に共通の符号を除いて$\mathbf1_{i<\ell\le j}$である。
+これは一般位置への移動で変わらない。
+
+$H'$の補空間で全ての球面$L_i$はHamiltonian同位である。
+従って定理\ref{thm:graph-chain}の次数零の合成の証明を
+$H_\infty$の代わりに$H'$で使える。すなわち、往復の各項では
+$D$との交点数は$H'$との交点数の$d$倍に$\pm(j-i)$を加えたもので、
+$H'$との交点数零での積が可逆なので、非負性から正符号である。
+多変数で読めば各$H_\ell$との交点数は
+$H'$との交点数に$\mathbf1_{i<\ell\le j}$を足したものになる。
+よって式\eqref{eq:graph-chain-product}と次数三の完全対、
+補題\ref{lem:chain-sphere-action}の作用を得る。
+
+$0<i<d$とし、$s_i/s_{i+1}$の対数を使う。
+負の実軸の逆像は、軸の外の
+$\operatorname{Re}w=0,\ \eta_{i+1}<\operatorname{Im}w<\eta_i$である。
+従って$L_i$上で両極を分ける一つの二球面となり、
+他の$L_j$と旧領域では空である。実際、軸は$H_{-r}$上にあり、
+全グラフのうち$H_{-r}$に近い部分は軸から離れた襟に入る。
+横断性から微小移動を許せる。旧対象から$L_i$への射の整数重みは
+二つの連続する値に限られるので、定数を選んで$0,-1$に正規化する。
+他の隣接する比の重みは零にできる。
+往復の正符号から$p_{0i},p_{i0},p_{di},p_{id}$の重みは
+$0,1,-1,0$である。従って定理\ref{thm:chain-mixed}の二群の基底と
+両端を経由する計算がそのまま成立する。
+ここでは$H_d$を使う模型で$L_i$は$L_0$と、
+$H_1$を使う模型では$L_d$と、それぞれ同じ側にある。
+旧領域では各切断が$h$に非消滅のままつながるので、
+旧模型には$H_{-r}$との交点数を使える。
+
+\paragraph{旧比較との貼り合わせ.}
+$G$に両端を加えた旧絶対側の比較は、
+定理\ref{thm:single-root}の証明で指定したものである。
+新しい切断に替えても旧領域では指数を$d$倍するだけである。
+式\eqref{eq:endpoint-parameters}に$\theta=\psi_{\mathrm{abs},H}$を取り、
+定理\ref{thm:endpoint-trace-gluing}を使う。
+上の作用と混合射は同定理のA側の入力を与え、
+弱いtraceは同じく有限個のexact球面の和集合で得られる。
+従って中心と絶対側で所望の準同値を得る。
+旧全空間の$G$の像が$\Perf(\Y_H)$を生成することは
+定理\ref{thm:fermat-relative-disk}の証明と補題\ref{lem:old-marking}による。
+
+定理\ref{thm:cap-total}第一項の球面族にこの有限列を加え、
+小相対側と絶対側を比較する。追加後も中心の生成と$\HH^2$の一次元性は
+変わらず、全ての自己射の一次、二次は零である。
+命題\ref{prop:period-jet}を和集合に使い、旧部分で変数を固定する
+同定理の証明が適用できる。小相対側に$q\mapsto\chi_d(q)$を施して
+絶対側と一致するので、逆変換を施して式\eqref{eq:marked-chain}を得る。
+任意の滑らかな$D$への移送は定理\ref{thm:subdivision-compact}の
+最後の議論による。
+
+\paragraph{二つのfiber.}
+旧二重交叉のうち二添字がともに$I$に入るか、ともに$I$の外にあるものを
+一つ取る。その開交叉の点の上の例外鎖に曲線$C\simeq\Pp^1$を一つ取る。
+ここでは$v_I$は一様に$d$または零だから、各$\mathcal L_{I,j}$は
+この点の近傍の逆像で主因子$jY_d$または零の線束である。
+旧部分からの対象の$C$への導来制限も自明な束の複体である。
+従って$\mathcal O_C(-1)$の直像は中心の像の非零な右直交となる。
+一般fiberでは$h$が同型となり、旧部分だけで生成する。
+これは平滑化での定理\ref{thm:subdivision-compact}の同値と整合する。
+\end{proof}

@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.36}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.37}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.36}
+\date{2026年12月12日\quad 研究草稿 v0.37}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -111,6 +111,11 @@ wrapped圏と有界連接圏の同値も誘導する。
 この球面族に旧生成系を加え、中心のHMSを仮定せずに
 離散付値環上の小相対圏を生成し、絶対側の交点数模型と比較する。
 また根を取った中心の連接層のGrothendieck群を整数上で計算する。
+五次で一つの節点を回る幾何的移送を、全空間の四次球面対象の
+捻りの中心への制限に同定する。二次切断の各指標と捻りを
+一組ずつ指定すると、両端の旧線束と二つの重みを持つ一列を幾何的に実現できる。
+さらに任意の$d\ge2$で、旧部分と指定した一列の貼り合わせを
+中心と形式円板上で構成する。
 超平面では中心に台を持つ複体の射の交代長から因子の原始交叉形式を復元し、
 二次切断では二重被覆上で中間球面の移送の効果を求める。
 
@@ -129,7 +134,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.36）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.37）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -160,6 +165,9 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 第\ref{sec:subdivision-hh}節の次元計算はこの解析的比較に依存しない。
 第\ref{sec:chain-formality}節では一つの列で準同値を構成する。
 旧同値で両端の対象が対応すれば、弱いCalabi--Yau構造を使って貼り合わせを得る。
+第\ref{sec:point-component}節で、この仮定を一列ごとに満たす配置を作る。
+特に式\eqref{eq:marked-chain}の比較は定理\ref{thm:cap-total}の第一項と
+上記の解析的比較に依存する。
 複数の列の全高次積の同時実現は未解決である。
 第\ref{sec:root-windows}節の根のスタックとの同値は鏡側の結果である。
 定理\ref{thm:root-extension}の中心の全忠実関手の存在は仮定である。
@@ -551,6 +559,30 @@ Chantraine--Dimitroglou Rizell--Ghiggini--Golovko\cite{CDRGG}の生成定理を�
 同変perfect複体の同変構造を忘れた後のEuler対と、
 補空間での球面に対するcocoreによる評価には、共通の指数$d$が現れる。
 
+第\ref{sec:point-component}節では、Ballard--Favero--Katzarkov\cite{BFKtoric}の
+トーリックGITの壁越えにおいて、商の固定点のKoszul複体と
+構造層を同じ窓に入れる。指定した例外成分の和を一つの面に保ち、
+解消後に構造層からその和への商を得る。
+成分上の球面対象による捻りは基底上の核を持ち、strict transformも含む
+他の和へ二つの端点を同時に移せる。
+定理\ref{thm:single-root}では、超平面の消滅円板と一度だけ交わる
+旧球面を終点に指定して二次切断の一つの枝を作る。
+旧比較の選択を一組ごとに許せば、線束の指定と持ち上げの自己射条件を満たす。
+定理\ref{thm:meridian-action}では、旧生成元の固定群を使って
+節点に沿う移送の関手を決定する。
+定理\ref{thm:rotation-action}では
+Seidel\cite{SeidelQuartic}のmatching cycleの比較から、
+積一の五乗根による回転と商スタックの指標捻りを同定する。
+定理\ref{thm:point-ideals}はこれらの移送を二次切断に持ち上げ、
+一つの旧比較で固定点の有限長の商とその核を同時に実現する。
+一方、命題\ref{prop:point-height}で示すように、これらの商の特異圏での
+Euler対の絶対値は高々二である。所定の同一指標の二つの高さには
+二より大きな対が必要となる。
+最後に定理\ref{thm:marked-chain}では全ての$d\ge2$で、
+旧部分に一列を加えて、中心での比較を形式円板上まで延ばす。
+同じ旧比較のもとで八十の指定を満たし、異なる高さの間の
+式\eqref{eq:lift-test}を示すことが残る。
+
 \subsection{四次元で現れる限界と整数情報}
 
 定理\ref{thm:cy4-hilbert-collision}は、同一の四次元$X$上で
@@ -638,6 +670,14 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-thimble-skyscraper}
 \input{sections/compact-lift-generation}
 \input{sections/compact-root-grothendieck}
+\input{sections/compact-point-component}
+\input{sections/compact-component-twists}
+\input{sections/compact-single-root}
+\input{sections/compact-meridian-action}
+\input{sections/compact-pair-loops}
+\input{sections/compact-rotation-action}
+\input{sections/compact-point-ideals}
+\input{sections/compact-marked-chain}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
@@ -765,6 +805,11 @@ Theorems~1.1, 1.2, 2.1, \S\S2--4. \url{https://arxiv.org/abs/0912.0316v2}.
 \emph{Nonexistence of exact Lagrangian tori in affine conic bundles over $\C^n$},
 arXiv:2104.10050v5, \S2.1, (16)--(24).
 \url{https://arxiv.org/abs/2104.10050v5}.
+\bibitem{BFKtoric} M.~Ballard, D.~Favero and L.~Katzarkov,
+\emph{Variation of geometric invariant theory quotients and derived categories},
+arXiv版Proposition~5.1.4, Theorem~5.2.1(b).
+\url{https://arxiv.org/abs/1203.6643v4}.
+
 \bibitem{BP10} V.~Baranovsky and J.~Pecharich,
 \emph{On equivalences of derived and singular categories},
 Cent. Eur. J. Math. \textbf{8} (2010), 1--14.
@@ -834,7 +879,7 @@ Propositions~4.12, 5.5, 6.12.
 \bibitem{SeidelPL} P.~Seidel, \emph{Fukaya categories and Picard--Lefschetz theory},
 Zurich Lectures in Advanced Mathematics, EMS, 2008, Corollary~17.17.
 \bibitem{SeidelQuartic} P.~Seidel, \emph{Homological mirror symmetry for the quartic surface},
-(6.34), Proposition~9.1.
+\S6d--e, (6.34), Proposition~9.1, (9.7), Theorem~9.8.
 \url{https://arxiv.org/abs/math/0310414v4}.
 \bibitem{SeidelTriangle} P.~Seidel,
 \emph{A long exact sequence for symplectic Floer cohomology},

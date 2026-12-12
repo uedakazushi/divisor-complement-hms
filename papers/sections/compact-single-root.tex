@@ -1,0 +1,155 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.37
+\subsection{二次切断の一つの指標についての両端と持ち上げ}
+\label{subsec:single-root}
+
+超平面側で一つの消滅円板と交わる球面を指定し、
+定理\ref{thm:thimble-branch}の終点をこの球面に合わせる。
+こうすると円板の像と合わせてもう一方の端点も決まる。
+以下、$H_{-r}$は超平面切断、$H^k$は第\ref{sec:meridian-lifts}節の
+旧全空間の線束の冪である。中心への制限にも同じ線束の記号を用いる。
+
+\begin{theorem}[一つの指標の幾何的実現]\label{thm:single-root}
+定理\ref{thm:thimble-branch}の節点付きpencilについて、
+同定理の配置$A,M,B$と滑らかな二次切断$D$、
+定理\ref{thm:lift-geometric}の外側の円板の完成$L$を選べる。
+任意の二元集合$I\subset\{1,\ldots,5\}$と整数$k$について、
+第\ref{sec:meridian-lifts}節の$a=(I,k)$、$M_a,N_a$を使う。
+各$a$について旧比較を選ぶと、旧全空間での
+両端の持ち上げと、旧中心での二つの円板の像が同時に
+\begin{equation}\label{eq:single-root-ends}
+ \begin{aligned}
+   (\widetilde A,\widetilde B)&\simeq(H^k,H^k(E_I)),\\
+   (F_0,F_1)&\simeq
+      \big(H^k|_{E_{I^c}},\,H^k(E_I)|_{E_I}\big)=(M_a,N_a)
+ \end{aligned}
+\end{equation}
+となる。$F_1$は内側の$\Delta$、$F_0$は外側の$\Delta'$の像である。
+
+この比較のもとで$V_G(M)\simeq M_a\oplus(N_a\otimes\xi)$、
+$V_G(L)\simeq M_a$である。特に$L_a=L$と取れば
+式\eqref{eq:meridian-low}が成り立ち、$K_a\otimes\xi\simeq M$となる。
+ここで$\xi$は非自明な指標である。
+幾何的な配置は一つに固定できるが、旧比較は$a$に依存する。
+\end{theorem}
+
+\begin{proof}
+\paragraph{終点に指定する球面.}
+まず小さい$s_0>0$に対し$H_{-s_0}$を取る。
+定理\ref{thm:thimble-skyscraper}の証明の球面$V_{\mathbf0}$を
+$X\setminus H_{-s_0}$で使う。同証明の
+\[
+     \Delta^-_{s_0}=\{x=0,\ |y|^2\le s_0\}
+\]
+とこの球面は節点だけで横断的に交わる。
+同証明の最後の同定まで含めると、旧中心の同値は
+$(V_{\mathbf0},\Delta^-_{s_0})$を$(P_{\mathbf0},K_0)$へ
+それぞれのshiftを除いて同時に送る。
+これは式\eqref{eq:thimble-sky-corner}に使った球面族と円板の組であり、
+指定したpencilに移すときもこの組を一緒に運ぶ。
+
+ここで$s=s_0e^{\sqrt{-1}\theta}$、$0\le\theta\le\pi$に沿って
+$H_s$を運ぶHamiltonian同位を、節点の近くで
+\[
+                    z\longmapsto e^{\sqrt{-1}\theta/2}z
+\]
+と取る。実際、標準形式でこの回転はHamiltonianで、
+$f=\sum z_j^2$の値を$e^{\sqrt{-1}\theta}$倍する。
+大域的には、動く切断上でのHamiltonianの値を小球内の値から延ばし、
+法微分は切断の移動速度のsymplectic法成分を与えるように指定する。
+局所式もこの法微分を持つので、切断上の一次jetを保って貼り合わせられる。
+$s_0$を十分小さく取れば、実正方向の円板$\Delta_{s_0}$は
+この移送でちょうど$\Delta^-_{s_0}$になる。
+従って$V_{\mathbf0}$を逆に運んだ球面は、$X\setminus H_{s_0}$で
+定理\ref{thm:thimble-branch}の一交点の仮定を満たす。
+
+この球面から同定理を適用し、十分小さい$0<r<s_0$を取る。
+$B$を定める正実軸上の移動と半径$r$の上半円の合成は、
+半径$s_0$の上半円と負実軸上の$-s_0$から$-r$への移動の合成に、
+正則値内で両端を固定してホモトピックである。
+移送用のHamiltonianはこのホモトピーに沿って選べ、
+終点で得られる球面の同位は一次コホモロジーの消滅により
+補空間内のHamiltonian同位である。
+従って$B$は$V_{\mathbf0}$を負実軸に沿って移した像である。
+定理\ref{thm:thimble-branch}の冒頭で使う初期球面の
+Hamiltonian同位もこの結論に影響しない。
+
+負実軸上で$\Delta^-_s$も一緒に運べる。
+実際、$r\le s\le s_0$で境界の法微分は非零であり、
+補題\ref{lem:cap-completion}の証明は超平面切断にもそのまま使える。
+このとき球面の移送も同じ同定で読めることを確認する。
+対のHamiltonian移送で一度$X$と切断を固定すれば、
+球面は固定され、円板だけが動く。切断面を十分外に取って
+この球面を常に内部に置く。原始形式を変える比較でも
+内部の二形式は一定なので、球面の同位はHamiltonianである。
+よって$H_{-r}$で$(B,\Delta)$を同時に
+$(P_{\mathbf0},K_0)$へ個別のshiftを除いて送れる。
+
+\paragraph{相対的なshiftと始点.}
+補題\ref{lem:point-component}を合成し、そこでの例外成分を$E_j$とする。
+$Y=Y_H,\ V=\Y_H,\ i:Y\hookrightarrow V$と書く。
+共通のshiftで$B$の像を$\mathcal O_Y$に合わせると、
+ある整数$e$について$F_1\simeq\mathcal O_{E_j}[e]$である。
+ここで円板のgradingは式\eqref{eq:thimble-restriction}のものに戻してある。
+
+系\ref{cor:thimble-cap}をこの中心の選択で用いる。
+補題\ref{lem:old-marking}と同系の証明により、旧生成球面と$A,B$を含む有限部分で
+中心の同値を固定して旧変形の比較を行える。
+特に$\widetilde B\simeq\mathcal O_V$である。
+実際、$\mathcal O_V$は一つの持ち上げであり、
+$B$の自己射の次数一、二は零である。
+旧変数を$u$として、同系の三角
+\[
+    \widetilde A\xrightarrow{p}\mathcal O_V
+        \xrightarrow{\gamma} i_*F_1\longrightarrow\widetilde A[1]
+\]
+に$R\Hom_V(\widetilde B,-)$を施す。
+初めの二対象から得る射空間はともに次数零、三に各自由階数一である。
+$p$の後合成は次数零では$pb=u\,1_{\widetilde B}$から$u$倍、
+次数三では同型である。後者は相対Serre双対性で
+$1_{\widetilde B}\mapsto p$の双対だからである。
+従って
+\[
+      R\Gamma(E_j,\mathcal O_{E_j})[e]
+         \simeq R\Hom_V(\mathcal O_V,i_*F_1)\simeq\C[0],
+                     \qquad \gamma\ne0 .
+\]
+$H^0(E_j,\mathcal O_{E_j})$が非零なので$e=0$であり、
+$\gamma$は標準商の非零定数倍である。
+そのfiberを取れば$\widetilde A\simeq\mathcal O_V(-E_j)$で、
+$p$を標準包含と同定できる。
+この段階で用いた円板の同定は有界連接圏でのものである。
+特異圏では$\widetilde B$の制限が消えるので、同じ射から
+相対的なshiftを決めることはできない。
+
+\paragraph{指定した成分和への変更.}
+共通に$\mathcal O_V(E_j)$を掛けて
+$(\widetilde A,\widetilde B)=(\mathcal O_V,\mathcal O_V(E_j))$とする。
+定理\ref{thm:component-twists}と系\ref{cor:component-orbit}で、
+全空間と中心の比較を一緒に変更し、指定の$I$に対して
+$(\mathcal O_V,\mathcal O_V(E_I))$に移す。
+その後で両方を$H^k$で捻る。
+このとき$p$は標準包含、逆向きの$b$はその有理逆の$u$倍である。
+一様化元を替えたときの単元倍は余核を変えない。
+系\ref{cor:thimble-cap}の二つのconeにより
+式\eqref{eq:single-root-ends}を得る。実際、
+$\mathcal O_V\to\mathcal O_V(E_I)$の余核が
+$\mathcal O_{E_I}(E_I)$であり、逆向きの射の像が
+$\mathcal O_V(-E_{I^c})$である。
+
+旧同値への自己同値$\Psi$の後合成は$J_{\mathrm{old}}$を
+$J_{\mathrm{old}}\Psi^{-1}$に替え、制限Yoneda加群の各重みに
+同じ$\Psi$を施す。従って式\eqref{eq:thimble-restriction}により
+$M$の旧加群の重み零に$M_a$、重み一に$N_a$が現れる。
+定理\ref{thm:lift-geometric}で
+外側の円板を完成した$L$には$F_0$だけが重み零で現れ、
+式\eqref{eq:lift-geometric-hw}と式\eqref{eq:lift-geometric-triangle}
+が成り立つ。同定理の最後の主張により$K_a\otimes\xi\simeq M$である。
+従ってこの一組について、定理\ref{thm:replace-one}の
+旧対象による補正は必要ない。
+\end{proof}
+
+ここで変えたのは旧比較である。一つの旧比較のもとで全ての
+$(I,k)$に対象を揃えることと、異なる高さの対象間で
+式\eqref{eq:lift-test}を示すことは残る。
+特にこの定理から系\ref{cor:lift-compact}の同時仮定は従わない。

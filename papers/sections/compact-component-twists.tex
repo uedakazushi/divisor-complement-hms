@@ -1,0 +1,159 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.37
+\subsection{垂直成分の球面捻りで一列の両端を移す}
+\label{subsec:component-twists}
+
+五次の旧中心を$Y=Y_H$、その全空間を$V=\Y_H$とし、
+$i:Y\hookrightarrow V$とする。空でない真部分集合$I\subset[5]$に対し、
+$E_I=\sum_{a\in I}E_a$、$L_I=\mathcal O_V(E_I)$と書く。
+系\ref{cor:thimble-cap}で指定する二つの層を
+\[
+          M_I=\mathcal O_{E_I}(E_I),\qquad
+          N_I=\mathcal O_{E_{I^c}}
+\]
+と置き、$Y$上の層とみなす。全空間上には
+\begin{equation}\label{eq:component-pair}
+         \mathcal O_V\xrightarrow{\ p_I\ }L_I
+                    \xrightarrow{\ b_I\ }\mathcal O_V
+\end{equation}
+がある。$p_I$は標準包含、$b_I$は有理関数として$t$倍である。
+両順序の積は$t$倍で、二つの余核は順に$i_*M_I,i_*N_I$となる。
+
+\begin{theorem}[一成分から二成分への移送]\label{thm:component-twists}
+$J\ne\varnothing$、$b\notin J$、$I=J\cup\{b\}\subsetneq[5]$とする。
+全空間上の層
+\[
+                     S=\mathcal O_{E_b}(E_I)
+\]
+は四次の球面対象である。その球面捻りは基底上の増強自己同値であり、
+式\eqref{eq:component-pair}の$J$の列を$I$の列に移す。
+中心には$\Perf(Y)$を保つ$D^b_{\mathrm{coh}}(Y)$の増強自己同値
+$\Psi_{J,b}$を誘導し、
+\[
+              \Psi_{J,b}(M_J)\simeq M_I,\qquad
+              \Psi_{J,b}(N_J)\simeq N_I
+\]
+が同時に成り立つ。特に$J=\{a\}$なら、一つの球面捻りで
+$\mathcal O_{E_a}(E_a)$を$\mathcal O_{E_a+E_b}(E_a+E_b)$に移せる。
+\end{theorem}
+
+\begin{proof}
+完備化前の$t=0$のアフィン開近傍$B\subset\A^1$で考える。
+射$V\to B$は射影的平坦で、$V$は滑らかな四次元多様体である。
+反標準超曲面の随伴公式とcrepant性から$\omega_V$は自明である。
+
+\paragraph{球面条件と自己同値.}
+$E_b$は滑らかな射影的有理三次元多様体である。
+従って$R\Gamma(\mathcal O_{E_b})=\C$、
+$\mathcal O_{E_b}(E_b)=\omega_{E_b}$である。完全列
+\begin{equation}\label{eq:component-extension}
+             0\longrightarrow L_J\longrightarrow L_I
+                       \longrightarrow S\longrightarrow0
+\end{equation}
+から$\Ext^*_V(S,S)$は次数零と四に各一次元で他は零となる。
+また任意の$P\in\Perf(V)$に対し、
+$R\Hom_V(S,P)$は総有限次元で、その双対は$R\Hom_V(P,S[4])$となる。
+実際、$S$は固有な台を持ち、$E_b$への導来制限と因子の随伴から
+この双対性は$E_b$上のSerre双対性に帰着する。
+
+評価のcone
+\[
+ T(P)=\operatorname{Cone}\big(R\Hom_V(S,P)\otimes_\C S\longrightarrow P\big)
+\]
+が自己同値となることを確認する。$S^\perp$を$S$からの全次数の射が
+零となる対象のなす部分圏とする。双対性から左直交にも等しい。
+$S$と$S^\perp$は両方向に零対象を検出する。実際、
+$S$に直交する対象が$S^\perp$にも直交すれば自己射が零になる。
+$T$は$S^\perp$で恒等であり、$T(S)\simeq S[-3]$である。
+次数四の生成元$\eta:S[-4]\to S$の像も非零である。
+実際、$S$での評価は$(1,\eta):S\oplus S[-4]\to S$であり、
+そのfiberは$(-\eta,1)$で入る。$\eta$による後合成は射複体で
+$1\mapsto\eta,\ \eta\mapsto0$を誘導する。
+従って始域でのfiberの包含と終域での第二成分への射影を使うと、
+fiberに誘導する射は符号を除いて$\eta$である。
+
+従って$S$と$S^\perp$の間の全ての射について$T$は同型を誘導する。
+評価の始域を与える関手には上記の双対性から両随伴があり、
+従って$T$にも両随伴がある。左随伴を$T^L$とすれば、
+上記の検出対象$Q$に対し$T^LTQ\to Q$は検出対象への射を取ると
+同型なので同型である。これで$Q$から任意の対象への射も保たれる。
+次に右随伴を使って単位が全ての対象で同型となる。
+像は検出対象をshiftを除いて含むので、右随伴の余単位のconeは零である。
+これで自己同値を得た。
+
+\paragraph{基底上の核.}
+この自己同値を特殊fiberへ移すには、評価射も含めて基底上で扱う。
+絶対積$V\times_\C V$で評価の核は
+\[
+      S^\vee\boxtimes S\longrightarrow\mathcal O_{\Delta_V},
+      \qquad
+      S^\vee=R\mathcal H om_V(S,\mathcal O_V)
+          \simeq\mathcal O_{E_b}(-E_J)[-1]
+\]
+である。射は対角への導来制限後の評価で定まり、射影公式により
+上の関手の評価射を与える。従って$T$の核は層であり、拡大
+\[
+   0\longrightarrow\mathcal O_{\Delta_V}\longrightarrow\mathcal K
+     \longrightarrow\mathcal O_{E_b}(-E_J)\boxtimes S\longrightarrow0
+\]
+をなす。二つの射影に沿う$t$の差$t_1-t_2$は両端の項を殺す。
+従って中項でのその作用は右端から左端への層の射を経由する。
+右端は$t_1$で消え、左端での$t_1$倍は単射なのでこの射は零である。
+ゆえに$\mathcal K$は相対積$V\times_B V$上の層であり、
+この核で同じ$T$が得られる。
+
+特に$T$は射影公式により$\Perf(B)$線型である。
+補題\ref{lem:fermat-relative-ambient}の証明と同じく、
+Ind完備化を基底変更し、compact対象を取る。
+積は平坦性により通常の積でよく、完備化後と中心でも増強自己同値を得る。
+中心への引き戻しとの可換性から、その右随伴との可換性
+\[
+                  i_*\Psi_{J,b}\simeq T i_*
+\]
+も準連接導来圏で成り立つ。閉埋め込みの直像は有界連接性を検出し、
+$V$では有界連接複体はperfectであるから、中心の同値と逆は
+$D^b_{\mathrm{coh}}(Y)$を保つ。これで特異圏にも自己同値を得る。
+
+\paragraph{二つの端点と二つの余核.}
+$E_b\cap E_J$は有理な閉交叉からなる単純正規交叉因子で、
+その双対複体は$J$を頂点集合とする単体である。
+実際、$I$が真部分集合なので$E_b$と$J$内の任意の部分族は交わる。
+構造層の交代解像から$R\Gamma(\mathcal O_{E_b\cap E_J})=\C$であり、
+従って$R\Gamma(\mathcal O_{E_b}(-E_J))=0$である。よって
+\[
+     R\Hom_V(S,\mathcal O_V)=0,\qquad R\Hom_V(S,L_J)=\C[-1].
+\]
+後者の一次の生成元は式\eqref{eq:component-extension}の拡大類である。
+実際、捩れ層$S$から線束$L_I$への零次の射は零なので分裂しない。
+従って$T$の定義三角の自然射$1\to T$は
+$\mathcal O_V$で恒等、$L_J$で$L_J\to L_I$と同定できる。
+自然性により$T(p_J)=p_I$、$T(b_J)=b_I$である。
+後者は$L_J$への制限で決まり、これにも$\Hom_V(S,\mathcal O_V)=0$を使った。
+二つのconeを取れば$T(i_*M_J)\simeq i_*M_I$、
+$T(i_*N_J)\simeq i_*N_I$となる。直像が層なので中心での像も層である。
+層の間では$i_*$が全忠実であり、所望の同型を得る。
+\end{proof}
+
+\begin{corollary}[一列ごとの旧比較の選択]\label{cor:component-orbit}
+旧全空間の線束$H$を固定する。
+空でない真部分集合$I$と整数$k$に対する組
+\[
+     \left(M_I\otimes H^k|_Y,\ N_I\otimes H^k|_Y\right)
+\]
+は、基底上の球面捻りとその逆、線束による捻りを中心に制限して得る
+自己同値の一つの軌道をなす。
+特に一つの重みだけを特異圏で指定する場合、
+$\mathcal O_{E_a}$をどの$a$について実現しても、旧比較の取り替えにより
+系\ref{cor:thimble-cap}の任意の一つの二元集合と捻りを指定できる。
+\end{corollary}
+\begin{proof}
+一元集合$\{a\}$と$\{b\}$は$\{a,b\}$を経由して移り合い、
+任意の空でない真部分集合は一成分ずつ加えて得られる。
+従って定理\ref{thm:component-twists}の合成と両端に共通の線束の捻りでよい。
+一つの対象なら、$\mathcal O_{E_a}$からは$L_{\{a\}}$を掛けて始められる。
+また$0\to M_I\to\mathcal O_Y\to N_I\to0$から、
+特異圏では$N_I\simeq M_I[1]$であり、必要ならshiftも使える。
+\end{proof}
+
+この操作は旧比較全体を変える。指定する列を変えるごとに別々の自己同値を
+使っても、同じ旧比較のもとでの複数の列の実現や混合射の同定にはならない。
