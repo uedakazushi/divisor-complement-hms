@@ -1,6 +1,6 @@
 # 研究ノートの入口
 
-2026-12-12 / v0.3
+2026-12-12 / v0.4
 
 最初に [研究方針](../00_research_plan.md) を読む。本書は現行の数学的資料と証明の所在を示す。再開に旧bundleや過去の会話は必要ない。研究の主目的・優先課題は研究方針、実際に確認した範囲は [検証状態](verification.md) を正本とする。
 
@@ -20,7 +20,7 @@
 
 既存資料の証明と再現資産は現行原稿へ統合している。**原稿中に証明があることを、2026-12-12にその全件を再検証したことと同一視しない。** 個別に今回点検した定理・計算・一次資料と未検証範囲は [検証状態](verification.md) に明記する。外部査読・形式証明・先行性の網羅的確認は、それぞれ別の状態である。
 
-HMSの既知入力では、整数grading、有限群への同変性、compact部分圏、wrapped圏、相対Fukaya圏、係数環を区別する。体上の比較から整数HMSを推論しない。Gammageの2-periodicの結果と整数次数付きの比較は別に適用条件を確認する。単一の滑らかな豊富因子とtoric SNC境界の比較も自動ではない。
+HMSの既知入力では、整数grading、有限群への同変性、compact部分圏、wrapped圏、相対Fukaya圏、係数環を区別する。体上の比較から整数HMSを推論しない。GammageのBerglund–Hübsch論文（arXiv:2010.15570、Theorem 1.8）の条件付き2-periodic比較と、局所SYZ論文（arXiv:2105.12863）のstable polarizationを伴う比較を混同しない。単一の滑らかな豊富因子とtoric SNC境界の比較も自動ではない。一次資料の版・定理・適用限界は [先行研究調査](literature-review.md) を正本とする。
 
 原稿内の新規性表示は現行の一次資料調査に合わせて判断する。有限計算はfanの整数条件や有限行列恒等式を検証するものであり、解析的なFloer構成、圏同値、全次数の定理を代替しない。
 
@@ -74,7 +74,11 @@ $$
 
 $F_i$ は境界のLiouville hypersurfaceとして指定し、sectorではそのcollarによる安定化を用いる。stop removalと $\operatorname{Coh}(Y_i\setminus D_i)$ への局所化も対応させる。同じsurface・curve・point stratumを異なる $Y_i$ から見た図式を、grading、normal data、高次の整合性込みで揃える。境界の圏同値だけから、この埋込みや関手は決まらない。
 
-これはHK25 Lemma 2.18、Definition 2.20、Theorem 2.22の証明を一段上げる方針である。局所模型を実際にWeinstein sectorial coverへ貼れればGPSのdescentを適用する。B側でも採用する閉被覆のCoh descentの仮定と図式を検証する。任意のSNC閉被覆における通常の交叉の圏の素朴なhomotopy colimitを、無条件に $\operatorname{Coh}(Y_0)$ と同一視しない。
+これはHK25 Lemma 2.18、Definition 2.20、Theorem 2.22の証明を一段上げる方針である。この構想自体、toric boundaryの関手的HMS、GPSのsectorial descent、適切な有限型SNC閉被覆のCoh descentは既存の入力である。B側はGaitsgory–RozenblyumのIndCoh descentとGammage–Shendeの適用を用い、pushforwardの図式・Ind-completion・compact objectsを明記する。B側の一般的な貼り合わせ定理そのものを未解決課題にしない。残るのは指定した部品・重なりを実際のWeinstein sectorial coverとして実現し、それらの圏同値を自然に比較することである。
+
+特にHlavinka, arXiv:2611.12751v1, Theorems 4.4, 4.10, 4.16は、そのcluster modelの範囲で全strata、境界全体のpushforward、stop removalまで比較する。従って上の形式の図式の存在自体を本研究の新規性としない。同論文の対象はquasi-affineで、Proposition 2.35では $K_0=\mathbb Z$ となる。射影的な本例 $V$ はそのまま対象ではない。局所chartでの利用には被覆・重なり・normal dataの照合が必要である。
+
+関手の規約は $Li^*\dashv i_*\dashv i^!$ に固定する。滑らかなstrata間の余次元 $c$ の正則埋込みでは $i^!(-)=Li^*(-)\otimes\det N_i[-c]$、従って $(Li^*)^L=i_*(-\otimes\det N_i)[-c]$。Hlavinka Remark 2.33の個別stratumでは法束が自明なのでshifted pushforwardとなるが、Theorem 4.16は正規化した境界全体の $i_*$ を与える。cupの左右どちらのadjointをcapと呼ぶかを指定せずに $i^*$ と $i^!$ を交換しない。
 
 滑らかな全空間を持つsemistable退化では、二重曲面 $S_{ij}=Y_i\cap Y_j$ とその上の三重曲線の和 $C_{ij}$ は
 
@@ -220,7 +224,7 @@ M=X_{2,1}=\{abc=1+t,\ t\in\mathbb G_m\}
 \mathcal W(M)\simeq\operatorname{Coh}(U)
 $$
 
-というopen HMSは既知である。指定した境界のgrading・関手との整合は別途確認する。
+というopen HMSは既知である。同論文は *Bull. London Math. Soc.* 56 (2024), 3181–3195に掲載され、2026年の [Corrigendum, DOI:10.1112/blms.70463](https://doi.org/10.1112/blms.70463) がKähler potentialの誤りを修正している。skeletonのTheorem 1.6の証明を標準potentialで修正し、HMS定理を撤回していない。本論と訂正文を組で引用する。Abouzaid–Sylvan, arXiv:2107.05068, Theorem 1.2も局所SYZ模型の独立したHMS入力であり、in preparationとして扱わない。指定した境界のgrading・関手との整合は別途確認する。
 
 Argüz §5、式(5.2)も $\mathbb P^3$ の境界内の次数 $d$ の曲線をblowupした対に対し
 
@@ -239,7 +243,39 @@ $$
 
 というpotential候補を与える。**この方程式・open HMSは既知であり、本研究の新規成果としない。** potentialの提示だけから、compactな $V$ と指定された四成分境界を含む相対HMSは従わない。
 
-第一の目標定理は、この具体的な $M$ に $D$ に対応するstopを構成し、あるいは上の $W$ を適切なLG模型に整備し、境界のWeinstein鏡を $F_D$ と同定して、cup–$i_*$と全strataの互換を証明することである。その相対主張の新規性も未確認である。
+第一の目標定理は、この具体的な $M$ に $D$ に対応するstopを構成し、あるいは上の $W$ を適切なLG模型に整備し、境界のWeinstein鏡を $F_D$ と同定して、cup–$i_*$と全strataの互換を証明することである。既知のtoric/cluster相対HMSから今回の指定コンパクト化へ移す比較が課題である。この対と関手を直接扱う完成定理は今回の調査では確認できなかったが、不在を証明したわけではなく、その相対主張の初出性は確定しない。
+
+#### 既知のトーリックLG模型との正確な関係
+
+鏡のトーラス開集合 $T_M=\{ab\ne0\}\subset M$ 上で
+
+$$
+z=(abc-1)^{-1},\qquad c=\frac{z+1}{abz}
+$$
+
+と置くと $T_M\simeq(\mathbb C^*)^3$ となり、
+
+$$
+W|_{T_M}=a+b+z+\frac1{ab}+\frac1{abz}.
+$$
+
+五つの指数は $e_1,e_2,e_3,-e_1-e_2,-e_1-e_2-e_3$。これは $\mathbb P^3$ のfanを二次元coneに沿ってstar subdivisionした $\operatorname{Bl}_{\mathbb P^1}\mathbb P^3$ の五本のrayである。従ってトーラス上のLG多項式は標準的なtoric Fanoのものであり、新しい鏡の発見とは扱わない。Katzarkovの2008/2009年のLNP版 §4, Example 4.4にも同じ線blowupの五項potentialが現れる。Hanlon–Hicks, Corollary DとRemark 1.1のtoric HMSはこの出発点を与えるが、$T_M\subset M$ の相対的な比較を省略しない。
+
+実際、$M\setminus T_M$ は二つの $\mathbb A^2$、$\{a=0\}$ と $\{b=0\}$ の和であり、$\mathbb A^1$ で交わる。ファイバー $F_s=W^{-1}(s)$ に付け加わるのは
+
+$$
+\{a=0,\ b+c=s+1\}\simeq\mathbb A^1,\qquad
+\{b=0,\ a+c=s+1\}\simeq\mathbb A^1
+$$
+
+で、交点は $(0,0,s+1)$。加法性から $\chi_c(F_s)-\chi_c(F_s\cap T_M)=1$。また
+
+$$
+\frac{da\wedge db\wedge dc}{abc-1}
+=-\frac{da}{a}\wedge\frac{db}{b}\wedge\frac{dz}{z}
+$$
+
+であり、右辺のgrading用volume formは左辺として $M$ 全体に非零に延びる。これは座標による直接計算であり、Liouville構造、stop、Fukaya–Seidel圏の同値までは示さない。Seidel, arXiv:1504.06317v2, §1(a), Question 1.1, Remark 5.3はfiberwise compactificationによる圏の不変性を一般原理とすることへの反例を説明する。そこでのTheorem 1.2はanticanonical Lefschetz pencilと適切なbulk termに関するformalな主張であり、当該稿では主結果の証明を省略している。本例の係数1・bulkなしの同値に直接適用しない。
 
 #### potentialの有限臨界点
 
@@ -278,7 +314,7 @@ $$
 
 臨界点数六はOrlovのblowup公式による $\operatorname{rank}K_0(V)=4+2=6$ と整合する。**有限臨界点と臨界値の計算だけでは、無限遠の挙動、LGのtameness、Fukaya–Seidel圏の生成、相対HMSを証明していない。** 次に調べる対象は $W$ の適切なsectorial/LG完成と、その境界fiber・vanishing cyclesである。
 
-トーリック相対HMSにはGHHPS §4.2 Theorem 4.14があるが、$V$ 単独のトーリックHMSを非トーリック境界 $D$ の相対HMSへ自動的に延長しない。Hlavinkaの特定のcluster模型ではboundary strataとcup–pushforwardも比較されている。まずこれらの適用・局所被覆による帰着を調べる。$C^\circ\simeq\mathbb P^1\setminus\{3\text{点}\}$ はsubtorusではなく、binomial中心の定理を直接引用するだけでは足りない。
+トーリック相対HMSにはGammage–Jeffs Proposition 3.4.1およびGHHPS §4.2 Theorem 4.14があり、cup–$i_*$だけでなく法束に対応するmonodromyも比較できる。一方、Hanlon–Hicks Theorem B/5.1のLagrangian correspondenceの主張は $K_0$ 上で、完全なfunctorialityは同論文Remark 5.2では追加の期待される構成に依存する。この差を混同しない。$V$ 単独のトーリックHMSを非トーリック境界 $D$ の相対HMSへ自動的に延長しない。$C^\circ\simeq\mathbb P^1\setminus\{3\text{点}\}$ はsubtorusではなく、binomial中心の定理を直接引用するだけでは足りない。
 
 ### 一般化の障害と五次模型
 
@@ -316,23 +352,9 @@ $$
 
 ### 一次資料と適用範囲
 
-以下は2026-12-12に該当する主張を原文で確認した資料であり、全証明の独立再検証を意味しない。
+版、定理番号、仮定、訂正、既知部分と今回の残存課題の比較は [先行研究調査](literature-review.md) を正本とする。HK25 の境界、Gammage＋訂正文とASの開鏡、Gammage–Jeffs/GHHPSのtoric相対関手、Hlavinkaのcluster全境界、GPS/GR/GSのdescentを区別した。先行性の確定や全証明の独立再検証とはしない。
 
-| 文献・識別子 | 参照箇所と使う範囲 |
-| --- | --- |
-| Lekili–Ueda, *On homological mirror symmetry for the complement of a smooth ample divisor in a K3 surface*, [arXiv:2111.06541](https://arxiv.org/abs/2111.06541) | Conjecture 1、Theorem 2。二次元の目標、次数二・四と重み付きblowup。 |
-| Hacking–Keating, *Homological mirror symmetry for log Calabi–Yau surfaces*, [arXiv:2005.05010](https://arxiv.org/abs/2005.05010) | Theorems 1.1, 4.7, 4.9。maximal boundary、distinguished complex structureの下のsurfaceの相対鏡。 |
-| Hacking–Keating, *Homological mirror symmetry for projective K3 surfaces*, [arXiv:2503.05680v1](https://arxiv.org/abs/2503.05680v1) | Lemmas 2.18–2.19、Definition 2.20、Theorems 2.22, 2.52。整数split MHSを持つmaximal NC CY surface。Kulikov条件とコンパクト化は別。 |
-| Lutz, *A generic Torelli Theorem for certain log Calabi–Yau threefolds*, [arXiv:2412.06925v2](https://arxiv.org/abs/2412.06925v2) | Definitions 2.1, 2.2, 2.12。toric model、interior blowup、広義type III。Theorem 1.2は仮定付きgeneric Torelliであり鏡構成ではない。 |
-| Gammage, *Local mirror symmetry via SYZ*, [arXiv:2105.12863v2](https://arxiv.org/abs/2105.12863v2) | Theorems 1.2, 1.6、Notation 2.2、§2末尾のstable polarization。$X_{1,2}$ と $X_{2,1}$ のopen HMSを適用。 |
-| Argüz, *Equations of mirrors to log Calabi–Yau pairs via the heart of canonical wall structures*, [arXiv:2109.08664v3](https://arxiv.org/abs/2109.08664v3), [doi:10.1017/S030500412300021X](https://doi.org/10.1017/S030500412300021X) | Theorems 1.2, 4.6、§5式(5.1)–(5.2)。上のmirror equationとtheta関数。full-boundary相対HMSとは別。 |
-| Ganatra–Hanlon–Hicks–Pomerleano–Sheridan, *Homological mirror symmetry for Batyrev mirror pairs*, [arXiv:2406.05272v2](https://arxiv.org/abs/2406.05272v2) | §4.2 Theorems 4.12–4.14。同論文のトーリック設定のboundary HMSとcup–pushforward。 |
-| Hlavinka, *Functorial Homological Mirror Symmetry for Acyclic Cluster Varieties*, [arXiv:2611.12751v1](https://arxiv.org/abs/2611.12751v1) | Theorems 1.6, 4.10, 4.16。really-full-rank quiverのcluster模型のstrata、境界pushforward、stop removal。指定したcompact対への適用・全証明の点検は未了。 |
-| Gammage–Le, *Mirror Symmetry for Truncated Cluster Varieties*, [arXiv:2103.12232v5](https://arxiv.org/abs/2103.12232v5) | 現行truncated clusterの範囲を使う。2026-08-05のv5では旧§5が削除されており、旧版のcompactificationの主張を入力にしない。 |
-| Abouzaid–Auroux–Katzarkov, *Lagrangian fibrations on blowups of toric varieties and mirror symmetry for hypersurfaces*, [arXiv:1205.0053](https://arxiv.org/abs/1205.0053) | hypersurface中心blowupのSYZ・conic bundle。positivity等を確認して使い、一般相対HMSとしない。 |
-| Ganatra–Pardon–Shende, *Sectorial descent for wrapped Fukaya categories*, [arXiv:1809.03427](https://arxiv.org/abs/1809.03427) | sectorial coverを構成した後のdescent・stop removal。coverの存在の代用ではない。 |
-| Sukjoo Lee, *Semistable degenerations of Calabi–Yau manifolds and mirror P=W conjectures*, Forum Math. Sigma 12 (2024), e94, [doi:10.1017/fms.2024.79](https://doi.org/10.1017/fms.2024.79) | Hypothesis 4.6、Proposition 4.7、Theorem 4.9。局所hybrid LGとmonodromyを仮定したstandard simplex型の位相的mirror。一般 $S^3$ のHMSではない。 |
-| Orlov, *Projective bundles, monoidal transformations, and derived categories of coherent sheaves*, [著者公開PDF](https://homepage.mi-ras.ru/~orlov/papers/1992_Izv_Math.pdf) | Theorem 4.3。blowup公式と正種数の曲線カテゴリーが残る障害。 |
+正種数中心の障害に使うOrlovのblowup公式は同調査§7、幾何的gluingとhybrid LGは§5、大域HMSの既知範囲は§6、未証明の具体的な相対比較目標は§8を参照する。
 
 単一のLG potentialを使うこと自体は妨げられない。ただし境界strata、normal data、monodromyを保持する。単一LGにsectorの標識を付ける方法、hybrid LG chart、sector図式を比較する。境界成分数は三次元を越え得るので、成分数だけのpotentialを持つ大域写像 $M\to\mathbb C^r$ を最初から要求しない。
 

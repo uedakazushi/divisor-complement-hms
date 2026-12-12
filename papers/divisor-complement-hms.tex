@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.3}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.4}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.3}
+\date{2026年12月12日\quad 研究草稿 v0.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -53,7 +53,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.3）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.4）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -73,7 +73,17 @@ Hacking--Keating \cite[Theorem~1.1]{HK25}によるK3の場合の解決を背景�
 その幾何的な課題は、最大正規交叉Calabi--Yau曲面を境界に持つ
 log Calabi--Yau三次元対の相対HMSと、その境界関手を保つ貼り合わせである。
 二次元でこの役割を果たすのが\cite[Lemma~2.18, Theorem~2.22]{HK25}である。
-三次元の一般構成、貼り合わせた空間の所望の因子補空間との同定は未解決である。
+この構想には、toric境界の関手的HMS
+\cite[Proposition~3.4.1]{GJ25}、fanifoldによる大域構成
+\cite[Theorems~4.1, 5.4]{GS23}、特定のquasi-affine cluster模型で
+全strata・全境界pushforward・stop removalを比較する
+\cite[Theorems~4.4, 4.16]{Hla26}などの先行結果がある。
+従って本研究で具体化すべきなのは、指定された射影的log Calabi--Yau対への
+これらの入力の適用と、貼り合わせた空間の所望の因子補空間との同定である。
+単一の滑らかな豊富因子の補空間と、全toric境界を除くvery affine模型を区別する。
+また、compact側のrelative HMSについて旧文献に残る基礎論上の条件は、
+Ganatra--Sheridan \cite[Introduction]{GaSh25}とその前提文献による解消を考慮する。
+一次資料の版・定理・適用限界は\path{research/literature-review.md}に整理する。
 具体的な三次元の鏡模型は別稿\cite{CompanionII}に保持する。
 
 本稿の独立した役割は、こうしたHMS構成を検証するために、
@@ -188,12 +198,16 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 第二に、混合Hodge構造あるいは適切な非可換Hodge実現を持つ圏論的模型を
 定義し、補集合の重み五の部分との比較を構成する必要がある。
 幾何学的なGysin列にHodge構造があることから、圏論的比較は形式的には従わない。
+compact relative Fukaya圏のbig cyclic open--closed写像によるVSHS同定
+\cite[Theorem~1.17]{GaSh25}は重要な比較先だが、ここで求める開補空間の
+wrapped圏と古典的な混合Hodge構造との比較とは対象が異なる。
 第三に、三次元の具体的なHMS模型で、補集合とその鏡の整数構造・境界の
 追加データがどのように対応するかを調べることが有用である。
 これらはいずれも本稿の定理とは区別した未解決問題である。
 
-研究全体の幾何的な次の課題は、境界の既知の四実次元Weinstein鏡を
-六実次元sectorの境界に実現し、cup関手と境界pushforwardを対応させることである。
+研究全体の幾何的な次の課題は、指定された射影的log Calabi--Yau三次元対について、
+境界の既知の四実次元Weinstein鏡を六実次元sectorの境界に実現し、
+既知のtoric／cluster相対定理と比較してcup関手と境界pushforwardを対応させることである。
 重なりの全strataの整合性、sectorial gluing、特定の因子補空間との同定を
 順に構成する必要がある。局所的な圏同値だけでこれらの工程は完了しない。
 
@@ -207,6 +221,24 @@ arXiv:2111.06541 (2021), Conjecture~1 and Theorem~2.
 arXiv:2503.05680 (2025), Theorem~1.1, Lemma~2.18,
 Theorems~2.22 and~2.52.
 \url{https://arxiv.org/abs/2503.05680}.
+\bibitem{GJ25} B.~Gammage and M.~Jeffs,
+\emph{Homological mirror symmetry for functors between Fukaya categories of very affine hypersurfaces},
+J. Topol. \textbf{18} (2025), e70012;
+arXiv:2210.03227v2, Proposition~3.4.1.
+\url{https://arxiv.org/abs/2210.03227v2}.
+\bibitem{GS23} B.~Gammage and V.~Shende,
+\emph{Homological mirror symmetry at large volume},
+Tunis. J. Math. \textbf{5} (2023), 31--71;
+arXiv:2104.11129v2, Theorems~4.1, 5.3 and~5.4.
+\url{https://arxiv.org/abs/2104.11129v2}.
+\bibitem{Hla26} J.~Hlavinka,
+\emph{Functorial Homological Mirror Symmetry for Acyclic Cluster Varieties},
+arXiv:2611.12751v1 (2026), Theorems~4.4 and~4.16.
+\url{https://arxiv.org/abs/2611.12751v1}.
+\bibitem{GaSh25} S.~Ganatra and N.~Sheridan,
+\emph{The cyclic open--closed map and variations of Hodge structures},
+arXiv:2511.04498v1 (2025), Introduction and Theorem~1.17.
+\url{https://arxiv.org/abs/2511.04498v1}.
 \bibitem{GP20} S.~Ganatra and D.~Pomerleano,
 \emph{Symplectic cohomology rings of affine varieties in the topological limit},
 Geom. Funct. Anal. \textbf{30} (2020), 334--456.

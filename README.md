@@ -1,6 +1,6 @@
 # divisor-complement-hms
 
-2026-12-12 / v0.3
+2026-12-12 / v0.4
 
 **最初に [研究方針：00_research_plan.md](00_research_plan.md) を読む。** 現在の目標、主張の確実性、優先する次の課題をそこにまとめる。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本リポジトリのmainを、因子補空間HMSと圏論的復元に関する現行資料の正本とする。
 
@@ -9,7 +9,8 @@
 **主目標は [Lekili–Ueda, arXiv:2111.06541](https://arxiv.org/abs/2111.06541) のCY三次元因子補空間への拡張である。** 最大正規交叉Calabi–Yau曲面境界を持つlog CY3対の相対HMSを構成し、境界pushforwardとcup関手、全strataの整合を保って部品を貼り合わせる。得られたWeinstein多様体と所望の豊富因子補空間を同定することまでを目標とする。既に得た不変量の成果は独立した論文として保持し、鏡の構成と相互に検証する。
 
 - **三次元相対HMSの最初の部品。** $Y=\operatorname{Bl}_C\mathbb P^3$、$C=\{x_0=0,x_1+x_2+x_3=0\}$、$D$ は四座標平面のstrict transformの和。境界の整数格子から $H^2(D;\mathbb Z)\simeq\mathbb Z(0)\oplus\mathbb Z(-1)^2$ の分裂を確認し、Hacking–KeatingのTheorems 2.22, 2.52による境界HMSを適用できる。入力となる開部分 $U=Y\setminus D\simeq\{uv=1+x+y\}\subset\mathbb A^2\times\mathbb G_m^2$ の開鏡は既知で、$M=\{(a,b,c,t)\in\mathbb A^3\times\mathbb G_m:abc=1+t\}\simeq\mathbb A^3\setminus\{abc=1\}$。[Gammage, arXiv:2105.12863v2](https://arxiv.org/abs/2105.12863v2), Theorem 1.2のstable polarizationのもとで $\mathcal W(M)\simeq\operatorname{Coh}(U)$ を得る。
-- **残る相対構成。** [Argüz, arXiv:2109.08664v3](https://arxiv.org/abs/2109.08664v3), §5, equation (5.2)の $d=1$・曲線パラメータ1への特殊化も上の $M$ を与え、theta和 $W=a+b+c+(abc-1)^{-1}$ がLGポテンシャル候補となる。指定した $D$ に対応するstopまたは適切なLG完成、境界鏡との幾何的同定、cup–$i_*$対応、全strataの互換、大域的な貼り合わせが未解決であり、相対構成の新規性は未確認。再開先は [研究ノート「三次元の相対HMSと貼り合わせ」](research/notes.md#三次元の相対hmsと貼り合わせ)。
+- **先行研究から絞った相対構成。** 既知のtoric／clusterの相対HMSには、全境界pushforwardとstop removalまで含むものがある。候補 $W=a+b+c+(abc-1)^{-1}$ も、$T_M=\{ab\ne0\}$ 上で $z=(abc-1)^{-1}$ とすると標準toric LG多項式 $a+b+z+(ab)^{-1}+(abz)^{-1}$ に一致する。残る課題は $T_M\subset M$ の部分コンパクト化と指定した四成分境界を比較し、境界鏡の幾何実現・cup–$i_*$・全strata・指定 $X\setminus H$ の同定を証明すること。この対を直ちに扱う完成定理は今回の調査では確認できなかったが、新規性の確定とはしない。[先行研究調査](research/literature-review.md) に定理・仮定・版・適用限界をまとめる。
+- **引用の訂正と最新結果。** Gammageのopen HMSは [2026 Corrigendum](https://doi.org/10.1112/blms.70463) と組で使用し、Abouzaid–Sylvan Theorem 1.2も独立入力とする。Gammage–Leは旧§5を削除したv5を参照する。 Sheridan–Smith／GHHPSのrelative HMSの旧基礎条件はGanatra–Sheridan, arXiv:2511.04498とその前提文献による解消を反映する。2026年のHlavinka、Hu–Shende、Koževnikov、Bai–Haney、Abouzaid–Groman–Varolgunesのpreprintを含め、既知定理・追加仮定・予想・進行中の構想を区別する。
 - **五次模型への接続。** 既存稿の五つの三次元成分・十個の二重曲面・十個の三重曲線・五つの四重点を持つ鏡中心を、具体的な貼り合わせの試験例にする。weighted graphによる曲線中心blowupとの同定は未証明である。その相対図式を完成させ、BP型を越える対象へ広げることを次の優先課題とする。
 
 - **全次元の復元。** $K_X\simeq\mathcal O_X$、$\dim_\mathbb C X=n\ge2$、$D$ が滑らかな豊富因子のとき、既知のFloer理論を入力として任意係数のlog退化を導く。標数零の次数付きHochschild cup環から、非零socleの次数により $n$ を、その後有限個の次数の次元により $X,D$ の全Betti数を復元する。
@@ -27,6 +28,7 @@
 | [papers/hochschild-polarization.tex](papers/hochschild-polarization.tex) | 論文I。CY3のHochschild環・BV構造と、整数・有理・実係数での偏極復元、複素係数で失われる情報。 |
 | [papers/fermat-mirror-models.tex](papers/fermat-mirror-models.tex) | 論文II。具体的なFermat鏡の幾何、fan、基底変更、整数モノドロミーと全次元の等号剛性。五次の既存模型を相対HMSと貼り合わせの試験に使う。 |
 | [papers/integral-mirror.tex](papers/integral-mirror.tex) | 論文III。整数五次鏡、ordinary Hochschild／Connes、高次mixed作用、文字格子、整数巡回群と残る比較問題。 |
+| [research/literature-review.md](research/literature-review.md) | 三次元の相対HMS・gluingについての一次資料調査。定理・版・適用範囲と、今回の幾何に残る比較。 |
 | [research/notes.md](research/notes.md) | 記法、主張の所在、現行の未知量をまとめたノートの入口。「三次元の相対HMSと貼り合わせ」が主目標の再開先。 |
 | [research/research-notes.tex](research/research-notes.tex) | 論文外の有用な計算・反例・障害・未構成の比較を保持する研究ノート。 |
 | [research/verification.md](research/verification.md) | 一次資料・証明点検・実行・組版・保存の実際の確認範囲。 |

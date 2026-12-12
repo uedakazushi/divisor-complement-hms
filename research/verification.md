@@ -1,6 +1,6 @@
 # 現行資料の検証状態
 
-2026-12-12 / v0.3
+2026-12-12 / v0.4
 
 本書は現行の主張について、何がどの方法で確認されたかを示す。作業履歴や過去の成功ログの集積ではない。数学の方針は [研究方針](../00_research_plan.md)、証明の入口は [研究ノート](notes.md)、計算の再現方法は [verification/README.md](../verification/README.md) を参照する。
 
@@ -13,9 +13,9 @@
 | 既存計算の実行 | 現行資料への統合時に既存67本とその部分集合 `restart` の8本の成功を確認済み。今回の数学的拡張では変更しておらず、再実行していない。現在の `all` の登録数はCY4の3本を加えた70本。 | 現在の `all` 70本を一括再実行したという主張。 |
 | 新しいCY4計算 | 現行 `new_math` 3/3が終了コード0。全正multidegree 27,000組（うち原始22,495組）、有限標数の行列階数4,176件、Bocksteinの8例を厳密演算で検算。一般式と無限族の証明は本文にある。 | 有限個の検算から一般定理やFloer比較を証明すること。 |
 | 形式証明器 | 未実施。 | Python・SymPyのassert成功を形式証明として扱わない。 |
-| LuaLaTeX組版 | 現行主稿v0.3をLuaLaTeX・latexmkで再組版し、20頁。最終ログに未解決の参照・引用、欠落文字、overfull、LaTeX警告はない。変更した序論・末尾の2頁と19頁の表示を点検。v0.2の19頁は全頁表示を点検済み。変更していない幾何模型85頁、論文I 111頁、論文III 125頁、研究ノート83頁は統合時の組版成功を保持。 | 変更していない四原稿の再組版・全証明再検証。 |
-| GitHub mainへの反映 | v0.3の方針・局所計算・主稿の位置付けを [eccef71](https://github.com/uedakazushi/divisor-complement-hms/commit/eccef713da620635117464f59cf4ec55f7bc5f07) に保存。mainのcommit/treeを取得し、公開repoをfetchして変更5ファイルを含むローカルindexとremote treeの一致を確認した。 | ローカルファイルの作成をmainへの保存と扱わない。 |
-| research-hubの更新 | 対象repo保存後に [5c15346](https://github.com/uedakazushi/research-hub/commit/5c15346050132786345d684d2e675d194d9ac9ad) で相対log CY3 HMS・指定境界関手・貼り合わせを主目標へ反映。既知open鏡、整数split MHS、未解決点、依存・再開先・資料確認日を更新し、mainのREADMEを再取得して一致を確認した。 | 対象repoの保存とhub更新を同じ状態として扱わない。 |
+| LuaLaTeX組版 | v0.4主稿をLuaLaTeX・latexmkで再組版し20頁。最終ログに未解決の参照・引用、欠落文字、overfull、LaTeX警告はない。変更した2・19・20頁を表示して点検した。変更していない幾何模型85頁、論文I 111頁、論文III 125頁、研究ノート83頁は統合時の組版成功を保持。 | 変更していない四原稿の再組版・全証明再検証。 |
+| GitHub mainへの反映 | v0.4の文献調査と方針・主稿をローカルで更新済み。mainへの保存は未確認。 | 保存は実際のcommitと内容の再取得で別途確認する。 |
+| research-hubの更新 | v0.4の調査結果の反映は対象repo保存後に行う。現時点では未確認。 | 保存は実際のcommitと内容の再取得で別途確認する。 |
 
 ## 三次元の相対HMSへの再開
 
@@ -23,10 +23,15 @@
 
 - 境界内の直線を吹き上げた $V=\operatorname{Bl}_C\mathbb P^3$ の $K_V+D=0$、四境界成分、開部分 $U=\{uv=1+x+y\}$ をblowup chartで確認した。
 - $H^*(U)$ はGysin列の留数写像から計算した。境界の整数split MHSは成分のPicard格子のkernelを直接求め、$H,E$ の制限が行列式一の基底となることから証明した。有理MHSについてもcompact-support列と重みのstrictnessによる別の確認を行った。別担当が独立に点検し、HK25のsplit条件が整数係数であることも原文で確認した。
-- Gammage, arXiv:2105.12863v2, Theorem 1.2により $M=X_{2,1}\simeq\mathbb A^3\setminus\{abc=1\}$ のopen HMSは既知。Argüz, arXiv:2109.08664v3, §5式(5.2)の $d=1$ と曲線変数1への特殊化から同じ鏡の方程式、theta和から $W=a+b+c+(abc-1)^{-1}$ の候補を得る。これらを新規成果としない。
+- Gammage, arXiv:2105.12863v2, Theorem 1.2と2026 Corrigendum、およびAbouzaid–Sylvan Theorem 1.2により $M=X_{2,1}\simeq\mathbb A^3\setminus\{abc=1\}$ のopen HMSは既知。Argüz, arXiv:2109.08664v3, §5式(5.2)の $d=1$ と曲線変数1への特殊化から同じ鏡の方程式、theta和から $W=a+b+c+(abc-1)^{-1}$ の候補を得る。これらを新規成果としない。
 - $W$ の有限臨界点を直接微分して六つ全てMorseと確認した。臨界値の二つの三次式、各判別式 $-23^3,-31^3$、互いのresultant $1255616$ を厳密消去で確認し、別担当の計算とも照合した。導出式はノートに記す。これは有限臨界点の計算であり、無限遠の制御、Fukaya–Seidel圏の生成、相対HMSではない。
-- HK25のLemma 2.18–2.19、Theorems 2.22, 2.52と、Lutzの広義type III条件、GHHPS §4.2 Theorem 4.14、HlavinkaのTheorems 4.10, 4.16、LeeのHypothesis 4.6とTheorem 4.9を原文で照合した。適用範囲をノートの文献表に記す。新規性の網羅的調査・各文献の全証明の再検証は未了。
+- 一次資料の版・定理・仮定・訂正を [先行研究調査](literature-review.md) にまとめた。HKの境界、toric／clusterの相対関手、categorical descent、既知の大域HMS、2025–2026年の基礎論と新結果まで対象とし、abstractのみを確認した周辺文献は区別した。各文献の全証明の独立再検証、今回の完全な指定相対図式の初出性の確定はしていない。
 - 指定された境界を持つstop／LG模型、cup–$i_*$対応、全strataの互換、三次元のsectorial gluing、所望の $X\setminus H$ との幾何同定は未構成。相対主張の初出性も未確認。既存五次模型のweighted graphとの同定は着想の段階である。
+
+- 文献上の適用範囲は別担当でも点検した。HlavinkaのRFRにはfull rankとsaturated latticeの両方が必要であり、Ansatzは§5全体のself-mirror応用に使われる。Theorems 4.4, 4.16のconstructed-mirror結果はそれと区別した。
+- Gammageの2026 Corrigendumは全文を確認し、旧Kähler potentialの誤りと修正後の証明を区別した。Gammage–Le v5の旧§5削除、Hanlon–HicksのK0と全関手の差、Gammage BHの条件付き2-periodic結果を確認した。
+- Sheridan–Smith Theorems C,Dの番号・仮定をPDFで照合した。Ganatra–Sheridan 2511.04498のIntroduction・Remark 1.18脚注2を原文で確認し、PS23/She25と合わせたrelative Fukaya基礎の解消、およびMPCS・embeddednessの適用範囲を反映した。一般absolute Fukaya比較を解決済み／未解決と断定しない。
+- $T_M=\{ab\ne0\}$、$z=(abc-1)^{-1}$、$c=(z+1)/(abz)$ による三次元トーラスchartを直接確認した。$W$は既知toric Laurent polynomialとなり、補われるfiberの二直線のEuler数差は1、体積形式は $-d\log a\wedge d\log b\wedge d\log z$。これらはノート中の初等計算であり、FS不変性や新しい相対HMSの証明ではない。
 
 この再開ではFloer曲線の新しい数値計算や形式証明を行っていない。CY4の3本および既存67本は変更しておらず、上に記録した成功を今回の再実行と扱わない。
 
@@ -160,6 +165,6 @@ $74k-45\equiv3^{e-1}\pmod{3^e}$ は任意の $e\ge1$ に対して解を持ち、
 
 ## 組版・参照の確認
 
-現行主稿v0.3を、同梱の `.latexmkrc` を指定するLuaLaTeX・latexmkで再組版した。変更していない三つの独立稿とTeX研究ノートは現行資料への統合時の組版成功を保持する。この環境では標準TeX LiveにLuaTeX-ja・Harano Ajiと必要なfont mapを補った実行環境を使用した。これらは組版依存であり、リポジトリ固有の非公開入力ではない。PDFとSyncTeXは `build/` に出力される。VS Codeの設定は同じrecipeを指すが、VS Code UIの操作は行っていない。
+v0.4では主稿の序論、展望、文献を改訂し、独立した不変量の証明を保持した。主稿のみ再組版し、latexmkの終了コード0、20頁のPDFとSyncTeX生成を確認した。最終ログに未解決の参照・引用、欠落文字、overfull、LaTeX警告はない。変更した序論・展望・文献の2・19・20頁を表示して配置を点検した。変更していない三つの独立稿とTeX研究ノートは現行資料への統合時の組版成功を保持する。この環境では標準TeX LiveにLuaTeX-ja・Harano Ajiと必要なfont mapを補った実行環境を使用する。PDFとSyncTeXは `build/` に出力される。VS Codeの設定は同じrecipeを指すが、VS Code UIの操作は行っていない。
 
-現行資料への統合時に五原稿をinput展開した817個のラベルについて、各原稿内の重複・参照切れがなく、引用キーにも欠落がないことを静的に確認した。主稿v0.2の19頁は全頁画像化して配置と新しい定理・式を点検した。v0.3は20頁となり、内容を変更した序論と末尾の2頁・19頁を表示して確認した。最終ログに未解決の参照・引用、重複ラベル、欠落文字、overfull、LaTeX警告はない。表示の確認範囲を、数学的証明の再検証範囲と同一視しない。
+現行資料への統合時に五原稿をinput展開した817個のラベルについて、各原稿内の重複・参照切れがなく、引用キーにも欠落がないことを静的に確認した。v0.4で変更したMarkdown五ファイルの相対リンク先は全て存在し、git diff --checkにも問題はない。今回の確認は変更した範囲に限り、数学的証明の再検証と区別する。
