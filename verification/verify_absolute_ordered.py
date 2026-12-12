@@ -1,4 +1,4 @@
-"""絶対圏の順序付き比較の次数と向きの代数的条件を検算する。
+"""絶対圏の順序付き比較、有限族の同時実現と係数変更の有限例を検算する。
 
 標点付き曲線の正則性、符号の幾何的な同定、仮想個数は検算しない。
 """
@@ -164,6 +164,102 @@ def test_signs():
     print("normalized signs through arity 12: exactly two scalar gauges")
 
 
+def test_interpolation():
+    # §9.1. D = T I + T^(-2) J, J lowers length by one, J^(N+1)=0.
+    # Compare the binomial power sum_s (1+D)^s on the J^k diagonal
+    # with binom(s,k) T^(-2k) (1+T)^(s-k).
+    def choose(s, j):
+        return prod((s-i)/(i+1) for i in range(j))
+
+    n, precision = 5, 13
+    count = 0
+    for s in (Fraction(-2, 3), Fraction(3, 7), Fraction(4)):
+        for k in range(n+1):
+            for j in range(k, precision + 3*n):
+                exponent = j-3*k
+                assert exponent >= j-3*n
+                assert choose(s, j)*comb(j, k) == choose(s, k)*choose(s-k, j-k)
+                count += 1
+    print(f"bar length <= {n}: {count} interpolation coefficients")
+
+
+def test_families():
+    # §9.7. Two forms of the generating tuple, three extra supports.
+    # Adjoin a fresh tuple disjoint from this finite list of labels.
+    tuples = (0b0000011, 0b0001100)
+    fresh = 0b110000000
+    conflicts = ((0, 4), (2, 5), (4, 6))
+
+    def allowed(s):
+        return not any((s >> i) & (s >> j) & 1 for i, j in conflicts)
+
+    def subset(s, t):
+        return (s | t) == t
+
+    def generating(s):
+        return any(subset(u, s) for u in (*tuples, fresh))
+
+    poset = [s for s in range(128) if allowed(s)]
+    star = [s for s in poset if generating(s)]
+    assert any(not allowed(a | b) for a in star for b in star)
+    assert any(not any(allowed(s | g) for g in tuples) for s in poset)
+    vertices = arrows = 0
+    for s in poset:
+        cone = s | fresh
+        assert allowed(cone) and generating(cone)
+        above = [a for a in star if subset(s, a)]
+        for a in above:
+            u = a | fresh
+            assert allowed(u) and generating(u) and subset(a, u) and subset(cone, u)
+            vertices += 1
+            for b in above:
+                if a != b and subset(a, b):
+                    assert subset(u, b | fresh)
+                    arrows += 1
+    print(f"non-directed example: {len(poset)} families, {vertices} vertices, "
+          f"{arrows} strict arrows in upper posets")
+
+
+def test_novikov():
+    # §9.10. q^r stands for T^(lambda*r).  Compare coefficients relative
+    # to q^r, including negative and nonintegral r, over the rationals.
+    n = 12
+
+    def mul(u, v):
+        return [sum(u[i]*v[j-i] for i in range(j+1)) for j in range(n+1)]
+
+    def power(u, r):
+        # u f' = r u' f, f(0) = 1.
+        assert u[0] == 1
+        f = [Fraction(1)]
+        for j in range(1, n+1):
+            f.append(sum(((r+1)*i-j)*u[i]*f[j-i] for i in range(1, j+1))/j)
+        return f
+
+    def apply(u, r, f):
+        # Substitute q -> q*u in q^r*f(q).
+        out = [Fraction(0)]*(n+1)
+        for j, a in enumerate(f):
+            if a:
+                for k, b in enumerate(power(u, r+j)[:n+1-j]):
+                    out[j+k] += a*b
+        return out
+
+    one = [Fraction(1)]+[Fraction(0)]*n
+    u = one.copy()
+    u[1:4] = [Fraction(2), Fraction(-3), Fraction(1, 2)]
+    v = one.copy()
+    for j in range(1, n+1):
+        v[j] = -apply(u, Fraction(1), v)[j]
+    exps = [Fraction(a, b) for a, b in [(-5, 3), (-1, 2), (0, 1), (1, 1), (7, 4)]]
+    for r in exps:
+        assert apply(v, r, power(u, r)) == apply(u, r, power(v, r)) == one
+        for s in exps:
+            assert mul(power(u, r), power(u, s)) == power(u, r+s)
+    print(f"Novikov substitution: 2 inverse laws and products, "
+          f"{len(exps)} exponents through order {n}")
+
+
 if __name__ == "__main__":
     for powers, _, _ in FERMAT_DATA:
         test_word(powers)
@@ -171,3 +267,6 @@ if __name__ == "__main__":
     test_weights()
     test_orientation()
     test_signs()
+    test_interpolation()
+    test_families()
+    test_novikov()

@@ -1,5 +1,5 @@
 % !TeX root = ../divisor-complement-hms.tex
-% 2026-12-12 / v0.19
+% 2026-12-12 / v0.22
 \section{絶対圏への延長と相異なる境界条件による比較}
 \label{sec:compact-absolute}
 
@@ -18,6 +18,7 @@ $\F_{\mathrm{abs}}$の記号は、\cite[Theorem~1.1, Condition~9.1, Remark~9.29,
 の横断的な有限族の圏に用いる。各台は連結で、異なる台の交点は横断的とする。有限族を拡大するときはもとのデータを延長する。
 以後の結論は生成系を含む任意の許される有限拡大での同値である。
 特にそのような整合した有向和を用いても同じ結論になる。
+第\ref{sec:compact-global}節では、和集合が横断的とは限らない族も扱う。
 
 \begin{lemma}[絶対側の生成]\label{lem:absolute-generation}
 有限full部分圏$\mathcal A$が非零でhomologically smoothならば
@@ -38,10 +39,62 @@ Hochschild cochainと組むのは総cohomology次数三の鎖である。
 鎖の総次数$-j$、open--closedの出力次数$3-j$に当たる。
 その像は$QH^0(X;\Lambda)=\Lambda\,1$に入り、単射性から単位を含む。
 \cite[Theorems~1.7--1.8, Proposition~24.1]{AFOOO}を各有限拡大に適用する。
-同文献(24.5)の評価の像にある単位に対し、整数次数零の成分を取れば
-次数を保った分裂が得られる。
+同文献(24.5)の評価の像にある単位に対し、両端を懸垂しない両側barで
+総次数零の原像を取る。明示すると、内部の$d$個だけを懸垂したとき
+$\mu^{d+2}$による評価は次数零である。(5.25)では両端も懸垂しているため、
+この原像は総次数$-2$、(5.14)の$T^D(U)$への通常の射としては次数$-1$である。
+逆向きの評価は通常次数$1$なので、$T^D(U)[-1]$を経る
+整数次数零の分裂が得られる。
 整数次数では曲率の単位成分は零で、別のpotentialの成分を加えていない。
 \end{proof}
+
+\paragraph{横断的な組だけを使う単位の検出.}
+後で使う球面の生成系では上の自己Cardyへの言及を避けてもよい。
+$\mathcal A$と、それに横断的な別の有限族$\mathcal U$があり、
+和集合の圏の中で両者の各対象が他方の対応する対象に同型であるとする。
+$\mathcal A$のsmooth性を仮定する。
+二方向の混合Homを順に$P=\Hom(\mathcal A,\mathcal U)$、
+$Q=\Hom(\mathcal U,\mathcal A)$と書き、tensorの順序は道をたどる順とする。
+記号上は両端の懸垂を外す。
+\cite[(23.9)--(23.12), Lemma~25.9]{AFOOO}の評価
+\[
+ Q\otimes_{\mathcal A}^L P\longrightarrow\Delta_{\mathcal U},\qquad
+ P\otimes_{\mathcal U}^L Q\longrightarrow\Delta_{\mathcal A}
+\]
+はともに擬同型である。実際、各対象を他方の圏の同型な対象で置き換えれば、
+両側barの増大とYonedaの公式になる。ここには単位検出の仮定を使わない。
+
+同文献(23.17)の$\Psi^\vee$は二番目の評価の双対と非退化な巡回内積による
+同定の合成なので、shiftを含めて擬同型である。鎖の直和を双対に取ると
+cochainの直積となる。次に(23.19)の$\iota$では、$M=Q\otimes_\Lambda P$とし、
+因子の交換を含めて
+\[
+ \Delta_{\mathcal A}\otimes^L_{\mathcal A^e}
+       R\Hom_{\mathcal U^e}(\Delta_{\mathcal U},M)
+ \longrightarrow
+ R\Hom_{\mathcal U^e}\bigl(\Delta_{\mathcal U},
+           \Delta_{\mathcal A}\otimes^L_{\mathcal A^e}M\bigr)
+\]
+を使っている。これは(23.20)でbarに書いた比較射で、
+左端の$\Delta_{\mathcal A}$を自由な表現可能両側加群に替えれば評価そのものである。
+この性質は有限coneと直和因子で保たれるので、smooth性から擬同型である。
+残る(23.22)はbarの並べ替えである。
+従って同文献Assumption~20.1を満たす横断対についてLemma~23.9の
+図式(23.40)を使うと、$\widehat q_{\mathcal U}\widehat p_{\mathcal A}$は
+次数のshiftを込めて同型になる。$\HH^0(\mathcal U)$の単位に行く成分を取れば、
+$\widehat p_{\mathcal A}$の像は$QH^0(X;\Lambda)$で非零である。
+
+四例でこの横断対を得るには、定理\ref{thm:absolute-fermat}の証明で
+用いる相異なる三コピーの比較を先に行う。
+法$q$で各異なる対の射のcohomologyは次数$0,3$に各一次元であり、
+三コピー間で次数零の合成が全ての順で非零である。
+従って逆向きとの合成も単位の非零倍である。
+実際、$i\to j\to i\to k$を右から合成すれば非零であるから、
+最初の二辺の合成も非零である。
+次数一の消滅で閉射を逐次持ち上げ、合成が単元なので
+$q=T^\lambda$の後も同型である。自己射の次数零は単位で張られる。
+この比較は絶対圏の生成を使っておらず、横断対のうち片方がsmoothと
+分かった段階で上の議論が使える。
 
 \begin{theorem}[絶対圏の一変数判定]\label{thm:absolute-criterion}
 第\ref{subsec:diagonal-ideal}項の族、系\ref{cor:central-hh-rank}の

@@ -1,0 +1,401 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.22
+\section{有限族の比較から全対象を含む絶対圏へ}\label{sec:compact-global}
+
+固定した球面族に接するLagrangianを含めると、前二節で得た有限族を
+そのまま包含順に並べることができない。二つの許容族の和集合が許容されるとも限らない。
+また、\cite[Remark~3.51, \S18.1(A)]{FukImm}で指摘されるように、
+面積の離散モノイドを全対象で共通に取ることにも問題がある。
+本節では普遍Novikov体に移ってから、各有限族の内部で定義された射と積を
+一つの圏で同時に実現する。このために、生成圏の自己比較の剛性を使う。
+
+\subsection{正付値の自己比較}
+
+以下、$\Lambda$は複素係数の普遍Novikov体、$\Lambda_0,\Lambda_+$は
+それぞれ付値環とその極大イデアルである。$\Lambda$線型の圏とその
+分裂閉包にはenhancementを保つ。関手の同型は次数零の閉自然変換で
+対象ごとに同型を誘導するものによる。単位的$A_\infty$圏の自然変換には
+零入力を含め、入力数について直積を使う。
+
+\begin{lemma}[自己比較の剛性]\label{lem:global-rigidity}
+$\mathcal A$を有限個の対象と有限次元の射複体を持つ
+整数次数付き、非曲率、strictly unitalな$\Lambda$線型$A_\infty$圏とする。
+$\HH^1(\mathcal A)=0$かつ各対象$i$で
+$\mathcal A^0(i,i)=\Lambda 1_i$とする。
+対象を固定するstrictly unitalな自己関手$F$が零入力を持たず、
+ある固定基底で$F^1\equiv1\bmod\Lambda_+$なら、
+$F$は$\Lambda$上で恒等関手と同型である。
+高次成分の付値について入力数に一様な下界は要らない。
+\end{lemma}
+
+\begin{proof}
+\paragraph{関手の一変数族.}
+懸垂したbar余代数上で長さ$N$以下に制限し、誘導写像を$\widehat F$と書く。
+$D=\widehat F-1$は長さを増やさず、長さを保つ対角blockの成分の付値は正である。
+長さを真に下げる項は積の中に高々$N$個しか現れないので$D^j$は$j\to\infty$で
+零に収束する。実際、対角blockの非零成分の付値の下界を$\delta>0$、
+他の成分の下界を$-C\le0$と取れば、付値は$(j-N)\delta-NC$以上となる。
+従って
+\[
+              \widehat F_s=\sum_{j\ge0}\binom{s}{j}D^j
+\]
+の各成分は$\Lambda\langle s\rangle$に入る。
+ここでこの環は係数の付値が無限大へ行く冪級数の環である。
+長さの制限を変えても互換で、$s$が非負整数のとき通常の反復となる。
+零でないこの種の級数が$\C$内に持つ零点は有限個である。
+実際、最小付値を引いた剰余は非零多項式である。
+従って余代数写像の等式、単位条件、構造写像との可換性は全ての$s$で成立する。
+二変数にも順に同じ議論を用いれば$F_{s+s'}=F_s F_{s'}$となる。
+$F_0=\mathrm{id}$、$F_1=F$である。添字はこの段落以後、変数の値を表す。
+
+\paragraph{形式自然変換.}
+$\mathrm{id}$から$F_s$への次数零の閉自然変換$u(s)$を
+$s=0$で恒等自然変換から形式的に持ち上げる。
+自然変換複体の微分を$\partial_s$とすると、
+$\partial_s^2=0$より各段の誤差は$\partial_0$で閉じた次数一の元である。
+$s=0$での複体は正規化Hochschild複体なので、仮定から誤差を消せる。
+従って$\Lambda[[s]]$上の解がある。ここで得た形式解自身の収束は用いない。
+
+\paragraph{有限個の式と特殊化.}
+入力数$N$以下に限ると、閉条件は有限行列の斉次線型方程式である。
+曲率も関手の零入力もないので、それより長い未知成分は現れない。
+各対象の零入力成分を$\lambda_i1_i$と書く。
+$\Lambda((s))$上では全ての$\lambda_i$が非零の解がある。
+$\Lambda\langle s\rangle$の分数体からの体拡大で行列の階数は変わらず、
+各$\lambda_i$が核で恒等的に零でないことも保たれる。
+有限個の真部分空間の和集合を避け、分母を払うと、
+$\Lambda\langle s\rangle$上で全ての$\lambda_i$が非零級数の解を得る。
+従ってこの有限問題は有限個の例外を除く$s\in\C$で解ける。
+
+全ての$N$の例外を除いた$s$を固定する。解空間の零入力への像は
+有限次元空間内の降鎖なので停止し、全成分が非零の一点を選べる。
+その点上の有限段の解は空でないアフィン空間であり、
+各段でさらに高い段からの像も降鎖として停止する。
+安定した像の間の射は全射だから順に持ち上げて全入力数での解を得る。
+これで$F_s\simeq\mathrm{id}$となる。
+例外の合併は可算なので$s$と$s+1$を同時に例外外に選べる。
+$F_{s+1}=F F_s$から結論が従う。この同型に付値環上の収束性を要求していない。
+\end{proof}
+
+\begin{example}
+$\HH^1$の仮定は必要な役割を持つ。
+二つの頂点の間に平行な矢を二本置いた道代数を次数零の圏とし、
+一方の矢だけを$1+T$倍する。この自己同型の線型項は法$\Lambda_+$で恒等だが、
+各頂点でのスカラーによる共役は二本の矢を同じ比でしか変えない。
+従って恒等と自然同型ではない。
+\end{example}
+
+\begin{lemma}[四例での次数一]\label{lem:global-hh}
+定理\ref{thm:absolute-fermat}と定理\ref{thm:weighted-comparison}の
+絶対圏の消滅球面の部分圏$\mathcal G$では$\HH^1(\mathcal G)=0$である。
+\end{lemma}
+\begin{proof}
+これらの定理と補題\ref{lem:fermat-relative-ambient}、
+補題\ref{lem:generic-toric}により、一般fiberの商$[Z_\Lambda/G]$の
+perfect圏で計算してよい。$Z_\Lambda$は滑らかな反標準三次元超曲面である。
+$H^1(\mathcal O)=H^2(\mathcal O)=0$は超曲面完全列から従う。
+また$H^0(T_{Z_\Lambda})=H^0(\Omega^2_{Z_\Lambda})=0$である。
+実際、最初の等号には留数体積形式を使い、消滅には有限生成な
+標数零の定義体を$\C$に埋め込んでHodge対称性と体拡大を使えばよい。
+
+対角の自己Extを被覆上でグラフの直和に移す。
+一つのグラフからそれ自身への一次Extは局所大域スペクトル系列の
+$H^1(\mathcal O)$と$H^0(T_{Z_\Lambda})$が零なので消える。
+異なるグラフ間では交わりの各グラフ内の余次元は二以上である。
+実際、作用は稠密トーラス上で自由で体積形式を保ち、
+非自明な有限位数の作用が固定因子を持てばその一般点で法方向の作用も自明になり、
+有限群作用の形式的線型化に反する。
+従って一方のグラフのイデアルの他方の構造層上での深さは二以上で、
+局所$\Ext^0,\Ext^1$はともに零である。最後に不変部分を取って主張を得る。
+\end{proof}
+
+\subsection{有限族の比較を選ぶ}
+
+$X$と係数を第\ref{sec:compact-absolute}節のものとし、以下の一般条件を置く。
+\begin{enumerate}
+\item $X$は連結な閉symplectic三次元多様体（実次元六）で、
+$c_1=0$とし、整数次数を定めるデータを固定する。
+bulkと背景類は零である。
+\item $G_0$は横断的な有限個の埋込み三次元球面のbraneの組であり、
+その絶対圏$\mathcal G$は非零、homologically smoothで$\HH^1(\mathcal G)=0$である。
+\end{enumerate}
+球面上では自明な接続と運んだgradingとspinを採る。
+各球面の標準模型は自己射が次数零と三だけである。従って曲率は零、
+この模型の次数一のbounding cochainは零だけである。
+de Rham模型での一意性はゲージ同値を除いたものである。
+命題\ref{prop:absolute-weights}と同じく、正付値での帰納で
+$H^2(S^3)=H^1(S^3)=0$を使う
+\cite[Definition~7.16, Remark~11.8]{AFOOO}。
+各球面で一つの代表を選び、$G_j$が生成するというときには
+選んだ代表の有限族での生成を意味する。
+
+\paragraph{許容族.}
+$P$は\cite[Condition~9.1, Remark~9.29]{AFOOO}の条件を満たす
+有限個の台の族の包含順序とする。空族も含める。
+各台には連結な自己横断的コンパクトLagrangianのデータ、spin、grading、
+同文献で許される接続データを含める。異なる台は互いに横断し、
+交点は自己交点を避ける。同一台のデータを併用する範囲も同文献に従う。
+集合の大きさは一つの宇宙に固定する。
+$S\in P$上で一つの補助データを選び、得られる圏を$\mathcal C_S$とする。
+接続成分を固定した各台で許される全ての正付値の次数一のbounding cochainを対象に入れる。
+次数からpotentialは零である。
+\cite[Theorem~9.9, \S\S11--12]{AFOOO}の各有限列の演算に必要なのは
+その列のbounding cochainだけなので、台を固定したまま全てを入れられる。
+一様な離散モノイドを無限族に要求しない。以下では$\Lambda$上で
+$\mathcal D_S=D^\pi\mathcal C_S$とする。
+
+\paragraph{有限族からの関手.}
+$S\subset T$では、$T$の補助データを$S$に制限した模型と
+最初に選んだ$S$の模型を擬イソトピーで比較して包含する。
+ここで使う事実を明記する。
+\begin{enumerate}
+\item 各moduli空間のデータをその境界条件の集合に制限できる。
+円板の分解には元の境界列にない台は現れない。
+転送の木の各頂点も同様である。
+\cite[Remark~9.57, Proposition~12.9, Theorem~12.11]{AFOOO}の
+有限族での構成と独立性を使う。
+\item \cite[Definition~6.7, Proposition~6.11, Lemma~6.21]{AFOOO}の輸送は
+各台でbounding cochainを時間方向の成分を零にして運ぶ。
+式(6.39)により挿入後の零入力のホモトピー項は時間微分と相殺される。
+逆の経路も使えるので、全解を入れた圏の準同値を得る。
+選択に応じた輸送を含めて比較し、同一台の異なる解を一つの対象にはしない。
+\item 球面族に制限すると、対象の対応は固定され、関手の零入力は次数一なので消える。
+交点の向きの線を固定し、自己射には単位と向きの類を取る。
+線型項は法$\Lambda_+$で恒等である。実際、同文献Definition~6.7(3)の
+零エネルギーでのホモトピー項の消滅と(6.28)--(6.29)による。
+球面上の輸送後のde Rham代表を選んだ代表に戻すときもこの条件は保たれる。
+実際、二つの解の差の最低付値の閉一形式を原始関数で消す帰納で、
+正付値のゲージ経路を使える。区間上の解$b(s)+ds\wedge a(s)$を
+各境界弧に挿入すると、$ds$成分で加わる各項には正付値の$a(s)$が入る。
+標準模型への木の転送では固定した収縮を使えるのでこの補正は法$\Lambda_+$で消え、
+転送後の零入力の関手成分は次数一の消滅で零となる。
+従って逆も零入力を持たず、同じ線型項の条件を満たす。
+\end{enumerate}
+こうして全忠実な関手$\mathcal D_S\to\mathcal D_T$が得られる。
+まだ個別に選んだこれらの関手の高次の互換性を仮定していない。
+
+\begin{lemma}[動かした生成系]\label{lem:global-tuple}
+恒等写像の任意の小さい近傍からHamiltonian微分同相の可算列$g_j$を選び、
+$G_j=g_jG_0$と置き、次を満たすようにできる。
+\begin{enumerate}
+\item $G_0$を含めてどの有限個の組の和も許容される。
+任意の有限個の$S_1,\ldots,S_r\in P$に対し、全ての$S_i\cup G_j$が
+許容される$j$がある。$G_j$はそれらの台と異なるように取れる。
+\item $G_j\subset S$なら$G_j$は$\mathcal D_S$をsplit生成する。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$C^\infty$位相でHamiltonian微分同相群の指定した開近傍は第二可算である。
+各有限族への横断性は稠密開条件である。
+実際、各点で接空間を張る有限個のHamiltonianベクトル場を
+Darboux座標とコンパクト性から取り、それらの流れの合成をパラメータとして
+横断性定理を使う。各台の有限個の自己交点を避ける条件も同様である。
+可算基の各開集合から、既に選んだ有限個の組に横断的な像を順に選べばよい。
+各段で一つの$g_j$を組全体に作用させることに注意する。
+
+$G_j$上の圏は、全データを$g_j$で移した場合にはもとの圏と同型で、
+任意の許容データでも擬イソトピーにより準同値である。
+個々の球面を異なる写像で移した圏の比較はここでは不要である。
+従って補題\ref{lem:absolute-generation}を$S$の各有限個の対象と
+$G_j$を合わせた圏に適用できる。任意の有限coneと直和因子は
+有限個の対象から作られるので全体でも生成する。
+\end{proof}
+
+\begin{remark}[有限個の組だけでは覆えない理由]
+有限個の候補$G_j$から各々一つの球面を取り、その上に相異なる点$p_j$を選ぶ。
+全ての台の外にもう一点を選ぶ。一つの球面の相異なる点をこれらの点へ移し、
+各$p_j$で接空間を指定した球面の接空間に一致させるHamiltonian像を作れる。
+実際、他の有限個の点を避けた弧に沿って局所Hamiltonianで点を順に動かせる。
+その後、各点でのsymplectic線型群の道を小球内でcutoffした二次Hamiltonianで
+実現すればよい。追加の一点のため像はどの台とも異なり、各組の一つと接する。
+この像も許容される一対象である。従ってどの有限リストを選んでも、
+そのどれとも併合できない対象がある。
+\end{remark}
+
+$P_*\subset P$をいずれかの$G_j$全体を含む族のなす充満部分順序とする。
+以下では球面族の標準模型の同一視に用いる交点の向きの線は最初に固定する。
+
+\begin{lemma}[比較の合成]\label{lem:global-composition}
+$S\subset T$が$P_*$に属するとき有限族からの関手
+$I_{ST}\colon\mathcal D_S\to\mathcal D_T$は同値である。
+その自然同型類は比較の擬イソトピーによらず、$S\subset T\subset V$について
+$I_{TV}I_{ST}\simeq I_{SV}$となる。
+\end{lemma}
+\begin{proof}
+$G_j\subset S$を一つ選ぶ。全忠実な関手の像は同じ$G_j$を含むので、
+補題\ref{lem:global-tuple}により本質的全射である。
+二つの比較を$G_j$に制限すると、同じ名前の球面の同じ二模型の間の
+関手であり、線型項はともに正付値を法として恒等である。
+一方の逆は線型項を逆にしてbar長で帰納して作れる。
+従って差は補題\ref{lem:global-rigidity}を満たす。
+これで両者は$G_j$上で自然同型である。
+$G_j$のperfect包絡から$\mathcal D_S$への関手は同値であり、
+完全関手間の比較は生成部分への制限で検出できる。
+実際、生成部分の右加群でperfect包絡を表せば、関手は表現可能対象上の
+値を与える両側加群との導来tensor積であり、自然同型はその同型を与える。
+この議論は直接の比較と二つの比較の合成にも使える。
+\end{proof}
+
+\begin{lemma}[許容族の順序]\label{lem:global-final}
+任意の$S\in P$について$P_*(S)=\{T\in P_*:S\subseteq T\}$の神経の幾何的実現は
+可縮である。とくに$P_*$自体の神経が可縮で、$P_*\hookrightarrow P$は余終である。
+\end{lemma}
+\begin{proof}
+$P_*(S)$の有限個の頂点$T$に対し、補題\ref{lem:global-tuple}により
+全ての$T\cup G_j$を許容とする共通の$j$が選べる。
+これらの頂点が張る部分順序から$P_*(S)$への写像の間に
+\[
+    (T\mapsto T)\ \longrightarrow\ (T\mapsto T\cup G_j)\
+       \longleftarrow\ (T\mapsto S\cup G_j)
+\]
+という自然変換がある。従って任意の有限部分複体の包含は零ホモトピックである。
+空でないことも同じ選択から分かる。実現はCW複体なので全てのホモトピー群が消え、
+可縮である。$S=\varnothing$の場合が第一の帰結であり、
+最後の主張は余終性判定\cite[Theorem~4.1.3.1]{HTTglobal}による。
+\end{proof}
+
+\subsection{全ての台の同時実現}
+
+\begin{theorem}[有限族の同時実現]\label{thm:global-absolute}
+上の一般条件のもとで、$\Lambda$上の一つの整数次数付き圏
+$\F_{\mathrm{abs}}^{\mathrm{all}}(X;\Lambda)$を次の性質を満たすように取れる。
+\begin{enumerate}
+\item 許容される各台の全てのbounding cochainを、補助データに沿う輸送を含めて
+実現する。任意の$S\in P$で、その台に属する対象の張るfull部分圏は
+$\mathcal C_S$と準同値である。従って有限族内の全ての高次積も比較される。
+\item これらの部分圏は包含について同時に選べる。各有限族以下に制限すると、
+一つの有限族の模型から全ての部分族を取る図式と同値である。
+$P_*$内の辺では補題\ref{lem:global-composition}の自然同型類を実現する。
+\item $G_0$の包含は
+\[
+     D^\pi\mathcal G \ \simeq\ D^\pi\F_{\mathrm{abs}}^{\mathrm{all}}(X;\Lambda)
+\]
+を誘導する。この分裂閉包は上の図式のperfect包絡のホモトピー余極限でもある。
+\end{enumerate}
+ここでの同時実現は体上のものである。任意に先に選んだ全ての摂動や
+比較関手を鎖のレベルで固定することを要請しない。
+\end{theorem}
+
+\begin{proof}
+\paragraph{生成する族での同定.}
+$\mathcal D=\mathcal D_{G_0}$のdg模型を固定する。
+$P_*$の各辺を補題\ref{lem:global-composition}による同値の自然同型類に送り、
+逆向きには逆同値を使う。三角形上での合成の一致から、
+これは神経の基本亜群上の関手を定める。
+補題\ref{lem:global-final}により、$T\in P_*$から$G_0$への道で定まる
+同値の類は一意である。その代表を
+$E_T\colon\mathcal D_T\to\mathcal D$とし、$E_{G_0}=\mathrm{id}$と取る。
+任意の$T\subset V$について$E_V I_{TV}\simeq E_T$である。
+
+\paragraph{一つの台の像.}
+各台$L$について$L\in T\in P_*$とし、$T$の模型内の$L$上の
+全ての対象を$E_T$で送った本質像を$\mathcal B_L\subset\mathcal D$とする。
+常に同型で閉じたfull部分圏を取る。$T\subset V$なら、
+$L$上での全解の輸送が可逆であるから$\mathcal B_L$は変わらない。
+$P_*(\{L\})$は連結なので、最初の$T$によらない。
+経路によらないのは全解の本質像であり、非剛体な台の解を個別に運ぶときの一意性は主張しない。
+全ての$\mathcal B_L$の対象を集めた$\mathcal D$のfull部分圏を
+$\F_{\mathrm{abs}}^{\mathrm{all}}$と定める。台の区別を保つには
+$(L,P)$、$P\in\mathcal B_L$を対象とし、射と積を$\mathcal D$から取ればよい。
+必要なら個々の解にも別のラベルを付ける。同型な対象に複数のラベルが
+付くことを許す。
+
+\paragraph{全ての部分族への制限.}
+$S\in P$に対し$S\subset T\in P_*$を一つ選ぶ。
+$T$内の$S$上の対象への$E_T$の制限は全忠実で、今示したことから
+$L\in S$に対する$\mathcal B_L$の対象を集めたfull部分圏に本質的全射である。
+これは$S$の模型との準同値を与える。
+同じ関手を全ての$S'\subseteq S$に制限すれば、これらの比較を
+包含と両立する形で同時に得る。
+大域的な図式には$\mathcal D$内のfull部分圏の実際の包含を使う。
+このため三角形ごとの自然同型から任意に高次の整合性を推論する必要がない。
+特に$P_*$の各辺では$E_V I_{TV}\simeq E_T$により指定した同型類となる。
+
+\paragraph{生成と余極限.}
+$\mathcal D$内で$G_0$を既に含むので第三項の同値を得る。
+より詳しくは、各$S$に対し対応するfull部分圏の$\mathcal D$内での
+厚い閉包を取る。これは$\mathcal D_S$の模型である。
+$P_*$上ではこの図式は文字どおり値$\mathcal D$の定数図式となる。
+従って補題\ref{lem:global-final}による余終性と神経の可縮性から、
+小さい冪等完備な安定$\Lambda$線型圏の中で余極限が$\mathcal D$となる。
+実際、任意の標的への写像空間は、$P_*$上で
+$\mathcal D$からの写像空間を値とする定数図式の極限であり、
+可縮な神経からこの写像空間への写像の空間である。
+\end{proof}
+
+\begin{corollary}[非横断な二対象の射と他の模型]\label{cor:global-recognition}
+$L,M$を同時には横断的に取れない二対象とする。
+両方に横断的な一つの$G_j$を選ぶ。$\mathcal G_j$をその射の圏とすると、
+二つの許容族$T=\{L\}\cup G_j,\{M\}\cup G_j$のそれぞれで
+指定した大域対象を表す解を選ぶ。対応する$I_{G_j,T}$に沿って
+共通の$\mathcal G_j$へ制限したYoneda加群を$P_L,P_M$として
+\[
+ \Hom_{\F_{\mathrm{abs}}^{\mathrm{all}}}(L,M)
+       \simeq R\Hom_{\mathcal G_j}(P_L,P_M)
+\]
+と計算できる。また、同じ台を持ち、各許容有限族への制限が
+台を保って上記の有限族の模型と準同値になる任意の
+$\Lambda$線型$A_\infty$圏でも、$G_0$が分裂閉包を生成する。
+\end{corollary}
+\begin{proof}
+第一の主張は同時実現の中で行う。$\mathcal G_j$は$\mathcal D$を
+split生成するから、制限Yonedaは全忠実である。有限族の模型は
+この制限に合わせて選び、両方の加群の基礎に同じ$\mathcal G_j$を使う。
+同じ手順は任意の有限個の対象と一つの共通の$G_j$にも使える。
+第二の主張では各対象$L$について、$\{L\}\cup G_j$と$G_0\cup G_j$を
+許容とする$j$を選ぶ。前者で$L$は$G_j$から、後者で$G_j$は$G_0$から作られる。
+両方のfull部分圏を全体に入れればよい。この主張には剛性すら不要である。
+\end{proof}
+
+\subsection{普遍Novikov体上の二つの圏}
+
+$\mathcal M_{\mathrm{sm}}$を小相対圏の分裂閉包から、指数群$\lambda\Z$、
+$q_{\mathrm{sm}}=T^\lambda$として普遍Novikov体$\Lambda$に
+係数拡大し、再びperfect包絡を取ったものとする。
+以下の$\otimes$も圏についてはこの意味で使う。
+
+\begin{theorem}[四例の同時実現と係数変更]\label{thm:global-extension}
+定理\ref{thm:absolute-fermat}と定理\ref{thm:weighted-comparison}の四例で
+$[\omega]=\lambda[D]$とし、同じ全座標因子の入力を使う。
+$K=\C((t))$とし、$\mathcal Y_K$を対応する滑らかな射影一般fiberとする。
+中心の同定を選ぶと、$\psi_{\mathrm{abs}}'(0)=\psi'(0)\ne0$で、
+$\chi=\psi^{-1}\circ\psi_{\mathrm{abs}}$に対する付値を保つ
+$\C$線型体自己同型$\sigma_\chi$が存在し、
+\[
+ \mathcal M_{\mathrm{sm}}\otimes_{\Lambda,\sigma_\chi}\Lambda
+   \ \simeq\ D^\pi\F_{\mathrm{abs}}^{\mathrm{all}}(X;\Lambda)
+   \ \simeq\
+ \Perf\bigl(\mathcal Y_K\times_{K,\,t\mapsto\psi_{\mathrm{abs}}(T^\lambda)}
+                    \Spec\Lambda\bigr).
+\]
+消滅球面の生成系は順に五次で256、六次で250、二重八次で343、十次で324個である。
+同じ生成結論と右側の同値は系\ref{cor:global-recognition}の他の模型にも成立する。
+\end{theorem}
+\begin{proof}
+前二節の有限族での比較により$\mathcal G$は非零でsmoothである。
+補題\ref{lem:global-hh}と定理\ref{thm:global-absolute}により、
+右側の同値を生成系で得たのと同じ変数変換で全対象に延ばせる。
+
+$q=T^\lambda$と置く。定理\ref{thm:absolute-tangent}および
+定理\ref{thm:weighted-comparison}により$u(q)=\chi(q)/q$は$1+q\C[[q]]$に属する。
+各$r\in\mathbb R$に対して
+\[
+       \sigma_\chi(T^r)=T^r u(T^\lambda)^{r/\lambda}
+            =T^r\sum_{k\ge0}\binom{r/\lambda}{k}
+                         \bigl(u(T^\lambda)-1\bigr)^k
+\]
+と定め、係数ごとに延ばす。付値の任意の上界以下に寄与できる元の指数は有限個で、
+各指数からも有限項しか寄与しない。先頭項を保ち、
+二項級数の積公式から積を保つ。$q$を$\chi(q)$に送るので
+$\sigma_{\chi^{-1}}$が逆写像である。実際、各$T^r$で二つの単元因子の積は
+$\bigl((\chi(q)/q)\cdot\chi^{-1}(\chi(q))/\chi(q)\bigr)^{r/\lambda}=1$となる。
+従って$\psi(T^\lambda)$は$\psi_{\mathrm{abs}}(T^\lambda)$に移る。
+小相対側も分裂閉包は消滅球面で生成されており、
+系\ref{cor:absolute-base}と第\ref{sec:compact-stack}節の同じ比較を
+この係数変更で一般fiberへ移して左側の同値を得る。
+\end{proof}
+
+この結果では、許容有限族の圏を同時に実現する$\Lambda$線型模型を採った。
+非横断な対象間の射を独立の摂動方程式で計算した模型との鎖レベルでの一致、
+全ての台を同時に扱う付値環上のfiltered構成、$\chi(q)=q$、
+任意の相対braneを同じ台の絶対braneに送る関手は結論に含めていない。

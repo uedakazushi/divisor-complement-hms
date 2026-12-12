@@ -1,6 +1,6 @@
 # 研究ノートの入口
 
-2026-12-12 / v0.21
+2026-12-12 / v0.22
 
 最初に [研究方針](../00_research_plan.md) を読む。本書は現行の数学的資料と証明の所在を示す。再開に旧bundleや過去の会話は必要ない。研究の主目的・優先課題は研究方針、実際に確認した範囲は [検証状態](verification.md) を正本とする。
 
@@ -8,7 +8,7 @@
 
 | 現行原稿 | 内容と再開箇所 |
 | --- | --- |
-| [divisor-complement-hms.tex](../papers/divisor-complement-hms.tex)（主稿） | 第3節の一変数平滑化への延長判定と生成手順の持ち上げ、第4節の五次・二重八次の全空間比較、第5節の円筒の挿入による証明案と第6節の座標因子からの非分岐延長、全次元のlog退化・Betti復元・socle、CY4の全正multidegreeの整数復元、有限標数の圏の非同値、高次Bockstein。`sec:all-dimensional-log`、`thm:cy4-general-integral-reconstruction`、`subsec:cy4-finite-characteristic` が入口。 |
+| [divisor-complement-hms.tex](../papers/divisor-complement-hms.tex)（主稿） | 第3節の一変数平滑化への延長判定と生成手順の持ち上げ、第4節の五次・二重八次の全空間比較、第5節の円筒の挿入による証明案と第6節の座標因子からの非分岐延長、第7–9節の絶対圏・有限群商・全許容有限族の同時実現、全次元のlog退化・Betti復元・socle、CY4の全正multidegreeの整数復元、有限標数の圏の非同値、高次Bockstein。`sec:all-dimensional-log`、`thm:cy4-general-integral-reconstruction`、`subsec:cy4-finite-characteristic` が入口。 |
 | [fermat-mirror-models.tex](../papers/fermat-mirror-models.tex)（幾何模型・論文II） | 四つの滑らかな重み付きFermat CY3、八種類の座標境界、有限商とKummer変更、fan・SNC中心・整数モノドロミーと全次元の等号剛性。`sec:BP`、`sec:DM`、`sec:octic-nine-flops`、`thm:mr-extremal-support` と証明書付録へ進む。 |
 | [hochschild-polarization.tex](../papers/hochschild-polarization.tex)（論文I） | 一般のstrict CY3に対するHochschild環・BV構造、整数・有理・実係数の偏極復元、複素係数での情報消失、有限Borel/Thom模型、変形障害。序論と「Calabi–Yau類の指定を要しないBV不変量」の節から必要部分へ進む。 |
 | [integral-mirror.tex](../papers/integral-mirror.tex)（論文III） | 五次鏡の整数生成・分岐変形・全Hom、ordinary HHとConnes作用、整数負巡回群、文字格子、高次作用、相対HMS・自然鏡座標。未解決の係数を扱う入口は `v20:sec-finite-windows`、`v21:sec-finite-bar-model`、`v21:sec-character-coherence`。 |
@@ -103,6 +103,14 @@ $r_i=1$（$i>0$）は形式級数環上の代入ではない。各弦列で可�
 六次・十次で使うのはBrieskorn–Phamの消滅球面の有向代数である。単純加群をずらすと次数零に集まるが、一方向で隣接する矢の二次積は零であり、道代数とそのまま同一視しない。双対因子数ごとのSerre関手のtraceは導来Morita同値で移せる。これが命題3.22を適用する箇所である。商を解消するのは一般fiberだけでよい。十次の重み一の線形系の基点は補助切断を高い倍数に移して扱う。面積の変数は変わらない。
 
 **中心の別証。** 命題8.6は [Lekili–Uedaの変形分類](https://arxiv.org/abs/1806.04345) から二例の中心を同定する。十次で $p=x_0x_2x_3x_4$ とすると、$x_1^2+px_1$ の平方完成と $x'_0=\sqrt{-1}x_0/2$ によって $(u_2,u_{10})=(1,-1024t)$ となる。射影錐は $HH^2$ の次元で除外できる。非零パラメータの通常二重点は十分高い偶数次数のHochschild群が一次元であり、球面側の下界 $b_2(D)\ge3$ に合わない。十次で二乗の変数を最後に取ると、二群の臨界値を結ぶmatching pathが下のvanishing pathの二重被覆になり、一群のcocoreと交点を比較できる。全ての変異後の基底に同じcocoreを使えるとはしていない。
+
+### 有限族で得た絶対圏を同時に実現する
+
+[主稿第9節](../papers/sections/compact-global.tex) では、有限族の和集合が許容されるとは限らないことが出発点となる。固定した有限個の生成球面の組では覆えない。各組に一点ずつ接するHamiltonian像が作れるからである。組全体を一つのHamiltonian写像で動かした可算個の組を用意し、どの有限リストにも新しい共通の横断的な組を選ぶ。これで上位の族の順序の神経が可縮になる。二つの許容族に共通の上界がなくても、両者を扱う比較の道が得られる。
+
+**剛性を使う場所。** 生成する族での比較関手は $HH^1=0$ により自然同型類として一意になる（補題9.1・9.6）。入力数について有限段の行列と可算個の例外値を使うのは、形式自然変換やその原始元の付値が入力数について一様に制御できないためである。自然同型の類の一致だけから全ての高次整合性は出ない。そこで各台に関してbounding cochainの全解を入れた本質像を同じdg圏で取り、full部分圏の包含で整合する図式を作り直す。個別の解は擬イソトピーで輸送して用いる。この同時実現と、付値環上で全補助データを同時固定する問題は区別する。
+
+**非横断な二対象。** 両方に横断する生成系上の二つの制限Yoneda加群の導来Homを使える。さらに他の模型で各許容有限族のfull部分が既知なら、任意の対象と生成系を結ぶ中間の生成系を選び、二回の生成を合成すればよい。この最後の主張は $HH^1$ の消滅を要しない。二つの圏を比較する $\sigma_\chi$ は付値と先頭係数を保つが、これだけでは変数を固定する結論にならない。
 
 ### 局所操作と標識付き変形
 

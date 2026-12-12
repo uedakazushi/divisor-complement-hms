@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.21
+2026-12-12 / v0.22
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -566,6 +566,14 @@ Taro Fujisawa, [Polarizations on limiting mixed Hodge structures, arXiv:1305.481
 - [Lekili–Ueda, 2406.15915v2](https://arxiv.org/abs/2406.15915v2) Conjecture 3.2、Theorem 4.1（[刊行版](https://doi.org/10.5802/crmath.791) Theorem 6）、Proposition 4.4 および [1806.04345](https://arxiv.org/abs/1806.04345) §§1.4, 4、(6.14)–(6.19)、Theorem 6.11 と §8 を使用。追加重みは一。六次・十次を旧論文Theorem 1.7の直接の例とはしていない。新論文の定理文は全ての非Calabi–Yau型Brieskorn–Phamを含む一方、arXiv版Proposition 4.3直前には指数が二より大きいという制限がある。命題8.4の最初の経路では定理文を外部入力とし、命題8.6では十次についてこの引用を置き換えた。
 - 命題8.6で [Lekili–Ueda, 1806.04345](https://arxiv.org/abs/1806.04345) Theorem 1.6、(2.17)、(3.12)–(3.13)、Definition 3.3、Theorem 4.1、Corollary 6.4 を使用。tilting対象にはFutaki–Ueda Theorem 1.2 の最大次数群の例外列を使う。十次のwrapped側で [Yin Li, 2104.10050v5](https://arxiv.org/abs/2104.10050v5) §2.1 (16)–(24) のハンドル表示を使う。条件は全指数が一より大きく、逆数和が一と異なること。二乗の変数を最後にしてFutaki–Ueda §§2–3 の二枝のmatching pathと比較し、Lekili–Ueda Theorem 6.11の(6.50)をこの基底で使った。
 - [Baranovsky–Pecharich, 0907.3717](https://arxiv.org/abs/0907.3717) Theorem 3.1 を固定点を除いた共通のトーリック粗空間上で使用。補題8.3では非分岐の中心に同じ細分を要求しない。補題8.2の障害と代数化にはLieblichの定理を被覆スキームで使い、商での線型化は別に示す。
+
+### 絶対圏の有限族の変更と同時実現
+
+[Abouzaid–Fukaya–Oh–Ohta–Ono, arXiv:2606.12257v1](https://arxiv.org/abs/2606.12257v1) の Condition 9.1、Remark 9.29、Theorem 9.9 と Remark 9.57、Proposition 12.9、Theorem 12.11 を有限族とその補助データの独立性に使う。Definition 6.7(3)、(6.28)–(6.29)、Proposition 6.11、Lemma 6.21、Remark 6.22 により擬イソトピーに沿う解の輸送と零エネルギー項を確認した。Definition 7.16 と Remark 11.8 のゲージを考慮し、球面では正付値のゲージで選んだ代表に戻す。一般の台では全解の本質像を比較する。各台での個別解の経路独立性を引用していない。[Fukaya, arXiv:1706.02131v6](https://arxiv.org/abs/1706.02131v6) §18.1(A)、Remark 3.51 も参照。各有限集合での離散性と、無限集合に一つの離散モノイドを課すことは区別する。
+
+同じ AFOOO の (5.14)、(5.25)、(24.5) では両端の懸垂に注意する。Theorem 20.8 と Remark 20.9(1)、Theorem 23.2 と Remark 23.6 に加えて、Assumption 20.1 を満たす横断対でも単位を検出する別証を主稿第7節に記した。(23.9)–(23.23)、Lemma 23.9 の証明中の (23.40)、Lemma 25.9 を使う。横断的な同型コピーがあるときの両方向の評価と、perfectな対角に対する tensor と導来 Hom の交換を先に示す。この別証では単位の像への所属を仮定していない。
+
+[Lurie, Higher Topos Theory, arXiv:math/0608040v4](https://arxiv.org/abs/math/0608040v4) Theorem 4.1.3.1 と Proposition 4.1.1.8 を、主稿補題9.7と定理9.8の余終性の判定と余極限の計算に使う。比較の同型類から基本亜群を経て台ごとの像を定め、固定したdg模型で包含の図式を作った後に適用する。任意の比較の高次の整合性をこの文献から得るわけではない。
 
 ## 9. 確認範囲と、残している照合事項
 

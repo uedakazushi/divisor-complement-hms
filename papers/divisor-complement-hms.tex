@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.21}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.22}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.21}
+\date{2026年12月12日\quad 研究草稿 v0.22}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -52,11 +52,14 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 中心の二項積から全空間の生成を導く数値条件を与える。
 五次と二重八次について、相異なる球面の列での比較を用いて
 独立に構成された絶対圏にも非分岐の延長を与える。
-ここでの絶対圏は生成系を含む横断的な有限族の分裂閉包である。
+まず絶対圏では生成系を含む横断的な有限族の分裂閉包を取る。
 消滅球面上の二つの変形を、一次まで恒等な基底変更で比較する。
 有限群商の平坦族について、中心の積から対角の一般fiberでの分裂を導く。
 これにより六次と十次でも商の中心から比較を行い、
 非分岐の基底変更で滑らかな射影的な一般鏡へ延長する。
+四例で生成圏の一次Hochschildコホモロジーの消滅を用い、
+全ての許容有限族を普遍Novikov体上の一つの圏で同時に実現する。
+相対圏との比較に必要な変数変換はこの体の付値を保つ自己同型に延びる。
 
 一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
 Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
@@ -73,7 +76,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.21）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.22）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -88,6 +91,8 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 第\ref{sec:compact-stack}節の延長も上記の比較に依存する。
 十次の指数二については命題\ref{prop:weighted-central}で引用範囲を記し、
 命題\ref{prop:stack-selection}で変形分類による別証を与えた。
+第\ref{sec:compact-global}節は有限族での結論を使う体上の構成である。
+付値環上で全対象に一斉に摂動を選ぶことは扱わない。
 依存関係・検証範囲は\path{research/verification.md}に記す。
 \end{quote}
 
@@ -260,6 +265,15 @@ Futaki--Ueda\cite{FU11}による有向部分の計算を使い、
 十次では二乗の変数を最後に取り、\cite[\S2.1]{LiBP}のcocoreを使って
 wrapped側の比較も得る。
 
+第\ref{sec:compact-global}節では、Fukaya\cite[Remark~3.51, \S18.1]{FukImm}の
+無限族に関する問題のうち、体上の同時実現を扱う。
+\cite{AFOOO}の有限族と擬イソトピーを使い、
+補題\ref{lem:global-rigidity}で生成系上の自己比較の自然同型類を決める。
+許容族の順序は有向とは限らないが、生成する組を含む上位の族の神経は可縮である。
+定理\ref{thm:global-absolute}では全ての台の本質像を同じ生成圏の中で取り、
+定理\ref{thm:global-extension}で四例のコンパクトHMSを得る。
+同じ許容族を実現する別の模型にも生成を移せる。
+
 \subsection{四次元で現れる限界と整数情報}
 
 定理\ref{thm:cy4-hilbert-collision}は、同一の四次元$X$上で
@@ -320,6 +334,7 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-coordinate}
 \input{sections/compact-absolute}
 \input{sections/compact-stack}
+\input{sections/compact-global}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
@@ -386,6 +401,13 @@ arXiv:2611.12751v1 (2026), Theorems~4.4 and~4.16.
 \bibitem{AFOOO} M.~Abouzaid, K.~Fukaya, Y.-G.~Oh, H.~Ohta and K.~Ono,
 \emph{Quantum cohomology and split generation in Lagrangian Floer theory},
 \href{https://arxiv.org/abs/2606.12257v1}{arXiv:2606.12257v1}.
+\bibitem{FukImm} K.~Fukaya,
+\emph{Unobstructed immersed Lagrangian correspondence and filtered $A_\infty$ functor},
+SIGMA \textbf{21} (2025), 031, Remark~3.51, \S18.1(A).
+\url{https://arxiv.org/abs/1706.02131v6}.
+\bibitem{HTTglobal} J.~Lurie,
+\emph{Higher Topos Theory}, Proposition~4.1.1.8, Theorem~4.1.3.1.
+\url{https://arxiv.org/abs/math/0608040v4}.
 \bibitem{FukRational} K.~Fukaya,
 \emph{Rationality and Galois symmetries in open-closed Gromov-Witten-Floer theories},
 \href{https://arxiv.org/abs/2612.16486v1}{arXiv:2612.16486v1}.
