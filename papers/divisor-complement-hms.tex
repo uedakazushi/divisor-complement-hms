@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.17}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.18}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.17}
+\date{2026年12月12日\quad 研究草稿 v0.18}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -50,8 +50,9 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 最小の冪は$t^3$である。これを使い相対一次類の三乗と有限長のHochschild鎖で
 非分岐性と生成を同時に検出する。さらに有向箙の積の三次自明拡大に対し、
 中心の二項積から全空間の生成を導く数値条件を与える。
-独立に構成された絶対圏については、相異なる球面の列上の
-二つの比較に帰着する条件付きの延長判定を与える。
+五次と二重八次について、相異なる球面の列での比較を用いて
+独立に構成された絶対圏にも非分岐の延長を与える。
+ここでの絶対圏は生成系を含む横断的な有限族の分裂閉包である。
 
 一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
 Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
@@ -68,7 +69,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.17）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.18）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -77,8 +78,9 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 通常のFloer接着を使い、符号および混合データの整合性は引き続き精査を要する。
 第\ref{sec:compact-coordinate}節は独立の証明である。
 共通の摂動の正則性と組の変形での襟の条件について、既存の構成からの変更点を記した。
-第\ref{sec:compact-absolute}節の絶対圏の結論は条件付きであり、
-第\ref{subsec:regular-ordered}項は入力を検証するための証明案である。
+第\ref{sec:compact-absolute}節では二例の絶対圏について証明を与える。
+とくに局所的な正則性、標点を付けた極限、行列式線の同定は本稿で加えた
+議論であり、独立の精査を要する。二つの基底変更の一致は主張しない。
 依存関係・検証範囲は\path{research/verification.md}に記す。
 \end{quote}
 
@@ -228,6 +230,11 @@ Ganatra--Hanlon--Hicks--Pomerleano--Sheridan \cite{GHHPS}の
 相対圏全体の比較を仮定せず、順序付きのコピーの間の射から元の圏を復元する。
 定理\ref{thm:absolute-ordered}では、全ての次数の変形を突き合わせる必要をなくし、
 特殊fiberと一つの列上の二係数の比較へ帰着する。
+\cite{Perrier}の単純円板への分解を使って内部に変分の台を制限し、
+\cite{OnoSigns}の出力を分離した向きと\cite[Appendix~B]{SherVers}の懸垂を比較する。
+定理\ref{thm:absolute-fermat}では二例でこれを適用し、
+系\ref{cor:absolute-base}では小相対変形と絶対変形を可逆な基底変更で結ぶ。
+有限族の意味での絶対圏を使い、一般の最大退化からの局所的な構成は残す。
 
 \subsection{四次元で現れる限界と整数情報}
 
@@ -357,6 +364,10 @@ arXiv:2611.12751v1 (2026), Theorems~4.4 and~4.16.
 \bibitem{FukRational} K.~Fukaya,
 \emph{Rationality and Galois symmetries in open-closed Gromov-Witten-Floer theories},
 \href{https://arxiv.org/abs/2612.16486v1}{arXiv:2612.16486v1}.
+\bibitem{OnoSigns} K.~Ono,
+\emph{Sign Convention for $A_\infty$-Operations in Bott--Morse Case},
+SIGMA \textbf{21} (2025), 030, 16 pp.
+\href{https://arxiv.org/abs/2504.20489v1}{arXiv:2504.20489v1}.
 \bibitem{Perrier} A.~Perrier,
 \emph{Structure of $J$-holomorphic disks with immersed Lagrangian boundary conditions},
 \href{https://arxiv.org/abs/1808.01849v1}{arXiv:1808.01849v1}.

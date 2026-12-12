@@ -72,6 +72,54 @@ def test_weights():
     print("action shifts cancel on two-vertex trees")
 
 
+def ono(d):
+    # AFOOO (21.3), Ono (3.4). Each input is a zero-form.
+    return (1 + sum(i+1+sum(d[:i]) for i in range(len(d)))) % 2
+
+
+def koszul(before, after):
+    # Each factor is a unique (label, parity) pair.
+    assert len(set(before)) == len(before) and set(before) == set(after)
+    pos = {x: i for i, x in enumerate(after)}
+    return sum(x[1]*y[1] for i, x in enumerate(before)
+               for y in before[i+1:] if pos[x] > pos[y]) % 2
+
+
+def test_orientation():
+    count = trees = 0
+    for k in range(1, 11):
+        for d in product((0, 1), repeat=k):
+            # Sheridan (B-36)--(B-38), including the formal strip quotient.
+            scale, translate = ('s', 1), ('t', 1)
+            o = [('x'+str(i), x) for i, x in enumerate(d)]
+            dual = [('p'+str(i), 1) for i in range(k)]
+            before = [scale] + [x for pair in zip(o, dual) for x in pair] + [translate]
+            after = [scale] + dual[:0:-1] + o + [dual[0], translate]
+            moved = koszul(before, after)
+            assert moved == (comb(k, 2)+sum((k-i-1)*x for i, x in enumerate(d))) % 2
+            all_duals = [translate]+dual[::-1]+[scale]+o
+            assert koszul(before, all_duals) == 1-moved
+            out = sum(d)+2-k
+            assert (ono(d)+moved+k+1) % 2 == 0
+            assert (ono(d)+1+moved+sum(d)+out) % 2 == 0
+            count += 1
+            for s in range(1, k+1):
+                r = k+1-s
+                for j in range(1, r+1):
+                    a, b, z = d[:j-1], d[j-1:j+s-1], d[j-1+s:]
+                    g = sum(b)+2-s
+                    c = a+(g,)+z
+                    e = sum(c)+2-r
+                    assert e == sum(d)+3-k
+                    # Full formula of Ono Prop. 4.1 at transverse points.
+                    kap = ((s-1)*(r-j)+(r-1+sum(a))*(g-sum(b))
+                           + e-sum(a)+g+sum(z)+r)
+                    assert (kap-((s-1)*(r-j)+(r-1)*s+sum(a)*s)) % 2 == 0
+                    assert (kap+ono(c)+ono(b)+sum(a)-len(a)-ono(d)) % 2 == 0
+                    trees += 1
+    print(f"cap and domain orders: {count} parities, {trees} insertions")
+
+
 def test_signs():
     # 一項を正規化した符号について、全ての二頂点木の比が等しい条件を解く。
     for bound in (5, 8, 12):
@@ -90,4 +138,5 @@ if __name__ == "__main__":
     test_word((5,)*5)
     test_word((8, 2, 8, 8, 8))
     test_weights()
+    test_orientation()
     test_signs()
