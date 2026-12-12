@@ -1,6 +1,6 @@
 # 研究ノートの入口
 
-2026-12-12 / v0.6
+2026-12-12 / v0.7
 
 最初に [研究方針](../00_research_plan.md) を読む。本書は現行の数学的資料と証明の所在を示す。再開に旧bundleや過去の会話は必要ない。研究の主目的・優先課題は研究方針、実際に確認した範囲は [検証状態](verification.md) を正本とする。
 
@@ -24,6 +24,60 @@
 HMSの既知入力では、整数grading、有限群への同変性、compact部分圏、wrapped圏、相対Fukaya圏、係数環を区別する。体上の比較から整数HMSを推論しない。GammageのBerglund–Hübsch論文（arXiv:2010.15570、Theorem 1.8）の条件付き2-periodic比較と、局所SYZ論文（arXiv:2105.12863）のstable polarizationを伴う比較を混同しない。単一の滑らかな豊富因子とtoric SNC境界の比較も自動ではない。一次資料の版・定理・適用限界は [先行研究調査](literature-review.md) を正本とする。
 
 原稿内の新規性表示は現行の一次資料調査に合わせて判断する。有限計算はfanの整数条件や有限行列恒等式を検証するものであり、解析的なFloer構成、圏同値、全次数の定理を代替しない。
+
+## 研究全体の目標と達成基準
+
+以下は研究目標の定式化であり、相対HMS・大域HMS・Hodge比較の完成を主張しない。
+
+### 因子補空間から平滑化の族へ
+
+幾何的に指定したクラスの射影的NC CY3 $Y_0=\bigcup V_i$ について、$D_i=\bigcup_{j\ne i}(V_i\cap V_j)$ と置く。normal bundles、log structure、交叉strataの接着と平滑化方向を入力に保持する。各 $(V_i,D_i)$ の相対HMSを全strataのhomotopy-coherent diagramとして構成し、実際のsectorial coverから六実次元Weinstein $M(Y_0)$ を得る。目標は
+
+$$
+\mathcal W(M(Y_0))\simeq\operatorname{Coh}(Y_0),\qquad
+\mathcal F_{\mathrm{ex}}(M(Y_0))\simeq\operatorname{Perf}(Y_0)
+$$
+
+に加え、指定された滑らかな偏極CY3の滑らかな豊富因子補空間 $X\setminus H$ と $M(Y_0)$ を同定することである。abstract descent、数値不変量、dual complexだけからこの同定を推論しない。最初の適用クラスはtoricモデル、境界内の曲線のblow-up、正値性・横断性など、HMSの成立とは独立に検査できる条件で定める。
+
+次に相対Fukaya圏で $H$ と交わる円板を数える変形と、$\mathcal Y/R$ のlog smoothingを比較する。一次のKodaira–Spencer、障害、高次変形、基底変更、bounding cochainsとgeneric fiberの生成を分けて証明し、
+
+$$
+\mathcal F(X,\omega;\Lambda)\simeq\operatorname{Perf}(\mathcal Y_\eta)
+$$
+
+を目指す。$q=0$ の同値は族の同値を自動的に与えない。HK25 Theorem 1.2の二次元の結果は手本だが、その変形理論・分類を三次元へ移したとはしない。
+
+### 局所操作と標識付き変形
+
+最初の一般目標は、境界内の曲線のblow-upを、境界切断・Orlov成分・cup・restriction・全strataに適合するWeinstein操作として実現することである。例外因子を境界に入れない操作では開補空間も変わるため、一律の不変性を求めない。正種数中心ではOrlov成分 $\operatorname{Perf}(C)$ を保持し、通常のtilting代数の存在を一般論の仮定にしない。
+
+固定したambient $A$ と $P$ に対する $\theta_s$ の分類、非標識の幾何的moduli、非標識の圏の変形は別問題である。Seidel Lemma 2.12によるobject-level uniquenessだけからderived deformation functorの同値を推論しない。$H^0(-K_V)=\mathbb C^{30}$ は切断空間であり、scalar・ambient automorphism・marking忘却の同一視を整理する。smooth K3切断を含む全切断空間を一様なexact stop変形で実現したとはしない。非自明な族を扱うには係数・B-field・bulk・curvature等の対応する構造を指定する。現在のpencil $s_\tau$ は $\tau\ne0$ で対が同型となるため、それだけで非自明な幾何学的mirror mapを構成したとはしない。
+
+### Hodge理論の目標
+
+族の相対HMSから、次数と完備化を整えたcyclic realizationについて、Getzler–Gauss–Manin接続とhigher-residue pairingを鏡のGauss–Manin接続とpairingへ対応させる。その後log extension、nearby cycles、整数markingを加えて、
+
+$$
+\bigl(H^3_{\lim}(\mathcal Y_\eta;\mathbb Z)/\mathrm{tors},
+F^\bullet_{\lim},W_\bullet(N),N,Q\bigr)
+$$
+
+を比較する。鏡の周期、整数周期の標識を固定したmirror map、Yukawa結合と種数0の数え上げを到達点とする。正規化の選択を忘れてcanonical座標を主張しない。
+
+Fukaya圏のcyclic realizationが自然に与えるのはA-modelのquantum VSHSであり、元の複素多様体の古典的Hodge filtrationではない。シンプレクティックな圏が一定のまま元の複素構造を動かせるため、裸のwrapped圏から元の一般のMHSを復元する定式化は採用しない。比較対象は、指定した相対構造・変形・整数markingを伴う圏から構成するミラー側のHodge理論である。
+
+特異中心の $\operatorname{Perf}(Y_0)$ やその通常のperiodic cyclic homologyだけで、選択した平滑化のLMHSは定まらない。平滑化の族とlog nearby-cycle realizationを別に構成する。複素化で消えるtorsionをcyclic homologyから復元せず、整数K理論等の比較は別に扱う。
+
+[Ganatra–Sheridan, arXiv:2511.04498](https://arxiv.org/html/2511.04498v1), Theorems 1.15–1.17は、同論文の構成条件とsmooth subcategory・grading等の仮定のもとで接続・pairingを保つVSHS比較を与える。本研究の未解決点は、その一般原理ではなく、NC貼り合わせから得る実際の相対圏への適用、log極限・整数構造との互換である。[Iritani, arXiv:0903.1463](https://arxiv.org/abs/0903.1463)のK理論・Gamma classによる整数構造は設計の模型であり、そのtoricの定理を一般CY3へ直接用いない。
+
+局所LGの値、反標準切断、CY3の平滑化変数を区別する。局所Fano/LGの消滅格子は最終的なコンパクトCY3の $H^3$ と同じものではない。K3のType IIIモノドロミーと、CY3の最大指数のモノドロミーも区別する。
+
+### 公表単位と一般性
+
+最初の完成目標は、現在の $V=\operatorname{Bl}_{\mathbb P^1}\mathbb P^3$ と指定非toric四成分境界に対する相対HMSである。次に曲線blow-upの操作定理と一つの実際の大域適用をまとめ、最後に族・周期・整数・log極限へ進む。五次は構成全体の検証例とし、[GHHPS, arXiv:2406.05272](https://arxiv.org/abs/2406.05272)等の既存compact HMSと比較する。一般係数、非Fermat表示、高Picard数だけで新しい適用範囲とはしない。
+
+Gross–Siebert側の壁越えとFloer側の接着の比較は、上記構成をさらに強める課題である。Argüzのmirror equationsとAAK比較を既知入力とし、指定コンパクト化の相対関手と大域平滑化を保つHMSへ持ち上げる。文献の仮定と適用限界は [文献比較](literature-review.md) を参照する。
 
 ## 三次元の相対HMSと貼り合わせ
 

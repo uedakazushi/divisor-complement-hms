@@ -1,12 +1,14 @@
 # divisor-complement-hms
 
-2026-12-12 / v0.6
+2026-12-12 / v0.7
 
 **最初に [研究方針：00_research_plan.md](00_research_plan.md) を読む。** 現在の目標、主張の確実性、優先する次の課題をそこにまとめる。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本リポジトリのmainを、因子補空間HMSと圏論的復元に関する現行資料の正本とする。
 
 ## 現在の内容
 
-**主目標は [Lekili–Ueda, arXiv:2111.06541](https://arxiv.org/abs/2111.06541) のCY三次元因子補空間への拡張である。** 最大正規交叉Calabi–Yau曲面境界を持つlog CY3対の相対HMSを構成し、境界pushforwardとcup関手、全strataの整合を保って部品を貼り合わせる。得られたWeinstein多様体と所望の豊富因子補空間を同定することまでを目標とする。既に得た不変量の成果は独立した論文として保持し、鏡の構成と相互に検証する。
+**主目標は、最大退化から三次元の因子補空間HMSを構成し、平滑化後のコンパクトHMSへ延長することである。** 局所の一般定理として、境界内の曲線のblow-upと両立する射影的log CY3対の相対HMSを目指す。境界pushforwardとcup関手、全strataの整合を保って実際のWeinstein部品を貼り、得られた空間と指定された滑らかな豊富因子補空間を同定する。最終的には、族のcyclic realization・接続・pairingを整数markingとlog nearby cyclesへ延長し、ミラーの周期・モノドロミー・極限混合Hodge構造を比較する。これらは研究目標であり、現在の局所計算から証明済みとはしない。段階と達成基準は [研究方針](00_research_plan.md)、精密な定式化は [研究ノート](research/notes.md#研究全体の目標と達成基準) にある。
+
+[Lekili–Ueda](https://arxiv.org/abs/2111.06541)とHacking–Keatingの二次元構成、既知のtoric／cluster相対HMSとdescent、Batyrev型compact HMS、Ganatra–SheridanのVSHSを入力として区別する。既に得た不変量の成果は独立した論文として保持し、鏡の構成と相互に検証する。
 
 - **三次元相対HMSの最初の部品。** $Y=\operatorname{Bl}_C\mathbb P^3$、$C=\{x_0=0,x_1+x_2+x_3=0\}$、$D$ は四座標平面のstrict transformの和。境界の整数格子から $H^2(D;\mathbb Z)\simeq\mathbb Z(0)\oplus\mathbb Z(-1)^2$ の分裂を確認し、Hacking–KeatingのTheorems 2.22, 2.52による境界HMSを適用できる。入力となる開部分 $U=Y\setminus D\simeq\{uv=1+x+y\}\subset\mathbb A^2\times\mathbb G_m^2$ の開鏡は既知で、$M=\{(a,b,c,t)\in\mathbb A^3\times\mathbb G_m:abc=1+t\}\simeq\mathbb A^3\setminus\{abc=1\}$。[Gammage, arXiv:2105.12863v2](https://arxiv.org/abs/2105.12863v2), Theorem 1.2のstable polarizationのもとで $\mathcal W(M)\simeq\operatorname{Coh}(U)$ を得る。
 - **先行研究から絞った相対構成。** 既知のtoric／clusterの相対HMSには、全境界pushforwardとstop removalまで含むものがある。候補 $W=a+b+c+(abc-1)^{-1}$ も、$T_M=\{ab\ne0\}$ 上で $z=(abc-1)^{-1}$ とすると標準toric LG多項式 $a+b+z+(ab)^{-1}+(abz)^{-1}$ に一致する。残る課題は $T_M\subset M$ の部分コンパクト化と指定した四成分境界を比較し、境界鏡の幾何実現・cup–$i_*$・全strata・指定 $X\setminus H$ の同定を証明すること。この対を直ちに扱う完成定理は今回の調査では確認できなかったが、新規性の確定とはしない。[先行研究調査](research/literature-review.md) に定理・仮定・版・適用限界をまとめる。
