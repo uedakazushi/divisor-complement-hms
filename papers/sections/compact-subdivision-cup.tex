@@ -1,0 +1,190 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.30
+\subsection{分岐の指標とcup積}
+
+$\rho:\boldsymbol\mu_d\to\C^\times$を標準指標とする。
+$Y$上では$s\mapsto\zeta s$の引き戻しで作用を定める。
+$U$上では$H_1(U;\Z)=\Z/d$であり、winding一の軌道を生成元に取る。
+実際、対の列で$H_2(X;\Z)\to\Z$は$[D]$との交点数であり、
+弱Lefschetzでその像は$d\Z$である。
+各周期軌道のホモロジー類が$k$なら$\zeta^{-k}$倍する。
+Floer方程式の解の境界から、微分と継続では類が保たれ、
+積では加法的だから、この作用は$\SH^*(U)$の代数に定まる。
+軌道の向きの逆の規約では指標を逆にする。
+
+\begin{proposition}[指標付きの比較]\label{prop:subdivision-action}
+定理\ref{thm:subdivision-hh}の三つの空間は、
+各次数で$\boldsymbol\mu_d$の表現として同型である。
+表現環上の共通の級数は
+\[
+  1+(e_d+1)z^3+
+       \frac{\rho^{-1}z^2}{1-\rho^{-1}z^2}
+            \big(1+(B-1)(z^2+z^3)+z^5\big)
+\]
+である。系\ref{cor:subdivision-hh-module}の加群同型も同変に選べる。
+\end{proposition}
+\begin{proof}
+$\SH$側は定理\ref{thm:all-dim-log-degeneration}による。
+winding $k$の商での指標は$\rho^{-k}$で、各次数の有限濾過は
+群表現として分裂する。有界連接圏からの制限も引き戻しと両立する。
+
+命題\ref{prop:subdivision-family}の開交叉上で作用は旧開交叉上の
+トーラス束の各fiberの平行移動である。従ってコンパクト台付き高次直像には
+恒等的に作用する。Leray列と開交叉による濾過を使い、
+有限群表現の半単純性から$H^*(Y;\C)$への作用は恒等である。
+補題\ref{lem:subdivision-forms}により$H^i(B^j)$も同様である。
+$H^i(Q^1)$には留数の完全列から、次に$H^i(L^1)$にも恒等的に作用する。
+$L^3$は旧相対体積形式の引き戻しで不変に自明化される。
+ここでcrepantな同型は一般fiberでの自然な基底変更の延長なので同変である。
+従って双対性と商の列から$H^i(L^j),H^i(Q^j)$の全てで作用は自明である。
+
+補題\ref{lem:subdivision-koszul}の$C^j\to A^j$には$s$倍が入る。
+従って同変な完全列は
+\[
+ 0\to Q^{j-1}\otimes\rho\to R^j\to Q^j\otimes\rho\to0
+\]
+であり、$H^i(R^j)$は指標$\rho$を持つ。
+$D^p$の$A^j$の項は余法線$s$のdivided powerを伴い、
+さらに$\rho^{p-j}$を掛ける。
+従ってSerre双対後には、$B^j$の部分は自明、$R^j$の部分は
+$\rho^{-(p-j+1)}$である。定理の二つの表を足すと所望の式を得る。
+次数二の$u$の指標は$\rho^{-1}$であり、
+系\ref{cor:subdivision-hh-module}の各補空間を同変に選べばよい。
+\end{proof}
+
+\begin{lemma}[次数三と四の完全対]\label{lem:subdivision-perfect}
+$H^*=\HH^*(\Perf(Y))$、$u=\kappa$とする。積は完全対
+\[
+ \frac{H^3}{\ker(u:H^3\to H^5)}\ \otimes\
+ \frac{H^4}{\C u^2}\ \longrightarrow\ \frac{H^7}{uH^5}
+                 \simeq\C
+\]
+を与える。
+\end{lemma}
+\begin{proof}
+全空間$V$は完備化前の代数的近傍とし、必要なら基底を縮めて
+$\omega_V$を自明にする。
+$j=i\times 1:Y\times Y\to V\times Y$、$\Gamma=j(\Delta)$とする。
+$\Gamma$は$V\times V$の対角を第二変数で$Y$に制限したものであり、
+対角が第二射影について平坦なので導来制限と通常の制限は一致する。
+従って系\ref{cor:subdivision-hh-module}の$K$は
+$\mathbf L j^*\mathcal O_\Gamma$である。随伴により
+\[
+  J^m=\Ext^m_{V\times Y}(\mathcal O_\Gamma,\mathcal O_\Gamma).
+\]
+式\eqref{eq:subdivision-diagonal-action}の$H^m\to J^m$は
+随伴の余単位での前合成なので、$j_*$の誘導する環準同型である。
+
+$\Gamma$は$Y$上滑らかな相対次元四の射の切断であり、
+正則埋め込みである。従って$\mathcal O_\Gamma$はproperな台を持つperfect複体である。
+$V\times Y$はGorenstein、標準束自明、次元七なので、
+Serre双対性は$J^3\times J^4\to J^7\simeq\C$を完全対にする。
+ここでは$V$を射影的にコンパクト化し、台の近傍での双対化複体を使ってもよい。
+
+$H^3\simeq J^3$、$H^4/\C u^2\hookrightarrow J^4$、
+$H^7/uH^5\simeq J^7$なので、積は第二変数で非退化である。
+第一変数で$u$が消す部分は、$H^7$上の$u$倍が単射なので積を零にする。
+二つの商の次元はともに$B-1$であり、主張が従う。
+\end{proof}
+
+\begin{lemma}[再細分における次数三の全射性]\label{lem:subdivision-refine}
+任意の正整数$d,n$に対し、再細分による射$f:Y_{nd}\to Y_d$は
+次数三で全射となる次数付き環準同型
+\[
+ r:\HH^*(\Perf(Y_{nd}))\longrightarrow\HH^*(\Perf(Y_d))
+\]
+を誘導する。
+\end{lemma}
+\begin{proof}
+$Y'=Y_{nd}$、$Y=Y_d$と書く。高さ一の単体で座標を$n$倍すると、
+旧分割の壁は全て新分割の壁に含まれる。
+全空間での$s=s'{}^n$の基底変更後、各アフィン錐をさらに細分して得る射は
+単項式の比の制限で貼り合う。すなわち、新しい各錐の上で旧イデアルの
+各因子が単項式一つで生成され、正規化への持ち上げが一意である。
+各旧チャートで基底変更後の横断模型は再び$\prod x_i=s'{}^n$である。
+命題\ref{prop:subdivision-family}の文字ごとの直像計算と$s'$倍のconeから
+$Rf_*\mathcal O_{Y'}=\mathcal O_Y$となる。
+各旧成分には、対応する旧頂点を$n$倍した新頂点の成分が固有双有理に写る。
+実際、旧一重開交叉の上では中心は変わらない。
+
+$g=f\times f$とし、新旧の対角を$\Delta',\Delta$と書く。
+$Rg_*\mathcal O_{\Delta'}=\mathcal O_\Delta$より自己Extに$Rg_*$を用いて
+$r$を得る。$T_Y=\mathbf L\Delta^*\mathcal O_\Delta$と置く。
+次数三での$r$は、Serre双対で
+\[
+ H^0 R\Gamma(Y,T_Y)\ \longrightarrow\ H^0 R\Gamma(Y',T_{Y'})
+\]
+の双対に、非零スカラーを除き等しい。
+実際、$\mathbf Lg^*\mathcal O_\Delta\to\mathcal O_{\Delta'}$の
+随伴による射を用いると、$r$は
+$T_{Y'}\to\mathcal O_{Y'}[3]$に対し
+\[
+ \mathbf Lf^* T_Y=\mathbf L\Delta'{}^*\mathbf Lg^*\mathcal O_\Delta
+ \longrightarrow T_{Y'}\longrightarrow\mathcal O_{Y'}[3]
+\]
+を合成して再び随伴を取る操作である。
+$H^3(\mathcal O_Y)\to H^3(\mathcal O_{Y'})$は同型なのでtraceの
+規格化の差しか生じない。最初の射はアフィン上で両側bar解像の
+各因子に環準同型を施すもので、導来HKRの自然な引き戻しである。
+
+$H^0 R\Gamma(Y,T_Y)$は各成分への制限の直和に単射する。
+実際、定理\ref{thm:subdivision-hh}の計算で$m=3$に寄与するのは
+$p=j=i$の$H^p(B^p)$だけである。
+この同定は$D^p\to\Omega^p_Y\to B^p$による。
+補題\ref{lem:subdivision-forms}で$H^{2p}(Y)$は重み$2p$に純粋なので、
+交叉のスペクトル系列で各成分の$H^{2p}$の直和に単射する。
+その$\Gr_F^p$を取ったのが上記の制限である。
+旧成分への固有双有理射による引き戻しは、滑らかな射影多様体間の
+次数一の写像なので、射影公式によりコホモロジーに単射する。
+従って新成分への制限との可換性から、$T_Y$の大域切断の次数零で
+上の写像は単射である。これで$r$の全射性が従う。
+\end{proof}
+
+\begin{theorem}[五次の高次切断と細分した中心のcup環]\label{thm:subdivision-cup}
+$d\ge2$ならば、$\boldsymbol\mu_d$同変な次数付き代数同型
+\[
+ \HH^*(D^b_{\mathrm{coh}}(Y_d))\simeq
+ \HH^*(\Perf(Y_d))\simeq\SH^*(X\setminus D;\C)
+\]
+が存在する。次数二では指定した非零元を互いに対応させられる。
+\end{theorem}
+\begin{proof}
+$H^*=\HH^*(\Perf(Y_d))$とし、$u$は系\ref{cor:subdivision-hh-module}の
+次数二の元とする。まず
+\[
+                            H^3 H^3=0
+\]
+を示す。$d\ge4$では命題\ref{prop:subdivision-action}より、
+$H^3$の指標は自明、$H^6$には$\rho^{-2},\rho^{-3}$しかない。
+一般の$d$には$nd\ge4$となる$n$を取り、
+補題\ref{lem:subdivision-refine}の次数三での全射性と乗法性を使う。
+この議論は次数二の生成元の引き戻しやその保存を要しない。
+
+$H^4$の$\rho^{-1}$部分を$W$、$H^7$の$\rho^{-1}$部分を$\C\tau$とする。
+実際、他の部分はそれぞれ$\C u^2,uH^5$で指標$\rho^{-2}$を持つ。
+従って$H^3 W\subset\C\tau$で、補題\ref{lem:subdivision-perfect}から
+$H^3$の$u$倍の核を除けば完全対となる。
+$W^2$の指標は$\rho^{-2}$、$H^8=u^2W\oplus\C u^4$の指標は
+$\rho^{-3},\rho^{-4}$なので、$d>2$では$W^2=0$である。
+$d=2$でも$W^2\subset\C u^4$である。
+$a,b\in W$で$ab\ne0$なら、$a$と独立な$c\in W$を取ると
+$(ab)c=a(bc)$が$u^4$倍の単射性に反する。
+よって$W^2=0$であり、$\tau$は$H^3 W$の積なので
+$H^3,W,\tau$との積は全て零となる。
+
+$\SH$側でも同じ表示が得られる。
+$H^3(U)$の積はwinding零の部分で消える。
+$W$には$H^2(S)t$の同変な持ち上げを取る。
+その二つの積はwinding二で$H^4(S)t^2=0$に入り、
+それより低いwindingに次数八はない。
+$H^3(U)$との積は$H^5(S)t$を与え、
+$H^3(U)\to H^3(S)$の全射性と$S$のPoincar\'e双対性より
+同じ完全対となる。winding零に次数七の補正はない。
+従って次数三で$u$倍の核とその補空間の基底を取り、
+次数四で双対な基底を取れば、系\ref{cor:subdivision-hh-module}の
+全ての生成元の積と指標が一致する。
+有界連接圏からの制限は積と作用を保つ。
+\end{proof}
+
+ここで構成したのは基底を選んだ抽象的な環同型である。
+中心の関手による実現、Gerstenhaber括弧やBV作用素の保存は別の問題である。

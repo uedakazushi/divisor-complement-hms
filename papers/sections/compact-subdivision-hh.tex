@@ -1,0 +1,494 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.30
+\section{細分した五次鏡の中心のHochschildコホモロジー}
+\label{sec:subdivision-hh}
+
+命題\ref{prop:subdivision-family}の$Y_d$が高次切断の鏡であるための
+全次数の次元条件を検証する。以下の計算で中心のHMSは仮定しない。
+$\chi$は位相的Euler数とし、開集合にはコンパクト台を使う。
+
+\begin{theorem}[細分した中心の全次数の次元]\label{thm:subdivision-hh}
+$d\ge1$とし、$e_d=200+50d+5d^3$と置く。$\chi(Y_d)=e_d$であり、
+$a_m=\dim_\C\HH^m(\Perf(Y_d))$は次の通りである。
+\[
+\begin{array}{c|ccccccc}
+m&0&1&2&3&4&5&\ge6\\ \hline
+a_m&1&0&1&e_d+1&e_d-202&e_d-203&e_d-202
+\end{array}
+\]
+負次数では零である。$X$を滑らかな五次三次元多様体、
+$D\in|\mathcal O_X(d)|$を滑らかな切断とすると、全ての$m$で
+\[
+ a_m=\dim_\C\HH^m(D^b_{\mathrm{coh}}(Y_d))
+     =\dim_\C\SH^m(X\setminus D;\C).
+\]
+特に$a_4=5d^3+50d-2=b_2(D)$である。
+\end{theorem}
+
+証明は三段階に分ける。まずトーリック解消でEuler数を計算する。
+次に中心の通常の微分形式と対数微分形式を比較する。
+最後に余接複体の導来外冪を使い、特異 locusから来る高次数の項を調べる。
+族は原点での完備化の前に小円板上で扱ってよい。
+
+\subsection{トーリック軌道とEuler数}
+
+\begin{lemma}\label{lem:subdivision-euler}
+$\Y_d$の滑らかな近傍fiber $M$は
+$b_1=0,\ b_2=101,\ b_3=4,\ \chi=200$を満たす。
+中心について$\chi(Y_d)=e_d$である。
+\end{lemma}
+\begin{proof}
+第\ref{sec:compact-fermat}節の五次の方程式$F_t=0$を
+$\Pp^4$で切ったものを$Z(t)$、粗商を$T(t)=Z(t)/G$と書く。
+まず解消前のトーリック軌道で、非零の座標が$k$個のときを考える。
+$G$を五つの五乗根の積が一である群を対角部分群で割ったものと書くと、
+安定化群は残りの$5-k$座標に積が一の五乗根を掛ける群である。
+従って$k\le4$では横断錐は正象限で、格子は
+\[
+ \left\{(m_i/5)_{i=1}^{5-k}\ \middle|\ m_i\in\Z,\quad
+                                    \sum_i m_i\equiv0\pmod5\right\}.
+\]
+高さ一の切り口は一辺を格子長五にした標準単体である。
+射影的crepant解消ではこれを単模細分するから、
+点の逆像のEuler数は$5^{4-k}$である。実際、逆像は内部に相対内部を持つ
+小単体に対応するトーラスの和で、頂次単体だけが寄与する。
+各軌道上でこの記述は積になる。軌道のトーラスへの商写像を
+格子で分裂させて作用で移せばよい。超曲面は全変換だから、
+この積を$T(t)$との交わりに制限できる。
+
+まず$t\ne0$を十分小さく取る。$Z(t)$は滑らかで、
+$k=1$の点はない。$k=2,3$の各軌道と$T(t)$との交わりは、
+非零座標の五乗を同次座標にして、それぞれ一点、
+$\Pp^1$から三点を除いた曲線となる。
+ここで欠けた座標を使って五乗根の積を一にできる。
+$k\ge4$では解消は同型である。
+重み多項式
+\[
+ P_c(B;z)=\sum_{i,l}(-1)^i\dim\Gr^W_l H^i_c(B;\Q)\,z^l,\qquad
+ \ell=z^2=P_c(\A^1;z)
+\]
+の加法性と乗法性を使う。
+$k=3$での点の逆像は五点と四つの一次元トーラスからなり、
+多項式は$1+4\ell$である。$k=2$では三角形の単模細分に
+小三角形が25、内部辺が30、内部頂点が6あるから、
+逆像の多項式は$25+30(\ell-1)+6(\ell-1)^2=1+18\ell+6\ell^2$である。
+従って
+\[
+ P_c(M;z)-P_c(T(t);z)
+ =10(18\ell+6\ell^2)+10(\ell-2)4\ell=100\ell+100\ell^2 .
+\]
+有限商の引き戻しで$H^*(T(t);\Q)=H^*(Z(t);\Q)^G$である。
+これは有限直像の不変部分で定数層を復元できることによる。
+従って左辺の両空間で各次数のコホモロジーは純粋であり、
+弱Lefschetzと合わせて$b_1(M)=0,\ b_2(M)=101$を得る。
+
+有限群の固定点公式で$\chi(T(t))$を求める。
+恒等元の寄与は滑らかな五次の$\chi(Z(t))=-200$である。
+非自明な元について同じ固有値を持つ座標の最大個数は三である。
+指定した三座標で固有値が等しい非自明な元は四個、
+指定した二座標がちょうど一つの固有空間を張る元は
+$24-3\cdot4=12$個である。前者の座標平面上にはEuler数$-10$の
+滑らかな平面五次曲線、後者の座標直線上には五点がある。
+一点だけの座標軌道は寄与しない。よって
+\[
+ \chi(T(t))=\frac{-200+10\cdot4\cdot(-10)+10\cdot12\cdot5}{125}=0.
+\]
+従って$\chi(M)=200$、Poincar\'e双対性から$b_3(M)=4$である。
+
+次に$t=0$とする。$x_0=1$の原点の逆像はEuler数125を持つ。
+残りの四座標の一部だけが非零なら、五乗を座標とする商上で
+非零座標の和が零となり、同時スカラー倍の自由な作用により寄与は零である。
+全て非零なら$p=x_1x_2x_3x_4$として$z_i=x_i^5/p$は商のトーラス座標である。
+実際、$\prod z_i=p$から全不変単項式を復元できる。
+方程式$1+\sum z_i=0$のEuler数は包含排除で$-1$となる。
+$x_0=0$上では、非零座標を$k=2,3,4$個指定するごとに、
+五乗を座標とする射影的な商で座標超平面を除いた超平面が現れ、
+Euler数は$(-1)^{k-2}$である。以上より
+\[
+ \chi(Y_H)=125-1+6\cdot25-4\cdot5+1=255 .
+\]
+
+$Y_H$でちょうど$j$成分が通る部分のEuler数を$c_j$とする。
+半安定座標で近接fiberの局所模型は$(S^1)^{j-1}$とホモトピー同値なので、
+近接サイクルのEuler数を各部分で足し合わせると$c_1=\chi(M)=200$となる。
+三重交叉はそれぞれ$\Pp^1$に二つの四重点を持つので$c_3=0$、
+$c_4=5$であり、従って$c_2=50$である。
+命題\ref{prop:subdivision-family}の細分ではこの$j$重部分上で
+点の逆像のEuler数は$d^{j-1}$となる。やはり横断単体の
+頂次の小単体だけを数えればよい。これで
+$\chi(Y_d)=\sum_j c_jd^{j-1}=200+50d+5d^3$を得た。
+\end{proof}
+
+\subsection{中心の通常の形式と対数形式}
+
+$V=\Y_d,\ Y=Y_d$と略記し、$Y$の成分数を$v$、$b=b_4(Y)$とする。
+微分形式は$\C$上で取り、
+\[
+ A^j=\Omega^j_V|_Y,\qquad E^j=\Omega^j_V(\log Y)|_Y,\qquad
+ L^j=\bigwedge^j(E^1/\mathcal O_Y\,d\log s)
+\]
+と置く。$B^j$は$\Omega^j_Y$の各成分の微分形式の直和への像とする。
+これらの層の添字が負なら零とする。以下、表の各行は
+$h^i=\dim H^i(Y,-)$を$i=0,1,2,3$の順に並べたものである。
+
+\begin{lemma}\label{lem:subdivision-forms}
+$B^j$は自然に$L^j$の部分層になり、$Q^j=L^j/B^j$と置くと
+\[
+\begin{array}{c|rrrr|rrrr|rrrr}
+ &\multicolumn{4}{c|}{B^j}&\multicolumn{4}{c|}{L^j}&
+   \multicolumn{4}{c}{Q^j}\\
+j\backslash i&0&1&2&3&0&1&2&3&0&1&2&3\\ \hline
+0&1&0&0&1&1&0&0&1&0&0&0&0\\
+1&0&v+100&0&0&0&101&1&0&v-1&0&1&0\\
+2&0&0&b&0&0&1&101&0&0&b-100&0&0\\
+3&0&0&0&v&1&0&0&1&1&0&v-1&0
+\end{array}
+\]
+となる。さらに$\chi(Y)=100+2v+b$である。
+\end{lemma}
+\begin{proof}
+\paragraph{通常の形式.}
+$Y^{[a]}$を$(a+1)$重閉交叉の非交和とする。
+$B^j$は$\Omega^j_{Y^{[a]}}$の交代制限複体で解像される
+（各項は$Y$に押し出す）。実際、半安定座標で各微分単項式について、
+その微分に含まれない成分の局所方程式だけを残した
+構造層の交代解像になる。従ってDeligneの固有な単体的解像による
+混合Hodge構造\cite[\S8.1, 特に(8.1.9), (8.1.20), \S8.2]{DeligneHodgeIII}で
+\[
+ H^i(B^j)=\Gr_F^j H^{i+j}(Y;\C),\qquad
+ E_1^{a,l}=H^l(Y^{[a]};\Q)\ \Longrightarrow\ H^{a+l}(Y;\Q)
+\]
+となり、後者は$E_2$で退化して重み$l$の部分を計算する。
+ここで正規化の\v{C}ech解像を交代化すると上記の交叉複体になる。
+全閉交叉は有理で双対複体は$S^3$だから、
+$H^1(Y)=0$、$H^2(Y)$は型$(1,1)$で成分への制限が単射、
+$\Gr^W_0 H^3(Y)$は一次元である。$H^6(Y)$は型$(3,3)$で次元$v$である。
+
+全空間が滑らかな射影的退化に対するClemens--Schmid列
+\cite[Theorem~5.3, (5.11), Proposition~5.5(i)]{KerrLazaCS}を用いる。
+$T$をモノドロミーとし、下添字$T$は余不変部分、上添字$T$は不変部分とすると
+\[
+ 0\to (H^{k-2}_{\lim})_T(-1)\to H_{8-k}(Y)(-4)
+ \to H^k(Y)\xrightarrow{\mathrm{sp}}(H^k_{\lim})^T\to0
+\]
+が完全で、$\ker\mathrm{sp}$は重み$k$の純粋な部分である。
+$H^5(M)=0$かつ各成分の$H^5$が零なので$H^5(Y)=0$となる。
+従って$k=3$で$\mathrm{sp}$は単射である。
+論文II\cite[\S4]{CompanionII}の五次の最大冪零性と
+命題\ref{prop:subdivision-family}により対数モノドロミーの三乗は非零である。
+$b_3(M)=4$だから不変部分は一次元で、$H^3(Y)=W_0H^3(Y)$となる。
+
+$H^2(M)$は型$(1,1)$である。実際、$H^2(Y,\mathcal O_Y)=0$は
+交叉複体から従い、半連続性を使える。
+相対偏極を固定するモノドロミーは原始部分の負定値形式を保ち、
+半安定性から冪単なので恒等である。$H^4(M)$でも同じである。
+よって$k=2$の完全列から$b_2(Y)=101+v-1$となる。
+また$H^4(Y)$の特殊化の像は$H^2(Y)$と相対偏極との積から全て得られる。
+これは滑らかなfiberのhard Lefschetzによる。
+核は重み四で、$\Gr^W_4 H^4(Y)$は有理三次元成分の$H^4$の部分空間なので
+型$(2,2)$である。これで$B^j$の表と$\chi(Y)=100+2v+b$が従う。
+
+\paragraph{対数一形式.}
+$A^j$から$E^j$および$L^j$への写像の核は、
+いずれも各成分の一般点で零になる切断全体である。
+実際、標的は局所自由であり、中心の滑らかな部分では両写像とも
+通常の中心への制限を経由してその像と同型を与える。
+よって両方の像を$B^j$と同定できる。
+成分を$Y_\alpha$と書くと、留数により
+\[
+ E^1/B^1=\bigoplus_\alpha\mathcal O_{Y_\alpha},\qquad
+ 0\to\mathcal O_Y\xrightarrow{\mathrm{diag}}\bigoplus_\alpha\mathcal O_{Y_\alpha}
+ \to Q^1\to0 .
+\]
+従って$Q^1$の行を得る。$H^0(Q^1)\to H^1(B^1)$は、
+各成分の局所方程式の$d\log$の差から、
+共通の定数倍を除き$\mathcal O_V(Y_\alpha)|_Y$の第一Chern類を与える。
+これは単射である。実際、相対豊富類を$h$とすると
+$(Y_\alpha Y_\beta h^2)_{\alpha,\beta}$は行和零であり、
+非対角項は隣接時に正、他は零である。
+隣接グラフが連結なので核は定数列だけである。
+これで$L^1$の行が従う。
+
+\paragraph{二形式と三形式.}
+$L^3=\omega_Y\simeq\mathcal O_Y$であり、$L^2$の行は
+$L^1$とのSerre双対性で決まる。$B^3=\bigoplus_\alpha\omega_{Y_\alpha}$
+から$\omega_Y$への射は正規化のtraceである。
+両者は各成分の一般点で一致し、標的は局所自由だからである。
+従って$H^3$での写像は各成分のtraceの和で、特に全射となる。
+
+$H^2(B^2)\to H^2(L^2)$も全射であることを確かめる。
+指数完全列と$H^2(\mathcal O_Y)=0$から、
+$H^2(Y;\C)$は線束の第一Chern類で張られる。
+その遷移関数の$d\log$は$H^1(B^1)$を張る。
+実際、成分への制限で通常の第一Chern類を与え、
+$H^2(Y;\C)$の制限は単射で両空間の次元は等しい。
+これにより$a\in H^2(Y;\C)$の像を$\bar a\in H^1(B^1)$と書く。
+任意の$a,a'$に対し$\bar a\,\bar h\,\bar a'$を$H^3(L^3)$に送って
+traceを取ると、一定の非零倍を除き
+\[
+ \sum_\alpha\int_{Y_\alpha}a\,h\,a'
+   =\int_M\mathrm{sp}(a)\,h|_M\,\mathrm{sp}(a')
+\]
+となる。右辺への等号は、小円板上の全空間が中心に変形収縮することと、
+近傍fiberの基本類が重複度一の成分の和に特殊化することによる。
+右辺の双線型形式は特殊化の全射性とhard Lefschetzにより階数101である。
+左辺の積は$H^2(B^2)$に入る$\bar a\,\bar h$を$H^2(L^2)$に送って計算でき、
+後者は次元101だから全射性が従う。
+各$j$で商を取る長完全列から残りの$Q^j$の行を得る。
+\end{proof}
+
+\subsection{余接複体の導来外冪}
+
+以下では$A^j$を$ds\wedge$で結ぶ複体のコホモロジー層を
+\[
+ R^j=\ker(ds\wedge:A^j\to A^{j+1})/(ds\wedge A^{j-1})
+\]
+と書く。$R^0=0$であり、$j>4$でも零である。
+
+\begin{lemma}\label{lem:subdivision-koszul}
+次の表と次元公式が成り立つ。
+\[
+ \begin{array}{c|rrrr}
+ R^j\backslash i &0&1&2&3\\ \hline
+ 1&v-1&0&1&0\\
+ 2&v-1&b-101&0&0\\
+ 3&0&b-101&v-1&0\\
+ 4&1&0&v-1&0
+ \end{array}
+ \qquad
+ h^i(\Omega^j_Y)=h^i(B^j)+h^i(R^j).
+\]
+\end{lemma}
+\begin{proof}
+$C^j=E^j/B^j$と置くと
+\[
+ 0\to C^j\xrightarrow{\ \cdot s\ } A^j\to B^j\to0,\qquad
+ 0\to L^{j-1}\xrightarrow{d\log s\wedge} C^j\to Q^j\to0
+\]
+が完全である。第一の射は対数形式を全空間で$s$倍してから制限する。
+実際、$s=x_1\cdots x_r$の座標で、対数基底のうち
+$d\log x_i$を使う添字集合を$I$、$x_I=\prod_{i\in I}x_i$とする。
+$A^j\to E^j$はこの項で$x_I$倍であり、
+$\mathcal O_Y/(x_I)$からその核への同型は$s/x_I$倍である。
+第二の列は$E^j\to L^j$の核が$d\log s\wedge L^{j-1}$で、
+$B^j$が$L^j$に単射することによる。
+$ds\wedge:A^{j-1}\to A^j$はこの二列で
+\[
+ A^{j-1}\twoheadrightarrow B^{j-1}\hookrightarrow L^{j-1}
+ \hookrightarrow C^j\hookrightarrow A^j
+\]
+と分解する。従って$R^j=C^j/B^{j-1}$であり、
+\begin{equation}\label{eq:subdivision-residue-extensions}
+ 0\to Q^{j-1}\to R^j\to Q^j\to0,\qquad
+ 0\to R^j\to\Omega^j_Y\to B^j\to0
+\end{equation}
+を得る。
+
+第一の列は$0\to L^{j-1}\to E^j\to L^j\to0$からの商である。
+後者の連結写像を合成した
+\[
+ H^0(L^3)\longrightarrow H^1(L^2)\longrightarrow H^2(L^1)
+               \longrightarrow H^3(L^0)
+\]
+は非零である。各連結写像は対数一形式の拡大類と縮約を伴うcup積であり、
+局所分裂の差を外冪に作用させればこの記述を得る。
+従って合成は符号を除いて補題\ref{lem:log-cubic-unit}の三次積の中心への制限である。
+全ての項が一次元なので各矢印は同型となる。
+一方、$H^0(L^3)\to H^0(Q^3)$と$H^2(L^1)\to H^2(Q^1)$は同型、
+$H^1(L^2)\to H^1(Q^2)$は単射である。
+ゆえに第一の列での連結写像
+\[
+ H^0(Q^3)\longrightarrow H^1(Q^2),\qquad
+ H^1(Q^2)\longrightarrow H^2(Q^1)
+\]
+は順に単射、全射である。補題\ref{lem:subdivision-forms}の表から
+他の連結写像は零なので$R^j$の表を得る。
+第二の列で零と限らないのは$H^1(B^1)\to H^2(R^1)$だけである。
+しかし$H^1(B^1)$を張る線束の$d\log$は
+$H^1(\Omega^1_Y)$に既に定義されているので、これも零である。
+\end{proof}
+
+\begin{lemma}\label{lem:subdivision-hypercohomology}
+$D^p=\mathbf L\!\bigwedge^p\mathbb L_{Y/\C}$と置く。
+各$p\ge0$について超コホモロジーのスペクトル系列
+\[
+ E_2^{i,j-p}=H^i(Y,\mathcal H^{j-p}(D^p))
+ \ \Longrightarrow\ \mathbb H^{i+j-p}(Y,D^p)
+\]
+は$E_2$で退化する。
+\end{lemma}
+\begin{proof}
+中心の方程式は$s=0$であるから、余接複体は
+$[\mathcal O_Y\xrightarrow{ds}A^1]$である。その導来外冪は
+\[
+ D^p=\big[A^0\xrightarrow{ds\wedge}A^1\xrightarrow{ds\wedge}
+                \cdots\xrightarrow{ds\wedge}A^p\big]
+\]
+を次数$-p,\ldots,0$に置いたものとなる。ここで余法束の線の
+divided power基底を使い、$j>4$では$A^j=0$とする。
+従って$j<p$の行は$H^i(R^j)$、$j=p$の行は$H^i(\Omega^p_Y)$である。
+補題\ref{lem:subdivision-forms}と補題\ref{lem:subdivision-koszul}の表から、
+候補は$i=0,\ j=2,4$から$i=2,\ j=1,3$への$d_2$だけである。
+実際、$j<p$の行には$i=3$の項がなく、$j=3$には$i=0$の項がない。
+
+$j=2$では始域は$p=2$の場合も含めて$H^0(R^2)=H^0(Q^1)$である。
+成分$Y_\alpha$の局所方程式を被覆の各開集合上で$x_{\alpha,a}$と取る。
+先の留数による生成元は$A^2$で
+\[
+       ds\wedge d\log x_{\alpha,a}
+\]
+に持ち上がる。これは全空間上で正則であり、
+$x_{\alpha,a}/x_{\alpha,b}=u_{ab}$とすると重なりでの差は
+$ds\wedge d\log u_{ab}$である。$d\log u_{ab}$自体が$A^1$の
+\v{C}ech一次cocycleだから、これで全複体のcocycleに補える。
+よって$d_2$は零である。
+$j=4$でも始域は$H^0(R^4)$で一次元である。
+$A^4=\omega_V|_Y\simeq\mathcal O_Y$の生成元は二重交叉で
+$ds$が消えるため$R^4$で非零であり、大域的な持ち上げを与える。
+従ってここでも$d_2$は零となる。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:subdivision-hh}の証明の結び]
+$\Delta:Y\to Y\times Y$を対角とする。perfect対象の外積による
+Morita表示で$\Delta_*\mathcal O_Y$が正則両側加群に対応するので
+\[
+ \HH^m(\Perf(Y))
+ =\Ext^m_{Y\times Y}(\Delta_*\mathcal O_Y,\Delta_*\mathcal O_Y)
+ =\Ext^m_Y(\mathbf L\Delta^*\Delta_*\mathcal O_Y,\mathcal O_Y).
+\]
+この表示には対角のperfect性は要らない。
+標数零での導来HKR分解は
+\[
+ \mathbf L\Delta^*\Delta_*\mathcal O_Y\simeq\bigoplus_{p\ge0}D^p[p]
+\]
+を与える。ここでは局所完全交叉に対するHKR filtration
+\cite[\S3(a)]{ABMHKR}の分裂を使う。
+具体的には、多項式代数でHochschild鎖から
+$a_0[a_1|\cdots|a_p]\mapsto a_0\,da_1\wedge\cdots\wedge da_p/p!$
+を取ると、対角のKoszul解像からの交代化と合成して同型なので擬同型である。
+一般のアフィン環$A$の単体的多項式解像$P_\bullet\to A$に対しては、
+各段のこの自然な写像を先に$A\otimes_{P_n}-$で移してから実現する。
+各段は鎖次数で下に有界な自由複体なので擬同型は保たれる。
+左辺の鎖長$j$の項は$A\otimes_\C P_\bullet^{\otimes_\C j}$であり、
+体上のテンソル冪が実現と可換なので元の環のHochschild鎖を得る。
+右辺の$A\otimes_{P_\bullet}\Omega^p_{P_\bullet}$は導来外冪を計算する。
+関手的な解像を取ればこの比較は開制限と両立し、層としての分解が従う。
+
+$Y$は射影的Gorensteinで$\omega_Y\simeq\mathcal O_Y$である。
+各$D^p$はperfectなのでSerre双対性により
+\[
+ \HH^m(\Perf(Y))^\vee
+   =\bigoplus_{p\ge0}\mathbb H^{p+3-m}(Y,D^p).
+\]
+固定した$m$に寄与するのは$p\le m$だけであり、無限積の問題は起こらない。
+補題\ref{lem:subdivision-hypercohomology}により、
+$j\le p$の項の寄与する次数は$m=2p+3-j-i$である。
+$p=j$で$B^j$と$R^j$の両方、$p>j$で$R^j$だけを足すと
+\[
+ \sum_m a_m z^m
+  =\sum_{j=0}^4\sum_{i=0}^3 z^{j+3-i}
+     \left(h^i(B^j)+\frac{h^i(R^j)}{1-z^2}\right).
+\]
+二つの表と$100+2v+b=\chi(Y)=e_d$を代入すれば定理の次元を得る。
+有界連接圏の主張は命題\ref{prop:gorenstein-hh-restriction}による。
+
+最後に$X$の超平面類を$H$とすると$c_2(X)=10H^2$、$\int_X H^3=5$であり、
+随伴公式と弱Lefschetzから
+$b_2(D)=\int_X (c_2(X)+d^2H^2)dH-2=5d^3+50d-2$となる。
+$B=b_2(D)$と置く。$b_3(X)=204$なので
+補題\ref{lem:all-dim-gysin-betti}と定理\ref{thm:all-dim-log-degeneration}より
+\[
+ \sum_m\dim_\C\SH^m(X\setminus D;\C)\,z^m
+ =1+(203+B)z^3+
+   \frac{z^2}{1-z^2}\big(1+(B-1)(z^2+z^3)+z^5\big).
+\]
+これは上で得た級数に一致する。
+\end{proof}
+
+\subsection{次数二の生成元による積}
+
+次元に加え、次数二の元で繰り返し掛ける写像を比較できる。
+以下、$P=\C[u]$、$|u|=2$とし、$P[-j]$の生成元は次数$j$に置く。
+
+\begin{corollary}\label{cor:subdivision-hh-module}
+定理\ref{thm:subdivision-hh}の三つの次数付き代数のそれぞれで、
+次数二の任意の非零元による積を$u$の作用とする。
+$B=5d^3+50d-2$とすると、いずれも次数付き$P$加群として
+\[
+ P\ \oplus\ P[-3]^{\oplus(B-1)}
+    \ \oplus\ P[-4]^{\oplus(B-1)}
+    \ \oplus\ P[-7]\ \oplus\
+            (P/(u))[-3]^{\oplus204}
+\]
+に同型である。
+\end{corollary}
+\begin{proof}
+まず$H^m=\HH^m(\Perf(Y))$と書く。中心の埋め込み$i:Y\to V$について
+\[
+ K=\mathbf L(i\times i)^*\mathcal O_{\Delta_V},\qquad
+ \mathcal O_\Delta[1]\longrightarrow K\longrightarrow\mathcal O_\Delta
+             \xrightarrow{\ \kappa\ }\mathcal O_\Delta[2]
+\]
+と置く。後者は標準切断による三角である。
+実際、$Y\times Y$の二つの方程式のKoszul解像を$V$の対角に制限すると
+$(s,s)$のKoszul複体となり、次数$-1,0$でそれぞれ$\mathcal O_\Delta$を得る。
+従って$J^m=\Ext^m_{Y\times Y}(K,\mathcal O_\Delta)$と置けば
+\begin{equation}\label{eq:subdivision-diagonal-action}
+ H^{m-2}\xrightarrow{\ \cdot\kappa\ }H^m\longrightarrow J^m
+ \longrightarrow H^{m-1}\xrightarrow{\ \cdot\kappa\ }H^{m+1}
+\end{equation}
+が完全である。ここで対角の自己ExtのYoneda積はHochschild積である。
+
+$\mathbf L\Delta^*K=\mathbf L i^*\mathbf L\Delta_V^*\mathcal O_{\Delta_V}$
+であり、滑らかな$V$のHKR分解と$Y$でのSerre双対性から
+\[
+ (J^m)^\vee=\bigoplus_{j=0}^4 H^{j+3-m}(Y,A^j).
+\]
+このために必要な表は
+\[
+\begin{array}{c|rrrr}
+ A^j\backslash i&0&1&2&3\\ \hline
+ 0&1&0&0&1\\
+ 1&v&v+100&0&0\\
+ 2&0&b&b&0\\
+ 3&0&0&v+100&v\\
+ 4&1&0&0&1
+\end{array}
+\]
+である。実際、$C^1=\bigoplus_\alpha\mathcal O_{Y_\alpha}$であり、
+補題\ref{lem:subdivision-koszul}の証明で使った
+$0\to L^{j-1}\to C^j\to Q^j\to0$では、
+$H^1(Q^2)\to H^2(L^1)$は全射、$H^0(Q^3)\to H^1(L^2)$は同型である。
+これは同じ対数三次積の非零性による。
+従って$C^2$は$h^1=b$、$C^3$は$h^2=v+100$だけが非零であり、
+$0\to C^j\to A^j\to B^j\to0$で表が従う。
+ゆえに
+\[
+ \sum_m\dim J^m z^m=1+(e_d+1)(z^3+z^4)+z^7 .
+\]
+
+完全列\eqref{eq:subdivision-diagonal-action}で$J^2=0$なので
+$H^0\to H^2$は同型となり、特に$\kappa\ne0$である。
+$H^3\to J^3$は単射で両辺の次元が等しいため同型となり、
+$H^2\to H^4$は単射となる。$J^5=J^6=0$から、
+$H^3\to H^5$は全射、$H^4\to H^6$は同型、$H^5\to H^7$は単射である。
+$m\ge6$では$H^m\to H^{m+2}$は全射で次元が同じだから同型である。
+従って次数三で核の次元は204、次数四と七で直前の積の余核の次元は
+それぞれ$B-1$と一である。次数三で核の補空間を、
+次数四と七で像の補空間を選ぶと所望の分解を得る。
+次数二の非零元は全て$\kappa$の定数倍である。
+有界連接圏にも命題\ref{prop:gorenstein-hh-restriction}で同じ結論が従う。
+
+次に$U=X\setminus D$、$S=S(N_{D/X})$とする。
+$H^2(U;\C)=0$だから次数二の非零元のwindingに関する最高項は
+定理\ref{thm:all-dim-log-degeneration}の$t$の非零倍である。
+正のwindingに対しては$t$倍が各$H^*(S)$のコピーを
+次のコピーへ同型に移すため、$\SH^m$からの積は$m\ge4$で単射である。
+次数三から五への積では、始域のwinding零と終域のwinding一しかなく、
+非零定数倍を除いて制限$H^3(U;\C)\to H^3(S;\C)$となる。
+これは全射である。実際、コンパクトcoreを$U_c$とすれば
+$H^4(U_c,S;\C)=H_2(U_c;\C)=0$である。
+次数零と二では$t$の冪の非零性により単射となる。
+従って同じ次元表から同じ加群分解が得られる。
+この議論で積全体の同型や中心の圏同値を仮定する必要はない。
+\end{proof}

@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.29}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.30}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.29}
+\date{2026年12月12日\quad 研究草稿 v0.30}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -80,6 +80,11 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 五次の滑らかな高次切断では、二球面の二項積で一次類を検出する。
 超平面での256球面は新しい中心を生成しないが、一般fiberでは生成に使える。
 これにより高次切断での中心の同値からの延長判定を得る。
+さらに超平面の鏡の分岐基底変更を半安定化し、その一般fiberとの比較を
+高次切断の中心の同値を仮定せずに行う。
+球面と垂直因子の線束の列で二項積を計算し、細分した中心の
+Hochschild次元が補空間のシンプレクティックコホモロジー次元に
+全次数で一致することを示す。さらに$d\ge2$で分岐の指標を保つcup環同型を与える。
 
 一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
 Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
@@ -96,7 +101,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.29）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.30）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -122,6 +127,9 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 第\ref{sec:compact-periods}節では中心の同値と生成を仮定する判定を与える。
 五次の高次切断での中心の同値自体は未構成である。
 定理\ref{thm:period-quintic}は超平面での絶対圏の生成にも依存する。
+定理\ref{thm:subdivision-compact}は、特定の半安定模型で高次切断の
+中心の同値を使わず、超平面での比較とその解析的入力を使う。
+第\ref{sec:subdivision-hh}節の次元計算はこの解析的比較に依存しない。
 依存関係・検証範囲は\path{research/verification.md}に記す。
 \end{quote}
 
@@ -363,6 +371,26 @@ exact braneの台ごとに、自明な接続からの全ての正付値解の本
 曲率を保ったまま中心での生成に使う対象を加えるため、
 全ての対象が個々に持ち上がる必要はない。
 
+第\ref{sec:subdivision}節では、五次の超平面の鏡について$t=s^d$により
+生じる特異点を、区間和で定まる射影的な細分で解消する。
+命題\ref{prop:subdivision-window}では、新しい中心の生成系を
+旧中心の生成系の引き戻しと垂直因子による高々三種類の追加の捻りで与える。
+他方、補題\ref{lem:subdivision-relative}では
+Perutz--Sheridan\cite{PerSher}の補助因子を二つの領域に共通に使い、
+旧生成系の小相対変形の全次数の比較を得る。
+定理\ref{thm:subdivision-compact}は、この部分だけを使って
+高次切断での一般fiberの同値を与える。
+定理\ref{thm:graph-chain}と命題\ref{prop:subdivision-chain}では
+$d+1$個の球面と線束の二項積が同じ表示を持つことを示す。
+しかし命題\ref{prop:graph-obstruction}の多変数での一次類により、
+この球面族を加えても中心のHMSの生成系としては不十分である。
+第\ref{sec:subdivision-hh}節では、Clemens--Schmid列と
+対数微分形式を用いて特異中心の余接複体の導来外冪を計算し、
+高次切断で必要な全次数の数値的一致を示す。
+さらに、対角の二拡大とSerre双対性で積を調べ、再細分での次数三の
+全射性を用いる。定理\ref{thm:subdivision-cup}では、$d\ge2$のとき
+分岐の指標と巻数の剰余を対応させる次数付き環同型を得る。
+
 \subsection{四次元で現れる限界と整数情報}
 
 定理\ref{thm:cy4-hilbert-collision}は、同一の四次元$X$上で
@@ -427,6 +455,9 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-two}
 \input{sections/compact-supports}
 \input{sections/compact-periods}
+\input{sections/compact-subdivision}
+\input{sections/compact-subdivision-hh}
+\input{sections/compact-subdivision-cup}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
@@ -564,6 +595,10 @@ arXiv版Theorem~3.1.
 J. Amer. Math. Soc. \textbf{23} (2010), 909--966.
 arXiv版Corollary~3.22, Theorem~4.7.
 \url{https://arxiv.org/abs/0805.0157v5}.
+\bibitem{SherBig} N.~Sheridan,
+\emph{Constructing the big relative Fukaya category and its open--closed maps},
+arXiv:2511.01656v1 (2025), \S\S1.2--1.3, 4.2, 4.7, 5.2.
+\url{https://arxiv.org/abs/2511.01656v1}.
 \bibitem{GaSh25} S.~Ganatra and N.~Sheridan,
 \emph{The cyclic open--closed map and variations of Hodge structures},
 arXiv:2511.04498v1 (2025), Remark~1.1, Definition~1.2, Theorems~1.12, 1.17.
@@ -599,6 +634,18 @@ p.~8のConventions、\S3.1の式(3.14)--(3.15).
 \emph{Geometric generation of the wrapped Fukaya category of Weinstein manifolds and sectors},
 arXiv:1712.09126v4, Theorems~1.1 and~1.4, Remark~1.3, \S11.4.
 \url{https://arxiv.org/abs/1712.09126}.
+\bibitem{DeligneHodgeIII} P.~Deligne,
+\emph{Th\'eorie de Hodge, III}, Publ. Math. IH\'ES \textbf{44} (1974), 5--77,
+\S\S8.1--8.2, (8.1.9), Proposition~8.1.20.
+\url{https://www.numdam.org/item/PMIHES_1974__44__5_0/}.
+\bibitem{KerrLazaCS} M.~Kerr and R.~Laza, with an appendix by M.~Saito,
+\emph{Hodge theory of degenerations, (I): Consequences of the decomposition theorem},
+arXiv:1901.01896v4, Theorem~5.3, (5.11), Proposition~5.5(i).
+\url{https://arxiv.org/abs/1901.01896v4}.
+\bibitem{ABMHKR} B.~Antieau, B.~Bhatt and A.~Mathew,
+\emph{Counterexamples to Hochschild--Kostant--Rosenberg in characteristic $p$},
+arXiv:1909.11437v2, \S3(a), p.~5.
+\url{https://arxiv.org/abs/1909.11437v2}.
 \bibitem{DeligneHodgeII} P.~Deligne,
 \emph{Th\'eorie de Hodge, II},
 Publ. Math. IH\'ES \textbf{40} (1971), 5--57,
