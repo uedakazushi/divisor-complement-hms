@@ -1,0 +1,157 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.41
+\subsection{補正前の球面と旧部分の有限複体だけを使う判定}
+\label{subsec:deck-test}
+
+系\ref{cor:deck-excess}で生じた障害を、完成円板を使わずに検査する。
+以下では補正前の$K_a$に対し$N(a)=VK_a$と置き、
+\begin{equation}\label{eq:deck-f}
+ f^j_{ab}:X^j_{ab}=HF^j(K_a,K_b)\longrightarrow
+        D^j_{ab}=\Hom^j_{Y_H}\big(N(a),N(b)\big)
+\end{equation}
+を旧部分への制限とする。この項の$D^j_{ab}$は旧中心上のExtである。
+$d^j_{ab}$は式\eqref{eq:star-test}の商から特異圏への射を表す。
+旧移送を固定して持ち上げを変えると、$D^j_{ab}$は同型を除き固定される。
+$X^j_{ab}$と$f^j_{ab}$は変わり得る。
+
+\begin{theorem}[旧部分への制限の次数境界]\label{thm:deck-test}
+定理\ref{thm:star-mixed}の設定で、$a=(I,0),\ b=(J,n)$とする。
+写像の族$f^*$が次数$t$までの条件を満たすとは、
+$j<t$で$f^j$が同型、$j=t$で単射となることとする。
+定理\ref{thm:outer-test}の判定は次の表の全ての条件と同値である。
+\[
+ \begin{array}{c|c|cc}
+  \text{高さと指標}&\text{組数}
+     & f^*_{ab}\text{ の }t & f^*_{ba}\text{ の }t\\ \hline
+   n=1,2\ \text{または}\ (n=3,\ I=J)&210&0&2\\
+   n=3,\ I\ne J&90&-1&\text{条件なし}
+ \end{array}
+\]
+各$K_a$について一つの旧perfect対象$J R_a$と射$\rho_a:J R_a\to K_a$を
+用意すれば、表の全ての$f^j_{ab}$を
+\begin{equation}\label{eq:deck-probe}
+       HF^j(K_a,K_b)\longrightarrow\Hom^j(J R_a,K_b),
+                            \qquad x\longmapsto x\rho_a
+\end{equation}
+で置き換えられる。$R_a$は移送した二つの旧端点から作れる。
+さらに$C_a=\operatorname{Cone}(\rho_a)$とすると、
+表の各条件は$\Hom^j(C_a,K_b)=0$（$j\le t$）で判定できる。
+逆向きには$a,b$を交換する。
+\end{theorem}
+\begin{proof}
+\paragraph{商の射の双対.}
+定理\ref{thm:star-mixed}の証明中「逆向きの三次」の
+両側barの双対の議論は補正前の二つの三球面にも適用できる。
+実際、旧部分を経由する合成の源を双対化し$[-3]$すると、
+$\mathcal E$上の二つの右加群の導来Homであり、
+合成の双対は制限そのものである。
+従って商の三角の双対から全ての整数$j$で
+\begin{equation}\label{eq:deck-defect}
+ 0\longrightarrow\coker f^{j-1}_{ab}
+    \longrightarrow (Q^{3-j}_{ba})^\vee
+    \longrightarrow\ker f^j_{ab}\longrightarrow0
+\end{equation}
+を得る。従って$Q^{>h}_{ba}=0$は$t=2-h$までの条件と同値である。
+式\eqref{eq:outer-bounds}で両端を読むと表が従う。
+
+\paragraph{一つの有限複体.}
+全てのラベル$c$で$N(c)$の層コホモロジーを次数$[l_c,u_c]$に取る。
+$a$を始点に使う全ての$b$について$2m_a>u_a-l_b+3$となる
+正整数$m_a$を取る。旧平滑化の周期射$\kappa$で
+\[
+ R_a=\operatorname{fib}\big(N(a)\xrightarrow{\ \kappa^{m_a}\ }
+                                      N(a)[2m_a]\big)
+\]
+と置く。$i:Y_H\to\Y_H$を旧中心の包含とすると、
+補題\ref{lem:tube-singular-colimit}の三角と八面体公理から
+$R_a$は$Li^*i_*N(a)[2j]$（$0\le j<m_a$）を逐次拡大したperfect対象である。
+各$Li^*i_*N(a)$は二つの旧端点の間の両向きの射のconeの直和である。
+移送前には補題\ref{lem:replace-push}を用い、移送後には
+式\eqref{eq:tube-endpoint-equivariance}の証明のように$\kappa$の
+非零定数倍による違いを吸収すればよい。
+
+$R_a\to N(a)$を式\eqref{eq:outer-two-restrictions}で$\rho_a$に持ち上げる。
+$j\le2$で、$N(a)[2m_a]$から$N(b)[j]$および$N(b)[j+1]$への
+零次の射はない。実際、
+$u_a-2m_a<l_b-3$であり、標準の$t$構造の直交性が使える。
+従って
+\[
+             D^j_{ab}\xrightarrow{\sim}\Hom^j_{Y_H}(R_a,N(b))
+                         \simeq\Hom^j(J R_a,K_b)
+\]
+である。自然性で式\eqref{eq:deck-f}は式\eqref{eq:deck-probe}になる。
+後者の写像の完全列で、式\eqref{eq:deck-defect}の中央に対応するのは
+$\Hom^j(C_a,K_b)$である。これで判定を得る。
+\end{proof}
+
+この判定には表の各向きでcompact対象間の有限個の射しか要らない。
+式\eqref{eq:deck-probe}は分裂閉包での二項積である。
+旧複体を球面に展開する場合には高次演算も現れ得るので、
+幾何的な三角形だけを数えればよいとは限らない。
+一方、初めに$N(a)$たちの振幅を決めればこの複体の長さに上限があり、
+持ち上げの変更によって上限を取り直す必要はない。
+\begin{corollary}[補正前のFloer次数の予測値]\label{cor:deck-dim}
+定理\ref{thm:deck-test}の表の全ての条件を仮定する。
+$1\le n\le7$の全ての組で次が成り立つ。
+$S^j_{ab}=\Hom^j_{\mathcal S}(\overline{N(a)},\overline{N(b)})$とし、
+$\alpha^j:D^j_{ab}\to S^j_{ab}$を自然な射とする。
+補正後の旧加群$F_a,F_b$について
+式\eqref{eq:outer-four-sections}の像を特異圏に送り、
+補正による同型で$S^0_{ab}$に戻した部分空間を$W_{ab}$と書く。
+同式の証明の通り、旧加群の同定には全空間での同定を制限して使う。
+このとき$\dim W_{ab}=p_{IJ}(n)$であり、
+\begin{equation}\label{eq:deck-dim}
+ \dim X^j_{ab}=
+ \begin{cases}
+   \dim D^j_{ab} & j<0,\\
+   \dim(\alpha^0)^{-1}(W_{ab}) & j=0,\\
+   \dim\ker\alpha^1+
+      \dim\big(S^0_{ab}/(\operatorname{im}\alpha^0+W_{ab})\big) & j=1,\\
+   \dim D^{3-j}_{ba} & j\ge2 .
+ \end{cases}
+\end{equation}
+ここで$p_{IJ}$は最終的な線束$H$に対するものである。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:outer-test}より$Q^{>0}_{ab}=Q^{>2}_{ba}=0$である。
+従って式\eqref{eq:deck-defect}から負次数と二次以上の式が従う。
+後者では逆向きで次数一以下の同型を用い、三次元双対性を使う。
+
+さらに$d^j_{ab}$は$j<0$で同型、$j=0$で単射となる。
+実際、定理\ref{thm:outer-test}の証明で
+$\gamma_b$による$Q^{j+1}_{ab}\to Q^j_{ab}$は
+$j\le-2$で同型、$j=-1$で単射であった。
+特異圏では補題\ref{lem:outer-complex}により各段が同型で、
+十分負の次数から順に主張を得る。
+従って像$\operatorname{im}d^0_{ab}$の次元は$\dim Q^0_{ab}=p_{IJ}(n)$である。
+
+この像が$W_{ab}$であることを示す。
+補正後には、定理\ref{thm:star-mixed}の証明冒頭の旧中心での
+次数零から特異圏への全射を使える。
+補題\ref{lem:replace-square}の完全列により
+$Q^0_{ab}$の任意の射とその特異圏での像の持ち上げの組は、
+補正後の二対象の間の零次の射から来る。
+逆にそのような射の制限は特異圏で必ず$\operatorname{im}d^0_{ab}$に写る。
+式\eqref{eq:outer-four-sections}を使うと求める像の等式を得る。
+
+最後に補正前の同じ完全列で
+\[
+       D^j_{ab}\oplus Q^j_{ab}\xrightarrow{\ \alpha^j-d^j_{ab}\ } S^j_{ab}
+\]
+の核と一つ下の次数での余核の次元を足せば、
+零次と一次の式が得られる。
+\end{proof}
+
+特に旧移送を保ち、表の条件を満たす持ち上げ全体では、
+補正前の球面間の射にも一様な総次元の上界がある。
+零次と一次の右辺はそれぞれ$\dim D^0_{ab}$と
+$\dim D^1_{ab}+\dim S^0_{ab}$で抑えられるからである。
+これに対し系\ref{cor:deck-excess}の族では、
+式\eqref{eq:outer-monodromy-growth}の下界と式\eqref{eq:deck-defect}により
+$\sum_j\dim X^j_{ab}$自体が全七百組で同時に無限大に向かう。
+実際、同式の二方向の余核の和は
+$\sum_{j\le1}\dim D^j_{ba}+\sum_{j\le-2}\dim D^j_{ab}$で抑えられ、
+この値は旧移送だけで決まる。二方向の核の和は
+三次元双対性で$\sum_j\dim X^j_{ab}$以下である。
+従って境界の全交叉数が指定通りでも、二つの三球面をHamiltonian同位で横断的に置くのに
+必要な交点の個数は一様には抑えられない。

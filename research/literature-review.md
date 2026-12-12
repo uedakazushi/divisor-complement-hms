@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.40
+2026-12-12 / v0.41
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -628,6 +628,12 @@ Remark 1.2(1)(2)、(9.25)、(9.32)、(9.36)、(11.1)、Condition 12.2 と §12.3
 - [Seidel, Graded Lagrangian submanifolds](https://arxiv.org/abs/math/9903049v2) Lemmas 4.15–4.16、[A long exact sequence for symplectic Floer cohomology](https://arxiv.org/abs/math/0105186v2) (1.2), Proposition 1.15、[Homological mirror symmetry for the quartic surface](https://arxiv.org/abs/math/0310414v4) (6.34), Proposition 9.1 を確認した。最後の命題の証明末尾で *Fukaya categories and Picard–Lefschetz theory* (2008), Corollary 17.17 との同値が明記される。書籍の番号はこの相互参照による。閉じたexact球面への三角を使用し、非コンパクトなcocoreへの拡張を文献から仮定しない。
 - [Ganatra–Pardon–Shende, v4](https://arxiv.org/abs/1809.03427v4) Theorem 1.10、(7.7)–(7.9)、§§9.1–9.2、Corollary 9.2、(11.4)–(11.5)、Proposition 11.2 を [命題18.7](../papers/sections/compact-proper-cover.tex) に使用。新しいhandleの外側の商と、安定化後にstopと一回交わる弧を用いて、coneの固有性と両端の次数を別々に調べる。
 - [Abouzaid, v3](https://arxiv.org/abs/1005.0358v3) §6.1 の被覆での弦と積の記述を参照した。今回の標数零の比較では、引き戻したSpin構造と線型化の同定を使う。被覆からの一般のpushforward関手は主張しない。
+
+### 二次切断の消滅格子と高さの実現
+
+[第29節の格子](../papers/sections/compact-deck-lattice.tex) では [A. V. Sutherland, MIT 18.782, Lecture 11 (Fall 2013)](https://math.mit.edu/classes/18.782/2013fa/LectureNotes11.pdf) の定理11.12で有理二次形式のHasse–Minkowskiの定理の記述を確認した。五変数での各素点の等方性と整数格子での双曲平面の分離は本文で示す。[分岐曲線の移送](../papers/sections/compact-deck-vanishing.tex) では [Deligne, La conjecture de Weil I](https://www.numdam.org/item/PMIHES_1974__43__273_0/) の (4.1), (5.1), (5.4) の証明の横断小円の議論を確認した。アフィンの族の全空間から整数生成を得る部分は別途証明する。
+
+[W. Ebeling, Distinguished bases and monodromy of complex hypersurface singularities](https://arxiv.org/abs/1905.12435v1) の著者自身による解説で、定理8、例11、§4（18–20頁）、定理17、系20、§6（28–29頁）、§7（31–34頁）の消滅格子と実スピノルノルムの規約、定理33・34を確認した。1984年の論文そのものは未照合。[局所模型](../papers/sections/compact-deck-local.tex) は $x^5+y^5+v^2$ の局所格子である。定理34(ii)で $2U\perp(-A_2)$ 内の全ての根が局所消滅類になることを先に確認する。[定理29.5](../papers/sections/compact-deck-group.tex) では、この根の条件と整数生成・単一軌道をそろえて大域格子に定理33を適用する。二次式だけで得る変形を半普遍と仮定しない。この文献照合には結果の新規性の判定を含めない。
 
 ### 二次切断での外側の三項複体と高さの移送
 

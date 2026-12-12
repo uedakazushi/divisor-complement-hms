@@ -1,0 +1,99 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.41
+\subsection{境界交叉を全て固定したまま消滅を破る}
+\label{subsec:deck-excess}
+
+式\eqref{eq:deck-euler}を得ても射の次数分布には制約が残る。
+これを同じ円板からの射で測る。$P_{ab}^r$は第\ref{subsec:outer-bounds}項の記号であり、
+以下の非負整数を取る。
+\begin{equation}\label{eq:deck-excess}
+ \begin{aligned}
+     d_j&=\dim P^j_{ab}+\dim P^{j+1}_{ab},\\
+     E_{ab}&=\sum_{j\ge1}j\,d_j+
+             \sum_{j\ge4}\binom{j-2}{2}(d_{1-j}+d_{-1-j}).
+ \end{aligned}
+\end{equation}
+和は有限で、$E_{ab}=0$は$P^r_{ab}=0$（$r>0$または$r<-1$）と同値である。
+
+\begin{corollary}[全ての境界交叉を保つ反例]\label{cor:deck-excess}
+定理\ref{thm:deck-height}の任意の実現に対し、高さ零を変えず、
+共通の高さ一の持ち上げ$T_D$だけを$P^{2l}T_D$（$l\in\Z$）に替える
+旧対が定値のループ$P$がある。全ての$l$で$\Lambda$上の作用、
+式\eqref{eq:deck-height}と式\eqref{eq:deck-euler}は変わらないが、
+$a=(I,0),\ b=(J,n),\ 1\le n\le7$の全七百組で同時に
+\[
+                   E_{ab}(l)\longrightarrow+\infty
+                            \qquad (|l|\to\infty)
+\]
+となる。これは式\eqref{eq:outer-complex}で選ぶ非零の係数によらず成り立つ。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:outer-monodromy}で選んだ一つの共役された横断小円を$P$とする。
+これは$\bar X$上で式\eqref{eq:double-pl}の変換を与えるが、
+$D$上では補題\ref{lem:deck-vanishing}の鏡映である。
+実際、同じ横断小円で分岐曲線が節点を一つ持ち、
+法方向の変形は小円上で滑らかである。
+従って$P^2$は$\Lambda$全体で恒等となる。
+高さ零のデータが固定されるので、各$q_{I,k}^\pm$の類は全て変わらない。
+$P$は旧対が定値であり、旧領域上のgradingの変更もない。
+
+次に、任意の持ち上げについて
+\begin{equation}\label{eq:deck-excess-bound}
+ \sum_{r>0}\dim Q^r_{ab}+\sum_{r>3}\dim Q^r_{ba}\ \le\ E_{ab}
+\end{equation}
+を示す。定理\ref{thm:outer-bounds}の証明の
+$D^r_{ab}=\Hom^r(K_a,Z_b)$、$B^r_{ab}=\Hom^r(Z_a,Z_b)$を使う。
+式\eqref{eq:outer-meridian}で$\dim D^s_{ab}\le d_s$である。
+商での三角を第二変数に使うと
+$\dim Q^r_{ab}\le\dim Q^{r+1}_{ab}+\dim D^r_{ab}$であり、
+十分高次では消えるから
+\[
+                \sum_{r>0}\dim Q^r_{ab}
+                         \le\sum_{s\ge1}s\,\dim D^s_{ab}.
+\]
+逆向きにも同様に右辺を$\sum_{s\ge4}(s-3)\dim D^s_{ba}$として抑えられる。
+一方、第一変数に三角を使うと
+\[
+       D^{s+1}_{ba}\longrightarrow D^s_{ba}
+                       \longrightarrow B^{s+2}_{ba}
+\]
+が完全であり、
+$\dim D^s_{ba}\le\sum_{j\ge s}\dim B^{j+2}_{ba}$となる。
+三次元双対性と順方向の三角から
+\[
+       \dim B^{j+2}_{ba}=\dim B^{1-j}_{ab}
+                 \le \dim D^{-1-j}_{ab}+\dim D^{1-j}_{ab}
+                 \le d_{-1-j}+d_{1-j}.
+\]
+$\sum_{s=4}^j(s-3)=\binom{j-2}{2}$なので式\eqref{eq:deck-excess-bound}を得る。
+最後に式\eqref{eq:outer-monodromy-growth}を$2l$に対して用いると、
+全ての組で非定数多項式による下界が無限大に向かう。
+\end{proof}
+
+\paragraph{二乗で動かせる重み一のEuler数.}
+高さ零と補正に使う旧側の屋根を固定し、
+$A$を$T_D$の$H_3(\bar X;\Z)^-$上の符号付き作用とする。
+上で選んだ$P$の消滅類を$\delta$とし、
+$m_I=m_{K_{I,0}}$と書く。
+補正後の重み一のEuler数を高さの差一で$p_{IJ1}(2l)$とすると、
+定理\ref{thm:outer-monodromy}の一次係数から
+\[
+    p_{IJ1}(2l)=p_{IJ1}(0)-2l\epsilon_3 x_I y_J,\qquad
+    x_I=\tfrac12 m_I\cdot\delta,\quad y_J=\tfrac12 A m_J\cdot\delta .
+\]
+$x_I,y_J$は整数である。実際、任意の反不変な整数類$d$に対し
+$m_M\cdot d=2[M^+]\cdot d$であり、移送は被覆変換と可換である。
+従って隣接する高さの十行十列の変化は階数一で、
+十個の対角成分を全て零にするには
+$p_{II1}(0)/(2\epsilon_3 x_I y_I)$が同一の整数でなければならない。
+分母が零でないことは$P$の選び方による。
+
+より一般に、上記の横断小円および旧包含と内側のシートを固定する移送による
+その共役について、これらの二乗を有限個合成し、
+高さ一の持ち上げの左に掛けても、各$p_{IJn}$の偶奇は変わらない。
+実際、新旧の高さの作用の$n$乗の差を一因子ずつ取ると、
+各項の交叉数の変化は
+$\pm2(m'\cdot d)(m''\cdot d)$の形である。
+ここで$m',m''$は移送された二枚の差、$d$は当該小円の反不変な消滅類である。
+これは八の倍数なので、式\eqref{eq:double-euler}と旧補正の不変性から主張を得る。
+この二乗で生成される部分群が$\Lambda$への作用の核全体かどうかは使っていない。

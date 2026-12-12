@@ -1,0 +1,184 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.41
+\subsection{十個の初期値と高さの四乗}
+\label{subsec:deck-height}
+
+定理\ref{thm:star-markings}で使う十分正な線束をまず$H_0$とし、
+曲面を表す前項までの記号$H_0$とは区別する。
+$H=H_0^{\otimes4}$を最終的な高さ一の線束とする。
+$H_0$についての式\eqref{eq:outer-rank}の多項式を
+\begin{equation}\label{eq:deck-polynomial}
+ \begin{aligned}
+ p^0_{IJ}(n)&=\chi(B_{IJ}\otimes H_0^n)+\chi(C_{IJ}\otimes H_0^n)
+            =P_{IJ}+b_{IJ}n+\tfrac12 G_{IJ}n^2,\\
+ G&=A\operatorname{diag}(d_e)A^{\mathsf t},
+       \qquad d_e=\int_{E_i\cap E_j}c_1(H_0)^2\quad (e=\{i,j\})
+ \end{aligned}
+\end{equation}
+と置く。$A_{I,e}=\mathbf1_{\{|I\cap e|=1\}}$である。
+最高次の係数の計算は定理\ref{thm:outer-height}の証明の通りで、
+Floer次数の集中を使わない。
+
+\begin{theorem}[全ての高さでの境界交叉の実現]\label{thm:deck-height}
+定理\ref{thm:star-markings}の旧比較と高さ零での十個の旧移送を固定し、
+線束$H_0$を掛ける作用を旧特異圏で与える旧移送を一つ選ぶ。
+その四乗を新たな旧移送とする。
+高さ零の十個の持ち上げと、高さを一つ上げる共通の持ち上げを選んで、
+式\eqref{eq:star-markings}を保ったまま次を同時に満たせる。
+\begin{enumerate}
+\item $q_I^\pm=q^\pm_{(I,0)}$、$v_I=q_I^+-q_I^-$とし、
+高さを一つ上げる符号付き移送を$T$とする。
+全ての整数$n$について
+\begin{equation}\label{eq:deck-height}
+ \begin{aligned}
+       q_I^+\cdot T^n q_J^+&=-\chi(B_{IJ}\otimes H^n),&
+       q_I^+\cdot T^n q_J^-&=\chi(C_{IJ}\otimes H^n),\\
+       v_I\cdot T^n v_J&=-2p^0_{IJ}(4n),&
+       q_I^+\cdot q_J^+&=-2\delta_{IJ}.
+ \end{aligned}
+\end{equation}
+\item $L$上で$(T-1)^3=0$、$T-1$の階数は二十、その平方の階数は十である。
+特に定理\ref{thm:outer-height}の$e$を一に取れる。
+\item 任意の整数$k$と$n>0$、$a=(I,k),\ b=(J,k+n)$に対し、
+式\eqref{eq:outer-complex}のどの係数でも
+\begin{equation}\label{eq:deck-euler}
+ \chi_{\mathcal W}(L_a,Z_b)=p^0_{IJ}(4n)
+    =\dim\Hom^0_{\mathcal S}(\bar M_a,\bar M_b)
+       +\dim\Hom^1_{\mathcal S}(\bar M_a,\bar M_b).
+\end{equation}
+ここでは元の八つの高さの外にも同じループを反復する。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\paragraph{旧作用と判別群.}
+高さ零の旧赤道を$r_I$、$H_0$を与える旧移送の$B$での符号付き作用を$g$とする。
+原始部分$h^\perp$での$g$は、旧特異圏の整数群での$H_0$倍の作用に対応する。
+実際、定理\ref{thm:tube-hyperplane}の$\Phi_{H_*}$は
+旧球面上のChern指標を基本類に移し、移送後の球面にも適用できる。
+これらは有理数上で空間を張るので、旧自己同値に対応するChern指標上の
+作用は$\Phi_{H_*}$で幾何的な作用に移る。
+これを管状類に制限し、式\eqref{eq:tube-endpoint-equivariance}、
+系\ref{cor:tube-integral}と補題\ref{lem:old-sg-integral}を使えばよい。
+従って式\eqref{eq:old-height-rank}により$(g-1)^3=0$が$h^\perp$上で成り立つ。
+$g$は$h$を符号を除き固定し、$h^\perp\perp\Z h$は$B$で指数五である。
+よって$g^4$は$B/2B$上で恒等である。
+ここで法二での恒等式$g^4-1=(g-1)^4$を用いた。
+従って系\ref{cor:deck-orbit}により、$L$上の高さの作用には
+$\widetilde O^+(L)$の元を自由に指定できる。
+
+定理\ref{thm:outer-height}の証明の旧赤道の計算から
+\begin{equation}\label{eq:deck-old-pair}
+      r_I\cdot g^n r_J
+         =-\chi(B_{IJ}\otimes H_0^n)+\chi(C_{IJ}\otimes H_0^n)
+\end{equation}
+である。ここでは旧比較、特異圏での指定とそのEuler対だけを使う。
+特に$P_{II}=2$、$P_{IJ}\equiv r_I\cdot r_J\bmod2$である。
+さらに$p^0_{IJ}(-n)=p^0_{JI}(n)$である。
+実際、式\eqref{eq:outer-rank}の記号$R,S,T,U$をこの計算の間だけ使うと、
+$E_R\cap E_U$の双対化層は$\mathcal O(E_R+E_U)$の制限であり、
+$B_{IJ}$の双対にこれを掛けると$B_{JI}$となる。
+ここでは全成分の和が主因子であることを使った。
+同じく$E_S\cap E_T$上では$\mathcal O(E_S+E_T)$を使って
+$C_{IJ}$の双対が$C_{JI}$に移る。いずれも空でなければ
+Gorenstein曲面で、Serre双対性が適用できる。
+従って$P$は対称、$b$は歪対称で、整数値性から$2b_{IJ}\in\Z$となる。
+\paragraph{十個の初期値.}
+式\eqref{eq:deck-split}の初めの十個の双曲平面に
+二元集合$I$で添字を付け、基底を$e_I,f_I$とする。
+その直交補を$R_0=U^{\oplus6}\perp K(2)$と書く。
+$k_I\in K(2)$を$[k_I/2]=\beta(\bar r_I)$となるように取る。
+判別形式とその極化により
+\[
+       k_I^2\equiv-2r_I^2\equiv4\bmod8,\qquad
+       k_I\cdot k_J\equiv-2r_I\cdot r_J\bmod4 .
+\]
+従って対称行列$(-2P_{IJ}-k_I\cdot k_J)/4$は整数行列で対角が偶数である。
+その上三角部分と対角の半分を使って整数行列$a$を
+\[
+          4(a_{IJ}+a_{JI})=-2P_{IJ}-k_I\cdot k_J
+\]
+となるように取る。ここで
+\begin{equation}\label{eq:deck-initial}
+          w_I=k_I+2 f_I+2\sum_J a_{JI}e_J
+\end{equation}
+と置けば$w_I\cdot w_J=-2P_{IJ}$である。
+特に$w_I^2=-4$で、判別類は元の指定通りである。
+可除度は二であり、偶格子なので原始的である。
+系\ref{cor:deck-orbit}により高さ零の十個の移送を
+それぞれ旧対が定値のループで補って$v_I=w_I$を実現できる。
+
+\paragraph{正の係数を入れる十本のベクトル.}
+$R_0$に、辺$e$で添字を付けた十本の互いに直交する整数ベクトル
+$x_e$を$x_e^2=2d_e$となるように取る。
+初めの六本にはそれぞれ異なる$U$で基底を$u,v$として$u+d_ev$を使う。
+残る四本では式\eqref{eq:deck-split}の$K$の形式を二倍する前に計算する。
+四辺に順に$1,\ldots,4$と添字を付け直し、$K$の四つの双曲平面の
+基底を$u_i,v_i$とする。$K_0$で平方が奇数の元$c$を一つ取り、
+$d_i$が奇数なら$c_i=c$、偶数なら$c_i=0$とする。このとき
+\[
+ x_i=u_i+\frac{d_i-(c_i,c_i)_K}{2}v_i
+           -\sum_{j<i}(c_j,c_i)_K v_j+c_i
+\]
+は整数ベクトルで$(x_i,x_j)_K=d_i\delta_{ij}$である。
+二倍して所望の四本を得る。
+従って
+\[
+ t_I=\tfrac12\sum_e A_{I,e}x_e\in\tfrac12R_0,\qquad
+             t_I\cdot t_J=\tfrac12G_{IJ},\qquad k_I\cdot t_J\in\Z .
+\]
+最後の整数性は$k_I\in K(2)$による。
+
+\paragraph{共通の等長変換.}
+歪対称行列$C$と$L\otimes\Q$の自己準同型$D_0$を
+\begin{equation}\label{eq:deck-log}
+ \begin{aligned}
+ C_{IJ}&=\tfrac12(-b_{IJ}-k_I\cdot t_J+k_J\cdot t_I),\\
+ D_0 e_J&=0,\qquad D_0 f_J=t_J+\sum_I C_{IJ}e_I,\qquad
+ D_0 z=-\sum_I(t_I\cdot z)e_I\quad(z\in R_0)
+ \end{aligned}
+\end{equation}
+と定める。定義から$D_0$は歪随伴で、
+$D_0^2 f_J=-\tfrac12\sum_I G_{IJ}e_I$、
+$D_0^2(R_0)=0$、$D_0^3=0$である。
+従って
+\[
+        T_-=\exp(4D_0)=1+4D_0+8D_0^2
+\]
+は実数上で恒等写像と道で結ばれる等長変換である。
+$4C$が整数行列であり$2t_I\in R_0$だから、
+$4D_0$も$8D_0^2$も$L^\vee$を$L$に移す。
+これは双曲平面の基底と$R_0^\vee$の元に上式を適用すればよい。
+逆写像でも同様なので$T_-\in\widetilde O^+(L)$である。
+$G$が非退化で$t_I$は独立だから、$D_0$の像は$e_I,t_I$の張る
+二十次元、二乗の像は$e_I$の張る十次元である。
+$T_--1$も同じ像と二乗の像を持つ。
+
+式\eqref{eq:deck-initial}と式\eqref{eq:deck-log}から
+\[
+ \begin{aligned}
+   w_I\cdot D_0 w_J
+       &=4C_{IJ}+2k_I\cdot t_J-2k_J\cdot t_I=-2b_{IJ},\\
+   w_I\cdot D_0^2w_J&=-2G_{IJ}.
+ \end{aligned}
+\]
+従って$w_I\cdot T_-^nw_J=-2p^0_{IJ}(4n)$が全ての整数$n$で成立する。
+
+\paragraph{同じループの反復.}
+系\ref{cor:deck-orbit}により旧移送の四乗の一つの持ち上げを取り、
+$L$上で$T_-$として作用させる。この一つの移送$T$を全ての高さに使う。
+式\eqref{eq:pair-loops}により両重みの旧制限の指定は保たれ、
+定理\ref{thm:star-markings}の補正もそのまま行える。
+$2q_I^\pm=\pi^!r_I\pm w_I$より
+\[
+         q_I^+\cdot T^n q_J^\pm
+          =\tfrac12 r_I\cdot g^{4n}r_J
+                         \ \pm\ \tfrac14 w_I\cdot T_-^nw_J .
+\]
+式\eqref{eq:deck-old-pair}を代入すれば式\eqref{eq:deck-height}となる。
+高さ零での直交性には定理\ref{thm:outer-height}の証明中の
+$I\ne J$での$\chi(B_{IJ})=0$を使った。
+最後に共通の移送で高さ$k$を引き、
+式\eqref{eq:outer-boundary}と式\eqref{eq:outer-rank}を使えば
+式\eqref{eq:deck-euler}が従う。
+\end{proof}

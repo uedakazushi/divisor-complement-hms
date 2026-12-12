@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.40}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.41}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.40}
+\date{2026年12月12日\quad 研究草稿 v0.41}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -122,6 +122,9 @@ wrapped圏と有界連接圏の同値も誘導する。
 これから二次切断の八十組について、指定された両重みの旧加群を持つ球面対象を構成する。
 これらの混合射の条件を、円板から三項複体への三百組の射の消滅に帰着する。
 この条件には二次切断の反不変部分で長さ三のJordanブロック十個が必要となる。
+分岐曲線のループを使い、高さを定める線束の四乗について、
+この作用と全ての高さの境界交叉を同時に実現する。
+境界交叉を保ったまま射の消滅を破る移送も構成する。
 超平面では中心に台を持つ複体の射の交代長から因子の原始交叉形式を復元し、
 二次切断では二重被覆上で中間球面の移送の効果を求める。
 
@@ -140,7 +143,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.40）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.41）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -178,6 +181,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 旧特異圏の整数群においてである。第\ref{sec:star-section}節では
 星状細分による別の解消を用い、特異圏で各対象を同定する。
 第\ref{sec:outer-section}節で補正後の混合射の比較を有限個の計算に帰着する。
+第\ref{sec:deck-section}節でこの比較に必要な円板からのEuler数を実現する。
 消滅を実現する移送の構成は未解決である。
 第\ref{sec:root-windows}節の根のスタックとの同値は鏡側の結果である。
 定理\ref{thm:root-extension}の中心の全忠実関手の存在は仮定である。
@@ -625,6 +629,22 @@ Ballard--Favero--Katzarkov\cite{BFKtoric}の壁越えにおける窓を
 定理\ref{thm:outer-monodromy}では、旧側の指定を保ったまま
 全ての組で消滅を破る持ち上げを構成する。
 
+定理\ref{thm:deck-group}では、五次曲面上の二次式を動かすときの
+二重被覆の反不変格子上のモノドロミー群を決定する。
+整数生成にはアフィン直線上の全空間を使い、
+局所の十六の消滅類からEbelingの二定理
+\cite[Theorems~33, 34]{EbelingDB}の適用に必要な部分格子を作る。
+これにより旧移送を固定して持ち上げを変える自由度を得る。
+定理\ref{thm:deck-height}で、十個の初期値と一つの共通の移送を選んで
+全ての高さで定理\ref{thm:outer-height}の交叉式を満たす。
+一方、系\ref{cor:deck-excess}ではこの全ての交叉数と旧移送を固定しても、
+円板からの射の所定の範囲外の次元に次数による重みを掛けた和が
+全七百組で同時に非有界となり得る。
+定理\ref{thm:deck-test}では、各球面について一つの旧複体を作り、
+補正前の球面間の射の制限の核と余核から消滅を判定する。
+系\ref{cor:deck-dim}で、消滅が成り立つ場合の補正前のFloer次数ごとの
+次元を旧中心から求める。
+
 \subsection{四次元で現れる限界と整数情報}
 
 定理\ref{thm:cy4-hilbert-collision}は、同一の四次元$X$上で
@@ -739,6 +759,14 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-outer-boundary}
 \input{sections/compact-outer-height}
 \input{sections/compact-outer-monodromy}
+\input{sections/compact-deck-section}
+\input{sections/compact-deck-lattice}
+\input{sections/compact-deck-vanishing}
+\input{sections/compact-deck-local}
+\input{sections/compact-deck-group}
+\input{sections/compact-deck-height}
+\input{sections/compact-deck-excess}
+\input{sections/compact-deck-test}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
@@ -960,6 +988,16 @@ Theorem~1.10, Remark~2.30, \S\S9, 11.1, Proposition~11.2.
 Bull. Soc. Math. France \textbf{128} (2000), 103--149,
 \S2.d, (i), (ii), (v), (vi), pp.~115--116.
 \url{https://www.numdam.org/item/BSMF_2000__128_1_103_0/}.
+\bibitem{SutherlandHM} A.~V.~Sutherland,
+\emph{18.782 Introduction to Arithmetic Geometry}, Lecture~11, MIT, Fall 2013,
+Theorem~11.12.
+\url{https://math.mit.edu/classes/18.782/2013fa/LectureNotes11.pdf}.
+
+\bibitem{EbelingDB} W.~Ebeling,
+\emph{Distinguished bases and monodromy of complex hypersurface singularities},
+arXiv:1905.12435v1 (2019), \S\S1--7, especially Theorems~33, 34.
+\url{https://arxiv.org/abs/1905.12435v1}.
+
 \bibitem{DeligneWeilI} P.~Deligne,
 \emph{La conjecture de Weil. I},
 Publ. Math. IH\'ES \textbf{43} (1974), 273--307,
