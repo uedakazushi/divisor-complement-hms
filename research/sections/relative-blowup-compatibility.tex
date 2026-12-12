@@ -1,0 +1,563 @@
+% !TeX root = ../relative-threefold-model.tex
+\section{境界曲線のblowupとdg相対構造の互換}
+\label{sec:blowup-compatibility}
+
+本節では特定の直線blowupを一般の境界曲線blowupへ拡げ、
+射影的なambient圏、境界restriction、および反標準切断の自然変換が
+どう変わるかを記述する。
+Orlovのblowup公式\cite[Theorem 4.3]{Orlov93}、
+Cartier因子のKoszul列、および導来交叉の標準計算から得られる
+B側の比較入力であり、これらの一般原理の新規性を主張しない。
+中心曲線の種数、ambientのFano性、tilting bundleの存在を仮定しない。
+Fukaya側の手術、stop、切断類との同定は本節の結論に含まれない。
+
+\subsection{許容中心・法束・境界strata}
+
+本節に限り、$V$を滑らかな連結射影三次元多様体、
+$D=D_1+\cdots+D_r$を被約SNC反標準因子とし、
+$D=(s=0)$となる非零切断$s\in H^0(V,K_V^{-1})$を固定する。
+滑らかな連結曲線$C\subset D_1$に次の条件を課す：
+$C$は各$D_1\cap D_i$、$i>1$、と$D_1$内で横断的に交わり、
+全ての三重点$D_1\cap D_i\cap D_j$を避ける。
+特に$C$は二重曲線に含まれない。
+以下ではこれを\emph{許容境界曲線}と呼ぶ。
+この条件は「他の境界strataへの横断性」の精密な意味であり、
+二重曲線に含まれないという条件だけからは従わない。
+
+\[
+ \pi:V'=\operatorname{Bl}_C V\longrightarrow V,\qquad
+ j:E\hookrightarrow V',\qquad p:E\longrightarrow C,\qquad
+ D'=\sum_iD_i'
+\]
+と置く。$D_i'$はstrict transformであり、
+\emph{例外因子$E$を$D'$に加えない}。
+包含を$i:D\hookrightarrow V$、$i':D'\hookrightarrow V'$、
+$c:C\hookrightarrow V$、$c_D:C\hookrightarrow D$と書き、
+$r:D'\to D$を$\pi$の制限とする。
+全ての引き戻しは、必要な箇所で導来引き戻しを意味する。
+境界が特異なため、本節の境界圏は$\Perf(D)$と$\Perf(D')$である。
+
+射影束$E=\PP_C(N_{C/V})$は\emph{直線を表す規約}で用いる。
+従って$\OO_E(-1)\subset p^*N_{C/V}$がtautological line bundleであり、
+\[
+ \OO_{V'}(E)|_E=\OO_E(-1).
+\]
+これは本書の$V$の射影束表示で用いたquotient規約とは区別する。
+$N=N_{C/V}$、$N_1=N_{C/D_1}$、
+$Q=N_{D_1/V}|_C$と置くと、
+\begin{equation}
+ 0\longrightarrow N_1\longrightarrow N\longrightarrow Q
+ \longrightarrow0.
+ \label{eq:blowup-normal-sequence}
+\end{equation}
+この列の分裂は仮定しない。
+$\Sigma_i=C\cap D_i$、$i>1$、および
+$\Sigma=\sum_{i>1}\Sigma_i$は被約な有限因子であり、
+異なる$\Sigma_i$の台は交わらない。
+
+\begin{proposition}[対と第一正規jet]
+\label{prop:blowup-log-geometry}
+$(V',D')$は滑らかなambientを持つSNC log Calabi--Yau対であり、
+\begin{equation}
+ K_{V'}=\pi^*K_V\otimes\OO_{V'}(E),\qquad
+ \pi^*D=D'+E,\qquad
+ s'=\frac{\pi^*s}{e_E}\in H^0(V',K_{V'}^{-1})
+ \label{eq:blowup-section}
+\end{equation}
+である。ここで$e_E$は$E$の標準切断である。
+$D_1'\to D_1$は同型であり、$i>1$について
+$D_i'\to D_i$は$\Sigma_i$での点blowupである。
+全ての二重曲線のstrict transformは元の二重曲線と同型であり、
+三重点と双対交叉複体は変わらない。
+
+$s$の$C$に沿う第一正規jetを
+\[
+ \operatorname{in}_C(s)\in
+ H^0(C,N^\vee\otimes K_V^{-1}|_C)
+\]
+と書く。$s'|_E$はこのjetに対応する切断
+\begin{equation}
+ \sigma_E\in
+ H^0(E,\OO_E(1)\otimes p^*(K_V^{-1}|_C))
+ \label{eq:blowup-exceptional-jet}
+\end{equation}
+であり、その零因子は
+\begin{equation}
+ Z=E\cap D'=\Gamma\cup\bigcup_{z\in\Sigma}F_z,\qquad
+ \Gamma=\PP_C(N_1)\simeq C,\quad F_z=p^{-1}(z)\simeq\PP^1.
+ \label{eq:blowup-exceptional-boundary}
+\end{equation}
+各$F_z$は$\Gamma$と一点で横断的に交わり、他の交叉はない。
+また
+\begin{equation}
+ \OO_E(-1)|_\Gamma=N_1,\qquad
+ \OO_E(-Z)=p^*(K_V|_C)\otimes\OO_E(-1),\qquad
+ N_1(-\Sigma)\simeq K_C.
+ \label{eq:blowup-normal-adjunction}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+余次元二の滑らかな中心のblowup公式が$K_{V'}$を与える。
+$C$の一般点を含む境界成分は$D_1$だけであるため、
+全引き戻し$\pi^*D$における$E$の重複度は一である。
+従って式\eqref{eq:blowup-section}が成り立ち、
+$K_{V'}+D'=\pi^*(K_V+D)=0$を得る。
+
+局所座標で他の主張も確認する。
+$C\setminus\Sigma$の近くでは
+$C=(x=y=0)$、$D=(x=0)$と書ける。
+$\Sigma_i$の点の近くでは、横断性と三重点回避により
+\[
+ C=(x=y=0),\qquad D_1=(x=0),\qquad D_i=(z=0),
+ \qquad D=(xz=0)
+\]
+と書ける。単元因子は切断の局所自明化に吸収する。
+blowupの$y$-chartで$x=uy$とすると、後者の場合
+\[
+ E=(y=0),\qquad D'=(uz=0),\qquad s'=uz
+\]
+である。$x$-chartで$y=vx$とすると$E=(x=0)$、$D'=(z=0)$となる。
+前者の場合には$z$の因子を省く。
+これにより$D'$のSNC性、$D_1'\simeq D_1$、
+$D_i'\simeq\operatorname{Bl}_{\Sigma_i}D_i$、
+二重曲線の同型、および式\eqref{eq:blowup-exceptional-boundary}を得る。
+中心の外では$\pi$は同型であり、三重点は中心から離れている。
+従って双対交叉複体も変わらない。
+
+$s\in H^0(V,\mathcal I_C\otimes K_V^{-1})$を
+$\mathcal I_C/\mathcal I_C^2=N^\vee$へ写したものが
+$\operatorname{in}_C(s)$である。
+blowup上で$e_E$を一回除いて$E$へ制限する操作は、
+このassociated gradedの次数一成分を取る操作である。
+従って式\eqref{eq:blowup-exceptional-jet}は$s'|_E$に一致する。
+より具体的には、このjetは
+\[
+ N\longrightarrow Q
+ \longrightarrow K_V^{-1}|_C
+\]
+と分解する。第二の写像は他の境界成分の切断の積であり、
+その零因子が$\Sigma$である。
+第一の写像の射影束上での零因子は$\PP_C(N_1)$なので、
+零因子$Z$の表示は法束列の分裂によらず得られる。
+$\OO_E(-1)|_\Gamma=N_1$はtautological lineの定義から従い、
+$\OO_E(-Z)$の表示は式\eqref{eq:blowup-exceptional-jet}による。
+
+最後にadjunctionより
+$K_{D_1}=(K_V+D_1)|_{D_1}
+ =-\sum_{i>1}D_i|_{D_1}$である。
+これを$C$へ制限してもう一度adjunctionを使うと
+$K_C=K_{D_1}|_C\otimes N_1=N_1(-\Sigma)$となる。
+\end{proof}
+
+\begin{remark}[開補空間に追加される部分]
+$V\setminus D$は$V'\setminus D'$の開部分であり、
+その補集合は$E\setminus Z$である。
+式\eqref{eq:blowup-exceptional-boundary}から、
+$E\setminus Z\to C\setminus\Sigma$は
+$N_1\otimes Q^{-1}$に付随するaffine line torsorである。
+実際、$\PP(N)$の$\PP(N_1)$に属さない直線は、
+法束列\eqref{eq:blowup-normal-sequence}の局所的な分裂
+$Q\to N$に対応し、二つの分裂の差は$\Hom(Q,N_1)$の元である。
+法束列の分裂を選ばずにこのtorsorをline bundleと同一視しない。
+手術比較では、この開補空間に追加される部分も追跡する必要がある。
+\end{remark}
+
+\subsection{Orlov成分とambientのgluing}
+
+標準dg enhancementを用い、
+\[
+ \Phi:\Perf(C)\longrightarrow\Perf(V'),\qquad
+ \Phi(G)=j_*(Lp^*G\otimes\OO_E(-1))
+\]
+と定める。$p$は平坦だが、後の制限との整合のため$Lp^*$と書く。
+
+\begin{proposition}[Orlov分解とgluing bimodule]
+\label{prop:blowup-orlov-gluing}
+半直交分解
+\begin{equation}
+ \Perf(V')=
+ \left\langle\Phi\Perf(C),\,L\pi^*\Perf(V)\right\rangle
+ \label{eq:blowup-orlov-sod}
+\end{equation}
+があり、任意の$F\in\Perf(V)$、$G\in\Perf(C)$について自然な同型
+\begin{align}
+ \RHom_{V'}(L\pi^*F,\Phi G)&=0, \label{eq:blowup-orlov-zero}\\
+ \RHom_{V'}(\Phi G,L\pi^*F)&\simeq
+ \RHom_C(G,Lc^*F)[-1] \label{eq:blowup-orlov-gluing}
+\end{align}
+がある。後者は左右の圏の作用とも整合するgluing bimoduleの同型である。
+\end{proposition}
+
+\begin{proof}
+式\eqref{eq:blowup-orlov-sod}は
+\cite[Theorem 4.3]{Orlov93}の余次元二の場合である。
+$V,V',C$が滑らかで射影的なので、
+同定$\Perf=D^b\Coh$のもとで適用できる。
+関手は導来引き戻し、tensor、pushforwardから定まり、
+標準dg enhancementでも同じ分解を与える。
+
+$Rp_*\OO_E(-1)=0$および$Rp_*\OO_E=\OO_C$から
+\[
+ \RHom_{V'}(L\pi^*F,\Phi G)
+ \simeq
+ \RHom_E(Lp^*Lc^*F,Lp^*G\otimes\OO_E(-1))=0.
+\]
+逆向きには正則余次元一埋込みの双対性を使う。
+$N_{E/V'}=\OO_E(-1)$なので
+\[
+ j^!L\pi^*F
+ \simeq Lp^*Lc^*F\otimes\OO_E(-1)[-1].
+\]
+従って
+\[
+ \RHom_{V'}(\Phi G,L\pi^*F)
+ \simeq
+ \RHom_E(Lp^*G,Lp^*Lc^*F)[-1]
+ \simeq\RHom_C(G,Lc^*F)[-1].
+\]
+全てadjunctionとprojection formulaによる自然な同型であり、
+compositionと整合する。これがbimoduleとしての主張を与える。
+\end{proof}
+
+\subsection{切断自然変換とboundary pushforwardの補正}
+
+Cartier因子$s=0$のKoszul列はdg自然三角
+\begin{equation}
+ (-)\otimes K_V\xrightarrow{\theta_s}\operatorname{id}_{\Perf(V)}
+ \longrightarrow i_*Li^*
+ \longrightarrow ((-)\otimes K_V)[1]
+ \label{eq:blowup-section-functor}
+\end{equation}
+を与える。$\theta_s$は$s$との積である。
+$V',D',s'$にも同じ記法を用いる。
+これはSeidelのsection classの幾何的入力
+\cite[\S2(f), \S2(h)]{Seidel17}である。
+
+\begin{theorem}[切断とOrlov補正三角の互換]
+\label{thm:blowup-section-compatibility}
+任意の$F\in\Perf(V)$に対し
+\begin{equation}
+ L\pi^*(F\otimes K_V)
+ \xrightarrow{\,e_E\,}L\pi^*F\otimes K_{V'}
+ \xrightarrow{\,\theta_{s'}\,}L\pi^*F
+ \quad=\quad L\pi^*(\theta_s(F))
+ \label{eq:blowup-section-factorization}
+\end{equation}
+である。また
+\begin{equation}
+ Li'^*L\pi^*\simeq Lr^*Li^*
+ \label{eq:blowup-restriction-square}
+\end{equation}
+はdg自然同型である。
+
+boundary pushforwardとの比較には、任意の$Q_D\in\Perf(D)$について
+次のdg自然三角がある：
+\begin{equation}
+ \Phi\bigl(Lc_D^*Q_D\otimes K_V|_C\bigr)
+ \longrightarrow L\pi^*i_*Q_D
+ \longrightarrow i'_*Lr^*Q_D
+ \longrightarrow
+ \Phi\bigl(Lc_D^*Q_D\otimes K_V|_C\bigr)[1].
+ \label{eq:blowup-boundary-correction}
+\end{equation}
+特に$Q_D=Li^*F$の場合、これは
+式\eqref{eq:blowup-section-factorization}の二つの写像とその合成の
+coneがなす三角である。
+さらに
+\begin{equation}
+ \operatorname{id}_{\Perf(D)}
+ \xrightarrow{\ \sim\ } Rr_*Lr^*
+ \label{eq:blowup-boundary-unit}
+\end{equation}
+であり、$Lr^*:\Perf(D)\to\Perf(D')$はfully faithfulである。
+\end{theorem}
+
+\begin{proof}
+式\eqref{eq:blowup-section-factorization}は
+$e_Es'=\pi^*s$そのものである。
+式\eqref{eq:blowup-restriction-square}は
+射の等式$\pi\circ i'=i\circ r$と
+導来引き戻しの合成則による。
+通常の図式$D'\to V'$, $D\to V$がCartesianであることは用いない。
+実際、$\pi^{-1}(D)$は$D'$ではなく$D'+E$である。
+
+その全引き戻しを$\widehat D=D'+E$と書く。
+滑らかな$V'$上で$\pi^*s$はnonzerodivisorなので、
+$V'\times_V^{\mathbb L}D$は通常のCartier因子$\widehat D$に等しい。
+従って$\widehat r:\widehat D\to D$、
+$\widehat i:\widehat D\hookrightarrow V'$について
+\[
+ L\pi^*i_*Q_D\simeq\widehat i_*L\widehat r^*Q_D.
+\]
+$E$と$D'$に共通成分がないことから、因子の和の標準完全列
+\begin{equation}
+ 0\longrightarrow\OO_E(-D')
+ \longrightarrow\OO_{\widehat D}
+ \longrightarrow\OO_{D'}\longrightarrow0
+ \label{eq:blowup-total-divisor-sequence}
+\end{equation}
+がある。$E$への$\widehat r$の制限は$c_D\circ p$であり、
+\[
+ \OO_E(-D')=K_{V'}|_E
+ =p^*(K_V|_C)\otimes\OO_E(-1).
+\]
+式\eqref{eq:blowup-total-divisor-sequence}に
+$L\widehat r^*Q_D$を導来tensorし、$V'$へpushforwardすると
+式\eqref{eq:blowup-boundary-correction}を得る。
+$Q_D$がperfectであるため、この操作は有界perfect複体と両立する。
+この構成はsheafの完全列に基づくので、
+三角圏のconeの非一意性に依存せずdg自然である。
+
+$Q_D=Li^*F$のとき、$e_E$との積のconeは
+\[
+ L\pi^*F\otimes\pi^*K_V\otimes
+ j_*\OO_E(-1)
+ =\Phi(Lc^*F\otimes K_V|_C)
+\]
+である。$\theta_{s'}$のconeは$i'_*Li'^*L\pi^*F$、
+合成のconeは$L\pi^*i_*Li^*F$であるため、
+式\eqref{eq:blowup-boundary-correction}はこれらのconeの三角と一致する。
+
+最後に$R\pi_*\Phi=0$は$Rp_*\OO_E(-1)=0$から従い、
+$\operatorname{id}\simeq R\pi_*L\pi^*$はOrlovのfully faithful性による。
+式\eqref{eq:blowup-boundary-correction}を$R\pi_*$で送ると
+\[
+ i_*Q_D\xrightarrow{\ \sim\ }i_*Rr_*Lr^*Q_D
+\]
+を得る。この写像は構成からadjunctionのunitを$i_*$で送ったものである。
+closed immersionのpushforwardはcohomology sheafに関してconservativeなので、
+unit自体が同型である。これにより式\eqref{eq:blowup-boundary-unit}と
+$Lr^*$のfully faithful性を得る。
+ここで$i_*$が導来圏でfully faithfulであるとは主張していない。
+\end{proof}
+
+\subsection{追加成分の境界制限と全strata}
+
+$\ell:Z\hookrightarrow E$、$k:Z\hookrightarrow D'$、
+$p_Z=p|_Z$と書く。
+$Z$は$E$上でも$D'$上でもCartier因子である。
+特に$k_*$は$\Perf(Z)$を$\Perf(D')$へ送る。
+
+\begin{proposition}[例外成分の境界像]
+\label{prop:blowup-boundary-strata}
+任意の$G\in\Perf(C)$について
+\begin{equation}
+ Li'^*\Phi(G)\simeq
+ k_*\bigl(Lp_Z^*G\otimes\OO_E(-1)|_Z\bigr).
+ \label{eq:blowup-exceptional-restriction}
+\end{equation}
+各成分$D_i'\hookrightarrow V'$を$i_i'$と書くと、次の表示を得る。
+\begin{align}
+ Li_1'^*\Phi(G)
+ &\simeq b_*(G\otimes N_1),
+ &&b:C\simeq\Gamma\hookrightarrow D_1'\simeq D_1,
+ \label{eq:blowup-first-component}\\
+ Li_i'^*\Phi(G)
+ &\simeq\bigoplus_{z\in\Sigma_i}
+ b_{i,z*}\bigl(L\iota_z^*G\otimes\OO_{F_z}(-1)\bigr),
+ &&i>1,\quad b_{i,z}:F_z\hookrightarrow D_i'.
+ \label{eq:blowup-other-components}
+\end{align}
+ここで$\iota_z:\{z\}\hookrightarrow C$であり、
+$L\iota_z^*G$は導来fiberである。
+
+二重曲線$D_1'\cap D_i'\simeq D_1\cap D_i$への制限は、
+$z\in\Sigma_i$に対応する点$q_z=\Gamma\cap F_z$に台を持つ
+\begin{equation}
+ \bigoplus_{z\in\Sigma_i}
+ (q_z)_*\bigl(L\iota_z^*G\otimes N_1|_z\bigr)
+ \label{eq:blowup-double-stratum}
+\end{equation}
+である。$i,j>1$の二重曲線と全ての三重点への制限は零である。
+これらは式\eqref{eq:blowup-exceptional-restriction}からの
+導来引き戻しであり、strata間の制限写像と整合する。
+
+さらに自然な同型
+\begin{equation}
+ Rr_*Li'^*\Phi(G)\simeq c_{D*}(G\otimes K_C)
+ \label{eq:blowup-exceptional-pushforward}
+\end{equation}
+がある。右辺は一般に$\Perf(D)$の対象とは限らないので、
+この同型は$D^b\Coh(D)$内で理解する。
+\end{proposition}
+
+\begin{proof}
+$E$と$D'$は共通成分を持たず、
+式\eqref{eq:blowup-exceptional-boundary}の$Z$は$E$上でCartierである。
+従って$E$と$D'$の交叉はTor-independentであり、
+Cartierの二項Koszul複体で直接計算すると
+$Li'^*j_*\simeq k_*L\ell^*$を得る。
+これを$Lp^*G\otimes\OO_E(-1)$へ適用すれば
+式\eqref{eq:blowup-exceptional-restriction}となる。
+
+$E\cap D_1'=\Gamma$上では$p|_\Gamma$は同型であり、
+$\OO_E(-1)|_\Gamma=N_1$である。
+$i>1$については$E\cap D_i'$が互いに素な$F_z$の和であり、
+$p|_{F_z}$は$\iota_z$を経由する。
+各$E\cap D_i'$もTor-independentな交叉なので、
+同じKoszul計算から式\eqref{eq:blowup-first-component}と
+\eqref{eq:blowup-other-components}を得る。
+
+$D_1'\cap D_i'$は$E$と$q_z$で横断的に交わる。
+$\OO_E(-1)$の$q_z$でのfiberは、
+tautological lineの定義から$N_1|_z$である。
+従って式\eqref{eq:blowup-double-stratum}を得る。
+他の二重曲線と三重点は$E$から離れているので制限は零である。
+全ての同型は同じKoszul複体の引き戻しから得られ、
+$\Gamma$側と$F_z$側のfiberの同定も
+$\OO_E(-1)|_{q_z}$という同じ直線を通る。
+従って追加の任意なgluing同型を選ぶ必要はない。
+
+最後に$L_Z=\OO_E(-1)|_Z$と置く。
+nodal曲線$Z=\Gamma\cup\bigcup F_z$の正規化完全列を
+$L_Z$でtensorすると
+\[
+ 0\longrightarrow L_Z
+ \longrightarrow N_1\big|_\Gamma
+       \oplus\bigoplus_{z\in\Sigma}\OO_{F_z}(-1)
+ \longrightarrow\bigoplus_{z\in\Sigma}N_1|_z
+ \longrightarrow0
+\]
+を得る。ここでは各成分から$Z$へのpushforwardを省略している。
+$H^*(\PP^1,\OO(-1))=0$なので、$Rp_{Z*}$で送ると
+$N_1\to N_1|_\Sigma$のkernelだけが残る。
+従って
+\[
+ Rp_{Z*}L_Z\simeq N_1(-\Sigma)\simeq K_C.
+\]
+$r\circ k=c_D\circ p_Z$とprojection formulaを用いて
+式\eqref{eq:blowup-exceptional-pushforward}が従う。
+\end{proof}
+
+\begin{remark}[補正項は境界上の有限個の例外対象ではない]
+式\eqref{eq:blowup-other-components}は
+$D_i'$の点blowupにおける通常のOrlov例外対象を回収するが、
+式\eqref{eq:blowup-first-component}には曲線全体の$G$が残る。
+正種数の$C$も全ての命題の対象であり、
+追加される圏は$\Perf(C)$そのものである。
+また式\eqref{eq:blowup-boundary-unit}は
+$Rr_*$が全ての$\Perf(D')$を$\Perf(D)$へ送るという主張ではない。
+境界が特異な場合の$\Coh$全体への導来引き戻しの有界性も仮定していない。
+\end{remark}
+
+\begin{remark}[最初の直線模型での具体形]
+本書の模型は
+$\bar V=\PP^3$、
+$\bar D=\sum_{a=0}^3\{x_a=0\}$を
+$C=\{x_0=0,\ x_1+x_2+x_3=0\}\simeq\PP^1$でblowupした場合である。
+$C$は他の三座標平面と相異なる三点で交わり、三重点を避けるので、
+本節の仮定を満たす。
+このとき
+\[
+ N_{C/\{x_0=0\}}=\OO_{\PP^1}(1),\qquad
+ N_{C/\bar V}=\OO_{\PP^1}(1)^{\oplus2},\qquad
+ K_{\bar V}|_C=\OO_{\PP^1}(-4),\qquad \deg\Sigma=3.
+\]
+$E\simeq\PP^1\times\PP^1$の第一因子を基底$C$とすると、
+$\OO_E(-1)=\OO(1,-1)$、
+$\sigma_E\in H^0(E,\OO(3,1))$である。
+その零因子は一つのsectionと三つのfiberであり、
+\[
+ Rp_{Z*}\bigl(\OO_E(-1)|_Z\bigr)=\OO_{\PP^1}(-2).
+\]
+従って補正三角\eqref{eq:blowup-boundary-correction}の追加項は
+$\Phi(Lc_{\bar D}^*Q_D\otimes\OO_{\PP^1}(-4))$であり、
+境界像を$\bar D$へ戻した式\eqref{eq:blowup-exceptional-pushforward}は
+$c_{\bar D*}(G\otimes\OO_{\PP^1}(-2))$となる。
+これらのtwistは、後のFloer側との比較で保持すべき具体的なデータである。
+\end{remark}
+
+\subsection{dg模型と切断類の手術比較に必要な入力}
+
+\begin{corollary}[tiltingを使わない相対dg模型]
+\label{cor:blowup-dg-model}
+$T_V,T_C$をそれぞれ$\Perf(V),\Perf(C)$のsplit generatorとし、
+$A_V=\RHom_V(T_V,T_V)$、$A_C=\RHom_C(T_C,T_C)$と置く。
+このとき$T'=\Phi(T_C)\oplus L\pi^*T_V$は$\Perf(V')$を生成し、
+そのdg圏は
+\begin{equation}
+ \begin{pmatrix}
+ A_C&0\\
+ \RHom_C(T_C,Lc^*T_V)[-1]&A_V
+ \end{pmatrix}
+ \label{eq:blowup-triangular-dg}
+\end{equation}
+という二成分の三角dg模型とMorita同値である。
+行は標的、列は始域を表す。
+表示中の零は半直交な方向を零にしたdg gluing模型の意味であり、
+任意に選んだendomorphism複体でのstrictな零を要求しない。
+
+$A'=\RHom_{V'}(T',T')$とし、
+$(A')^\vee=\RHom_\C(A',\C)$と置くと、
+自然な$(A',A')$-bimodule三角
+\begin{equation}
+ (A')^\vee[-3]\xrightarrow{\theta_{s'}}A'
+ \longrightarrow
+ \RHom_{D'}(Li'^*T',Li'^*T')
+ \longrightarrow(A')^\vee[-2]
+ \label{eq:blowup-dg-section-triangle}
+\end{equation}
+がある。
+この切断自然変換のOrlov追加成分での値は、具体的に
+\begin{equation}
+ \theta_{s'}(\Phi G)
+ =
+ j_*\left(
+ Lp^*(G\otimes K_V|_C)\otimes\OO_E(-2)
+ \xrightarrow{\ \sigma_E\ }
+ Lp^*G\otimes\OO_E(-1)\right)
+ \label{eq:blowup-section-on-exceptional}
+\end{equation}
+である。すなわち境界切断の第一正規jetが追加成分での写像を与える。
+\end{corollary}
+
+\begin{proof}
+生成性と三角dg模型は
+命題\ref{prop:blowup-orlov-gluing}の分解と
+式\eqref{eq:blowup-orlov-gluing}から従う。
+split generatorの存在とdg Moritaの標準入力には
+\cite[Theorems 2.1.2, 3.1.1]{BvdB03}を用いる。
+$V'$は滑らかな射影三次元多様体なので、
+Serre双対のtrace pairingはbimoduleの自然同型
+\[
+ \RHom_{V'}(T',T'\otimes K_{V'})
+ \simeq (A')^\vee[-3]
+\]
+を与える。$K_{V'}\xrightarrow{s'}\OO_{V'}\to i'_*\OO_{D'}$
+を$T'$でtensorし、$\RHom_{V'}(T',-)$を適用すると
+式\eqref{eq:blowup-dg-section-triangle}を得る。
+$Li'^*T'$は$\Perf(D')$のgeneratorでもある。
+実際、$T'$を$D_{\mathrm{qc}}(V')$のcompact generatorと見れば、
+その引き戻しはcompactであり、
+$\RHom_{D'}(Li'^*T',Q)=0$は
+$\RHom_{V'}(T',i'_*Q)=0$を通じて$Q=0$を意味する。
+
+式\eqref{eq:blowup-section-on-exceptional}は
+$K_{V'}|_E=p^*(K_V|_C)\otimes\OO_E(-1)$と
+$s'|_E=\sigma_E$をprojection formulaへ代入したものである。
+そのconeは式\eqref{eq:blowup-exceptional-restriction}を$i'_*$で送った対象と一致し、
+切断自然変換と全strataの制限式は同じKoszul三角に属する。
+\end{proof}
+
+\begin{remark}[既知結果との関係と未完成部分]
+この節の結論は、Orlov成分とそのgluing bimodule、
+境界pushforwardの補正三角、第一正規jet、
+および全strataへの制限を、一つのdg図式として固定することである。
+Orlovの分解やSeidelのsection classを新規な一般定理とはしない。
+blowup-and-deleteの代数的なCoh pushoutも
+Gammage--Le\cite[Theorem 4.13]{GamLe22}の既知結果であり、
+truncated clusterの入力の下でのWeinstein handle attachmentとHMSは
+同文献Theorem 4.12が扱う。
+本節の射影的な対について、指定したboundary stopを保持する手術、
+式\eqref{eq:blowup-boundary-correction}に対応するFukaya側の関手三角、
+および式\eqref{eq:blowup-section-on-exceptional}に一致するFloer類を
+構成することは別の未完成課題である。
+
+特に$(-)\otimes K_{V'}$は一般には
+式\eqref{eq:blowup-orlov-sod}の各成分を保たない。
+境界切断を二成分上の独立な写像の直和に置き換えてはならない。
+また$A'$は一般にdg代数であり、正種数の中心も含む本節の結果から
+第\ref{thm:section-m4}定理の次数集中や「一つの$m_4$で記述できる」という
+性質を一般化することはしない。
+\end{remark}

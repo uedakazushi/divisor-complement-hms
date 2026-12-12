@@ -1,0 +1,259 @@
+% !TeX root = ../relative-threefold-model.tex
+% 2026-12-12 / v0.7
+\section{曲線blow-upの二生成元と四生成元への分解}
+\label{sec:orlov-generators}
+
+本節は、六つの線束からなる既存のtilting模型を、
+$\PP^3$由来の四対象と吹き上げ中心$C\simeq\PP^1$由来の二対象へ具体的に変換する。
+一般のblow-upの半直交分解はOrlovの既知結果である
+\cite[Lemma 4.1, Assertion 4.2, Theorem 4.3]{Orlov93}。
+ここではcone・Koszul複体・cross morphismを固定し、Floer側が比較すべき
+実際のB側対象と整数基底を与える。これらの具体表示の初出性は未確認である。
+
+\subsection{例外因子の埋込みと二つのcone}
+
+吹き下げを$\beta:V\to\PP^3$、例外因子を$E=H-F$とし、
+$j:E\hookrightarrow V$、$q:E\to C$と書く。
+射影束表示の$p:V\to\PP^1$の制限を$r=p|_E$と書けば
+\begin{equation}
+ E\simeq C\times\PP^1,\qquad
+ \OO_E(H)=q^*\OO_C(1),\quad
+ \OO_E(F)=r^*\OO_{\PP^1}(1),\quad
+ N_{E/V}=\OO_E(E)=\OO_E(1,-1).
+ \label{eq:exceptional-normal-bundle}
+\end{equation}
+実際、Cox座標で$E=(e=0)$、$q$の座標は$[y:z]$、$r$の座標は$[u:v]$である。
+従って
+\begin{equation}
+ Rq_*\OO_E=\OO_C,\qquad Rq_*N_{E/V}=0.
+ \label{eq:exceptional-pushforwards}
+\end{equation}
+
+\begin{proposition}[右側の曲線成分とcross morphism]
+\label{prop:orlov-cross-morphisms}
+$\Phi_0:\Perf(C)\to\Perf(V)$を$\Phi_0(G)=j_*q^*G$と定める。
+これはfully faithfulであり、任意の$G\in\Perf(C)$、$B\in\Perf(\PP^3)$に対して
+自然な同型
+\begin{align}
+ \RHom_V(\Phi_0G,\mathbb L\beta^*B)&=0,
+ \label{eq:orlov-reverse-cross}\\
+ \RHom_V(\mathbb L\beta^*B,\Phi_0G)
+ &\simeq\RHom_C(\mathbb L\iota_C^*B,G)
+ \label{eq:orlov-forward-cross}
+\end{align}
+がある。ここで$\iota_C:C\hookrightarrow\PP^3$である。
+さらに
+\begin{equation}
+ \begin{split}
+ Q_1&=\operatorname{Cone}\bigl(e:L_2=\OO(F)\longrightarrow L_3=\OO(H)\bigr)
+       \simeq\Phi_0\OO_C(1),\\
+ Q_2&=\operatorname{Cone}\bigl(e:L_4=\OO(H+F)\longrightarrow L_5=\OO(2H)\bigr)
+       \simeq\Phi_0\OO_C(2).
+ \end{split}
+ \label{eq:orlov-two-cones}
+\end{equation}
+coneの左の線束は次数$-1$、右の線束は次数0に置く。
+\end{proposition}
+
+\begin{proof}
+$j$はCartier埋込みなので、self-intersectionの二項Koszul模型は
+任意の$G,G'\in\Perf(C)$について
+\[
+ \RHom_E(q^*G,q^*G')\longrightarrow
+ \RHom_V(j_*q^*G,j_*q^*G')\longrightarrow
+ \RHom_E(q^*G,q^*G'\otimes N_{E/V})[-1]
+\]
+という自然な三角を与える。
+右端は式\eqref{eq:exceptional-pushforwards}とprojection formulaにより零、
+左端は$\RHom_C(G,G')$なので、fully faithfulnessを得る。
+この証明にはself-intersection三角の標準的な分裂を選ぶ必要はない。
+
+Cartier双対性による
+$j^!\mathbb L\beta^*B\simeq q^*\mathbb L\iota_C^*B\otimes N_{E/V}[-1]$
+と随伴から式\eqref{eq:orlov-reverse-cross}を得る。
+逆向きの随伴と$Rq_*\OO_E=\OO_C$から
+式\eqref{eq:orlov-forward-cross}を得る。
+これらはRHom複体の同型であり、そのEuler characteristicだけを比較しているのではない。
+
+最後に$\OO_V(H-E)=\OO_V(F)$および
+$\OO_V(2H-E)=\OO_V(H+F)$を用い、例外因子の二つの完全列
+\[
+ 0\to\OO_V(kH-E)\xrightarrow{e}\OO_V(kH)
+ \to j_*\OO_E(kH)\to0\qquad(k=1,2)
+\]
+を取れば、式\eqref{eq:orlov-two-cones}を得る。
+\end{proof}
+
+\subsection{四番目の\texorpdfstring{$\PP^3$}{P3}対象を表すKoszul複体}
+
+\begin{proposition}[六線束による$\OO(3H)$の模型]
+\label{prop:orlov-koszul-three-h}
+次の複体は$\OO_V(3H)$にquasi-isomorphicである。
+右端の項を次数0に置く。
+\begin{equation}
+ \begin{gathered}
+ \left[
+ L_2\xrightarrow{\ d_{-2}\ }
+ L_4^{\oplus2}\oplus L_3
+ \xrightarrow{\ d_{-1}\ }
+ L_6\oplus L_5^{\oplus2}
+ \right],\\
+ d_{-2}=\begin{pmatrix}z\\-y\\e\end{pmatrix},
+ \quad
+ d_{-1}=\begin{pmatrix}-y&-z&0\\e&0&-z\\0&e&y\end{pmatrix}.
+ \end{gathered}
+ \label{eq:orlov-koszul-complex}
+\end{equation}
+augmentationは
+\begin{equation}
+ (e,y,z):L_6\oplus L_5^{\oplus2}\longrightarrow\OO_V(3H)
+ \label{eq:orlov-koszul-augmentation}
+\end{equation}
+である。
+\end{proposition}
+
+\begin{proof}
+$e,y,z$はそれぞれ$\OO(H-F),\OO(H),\OO(H)$の切断であり、共通零点を持たない。
+これは$p$の各fiberで、この三つが射影平面の三つのhomogeneous座標となるためである。
+そのKoszul複体を$\OO(3H)$でtensorする。
+一項目は$\OO(3H-(H-F)-2H)=L_2$、
+二項目は$\OO(H+F)^{\oplus2}\oplus\OO(H)$、
+三項目は$\OO(2H+F)\oplus\OO(2H)^{\oplus2}$となる。
+Koszul符号を式\eqref{eq:orlov-koszul-complex}の順序に取れば、表示された三つの微分を得る。
+直接にも$d_{-1}d_{-2}=0$、$(e,y,z)d_{-1}=0$である。
+各点の近傍では$e,y,z$のいずれかがunitなのでKoszul複体はcontractibleとなる。
+従ってaugmentationを含む列は完全であり、主張が従う。
+\end{proof}
+
+\begin{theorem}[四対象と二対象からなるfull exceptional collection]
+\label{thm:orlov-six-generators}
+順序付きの六対象
+\begin{equation}
+ (\mathcal E_1,\ldots,\mathcal E_6)
+ =\bigl(\OO,\OO(H),\OO(2H),\OO(3H),Q_1,Q_2\bigr)
+ \label{eq:orlov-six-generators}
+\end{equation}
+は$\Perf(V)$のfull exceptional collectionである。
+この順序ではstrongではなく、唯一の正次数Extは
+\begin{equation}
+ \Ext^1_V(\OO(3H),Q_1)\simeq\C
+ \label{eq:orlov-nonstrong-ext}
+\end{equation}
+である。
+四対象と二対象の間の全RHomは
+\begin{equation}
+ \RHom_V(\OO(kH),Q_j)\simeq R\Gamma(C,\OO_C(j-k)),
+ \quad 0\le k\le3,\quad j=1,2,
+ \label{eq:orlov-cross-line-bundles}
+\end{equation}
+および逆向きの零で与えられる。
+\end{theorem}
+
+\begin{proof}
+$\mathbb L\beta^*$はfully faithfulである
+\cite[Lemma 4.1]{Orlov93}。
+従って最初の四対象は$\PP^3$の四つの線束のexceptional collectionを引き戻したものである。
+直接にも、そのRHomは$R\Gamma(V,\OO(mH))$、$-3\le m\le3$で計算できる。
+$m\ge0$では射影束公式から高次cohomologyが零で
+\[
+ h^0(V,\OO(mH))=\sum_{a=0}^m(m-a+1)(a+1)=\binom{m+3}{3}.
+\]
+$m=-1,-2$ではfiber上でacyclicであり、$m=-3$では
+$R^2p_*\OO(-3H)=\OO_{\PP^1}(-1)$のみがあり、その大域cohomologyも零である。
+最後の二対象のRHomは命題\ref{prop:orlov-cross-morphisms}から
+$R\Gamma(C,\OO_C(j'-j))$となり、exceptional pairをなす。
+cross morphismも同命題から式\eqref{eq:orlov-cross-line-bundles}となる。
+$j-k=-2$となる$(k,j)=(3,1)$だけが$H^1$を持ち、
+他に正次数のcohomologyはない。これでexceptional性と非strong性を得る。
+
+fullnessは元の六線束を実際に回収して確認する。
+新しい六対象が生成するidempotent-completeな三角部分圏を$\mathcal A$とする。
+$L_1,L_3,L_5$は初めから$\mathcal A$に属する。
+式\eqref{eq:orlov-two-cones}の二つの三角から$L_2,L_4$も属する。
+式\eqref{eq:orlov-koszul-complex}のaugmentationと$\OO(3H)$を使えば
+$L_6\oplus L_5^{\oplus2}\in\mathcal A$、従って直和因子$L_6\in\mathcal A$となる。
+より明示的には、$\operatorname{coker}(d_{-2})$は既知の最初の二項から構成され、
+$0\to\operatorname{coker}(d_{-2})\to L_6\oplus L_5^{\oplus2}\to\OO(3H)\to0$
+で中央項を回収する。
+命題\ref{prop:tilting}のfullnessから$\mathcal A=\Perf(V)$である。
+\end{proof}
+
+したがって本例では
+\[
+ \Perf(V)=\left\langle\mathbb L\beta^*\Perf(\PP^3),\Phi_0\Perf(C)\right\rangle
+\]
+という順序の半直交分解を得る。
+OrlovのTheorem 4.3における負のtwistを持つ例外成分を左に置く標準表示と、
+ここで用いるtwist 0の例外成分を右に置く表示を混同しない。
+本例の順序とfullnessは上で直接確認した。
+
+\subsection{整数基底・Euler形式・点の関係}
+
+元の順序$(L_1,\ldots,L_6)$でのEuler行列を$S$とする。
+新基底の各行を元の基底の係数で表す行列は
+\begin{equation}
+ R=\begin{pmatrix}
+ 1&0&0&0&0&0\\
+ 0&0&1&0&0&0\\
+ 0&0&0&0&1&0\\
+ 0&1&-1&-2&2&1\\
+ 0&-1&1&0&0&0\\
+ 0&0&0&-1&1&0
+ \end{pmatrix},\qquad \det R=-1.
+ \label{eq:orlov-kzero-change}
+\end{equation}
+第四行はKoszul複体のalternating sum、最後の二行はconeの類である。
+従って
+\begin{equation}
+ S_{\mathrm{Orl}}=RSR^{\mathsf T}
+ =\begin{pmatrix}
+ 1&4&10&20&2&3\\
+ 0&1&4&10&1&2\\
+ 0&0&1&4&0&1\\
+ 0&0&0&1&-1&0\\
+ 0&0&0&0&1&2\\
+ 0&0&0&0&0&1
+ \end{pmatrix}.
+ \label{eq:orlov-euler-matrix}
+\end{equation}
+$(4,5)$成分の$-1$は式\eqref{eq:orlov-nonstrong-ext}による。
+この行列は、定理\ref{thm:orlov-six-generators}で求めた実際のExtからも独立に計算される。
+
+\begin{proposition}[新基底での原始な点の関係]
+\label{prop:orlov-point-relation}
+境界restrictionの核を生成する$[\OO_p]$は、新基底では
+\begin{equation}
+ v_{\mathrm{Orl}}=(-1,3,-3,1,0,0)
+ \label{eq:orlov-point-relation}
+\end{equation}
+である。
+従って曲線成分の二対象はこの関係に現れず、
+最初の四対象には$\PP^3$の点のKoszul関係が現れる。
+\end{proposition}
+
+\begin{proof}
+$p\in V\setminus(D\cup E)$を選び、$x=\beta(p)\notin C$とする。
+$x$を切り出す三つのhyperplaneのKoszul resolutionを$\OO_{\PP^3}(3)$でtensorすると
+\[
+ [\OO_x]=-[\OO]+3[\OO(1)]-3[\OO(2)]+[\OO(3)].
+\]
+$\beta$は$x$の近傍で同型なので、そのderived pullbackは$\OO_p$であり、
+式\eqref{eq:orlov-point-relation}を得る。
+また行ベクトルの規約で
+\[
+ v_{\mathrm{Orl}}R=(-1,1,2,-2,-1,1)
+\]
+となり、命題\ref{prop:boundary-kzero}の原始関係と一致する。
+\end{proof}
+
+境界の負のEuler形式も
+\[
+ -(S_{\mathrm{Orl}}+S_{\mathrm{Orl}}^{\mathsf T})
+ =R\bigl(-(S+S^{\mathsf T})\bigr)R^{\mathsf T}
+\]
+と変換される。これは整数の実際の基底変更である。
+ただし、新しい順序の対象と六つの実際のthimbleを対応させたわけではない。
+vanishing pathのHurwitz変換、grading、Floer積、生成、相対HMS関手は未構成である。
+特にEuler行列だけからdg代数の全高次作用は決まらない。
+本節が追加する比較標的は、二つのcone、三項Koszul模型、
+式\eqref{eq:orlov-forward-cross}の関手的なcross RHomとその整数表示である。

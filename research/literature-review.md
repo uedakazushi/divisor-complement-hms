@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.6
+2026-12-12 / v0.7
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -105,7 +105,14 @@ Charles Doran, Andrew Harder, Ludmil Katzarkov, Mikhail Ovcharenko and Victor Pr
 
 Matthias Schütt and Tetsuji Shioda, **Elliptic surfaces**, [arXiv:0907.0298v3](https://arxiv.org/pdf/0907.0298), 2010-07-09。Corollary 7.2の $\mathrm{MW}_{\mathrm{tors}}=T^{\mathrm{sat}}/T$、Lemma 7.3の $IV^*$ component group $\mathbb Z/3$、Lemma 7.8の標数零torsion specializationの単射を原文で確認した。本例ではfull trivial latticeの判別式81、境界格子の判別式9からindex3を得て、原始性を証明する。Smith形だけから原始性を推論しない。
 
-Dmitri Orlov, **Projective bundles, monoidal transformations, and derived categories of coherent sheaves**, *Russian Acad. Sci. Izv. Math.* **41** (1993), 133–141, [著者PDF](https://homepage.mi-ras.ru/~orlov/papers/1992_Izv_Math.pdf), Theorem 2.6。Alexei Bondal and Michel Van den Bergh, **Generators and representability of functors in commutative and noncommutative geometry**, *Mosc. Math. J.* **3** (2003), 1–36, [arXiv:math/0204218v2](https://arxiv.org/pdf/math/0204218), Theorems 2.1.2, 3.1.1, 3.1.7。射影束のfullness、compact/perfectの一致、dg Morita模型に用いる。六直線束のstrong性とCox Hom、境界Koszul微分は本例で直接計算する。これらの標準構成を新規一般定理としない。
+Dmitri Orlov, **Projective bundles, monoidal transformations, and derived categories of coherent sheaves**, *Russian Acad. Sci. Izv. Math.* **41** (1993), 133–141, [著者PDF](https://homepage.mi-ras.ru/~orlov/papers/1992_Izv_Math.pdf)。Theorem 2.6は射影束公式、Lemma 4.1・Assertion 4.2・Theorem 4.3はblowupのfully faithful functors・半直交性・生成を与える。余次元二の標準表示は $\langle j_*(p^*\operatorname{Perf}(C)\otimes\mathcal O_E(-1)),L\pi^*\operatorname{Perf}(V)\rangle$ である。これらと、正種数の中心では $\operatorname{Perf}(C)$ 全体が追加されることは既知である。
+
+本例で固定した比較入力は次の二つであり、**この具体化の初出性は未確認**である。
+
+- [四対象＋二対象の模型](sections/relative-orlov-generators.tex)、`thm:orlov-six-generators`：既存六線束から二つの例外因子coneと $\mathcal O(3H)$ のKoszul複体を構成し、cross RHom、整数基底変更、点の関係 $(-1,3,-3,1,0,0)$ を直接計算した。ここではtwist 0の曲線成分を右に置く。得られるcollectionはstrongではなく、$\operatorname{Ext}^1(\mathcal O(3H),Q_1)=\mathbb C$ を持つ。Orlovの一般公式だけから、これらと指定された六thimbleの対応が得られるとはしない。
+- [境界曲線blowupの互換式](sections/relative-blowup-compatibility.tex)、`thm:blowup-section-compatibility`・`prop:blowup-boundary-strata`：中心が二重曲線を横断し三重点を避ける条件で、$s'=\pi^*s/e_E$、全 $Q\in\operatorname{Perf}(D)$ のboundary pushforward補正三角、追加成分の全strataへの制限と第一正規jetを明示した。これはOrlov・Cartier/Koszul列・adjunctionからの具体的導出であり、一般Weinstein surgery定理ではない。境界の $\operatorname{Coh}$ 全体への無条件なpullbackや、positive genusを有限個のexceptional objectsへ置き換える主張は含まない。
+
+Alexei Bondal and Michel Van den Bergh, **Generators and representability of functors in commutative and noncommutative geometry**, *Mosc. Math. J.* **3** (2003), 1–36, [arXiv:math/0204218v2](https://arxiv.org/pdf/math/0204218), Theorems 2.1.2, 3.1.1, 3.1.7。compact/perfectの一致、split generator、dg Morita模型の既知入力として用いる。六直線束のstrong性、Cox Hom、境界Koszul微分は本例で直接計算する。
 
 ### CCGK
 
@@ -126,6 +133,14 @@ Andrew Hanlon and Jeff Hicks, **Aspects of functoriality in homological mirror s
 - Theorem B / Theorem 5.1：toric divisor の Lagrangian correspondence と $K_0$ 上の対応。完全な derived pushforward functor は Introduction と Remark 5.2 で expected functoriality を仮定する。
 - Proposition 6.8、Corollary 6.17：toric strata/blowdown に関する stop removal。本例の ambient inclusion $T\subset M$ への適用は自動ではない。
 
+Corollary D、Theorem A、Corollary Cを合わせると、FLTZ模型のtropical sectionsと線束の比較・生成が得られる。Remark 1.1と脚注1はFanoの場合のpartially wrapped LG模型を扱い、従来のFukaya–Seidel模型との技術的比較を区別する。従って、この文献から本研究の**実際の六thimbleの順序、grading、Cox character weight**まで同定済みとはしない。[有限判定](sections/relative-floer-comparison.tex)、`cor:conditional-directed-floer`が要求する三つのFloer入力は、現時点では本例について未証明である。
+
+### Yekutieli：HKRと二係数分類の適用範囲
+
+Amnon Yekutieli, **The Continuous Hochschild Cochain Complex of a Scheme**, *Canad. J. Math.* **54** (2002), no. 6, 1319–1337；[著者の出版版PDF](https://www.math.bgu.ac.il/~amyekut/publications/diagonal/cjm.pdf)、[arXiv:math/0111094v1](https://arxiv.org/abs/math/0111094v1), 2001-11-08。Theorems 0.3, 0.4とCorollary 0.6を確認した。後者は、smooth separatedな相対次元 $n$ のschemeで $n!$ が基礎環上可逆という仮定のもと、global Hochschild cohomologyをpolyvectorのsheaf cohomologyへ分解する。Remark 0.7により、証明にgapのあった旧論文 *Decomposition of the Hochschild Complex of a Scheme in Arbitrary Characteristic* の代わりにこの論文を用いる。
+
+本例では $H^1(V,T_V)=H^2(V,\mathcal O_V)=0$ とtilting Moritaにより $HH^2(A)=H^0(V,\wedge^2T_V)$ とし、二つの正weight方向を $y\partial_e\wedge\partial_v$、$z\partial_e\wedge\partial_v$ に対応させる。これは[有限判定](sections/relative-floer-comparison.tex)、`cor:directed-positive-hh`の幾何的な照合である。**HKRは、`thm:directed-two-parameter`の直接のPBW・normal form証明の代用ではない。** 二係数による全積の分類、84次元の自由性、結合則、同型と逆の多項式性はquiver関係と明示的star productから証明する。特に代数模型内の $(q_a,q_b)=(1,1)$ への特殊化と、その値を実際のFloer圏へ移す解析的入力を区別する。
+
 ### Seidel：非可換因子・pencilと部分コンパクト化
 
 Paul Seidel, **Fukaya $A_\infty$-structures associated to Lefschetz fibrations. II**, [arXiv:1404.1352v6](https://arxiv.org/abs/1404.1352v6), 2017-06-01, [PDF](https://arxiv.org/pdf/1404.1352)。Definition 2.9は、固定した $A$ と可逆bimodule $P$ に対する $B=A\oplus P[1]$ の非可換因子構造と、三角 $P\xrightarrow{\theta}A\to B$ の切断類を定める。式(2.55)–(2.59)、Lemma 2.12、Lemma 2.14、§2(h)を原文で確認した。
@@ -137,6 +152,8 @@ Paul Seidel, **Fukaya $A_\infty$-structures associated to Lefschetz fibrations. 
 
 これは本研究のhigher-product比較の既知基盤である。今回具体化したのは16矢印・14関係の $A$、30個のCox単項式、$m_4$ のone-dual bar類としての $s_\tau$、nonformalityと固定marking下の一意性。Floer側のdirected代数と切断類は未計算であり、この文献から相対HMSが完成したとはしない。
 
+切断族のKoszul模型によるArtin基礎上の実現と、標識を忘れた一次Hochschild classの核は[切断変形](sections/relative-section-deformations.tex)で別に証明する。Seidelの同型類の一意性だけから、全変形groupoid・derived moduli・cyclic構造の同値を推論しない。
+
 Paul Seidel, **Fukaya $A_\infty$-structures associated to Lefschetz fibrations. II 1/2**, [arXiv:1504.06317v2](https://arxiv.org/html/1504.06317v2), 2015-11-11; *Adv. Theor. Math. Phys.* **20** (2016), no. 4, 883–944, DOI [10.4310/ATMP.2016.v20.n4.a5](https://doi.org/10.4310/ATMP.2016.v20.n4.a5)。
 
 Question 1.1、Remark 5.3 は fiberwise compactification の formal deformation の自明性が一般原理でないことを明示する。Theorem 1.2 / 4.1、Corollary 4.2 は anticanonical Lefschetz pencil と GW 不変量から選ぶ bulk term のもとで formal deformation を自明化する。本文は主結果の完全証明を別途とする。この論文だけで $T\subset M$、bulk 未指定、parameter 1 での実際の圏、boundary functor の整合性まで得ることはできない。後続完全証明と本例への適用は未照合。
@@ -144,6 +161,18 @@ Question 1.1、Remark 5.3 は fiberwise compactification の formal deformation 
 ### 反標準切断の圏論的記述との関係
 
 Songtao Ma, **Reconstruction of Fano manifolds from the orthogonal to an exceptional coherent sheaf**, [arXiv:2610.21904v2](https://arxiv.org/abs/2610.21904v2), 2026-10-21, [PDF](https://arxiv.org/pdf/2610.21904)。Corollary 2.2、Lemmas 3.1, 3.2で、反標準切断をSerre functorからidentityへの自然変換として捉える記述と、その積との整合を確認した。主定理はvery ample反標準束を持つFano多様体のexceptional coherent sheafの直交からの復元であり、今回の特異境界のHMSを述べるものではない。反標準切断の圏論的解釈自体を今回の新規性としない。本例のExt同定はproduct tiltingと対角kernelから本文中で直接証明する。
+
+### Beauville・Toda：K3の変形と圏的Kodaira–Spencer写像
+
+Arnaud Beauville, **Fano threefolds and K3 surfaces**, [arXiv:math/0211313v1](https://arxiv.org/abs/math/0211313v1), 2002-11-20；[一次本文HTML](https://arxiv.org/html/math/0211313v1)。Proposition 1.1は滑らかな対の変形とforgetful tangent mapを $T_V\langle S\rangle$ で記述する。Proposition 1.4はPicard部分格子 $R$ を保つK3変形の非障害性と、$c_1(R)$ の直交補空間による接空間を与える。§3、特に式(3.3)–(3.5)はFano–K3対から格子偏極K3への写像がsmoothで、相対次元が $b_3(V)/2$ であることを証明する。これらの一般的な偏極K3変形論を本研究の新規成果とはしない。
+
+Yukinobu Toda, **Deformations and Fourier–Mukai transforms**, [arXiv:math/0502571v3](https://arxiv.org/abs/math/0502571v3), 2007-04-06；[一次PDF](https://arxiv.org/pdf/math/0502571)。Theorem 2.5のHKR、§4の一次変形の構成、Theorem 1.1のFourier–Mukai同値との互換を確認した。$HH^2$ の $H^2(\mathcal O)$、$H^1(T)$、$H^0(\wedge^2T)$ は、それぞれtwisting、複素構造、非可換の一次方向として扱われる。任意次数の変形の同値を、この一次変形の定理だけから引用しない。
+
+本例の[切断変形](sections/relative-section-deformations.tex)、`thm:section-ks-kernel`は、滑らかな場合も特異な場合も
+
+$$\ker\kappa_s^{\mathrm{cat}}=\mathbb C s+H^0(V,T_V)\cdot s$$
+
+をsection–$m_4$模型から具体的に証明する。滑らかな $S=D_s$ では`thm:smooth-section-ks`により圏的classと通常のKS classを比較し、$H|_S,F|_S$ を保つ18方向を得る。**18次元という偏極K3の幾何は上の既知理論の具体化であり、$HH^2(S)$ 全22方向や30次元の標識付き切断空間と同一ではない。** 非零 $\tau$ のpencilは実際にisotrivialで、非標識の接classは零となる一方、$\tau=0$ のclassは非零である。標識付き検出、標識を忘れた核、滑らかなK3との比較を区別する。この具体的比較の初出性は未確認であり、滑らかなK3 locusへの移行から最大NC境界の同一stop・log平滑化・nearby cycles・鏡写像の存在は推論しない。
 
 ### AAK
 
@@ -232,7 +261,11 @@ Proposition 3.4.1はtoric boundaryのcup–$i_*$とcounterclockwise monodromy–
 
 **Gammage–Ian Le, Mirror Symmetry for Truncated Cluster Varieties**, SIGMA 18 (2022), 055；**現行 arXiv:2103.12232v5 (2026-08-05)**。一次資料：<https://arxiv.org/html/2103.12232v5>；<https://sigma-journal.com/2022/055/sigma22-055.pdf>。
 
-現行版は旧 §5 の誤りで §5.2–5.3 の証明が無効となったと明記し、§5 全体を削除。旧版のその節を smooth divisor complement 等の同定に使わない。Truncated cluster HMS と affine blowup pushout Theorem 4.13 は残る。入力は subtori/binomial centers であり、pants $1+x+y=0$ は元の chart では対象外。高次元 compactification/LG potential は現行 §1.3 で将来課題。
+現行版冒頭の改訂注は、旧 §5 の誤りにより §5.2–5.3 の証明が無効となり、§5 全体を削除したと明記する。旧版のその節をsmooth divisor complementや指定compactificationの同定に使わない。
+
+Theorem 4.12のtruncated cluster HMSでは、Remark 2.2・Example 2.4で高余次元boundary strataを除き、Construction 2.6と§4のseedに指定されたsubtori/binomial centersとWeinstein handle attachmentを用いる。pants $1+x+y=0$ は元のchartでこのseed条件を満たさない。Remark 2.7はexactな構成で切断定数を $-1$ に固定する理由も述べる。一方、**Theorem 4.13の代数的blowup-and-delete pushoutは、smooth variety/DM stack・因子・その内部のsmoothな余次元二中心に対する一般命題として述べられ、toric seedに限定された定理ではない。** この一般代数的入力と、Theorem 4.12の鏡側構成の適用範囲を分ける。
+
+本研究の境界曲線blowupでは、射影ambientに残した全SNC境界、section natural transformation、Orlov補正三角、法束と全strataのrestrictionを指定している。これらのB側の式を、同文献の既知pushoutを越える完成HMSと扱わない。特異な全境界の $\operatorname{Coh}$ にderived pullbackを使う場合には有界性も別途必要であり、本研究の命題は $\operatorname{Perf}$ 上で証明した。compactificationの鏡を加える課題は現行 §1.2、高次元toric geometryとの関係は §1.3 に残されている。
 
 ## 4. Categorical descentと基本部品
 
@@ -413,7 +446,6 @@ Definition 1.32 は characteristic foliations の orthogonality、互換 definin
 | Gao, *Fukaya A-infinity structure near infinity and the categorical formal completion*, [arXiv:2409.14966v1](https://arxiv.org/abs/2409.14966v1) | Theorem 1.4 は stop removal・bounded Reeb dynamics・smoothness 等の仮定のもと、negative wrapping の圏と categorical formal completion を比較する。Theorem 1.5 は制限関手の互換。formal neighborhood を含む相対問題に有用だが、任意の sector で無条件ではない。 |
 | Varolgunes, *Homological Mirror Symmetry for Affine Log Calabi–Yau Surfaces*, [arXiv:2608.13779v1](https://arxiv.org/abs/2608.13779v1) | Theorem 1.10 の rational eigenray diagram と HMS、Theorem 1.12 の実際の affine surface のモデル同定。任意体上の整数次数 HMS を扱う。三次元 ambient の構成は含まないが、HK 境界の各 surface 部品の幾何同定に関連する。 |
 | Nam-Hoon Lee, [arXiv:1708.02489](https://arxiv.org/abs/1708.02489) | quasi-Fano threefold の mirror pairs に関する数値的・Hodge 理論的研究。書誌・abstract の範囲で確認し、relative HMS 定理として使用しない。上記 Sukjoo Lee とは別著者である。 |
-| Orlov, *Projective bundles, monoidal transformations, and derived categories of coherent sheaves*, [著者 PDF](https://homepage.mi-ras.ru/~orlov/papers/1992_Izv_Math.pdf) | Theorem 4.3 の blowup 公式。正種数の blowup 中心の圏は exceptional objects だけでは消えない。研究ノートの一般化の障害の入力。 |
 
 ## 8. この調査後の具体的な研究課題
 
@@ -432,7 +464,18 @@ $$i^!=Li^*(-)\otimes\det N_{Z/V}[-c],\qquad
 
 したがって、単に「境界関手が対応する」と書くのでなく、採用する adjoint と grading を指定する。全境界の cup–$i_*$ の規約と、Hlavinka の個別 strata の shifted end functor はそのまま同じではない。
 
-**現在は相対MHS・整数消滅格子の不変性に加え、complete transportと六thimbleを保持するcompact convex Lefschetz模型、B側の切断類による高次積の一意性まで証明した。** 次は六thimbleのdirected代数を $A$ に同定し、Floer側の非可換因子の切断類を $s_1=euvyz-uy^2z-uyz^2$ と比較する。Seidel Lemma 2.12はこの条件が揃った後の全高次積の同定に使う。生成・stop・HK境界鏡・cup関手の比較は別途必要であり、六臨界点や格子の一致だけからFukaya–Seidel圏の不変性を結論しない。
+相対MHS・整数消滅格子・complete transport・六thimbleを保つcompact convex Lefschetz模型・B側の切断類による一意性を基礎に、現在は四つの比較入力を具体化した。
+
+| 現行の証明 | 既知の基盤と、完成していない比較 |
+| --- | --- |
+| 六線束を四対象＋二対象へ移すcone・Koszul模型とcross RHom | Orlov公式の具体化。新基底と実際の六thimbleの対応は未構成。 |
+| 許容境界曲線blowupのsection・補正三角・全strataの互換 | OrlovとCartier/Koszulの導出。一般Weinstein surgery、stop、Floer sectionへの対応は未証明。 |
+| 切断族の圏的KSの核と、滑らかなK3での18方向の比較 | Beauville・Todaの既知変形論との具体比較。derived moduli全体やfamily mirror mapの同値は未証明。 |
+| 正weightを持つ84次元代数の二係数PBW分類 | normal formとstar productによる直接証明。HKRは一次方向の照合。Floerへの適用は下記三入力を仮定する。 |
+
+次に証明すべきFloer入力は、(i) toric模型の六対象と $A$ の順序・grading・character weightを保つ同定、(ii) 二つの追加因子との交叉を記録し、そのweightに従うrelative Floer模型、(iii) $(q_a,q_b)=(1,1)$ への特殊化と指定compact coreの六thimbleとの比較、の三つである。**三入力はいずれも未証明であり、二つの障害係数 $c_a,c_b$ も未計算である。** 係数の代数的な抽出式と有限検算はraw polygonの計算ではない。
+
+この条件のもとで二係数が零と分かればdirected代数を $A$ に同定できる。その後にquotient bimoduleと境界切断類 $s_1=euvyz-uy^2z-uyz^2$ を比較し、Seidel Lemma 2.12を全高次構造の同定に用いる。生成・stop・HK境界鏡・cup関手は別途必要であり、六臨界点、整数格子、または一次HKR方向の一致だけから相対HMSを結論しない。上の具体結果の初出性は未確認である。
 
 ### 大域化の達成基準
 

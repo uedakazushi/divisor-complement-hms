@@ -1,0 +1,322 @@
+% !TeX root = ../relative-threefold-model.tex
+% 2026-12-12 / v0.7
+\section{部分コンパクト化に対するdirected代数の有限判定}
+\label{sec:floer-comparison}
+
+本節では、$a=0,b=0$を加えることで変わり得るdirected積を、
+明示したweightのもとで二つの一次係数へ絞る。
+これは通常代数$A$についての証明済みの分類と、Floer側への条件付き適用である。
+六つの実際のvanishing cyclesをtoric HMSの六線束と対応させたとは主張しない。
+
+Hanlon--Hicks\cite[Corollary D]{HanlonHicks22}は、smooth projective toric varietyの
+FLTZ stopを持つpartially wrapped categoryとcoherent categoryを比較し、
+tropical sectionsを線束へ送る。
+同論文Remark 1.1とその脚注は、Fanoの場合のLG stopへの移行と、
+従来のFukaya--Seidel模型との技術的な比較を区別している。
+したがって、本例の六thimbleの\emph{指定された順序・grading・weight}まで
+この定理だけから同定することはできない。
+以下はその同定が得られた後の積比較を、有限で検証可能な標的へ置き換える。
+
+\subsection{polygonの交叉数とweight}
+
+$C_a=F_s\cap\{a=0\}$、$C_b=F_s\cap\{b=0\}$とする。
+$F_s$上のcanonical formは
+\[
+ \Omega_{F_s}=\operatorname{Res}_{F_s}
+ \frac{da\wedge db\wedge dc}{(abc-1)(W-s)}
+\]
+によって自明化される。$T$上では
+\begin{equation}
+ d\log a\wedge d\log b\wedge d\log z
+ =-\frac{da\wedge db\wedge dc}{abc-1},
+ \qquad z=(abc-1)^{-1}.
+ \label{eq:toric-volume-extension}
+\end{equation}
+従って追加する二因子は、この自明化の零・極を生じさせない。
+因子交叉を記録する変数はcohomological degree $0$であり、
+Maslov次数だけで交叉polygonを排除することはできない。
+
+\begin{lemma}[二つの交叉数を記録する式]
+\label{lem:polygon-intersection-weight}
+$L_0,\ldots,L_d\subset F_s\cap T$を、$a,b,z$のlogarithmが各$L_i$上に
+存在するLagrangianとする。例えば単連結なvanishing sphereならこの条件を満たす。
+logarithmを固定し、交点$x\in L_i\cap L_j$に
+\[
+ \eta_{ij}(x)=\frac{1}{2\pi\sqrt{-1}}
+ \bigl(\log_{L_j}a-\log_{L_i}a,
+       \log_{L_j}b-\log_{L_i}b,
+       \log_{L_j}z-\log_{L_i}z\bigr)(x)\in\Z^3
+\]
+を対応させる。
+境界が順に$L_0,\ldots,L_d$上にあり、出力が$x_0\in L_0\cap L_d$、
+入力が$x_r\in L_{r-1}\cap L_r$であるholomorphic polygon $u$について
+\begin{equation}
+ \eta_{0d}(x_0)-\sum_{r=1}^d\eta_{r-1,r}(x_r)
+   =(u\cdot C_a,\,u\cdot C_b,\,0)\in\Z_{\ge0}^2\times\{0\}.
+ \label{eq:polygon-weight-defect}
+\end{equation}
+\end{lemma}
+\begin{proof}
+境界の向きを、$L_0$上では$x_0$から$x_1$へ進む規約とする。
+各境界弧で$\int da/a$をlogarithmの両端の差で計算して足すと、
+式\eqref{eq:polygon-weight-defect}の第一成分を得る。
+argument principleによりこれは$a\circ u$の零点数、すなわち$u\cdot C_a$である。
+第二成分も同様。$z$は$F_s$全体のholomorphic unitなので第三成分は零である。
+境界は因子と交わらないため、polygon全体が因子に含まれることはなく、
+交叉数は零点の重複度の和として非負である。
+\end{proof}
+
+この補題をperturbed Floer equationsへ用いる際は、因子を保つalmost complex
+structureと、因子近傍で適合するHamiltonian・摂動を別に選ぶ必要がある。
+また、本書で構成した$M$のvanishing spheresが全て$T$内に置けることと、
+その模型が既知のtoric HMSのLiouville構造へ移せることは未証明である。
+式\eqref{eq:polygon-weight-defect}は、それらを仮定せずにFS不変性を与える式ではない。
+
+\subsection{Cox weightと二つの変形方向}
+
+ここでは$A$の頂点を$0,\ldots,5$とし、頂点$i=2k+\epsilon$の線束を
+$\OO(kH+\epsilon F)$と書く。
+$V$のtoric fanのprimitive raysをCox変数と対応させて
+\begin{equation}
+ n_u=(0,0,1),\quad n_v=(-1,-1,-1),\quad n_e=(-1,-1,0),
+ \quad n_y=(1,0,0),\quad n_z=(0,1,0)
+ \label{eq:cox-fan-weight}
+\end{equation}
+と固定する。関係$n_u+n_v=n_e$、$n_e+n_y+n_z=0$は、
+Cox次数$\deg(u)=\deg(v)=F$, $\deg(e)=H-F$, $\deg(y)=\deg(z)=H$に対応する。
+双対characterを$\chi_1,\chi_2,\chi_3$とすると
+\[
+ \chi_1=\frac{y}{ev},\qquad
+ \chi_2=\frac{z}{ev},\qquad \chi_3=\frac{u}{v}.
+\]
+従って境界切断の二つの非toric項は
+\begin{equation}
+ \frac{uy^2z}{euvyz}=\chi_1,\qquad
+ \frac{uyz^2}{euvyz}=\chi_2
+ \label{eq:section-character-directions}
+\end{equation}
+である。これはCox環内の等式であり、Floer polygonのweightとの同定は別の入力である。
+
+$\Hom(i,j)$に対し$h=\lfloor j/2\rfloor-\lfloor i/2\rfloor$、
+$f=(j\bmod2)-(i\bmod2)$と置く。
+単項式
+\[
+ m=e^q u^\alpha v^\beta y^\gamma z^\delta,
+ \qquad q+\gamma+\delta=h,\quad \alpha+\beta-q=f
+\]
+を、有理切断$y^h u^f$で割ってcharacter weightを定めると
+\begin{equation}
+ \operatorname{wt}(m)=(\gamma-h,\delta,\alpha-f)
+  =(-q-\delta,\delta,\alpha-f).
+ \label{eq:cox-window-weight}
+\end{equation}
+このweightは合成に関して加法的である。
+$m_a=(1,0,0)$、$m_b=(0,1,0)$と書く。
+
+\begin{lemma}[正weight方向の有限性]
+\label{lem:positive-weight-bound}
+頂点を保つnormalized Hochschild cochainで、出力weightと全入力weightの差が
+$r m_a+s m_b$、$r,s\ge0$であるものを考える。
+$r+s\ge3$ならこのcochainは零である。
+また、$r+s>0$の1-cochainは命題\ref{prop:cox-quiver}の16本の矢印を全て零へ送る。
+\end{lemma}
+\begin{proof}
+式\eqref{eq:cox-window-weight}の最初の二座標の和は$-q$である。
+従って非零のcochain成分について
+\[
+ r+s=\sum q_{\mathrm{input}}-q_{\mathrm{output}}
+ \le\sum h_{\mathrm{input}}=h_{\mathrm{output}}\le2.
+\]
+最後の不等式は六対象が$H$次数$0,1,2$だけを持つためである。
+矢印$u,v,y,z$は$q=0$なので正weightへ移れない。
+$e_i$のHom空間は$e_i$だけで生成されるから、これも正weightへ移れない。
+\end{proof}
+
+\begin{theorem}[正weight変形の二係数分類]
+\label{thm:directed-two-parameter}
+$R=\C^6$を頂点idempotentsの環とする。
+$A[[q_a,q_b]]$上に、$\C[[q_a,q_b]]$-双線型で$R$-relative strictly unitalな
+結合的な積$\mu$を与え、$q_a=q_b=0$で通常の積になると仮定する。
+$q_a^r q_b^s$の係数が式\eqref{eq:cox-window-weight}のweightを
+$r m_a+s m_b$だけ上げると仮定する。
+$\operatorname{wt}(q_a)=-m_a$、$\operatorname{wt}(q_b)=-m_b$と定め、
+以下のweight保存はこの拡張weightについていう。
+このとき、唯一の二定数$c_a,c_b\in\C$があり、$\mu$は、
+命題\ref{prop:cox-quiver}の関係のうち二本だけを
+\begin{equation}
+ u_i e_{i+1}v_{i+2}-v_i e_{i+1}u_{i+2}
+  =u_i(c_aq_a y_{i+1}+c_bq_b z_{i+1}),\qquad i=0,2
+ \label{eq:deformed-cubic-relations}
+\end{equation}
+へ変えた84次元自由な代数$A_{c_a,c_b}$と同型である。
+同型は$q=0$でidentity、weightを保ち、16本の矢印を固定するように取れる。
+
+この同型とその逆は$q_a,q_b$の多項式であり、全次数は高々2である。
+従って\emph{この代数模型の内部では}$(q_a,q_b)=(1,1)$へ特殊化できる。
+特に$c_a=c_b=0$なら$A$の定数変形である。
+同じ主張は、$A[[q_a,q_b]]$上のminimal $A_\infty$構造についても成り立つ。
+ただし$A$と$q_a,q_b$のcohomological degreeは全て0とする。
+\end{theorem}
+\begin{proof}
+まず明示的な模型を作る。$h_q=c_aq_a y+c_bq_b z$とし、Cox多項式上に
+\begin{equation}
+ f\star g=\sum_{k\ge0}\frac{h_q^k}{k!}
+  (\partial_e^k f)(\partial_v^k g)
+ \label{eq:cox-star-product}
+\end{equation}
+を定める。$\partial_e,\partial_v$は可換で、$h_q$を殺すので、
+二通りの三重積をLeibniz則で展開すれば項ごとに一致する。
+同じことは、$u,y,z$をcentralとし$ev-ve=h_q$とするOre extensionの
+normal orderingからも従う。
+各項のCox次数は$\deg f+\deg g$であり、
+$q_a^r q_b^s$の係数のcharacter shiftは$(r,s,0)$である。
+六対象のHom空間を従来通りこのCox次数成分に取ると、結合的な代数を得る。
+直接代入すれば、その矢印は式\eqref{eq:deformed-cubic-relations}と、
+残りの12本の未変更の関係を満たす。
+
+これらの関係が十分であることは、命題\ref{prop:cox-quiver}のnormal formと同様に示す。
+$y,z$を左へ動かし、残る交互の$u,v,e$の道で$u$を$v$より先へ動かす。
+交換の補正項は$e$の個数を一つ減らすので、まず$e$の個数、次に交換の回数で
+帰納すれば、従来の84本のnormal pathsが張る。
+式\eqref{eq:cox-star-product}における各normal pathの像は、対応するCox単項式に
+$e$の個数の少ない項を加えたものである。
+従って変換行列は対角成分1の三角行列であり、84本は自由な基底となる。
+
+次に任意の$\mu$を考える。
+補題\ref{lem:positive-weight-bound}により、矢印に正weightの基底変更はなく、
+矢印で生成したnormal pathsは$q=0$でCox基底になる。
+再び$e$の個数による三角性から、これらは$\mu$においても基底となる。
+関係式で$e$を含まないものは正weightの補正を持てない。
+$e_1t_2=t_1e_3$、$t=y,z$についても、補正の候補は存在しない。
+実際、weightを$m_a$または$m_b$だけ上げるには、
+Cox指数で$ev$を$y$または$z$へ置き換える必要があるが、両辺に$v$はない。
+従って補正し得るのは二本のcubic関係だけで、その補正は各々
+$u_i(c_i^a q_a y_{i+1}+c_i^b q_b z_{i+1})$の形となる。
+
+二つの頂点での係数が一致することを示す。
+道$v_0e_1u_2y_3$に対し、まず左のcubic関係を使う操作と、
+$y_3$を左へ動かしてから右のcubic関係を使う操作を比較する。
+残りの関係は未変更なので、両者の差は
+\[
+ (c_0^a-c_2^a)q_a\,uy^2+
+ (c_0^b-c_2^b)q_b\,uyz=0
+ \quad\text{in }\Hom(0,5)
+\]
+となる。この二単項式は自由なCox基底の異なる元なので、
+$c_0^a=c_2^a=c_a$、$c_0^b=c_2^b=c_b$である。
+以上の共通のquiver表示から$\mu\simeq A_{c_a,c_b}$を得る。
+
+同型はidentityに正weightの写像$N$を加えた形である。
+補題\ref{lem:positive-weight-bound}により全ての係数は全次数2までで、
+$N^3=0$となるから逆は$1-N+N^2$である。
+これで多項式性と特殊化の主張を得る。
+矢印を固定する同型はcubic関係の右辺を変えられないため、二定数は一意である。
+最後に、degree 0だけのminimal模型では$m_k$の次数$2-k$から
+$k\ne2$の積は存在せず、$A_\infty$同型も一次成分だけになる。
+\end{proof}
+
+\begin{corollary}[二つの一次Hochschild class]
+\label{cor:directed-positive-hh}
+$r,s\ge0$, $r+s>0$に対して
+\[
+ \operatorname{HH}^2(A)_{(r,s,0)}=
+ \begin{cases}
+  \C[\nu_y],&(r,s)=(1,0),\\
+  \C[\nu_z],&(r,s)=(0,1),\\
+  0,&r+s\ge2,
+ \end{cases}
+ \qquad
+ \nu_t(f,g)=t(\partial_e f)(\partial_v g),\quad t=y,z.
+\]
+従って、必要なweightの同定を仮定しても$A$は自動的にrigidにはならない。
+二つの非零になり得る一次classを実際に消す必要がある。
+\end{corollary}
+\begin{proof}
+定理\ref{thm:directed-two-parameter}の証明を、square-zero parameterを持つ
+一次変形に適用する。weight $m_a,m_b$では各一つのcubic補正が残り、
+正weightの基底変更は矢印を固定するため、その係数を消せない。
+weightの和が2以上なら全関係が未変更となり、矢印による同型で変形が自明になる。
+式\eqref{eq:cox-star-product}の一次項が表示した代表である。
+\end{proof}
+
+この結論には幾何的な確認もある。
+射影束のrelative Euler sequenceから
+$H^1(V,T_V)=0$となる。実際、$E=\OO^{\oplus2}\oplus\OO(1)$に対して
+$\pi_*(\pi^*E^\vee\otimes\OO(H))=\End(E)$の直和因子は
+$\OO,\OO(1),\OO(-1)$だけであり、全て$H^1=0$である。
+これで$H^1(T_{V/\PP^1})=0$となり、
+$0\to T_{V/\PP^1}\to T_V\to\pi^*\OO(2)\to0$から$H^1(T_V)=0$を得る。
+また$H^2(V,\OO_V)=0$なので、tilting Morita同値とHKR
+\cite[Corollary 0.6]{Yekutieli02}により
+$\operatorname{HH}^2(A)=H^0(V,\bigwedge^2T_V)$となる。
+weight $m=(r,s,0)$のbivectorを$\chi^m\vartheta$と書くと、
+rayとのpairingは$0,-r-s,-r-s,r,s$である。
+toric divisorで正則なbivectorはpairingが$-2$以下なら零であり、
+pairingが$-1$のray $n$については$\vartheta\in n\wedge N_\C$を満たす。
+これはsmooth toric chartのlogarithmic vector fieldsの式から直接従う。
+$r+s=1$では
+\[
+ \vartheta\in(n_e\wedge N_\C)\cap(n_v\wedge N_\C)
+    =\C(n_e\wedge n_v)
+\]
+となり、$r+s\ge2$では零になる。
+Cox座標での対応するbivectorは$y\partial_e\wedge\partial_v$と
+$z\partial_e\wedge\partial_v$であり、上の二classが張る二方向に対応する。
+
+\subsection{必要なFloer計算と未証明の入力}
+
+一次積補正を$\nu_a,\nu_b$と書き、$[m](x)$をCox基底$m$の係数とする。
+頂点$0,1,2,3$で、二つの不変係数は次の三構造定数の組合せで読める。
+\begin{equation}
+ c_\sigma=[u t_\sigma]\nu_\sigma(ue,v)
+      -[u t_\sigma]\nu_\sigma(ve,u)
+      -[t_\sigma]\nu_\sigma(v,e),\qquad
+ (\sigma,t_\sigma)=(a,y),(b,z).
+ \label{eq:two-floer-coefficients}
+\end{equation}
+ここで$ue,ve\in\Hom(0,2)$、最後の項の入力は
+$v_0\in\Hom(0,1)$、$e_1\in\Hom(1,2)$である。
+この式は$(u\mu e)\mu v-(v\mu e)\mu u$の一次係数であり、
+$\nu_\sigma(u,e)=0$はweightから従う。
+これはminimal模型の構造定数であって、未構成の幾何でraw triangle数を
+既に得たという意味ではない。
+
+\begin{corollary}[directed比較の条件付き判定]
+\label{cor:conditional-directed-floer}
+六vanishing cyclesについて、次の入力が与えられたとする。
+\begin{enumerate}
+ \item $q_a=q_b=0$のtoric模型のdirected categoryが、六対象を保って$A$に同定され、
+ cohomological gradingと式\eqref{eq:cox-window-weight}のweightを保つ。
+ \item $C_a,C_b$との交叉を記録するFloer模型が構成され、
+ $A[[q_a,q_b]]$上のminimal模型で式\eqref{eq:polygon-weight-defect}のweightを保つ。
+ そのweightと$(m_a,m_b)$の対応には符号と基底の照合も含める。
+ \item その模型の$(1,1)$での特殊化が、本書のcompact Lefschetz coreで定義した
+ 六thimbleのdirected categoryに対応する。摂動・compactness・生成元の移送もこの入力に含める。
+\end{enumerate}
+このとき、式\eqref{eq:two-floer-coefficients}の$c_a,c_b$が共に零なら、
+そのdirected categoryは$A$と対象を保つ$A_\infty$同値を持つ。
+\end{corollary}
+\begin{proof}
+最初の二入力に定理\ref{thm:directed-two-parameter}を適用する。
+二classが零なら多項式の同型で定数代数になる。
+三番目の入力により、その特殊化を指定した幾何のdirected categoryへ移せる。
+\end{proof}
+
+三つの入力はいずれも、本例についてここでは証明していない。
+特に、formalな比較だけから$q_a=q_b=1$の幾何的な比較を推論しない。
+代数の多項式性は、この別個の解析・幾何の入力を不要にしない。
+また$c_a,c_b$はambient directed積の障害であり、
+境界noncommutative divisorの30次元のsection classとは異なる。
+二係数が消えた後に、quotient bimoduleと
+$euvyz-uy^2z-uyz^2$の比較を行う必要がある。
+
+\paragraph{有限検算.}
+\path{verification/verify_relative_floer_comparison.py}は、normalized $R$-relative
+bar complexをCox基底で列挙し、整数行列のrankを有理数上で確認する。
+各$m_a,m_b$について$(\dim C^1,\dim C^2,\dim C^3)=(24,102,129)$、
+$(\rank d^1,\rank d^2)=(24,77)$を得る。
+$2m_a,m_a+m_b,2m_b$ではそれぞれ$(4,18,28)$、$(4,14)$となる。
+さらに二代表の非自明性、二箇所のcubic係数の一致、
+二変数の式\eqref{eq:cox-star-product}の198組の合成可能な三入力での結合則、
+14本のquiver関係を厳密計算で確認する。
+これは上の代数証明の独立検算であり、Floer polygonやvanishing pathsの計算ではない。

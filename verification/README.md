@@ -1,8 +1,8 @@
 # 計算と再現
 
-2026-12-12 / v0.6
+2026-12-12 / v0.7
 
-ここには現行四論文・二研究ノートの証明を補助する数学的計算ソースを置く。原稿の一般証明、一次資料の適用確認、有限計算、形式証明器による証明は異なる。各プログラムのコメントと出力に検証の射程を明示している。未知のactual係数 $c_5$ を算出したプログラムは含まれていない。
+ここには現行四論文・二研究ノートの証明を補助する数学的計算ソースを置く。原稿の一般証明、一次資料の適用確認、有限計算、形式証明器による証明は異なる。各プログラムのコメントと出力に検証の射程を明示している。Floer多角形や未知のactual係数 $c_a,c_b,c_5$ を算出したプログラムは含まれていない。
 
 ## 実行
 
@@ -17,7 +17,7 @@ python3 verification/run_checks.py --suite geometry
 python3 verification/run_checks.py --suite all
 ```
 
-`restart` は整数巡回・文字格子・有限bar計算の8本、`new_math` はCY4の3本、`relative_model` は三次元相対模型の1本、`geometry` はfan・Kummer・モノドロミー等の22本、`all` は既存67本、CY4の3本、相対模型の1本の計71本の入口を順序付きで実行する。これらのsuiteは重複を持つ。別に `integral_hh_compute.py` を共用計算モジュールとして置き、独立の検算数には含めない。
+`restart` は整数巡回・文字格子・有限bar計算の8本、`new_math` はCY4の3本、`relative_model` は三次元相対模型の4本、`geometry` はfan・Kummer・モノドロミー等の22本、`all` は既存67本、CY4の3本、相対模型の4本の計74本の入口を順序付きで実行する。これらのsuiteは重複を持つ。別に `integral_hh_compute.py` を共用計算モジュールとして置き、独立の検算数には含めない。
 
 入口は必要なソースと証明書を `build/verification/<suite>/` へ写し、その中で実行する。JSONとログと `summary.json` は同じ出力先にでき、現行ソースや入力証明書を上書きしない。結果の再生成にはネットワーク、外部サービス、Libraryの旧ファイルは不要である。依存Pythonパッケージの導入は別途必要となる。
 
@@ -26,6 +26,9 @@ python3 verification/run_checks.py --suite all
 | 分野 | 主な実行入口 | 対応する本文 |
 | --- | --- | --- |
 | 三次元相対模型 | `verify_relative_threefold_model.py` | 相対模型ノートの臨界値・楕円判別式・境界Gram/Smith・判別形式・rim residue・Euler格子・Cox quiverと30反標準単項式 |
+| Orlovの六生成元 | `verify_relative_orlov_generators.py` | 三つのchartのKoszul contracting homotopy、全次数、二cone・基底変更・ExtからのEuler形式・点関係 |
+| 反標準切断の変形 | `verify_relative_section_deformations.py` | Cox微分作用とEuler関係、toric/specified切断のrank9/11と像21/19、pencilの軌道恒等式、smooth K3の数値 |
+| 正交叉重みのdirected変形 | `verify_relative_floer_comparison.py` | 84基底、五つの正重みの有限bar複体、HH²の次元1/1/0/0/0、198三入力の二変数PBW結合則、14関係 |
 | CY4・Hilbert・整数torsion | `verify_cy4_collision.py` | 主稿の原始偏極の組、Gysin行列とSmith形 |
 | 全正multidegreeの復元 | `verify_cy4_general_polarization.py` | 主稿の一般Gysin行列、第二determinantal divisor、非原始群の不変因子、逆公式 |
 | 有限標数とBockstein | `verify_cy4_finite_characteristic.py` | 主稿の全標数SH次元、標数三の無限族、Bockstein検出頁の合同式 |
@@ -54,6 +57,8 @@ python3 verification/run_checks.py --suite all
 
 ## 検証状態
 
-既存67本と `restart` の8本には2026-12-12の実行成功記録があり、8本は67本の部分集合である。CY4の拡張時には変更範囲を対象とする `new_math` 3/3を実行し、全て終了コード0で成功した。一般偏極の検算は記号恒等式と $1\le a,b,c\le30$ の27,000組（原始22,495組）、有限標数の検算は4,176件の独立なmod $p$ 行基本変形と $e=1,\ldots,8$ のBockstein算術例を含む。全称的gcd証明、filtrationの分裂、Floer比較は本文の証明による。v0.6では `relative_model` 1/1を実行し終了コード0を確認した。記号的resultant・判別式、19成分のGram行列とSmith形、原始関係、判別形式の有理証明書、Cox単項式の独立列挙によるHom行列を検算する。さらにrim residueの整数全射、Euler格子のunimodular変換、point class、16矢印・14関係の全164 pathから84次元商への一致、30個の反標準単項式を確認した。原始埋込みの証明、同時解消、相対Gysin、complete transportとcompact Lefschetz構造、HKのhandle計算、高次積の切断類と一意性は本文の数学的論証であり、このスクリプトがそれら全体を証明するわけではない。現行71本を一つの `all` 実行で再完走したという報告ではない。実行順序と終了コードは `build/verification/<suite>/summary.json` に生成される。
+現在の `relative_model` 4/4を実行し、全て終了コード0を確認した。従来の境界格子・判別式・Cox quiverの検算に加え、三つの追加プログラムが上表のKoszul収縮・Cox微分・有限bar/PBW計算を確認する。一次重みのbar複体の次元は $(24,102,129)$、二つの微分のrankは $(24,77)$ でHH²は一次元となる。二次重みでは $(4,18,28)$ と $(4,14)$ からHH²は零となる。PBW積は二つの変数を記号的に保持して198組全ての合成可能な三入力を検算した。一般の変形分類・KS核・blow-up補正三角は本文の数学的証明であり、有限計算だけを根拠としていない。
+
+既存67本と `restart` の8本、CY4の `new_math` 3/3については、現行資料への統合時に確認した成功を保持する。CY4の検算には27,000組の正multidegree、4,176件のmod $p$ 階数、8件の遅延Bocksteinが含まれるが、今回この70本は変更せず再実行していない。現行74本を一つの `all` 実行で再完走したという報告ではない。実行順序と終了コードは `build/verification/<suite>/summary.json` に生成される。
 
 回収ソースのPython構文と、回収した三論文・研究ノートのラベル・参照・引用キーの整合も点検した。一般証明の全件再検証や形式証明を意味しない。新しい定理の数学的点検、現在の実行成否、六原稿の組版・保存の状態は [research/verification.md](../research/verification.md) を参照する。元資料の過去の成功ログを今回の実行結果として転記していない。

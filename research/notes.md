@@ -12,7 +12,7 @@
 | [fermat-mirror-models.tex](../papers/fermat-mirror-models.tex)（幾何模型・論文II） | 四つの滑らかな重み付きFermat CY3、八種類の座標境界、有限商とKummer変更、fan・SNC中心・整数モノドロミーと全次元の等号剛性。`sec:BP`、`sec:DM`、`sec:octic-nine-flops`、`thm:mr-extremal-support` と証明書付録へ進む。 |
 | [hochschild-polarization.tex](../papers/hochschild-polarization.tex)（論文I） | 一般のstrict CY3に対するHochschild環・BV構造、整数・有理・実係数の偏極復元、複素係数での情報消失、有限Borel/Thom模型、変形障害。序論と「Calabi–Yau類の指定を要しないBV不変量」の節から必要部分へ進む。 |
 | [integral-mirror.tex](../papers/integral-mirror.tex)（論文III） | 五次鏡の整数生成・分岐変形・全Hom、ordinary HHとConnes作用、整数負巡回群、文字格子、高次作用、相対HMS・自然鏡座標。未解決の係数を扱う入口は `v20:sec-finite-windows`、`v21:sec-finite-bar-model`、`v21:sec-character-coherence`。 |
-| [relative-threefold-model.tex](relative-threefold-model.tex) | 主目標の証明。K3開fiber・相対MHSから、`sec:vanishing-lattice` の積分消滅格子、`thm:exact-transport` と `prop:compact-lefschetz-core` のexact幾何、`prop:cox-quiver`・`thm:section-m4`・`cor:boundary-uniqueness` の境界代数へ進む。残る比較は `sec:remaining`。 |
+| [relative-threefold-model.tex](relative-threefold-model.tex) | 主目標の証明。K3・整数格子・exact幾何・境界高次構造から、`sec:orlov-generators`・`sec:blowup-compatibility` の局所操作、`sec:section-deformations` のKS、`sec:floer-comparison` の二係数分類へ進む。残る比較は `sec:remaining`。 |
 | [research-notes.tex](research-notes.tex) | 論文を使うための辞書、反例・障害、位相的K理論の適用限界、整数模型、未構成の比較関手、算術データだけからは決まらない高次作用の実現例。論文IIIと重なる完全証明は論文を参照する。 |
 
 四つの論文と二つの研究ノートは、本文と文献を持つ独立した日本語LuaLaTeX原稿である。論文I・II・IIIは上表の現行ファイルを指し、全次元の主稿とは分担している。定理の識別子は参照の安定性のため固定している。
@@ -407,11 +407,104 @@ $$
 \theta_D=euvyz-uy^2z-uyz^2\in H^0(V,3H+F).
 $$
 
-Seidelの一意性を使うには、Fukaya側のdirected代数と $A$ の同定、quotientと $P[1]$ の同定、およびnoncommutative divisor構造を先に構成する。この条件のもとでsection classが一致すれば、全高次積の各構造定数を列挙せずに境界の $A_\infty$ 構造を比較できる。従って次は六thimbleの順序・gradingを固定し、$m_2$ の16矢・14関係と、上記三つのCox単項式係数を持つsection classをFloer側で求める。全境界圏の生成、cup–$i_*$、stop removal–restriction、全strataの自然性はこの代数的判定とは別の課題である。
+Seidelの一意性を使うには、Fukaya側のdirected代数と $A$ の同定、quotientと $P[1]$ の同定、およびnoncommutative divisor構造を先に構成する。この条件のもとでsection classが一致すれば、全高次積の各構造定数を列挙せずに境界の $A_\infty$ 構造を比較できる。directed代数は下記の交叉重み付き比較を構成した上で二係数を計算する。境界側では上記の三単項式で表される切断を30次元空間内のclassとして同定する必要があり、他の27座標の消滅を自動的に仮定しない。全境界圏の生成、cup–$i_*$、stop removal–restriction、全strataの自然性はこの代数的判定とは別の課題である。
 
 ここでの一意性は固定した $A,P$ の標識を保つ同型についてのもので、canonicalな同型・cyclic pairing・Calabi–Yau類の比較や、非標識の圏のmoduliを主張しない。quotientの標識だけを忘れるとその自己同型は $\mathbb C^\times$ であり、section classはscalar倍までになる。異なる $\tau$ の $s_\tau$ は比例しない一方、全ての $\tau\ne0$ の幾何学的な対は $e$ のscaleで同型となる。この同型は $A$ に非自明に作用するので、固定した $A$ の比較と矛盾しない。
 
 DHKOP, arXiv:2307.15607v2, §5.2/B.33は同じtoric Laurent polynomialとK3格子鏡対称性を扱う。B.33の判別形式は今回と一致する。§5.2の直交分解表示とB.33の形式には符号の不整合があるため、当該直交分解は使用しない。研究ノートの直接計算と一次資料比較を参照する。今回の開模型に関する主張の初出性は未確認である。
+
+### directed Floer代数の二係数判定
+
+証明は [relative-floer-comparison.tex](sections/relative-floer-comparison.tex) の `thm:directed-two-parameter` に置く。二つの追加因子 $C_a=F_s\cap\{a=0\}$、$C_b=F_s\cap\{b=0\}$ と、$z=(abc-1)^{-1}$ に対し、境界上でlogを選べるholomorphic polygonは
+
+$$
+\eta_{\mathrm{out}}-\sum\eta_{\mathrm{in}}
+=(u\cdot C_a,u\cdot C_b,0)\in\mathbb N^2\times\{0\}
+$$
+
+を満たす。これはargument principleによる式であり、perturbed Floer模型のコンパクト性・flat性・転送の互換は別に必要である。体積形式は追加因子を越えて延びるため、二つの変数 $q_a,q_b$ は次数0となり、Maslov次数だけで補正を排除できない。
+
+固定頂点 $R=\mathbb C^6$ 上の、Cox重みに整合する $\mathbb C[[q_a,q_b]]$-双線型の平坦な結合積を考える。係数 $q_a^rq_b^s$ が重み $(r,s,0)$ を増やすとき、矢印を固定し $q=0$ で恒等となる同型まで、全ての補正は二つのcubic関係
+
+$$
+u_i e_{i+1}v_{i+2}-v_i e_{i+1}u_{i+2}
+=u_i(c_aq_a y_{i+1}+c_bq_b z_{i+1}),\qquad i=0,2
+$$
+
+で記述できる。他の12関係は変わらず、両位置の係数は重なり関係から一致する。二定数は一意である。具体的なPBW積は $h_q=c_aq_ay+c_bq_bz$ として
+
+$$
+f\star g=\sum_{k\ge0}\frac{h_q^k}{k!}(\partial_e^kf)(\partial_v^kg)
+$$
+
+で与えられる。84個のnormal monomialが自由基底となり、本例の正重みのboundにより変形・同型・逆同型は次数二以下で有限となる。従って代数的には $q_a=q_b=1$ に特殊化できる。これはFloer理論におけるその特殊化の正当性を代替しない。
+
+特に
+
+$$
+\dim HH^2(A)_{(1,0,0)}=\dim HH^2(A)_{(0,1,0)}=1,
+\qquad HH^2(A)_{(r,s,0)}=0\quad(r+s\ge2)
+$$
+
+であり、非負交叉重みだけからrigidityを得る方法には実際の障害がある。有限bar複体と198個の合成可能な三入力でこれを独立検算した。$c_a,c_b$ の抽出には、それぞれ三つのminimal $m_2$ の係数差を用いる式を本文に固定した。この式をrawな三角形countとして直ちに読まない。
+
+実際の六thimbleへ適用する未証明の入力は、(i) toric模型との対象・grading・Cox重みの対応、(ii) 交叉数で重み付けした平坦なminimal Floer模型、(iii) $q=(1,1)$ とcompact coreのFloer圏の比較である。これらを構成して $c_a,c_b$ を求め、両者が零なら $A$ と同定する。零でなければ同じmarkingでの同定は得られず、ambientの非可換変形や別の幾何的比較を検討する。全Hochschild変形が二次元という主張ではない。
+
+### Orlov生成元と曲線blow-upの相対公式
+
+[relative-orlov-generators.tex](sections/relative-orlov-generators.tex) は
+
+$$
+Q_1=\operatorname{Cone}(\mathcal O(F)\xrightarrow e\mathcal O(H)),\qquad
+Q_2=\operatorname{Cone}(\mathcal O(H+F)\xrightarrow e\mathcal O(2H))
+$$
+
+と、$\mathcal O(3H)$ を六線束で表す三項Koszul複体を与える。これにより
+$(\mathcal O,\mathcal O(H),\mathcal O(2H),\mathcal O(3H),Q_1,Q_2)$ はfull exceptionalとなる。$\operatorname{Ext}^1(\mathcal O(3H),Q_1)=\mathbb C$ なのでstrongではない。cross RHomは $R\Gamma(\mathbb P^1,\mathcal O(j-k))$ であり、整数基底変更の行列式は $-1$、点関係は $(-1,3,-3,1,0,0)$ となる。これは四対象と曲線二対象の実際の複体・射の記述であり、thimbleのHurwitz変換は未構成である。
+
+[relative-blowup-compatibility.tex](sections/relative-blowup-compatibility.tex) はより一般の滑らかな射影三次元対 $(V,D)$ を扱う。$D\in|-K_V|$ はreduced SNC、$C\subset D_1$ は滑らかな曲線で、二重曲線と横断し三重点を避ける。$\pi:V'\to V$ をそのblow-up、$D'$ をstrict transform、$r:D'\to D$、$c_D:C\to D$ とする。例外因子 $E$ は $D'$ に加えない。$\Phi(G)=j_*(p^*G\otimes\mathcal O_E(-1))$ とおくと、全ての $Q\in\operatorname{Perf}(D)$ に自然な三角
+
+$$
+\Phi(Lc_D^*Q\otimes K_V|_C)
+\longrightarrow L\pi^*i_*Q
+\longrightarrow i'_*Lr^*Q
+\longrightarrow[1]
+$$
+
+がある。total transform $\widehat D=D'+E$ の完全列から証明し、strict transformの正方形がCartesianだとは仮定しない。さらに $Rr_*Lr^*\simeq\mathrm{id}$、境界切断 $s'=\pi^*s/e_E$ の $E$ への制限は $s$ のfirst normal jetとなる。$E\cap D'$ は法束のsectionと二重曲線との各交点上のfiberの和であり、この和へのrestrictionが全strataの補正を決める。そのpushforwardは
+
+$$
+Rr_*Li'^*\Phi(G)\simeq c_{D*}(G\otimes K_C)
+$$
+
+となる。右辺は一般には $D^b\operatorname{Coh}(D)$ の対象であり、perfect性を追加していない。種数・Fano・tilting仮定なしのB側公式であり、一般Orlov定理とKoszul計算の帰結として位置付ける。Weinstein操作の構成とこれらの自然変換の鏡側比較が次の課題である。
+
+### 反標準切断から圏の変形への写像
+
+[relative-section-deformations.tex](sections/relative-section-deformations.tex) の `thm:section-ks-kernel` において、最初の $V$ の任意の非零切断 $s\in H^0(-K_V)=\mathbb C^{30}$ に対し、実際のKoszul族を微分して
+
+$$
+\kappa_s^{\mathrm{cat}}:H^0(-K_V)\longrightarrow HH^2(B_s),\qquad
+\ker\kappa_s^{\mathrm{cat}}=\mathbb Cs+\{\mathcal L_\xi s:\xi\in H^0(T_V)\}
+$$
+
+を得た。非標識の任意のgaugeを許した場合にも、一dual入力のarity4成分をbar複体で調べることでこの核を証明した。singular・nonreduced境界も含む。固定した $A,P$ の標識を保つ変形では全30方向を検出し、任意のArtin環への切断のliftはflat Cartier族を与える。ただし全非可換変形の形式的smoothnessや全derived deformation groupoidの同値は証明していない。
+
+| 切断 | kernelの次元 | 切断族の $HH^2$ 内の像 | 解釈 |
+| --- | ---: | ---: | --- |
+| $s_0=euvyz$ | 9 | 21 | toric五成分境界。$\tau$ の方向は非標識でも非零。 |
+| $s_\tau=uyz(ev-\tau(y+z))$, $\tau\ne0$ | 11 | 19 | 指定四成分境界。$\tau$ の方向はambient自己同型で消える。 |
+| 滑らかなK3切断 $S$ | 12 | 18 | $H\vert_S,F\vert_S$ のPicard格子を保つ幾何的変形。 |
+
+Cox微分作用は13生成元と二つのEuler関係から計算した。pencilは $\tau\ne0$ で対が同型でも、$\tau=0$ の接ベクトルは非零という区別が必要である。滑らかなK3ではnormal sequenceとHodge理論から
+
+$$
+0\longrightarrow\mathbb C^{11}\longrightarrow\mathbb C^{29}
+\longrightarrow H^1(T_S)\simeq\mathbb C^{20}
+\longrightarrow\mathbb C^2\longrightarrow0
+$$
+
+を独立に得る。固定する格子の行列は $\left(\begin{smallmatrix}4&3\\3&0\end{smallmatrix}\right)$。ここはBeauvilleのFano–K3変形論の具体化であり、$HH^2(S)$ 全体は22次元である。表の19・21をsingular境界の全 $HH^2$ の次元として読まない。cyclic pairing・整数構造・log nearby cyclesとの比較はなお未構成である。
 
 ### 一般化の障害と五次模型
 
@@ -451,7 +544,7 @@ $$
 
 版、定理番号、仮定、訂正、既知部分と今回の残存課題の比較は [先行研究調査](literature-review.md) を正本とする。HK25 の境界、Gammage＋訂正文とASの開鏡、Gammage–Jeffs/GHHPSのtoric相対関手、Hlavinkaのcluster全境界、GPS/GR/GSのdescentを区別した。積分格子にはNikulin、compact convex Lefschetz構造にはMcLean、標識付き高次構造の一意性にはSeidelの一次資料を用い、具体的な仮定の照合は相対模型ノートの各証明に置く。先行性の確定や全証明の独立再検証とはしない。
 
-正種数中心の障害に使うOrlovのblowup公式は同調査§7、幾何的gluingとhybrid LGは§5、大域HMSの既知範囲は§6、未証明の具体的な相対比較目標は§8を参照する。
+正種数中心の障害に使うOrlovのblowup公式は同調査のOrlov・生成元の項、幾何的gluingとhybrid LGは§5、大域HMSの既知範囲は§6、未証明の具体的な相対比較目標は§8を参照する。
 
 単一のLG potentialを使うこと自体は妨げられない。ただし境界strata、normal data、monodromyを保持する。単一LGにsectorの標識を付ける方法、hybrid LG chart、sector図式を比較する。境界成分数は三次元を越え得るので、成分数だけのpotentialを持つ大域写像 $M\to\mathbb C^r$ を最初から要求しない。
 

@@ -7,7 +7,7 @@
 \usepackage{fancyhdr}
 \setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small 最初の三次元相対鏡模型}\fancyhead[R]{\small 研究ノート v0.6}
+\fancyhead[L]{\small 最初の三次元相対鏡模型}\fancyhead[R]{\small 研究ノート v0.7}
 \fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
@@ -26,33 +26,38 @@
 \newcommand{\Ext}{\operatorname{Ext}}\newcommand{\RHom}{\operatorname{RHom}}
 \newcommand{\rank}{\operatorname{rank}}\newcommand{\divi}{\operatorname{div}}
 \newcommand{\diag}{\operatorname{diag}}\newcommand{\disc}{\operatorname{disc}}
-\title{最初の三次元相対鏡模型\\exact Lefschetz構造・消滅格子・境界の高次積}
+\title{最初の三次元相対鏡模型\\exact Lefschetz構造・相対dg模型・directed積の有限判定}
 \author{}
-\date{2026年12月12日\quad 研究ノート v0.6}
+\date{2026年12月12日\quad 研究ノート v0.7}
 \begin{document}
 \maketitle
 \begin{abstract}
 直線を吹き上げた$\PP^3$と四成分反標準境界の相対HMSを構成するため、
 既知の開鏡$M=\A^3\setminus\{abc=1\}$上の候補
 $W=a+b+c+(abc-1)^{-1}$を具体的に調べる。
-各正則ファイバーを、四次曲面の$3A_2+3A_3$解消で得られるK3から
-19本の有理曲線を除いたものとして記述する。
-境界格子の原始性を楕円曲面のMordell--Weil torsionから証明し、
-整数ホモロジー$H_1=\Z$, $H_2=\Z^7$を求める。
-トーラスchartのファイバーでは$H_1=\Z^3$, $H_2=\Z^8$となる。
-境界の同時解消により有限の位相的分岐値を六つのMorse臨界値に限定する。
-通常のalgebraic Stein deformation class内でcompleteなexact parallel transportを構成し、
-六つのexact vanishing spheresとthimblesを保つcompact convex Lefschetz模型を与える。
-消滅格子は整数で$0\oplus\mathbb U\oplus
-\left(\begin{smallmatrix}0&3\\3&4\end{smallmatrix}\right)$となり、
-torus chartからの包含がこの格子を保つ。
-toric境界から指定境界へのpencilに対し、境界のKoszul dg代数の
-最初の本質的な高次積$m_4$が反標準切断の30次元空間の元を記録することを示す。
-固定したambient代数と双対bimoduleのもとでは、Seidelの一意性定理により
-この切断類が全$A_\infty$構造を同型まで決める。
-これらは相対HMSのための幾何・代数の比較資料であり、
-HK境界鏡とのWeinstein同定、Fukaya--Seidel圏の生成、
-Floer側の切断類およびcup--pushforward比較の証明は含まない。
+正則ファイバーは、四次曲面の$3A_2+3A_3$解消で得られるK3から
+19本の有理曲線を除いたもので、境界格子は原始的、
+整数ホモロジーは$H_1=\Z$, $H_2=\Z^7$となる。
+トーラスchartでは$H_1=\Z^3$, $H_2=\Z^8$となるが、
+包含は相対整数コホモロジーと消滅格子
+$0\oplus\mathbb U\oplus\left(\begin{smallmatrix}0&3\\3&4\end{smallmatrix}\right)$を保つ。
+境界の同時解消により有限の位相的分岐値を六つのMorse臨界値に限定し、
+通常のalgebraic Stein deformation class内でcompleteなexact transportと、
+六つのexact vanishing spheres・thimblesを保持するcompact convex Lefschetz模型を構成する。
+
+B側では、境界の最初の本質的な高次積$m_4$の不変類を30次元の反標準切断空間に同定する。
+固定したambient代数と双対bimoduleのもとでは、Seidelの既知の一意性定理が適用できる。
+六線束の模型を二つのconeとKoszul複体により四対象と二対象へ変換し、
+曲線blowupにおけるdg gluing、境界pushforwardの補正三角、第一正規jetと全strataの制限を記述する。
+切断族の圏的Kodaira--Spencer写像の核はscalarとambient自己同型の方向であり、
+滑らかなK3 locusでの像は18次元となる。
+
+さらに固定した正weightを持つdirected代数の変形を二係数のPBW模型に分類する。
+この代数的分類は証明済みだが、実際のFloer模型への適用には
+toric生成元のweight付き同定、交叉数を記録する模型、幾何的な特殊化の三入力と、
+未計算の二係数$c_a,c_b$の決定が残る。
+境界section classの同定、HK境界鏡とのWeinstein比較、Floer生成、
+cup--pushforwardおよび複数部品の貼り合わせは未完成である。
 \end{abstract}
 \tableofcontents
 
@@ -107,6 +112,38 @@ Hacking--Keating\cite[Theorems 2.22, 2.52]{HK25}は$D$の境界鏡を与える�
 $H^2(D;\Z)$のsplit性と適用仮定の証明は現行の
 \path{research/notes.md}「境界の整数split MHS」にある。
 本書の計算からそのWeinstein鏡と$F_s$の同定を推論することはしない。
+
+\paragraph{代数・変形・blowupについて証明する範囲.}
+第\ref{sec:boundary-algebra}節は、指定したsix-object模型のsection classと
+標識を保つ高次構造を扱う。
+第\ref{sec:orlov-generators}節は、Orlovの既知の分解
+\cite[Lemma 4.1, Assertion 4.2, Theorem 4.3]{Orlov93}に沿って
+二つのconeと$\OO(3H)$の複体を明示し、整数基底とcross RHomを固定する。
+これに続く第\ref{sec:blowup-compatibility}節では、
+境界成分内の滑らかな曲線が他の二重曲線と横断的に交わり三重点を避ける、
+という仮定のもとで、境界restriction・pushforwardと切断の自然変換の互換を証明する。
+この一般化は正種数の中心も含み、tiltingやFano性を仮定しない。
+Orlov分解そのものや、Gammage--Le\cite[Theorems 4.12, 4.13]{GamLe22}の
+blowup-and-deleteのCoh pushout・truncated clusterのHMSを新規成果とはしない。
+指定された射影的境界を保持するFukaya側の関手的な比較が残る。
+
+第\ref{sec:section-deformations}節では、実際のKoszul族を微分して
+$\kappa_s^{\mathrm{cat}}:H^0(-K_V)\to HH^2(B_s)$を構成し、その核を求める。
+滑らかな切断での18次元という値は、BeauvilleのFano--K3変形論
+\cite[Propositions 1.1, 1.4, \S3]{Beauville02}とも照合する。
+HKRと幾何学的な一次変形の比較には\cite[Theorem 2.5, \S4]{Toda07}を用いる。
+これは切断族の接写像の記述であり、非可換divisorの全derived deformation functorの同値、
+cyclic構造、平滑化のnearby cyclesの比較を含まない。
+
+\paragraph{directed Floer比較への条件付き適用.}
+Hanlon--Hicks\cite[Corollary D, Remark 1.1]{HanlonHicks22}のtoric HMSは既知入力だが、
+本書の六thimbleの順序・grading・character weightを同定する定理ではない。
+第\ref{sec:floer-comparison}節のPBW分類は通常代数について証明し、
+Floer側には系\ref{cor:conditional-directed-floer}の三つの入力を明示して適用する。
+二係数$c_a,c_b$はambientの積の補正であり、
+境界の30次元のsection classとは別の比較対象である。
+以下の結果はこの区別を保った相対HMSのための比較資料であり、
+本例の相対HMSが完成したことを主張しない。
 
 \section{四次曲面コンパクト化と境界}
 \label{sec:compactification}
@@ -808,37 +845,80 @@ $0\to\OO_V\to\OO_V(D_\tau)\to i_{\tau*}\OO_{D_\tau}(D_\tau)\to0$
 これはB側の恒等式であり、$W$のsymplectic monodromyとの同定を含まない。
 
 \input{sections/relative-boundary-algebra}
+\input{sections/relative-orlov-generators}
+\input{sections/relative-blowup-compatibility}
+\input{sections/relative-section-deformations}
+\input{sections/relative-floer-comparison}
 
 \section{相対HMSへ残る比較}
 \label{sec:remaining}
 complete transport、六つの実際のexact vanishing spheresとthimbles、
 それらを保持するcompact convex Lefschetz模型は
 定理\ref{thm:exact-transport}と命題\ref{prop:compact-lefschetz-core}で構成した。
-次の計算対象は、この六つのthimbleのdirected Floer代数と、
-境界restrictionが定めるbimoduleの切断類である。
-まずdistinguished pathsとgradingを固定し、式\eqref{eq:hom-matrix}のHom次元と、
-命題\ref{prop:cox-quiver}の16矢印・14関係に対応する合成を求める。
-ambient代数$A$およびquotient bimodule $A^\vee[-3]$が同定できれば、
-定理\ref{thm:section-m4}・系\ref{cor:boundary-uniqueness}により、
-境界の全高次積の比較は30次元空間内の切断類の比較に帰着する。
-指定境界に対する標的は$euvyz-uy^2z-uyz^2$である。
-これは明示的な条件付き帰着であり、Floer側の類を計算したものではない。
+次の中心課題は、この幾何に第\ref{sec:floer-comparison}節の有限な代数判定を適用し、
+さらに境界restrictionのsection classを比較することである。
 
-整数格子の一致もこの比較の必要な整合性検査となる。
+\paragraph{directed積の二係数と三つの幾何入力.}
+定理\ref{thm:directed-two-parameter}は、指定された正weightを持つ
+$A[[q_a,q_b]]$の結合的変形を、二本のcubic関係だけを変える
+二係数$c_a,c_b$の84次元PBW模型に分類する。
+同型とその逆は全次数2以下の多項式であり、
+これは代数としての証明済みの結果である。
+実際の六thimbleに対しては、
+toric模型での対象・grading・weightの同定、
+$C_a,C_b$の交叉数を記録するFloer模型、
+$(q_a,q_b)=(1,1)$を指定したcompact coreへ移す幾何的な特殊化、
+という系\ref{cor:conditional-directed-floer}の三入力を確認しなければならない。
+distinguished paths、摂動、compactness、生成元の移送もこの確認に含まれる。
+式\eqref{eq:two-floer-coefficients}の二係数は未計算である。
+三入力のもとで両係数が零なら、対象を保つdirected $A_\infty$同値を得る。
+formalな代数比較の多項式性から、幾何的な特殊化を自動的に推論しない。
+
+\paragraph{boundary section classの比較.}
+ambient代数を$A$へ同定した後も、Fukaya側のnoncommutative divisor構造と
+quotient bimodule $P[1]=A^\vee[-2]$の標識を構成する必要がある。
+これらが得られれば、定理\ref{thm:section-m4}と系\ref{cor:boundary-uniqueness}により、
+境界の全高次構造の比較は30次元空間内のsection classの一致へ帰着する。
+指定境界の標的は$euvyz-uy^2z-uyz^2$である。
+$c_a,c_b$はambientの積の補正であり、このsection classを表す二係数ではない。
+いずれのFloer計算も本書ではまだ実行していない。
+
+\paragraph{曲線blowupからの関手的な比較.}
+定理\ref{thm:orlov-six-generators}は、$\PP^3$由来の四対象と
+中心$\PP^1$由来の二対象を、二つのconeとKoszul複体で実現する。
+そのcross RHomには一つのdegree 1の項があり、この順序はstrongではない。
+これを四つの旧thimbleと二つの追加thimbleへ対応させるには、
+実際のvanishing paths・Hurwitz変換・grading・Floer積の比較を要する。
+一般の許容曲線については、第\ref{sec:blowup-compatibility}節が
+Orlovのgluing bimodule、boundary pushforwardの補正三角
+\eqref{eq:blowup-boundary-correction}、第一正規jetによる切断
+\eqref{eq:blowup-section-on-exceptional}、全strataの制限をB側で固定した。
+指定stopを保持するWeinstein手術と、それらのdg図式を保つFukaya側の関手を構成することが残る。
+正種数の中心では$\Perf(C)$そのものを保持し、通常の有限次元tilting代数を仮定しない。
+
+\paragraph{整数基底と生成元.}
 定理\ref{thm:vanishing-isometry}は$T\subset M$に沿う実際の消滅格子の同型を与え、
 命題\ref{prop:boundary-kzero}は境界へ制限される$K_0$像との抽象的等長同型を与える。
-後者は個々のvanishing sphereと直線束の対応、幾何的な原始関係の係数、
-HK鏡とのWeinstein同定を含まない。
+新しいOrlov基底では、命題\ref{prop:orlov-point-relation}によって
+restrictionの核を生成する点の関係が$(-1,3,-3,1,0,0)$となる。
+これはB側の実際の基底変更であり、個々のvanishing sphereへの対応や、
+六消滅サイクルの幾何的な原始関係の係数を同定したものではない。
+Euler形式の一致をdg作用の同定として代用しない。
 
-完成すべき残りの幾何は、compact模型の全空間のcompletionと既知open HMSの
+\paragraph{全空間と全strata、平滑化への延長.}
+残る幾何は、compact模型の全空間のcompletionと既知open HMSの
 指定模型の比較、stop・stable polarization・gradingの対応、
 HK境界鏡とのWeinstein比較である。
 Fukaya--Seidel生成と無限遠のFloer曲線の制御、cup--$i_*$と
 命題\ref{prop:twist}のmonodromy対応も別途必要となる。
 この段階で$\mathcal W(M,\mathfrak f_D)\simeq\Coh(V)$や
 特異境界の$\Coh(D)$全体との比較を証明済みとしてはならない。
-全surface/curve/point strataの自然性と、複数部品の実際のsectorial貼り合わせは、
-この一部品の相対比較を完成させた後の目標である。
+B側の全strata式を用いたFukaya側の自然性と、
+複数部品の実際のsectorial貼り合わせは、この一部品の相対比較に続く目標である。
+定理\ref{thm:section-ks-kernel}と定理\ref{thm:smooth-section-ks}は
+切断族の一次変形と標識を忘れる核を記述するが、
+相対圏の全高次変形・log平滑化・cyclic構造・整数nearby cyclesの比較は含まない。
+平滑化後のcompact HMSと退化Hodge理論には、これらの追加構造を比較する必要がある。
 
 \section{検算と再生成}
 \label{sec:verification}
@@ -851,8 +931,25 @@ Euler格子のunimodular変換、point classのChern characterを
 有理数・整数・多項式の厳密演算で検算する。
 さらに有限非巡回quiverの全164 pathを列挙し、14関係での商が
 Coxの84単項式に一致すること、反標準次数の単項式が30個であることを確認する。
-解析的完備性と高次積の類の同定は本文の論証による。
-これはFloer曲線の計算や形式証明器による検証ではない。
+
+\path{verification/verify_relative_orlov_generators.py}は、
+二つのconeと三項Koszul複体のCox次数・微分を検算する。
+さらに$e,y,z$の各非零chartでのcontracting homotopy、
+unimodular基底変更、実際のExt次元からのEuler行列、点の関係を独立に確認する。
+\path{verification/verify_relative_section_deformations.py}は、
+13本のCox derivationの切断への作用を計算し、
+toric点と非零pencilでのrank 9,11、unit minorとkernel、
+isotrivialityの微分式、および滑らかなK3の次元計算を確認する。
+Hochschild接写像の核公式そのものは本文の証明に依存する。
+
+\path{verification/verify_relative_floer_comparison.py}は、
+固定weightのnormalized bar複体をCox基底で列挙し、
+二つの一次Hochschild classと二次weightでの消滅、
+cubic係数の互換、二変数star積の結合則と14本の関係を厳密演算で確認する。
+PBW分類の全変形に対する主張は定理\ref{thm:directed-two-parameter}の証明による。
+曲線blowupのdg自然三角・全strata互換、解析的完備性、section classの同定も
+本文の論証と明記した既知入力に依存する。
+これらの検算はFloer polygon・vanishing pathsの計算や、形式証明器による検証ではない。
 repo直下から
 \begin{verbatim}
 python3 verification/run_checks.py --suite relative_model
@@ -915,11 +1012,37 @@ Lemma 2, Remark 18.
 \bibitem{Orlov93} D. Orlov,
 \emph{Projective bundles, monoidal transformations, and derived categories of coherent sheaves},
 Russian Acad. Sci. Izv. Math. \textbf{41} (1993), 133--141,
-\href{https://doi.org/10.1070/IM1993v041n01ABEH002182}{doi:10.1070/IM1993v041n01ABEH002182}, Theorem 2.6.
+\href{https://doi.org/10.1070/IM1993v041n01ABEH002182}{doi:10.1070/IM1993v041n01ABEH002182},
+Theorem 2.6, Lemma 4.1, Assertion 4.2, Theorem 4.3;
+\href{https://homepage.mi-ras.ru/~orlov/papers/1992_Izv_Math.pdf}{author's copy}.
 \bibitem{BvdB03} A. Bondal and M. Van den Bergh,
 \emph{Generators and representability of functors in commutative and noncommutative geometry},
 Mosc. Math. J. \textbf{3} (2003), 1--36,
 \href{https://arxiv.org/abs/math/0204218}{arXiv:math/0204218},
 Theorems 2.1.2, 3.1.1, 3.1.7.
+\bibitem{GamLe22} B. Gammage and I. Le,
+\emph{Mirror Symmetry for Truncated Cluster Varieties},
+SIGMA \textbf{18} (2022), 055,
+\href{https://arxiv.org/abs/2103.12232v5}{arXiv:2103.12232v5},
+2026-08-05, Theorems 4.12, 4.13.
+旧版の\S5を削除したv5を参照する。
+\bibitem{Beauville02} A. Beauville,
+\emph{Fano threefolds and K3 surfaces},
+\href{https://arxiv.org/abs/math/0211313v1}{arXiv:math/0211313v1},
+2002-11-20, Propositions 1.1, 1.4, \S3.
+\bibitem{Toda07} Y. Toda,
+\emph{Deformations and Fourier--Mukai transforms},
+\href{https://arxiv.org/abs/math/0502571v3}{arXiv:math/0502571v3},
+2007-04-06, Theorem 2.5, \S4.
+\bibitem{HanlonHicks22} A. Hanlon and J. Hicks,
+\emph{Aspects of functoriality in homological mirror symmetry for toric varieties},
+\href{https://arxiv.org/abs/2010.08817v3}{arXiv:2010.08817v3},
+2022-03-02, Corollary D, Remark 1.1 and its footnote.
+\bibitem{Yekutieli02} A. Yekutieli,
+\emph{The Continuous Hochschild Cochain Complex of a Scheme},
+Canad. J. Math. \textbf{54} (2002), no.~6, 1319--1337,
+\href{https://doi.org/10.4153/CJM-2002-051-8}{doi:10.4153/CJM-2002-051-8},
+Corollary 0.6;
+\href{https://www.math.bgu.ac.il/~amyekut/publications/diagonal/cjm.pdf}{author's copy}.
 \end{thebibliography}
 \end{document}

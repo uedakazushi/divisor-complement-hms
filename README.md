@@ -15,6 +15,9 @@
 - **正則fiberと積分消滅格子。** $F_s$をK3から19本の有理曲線を除く模型として記述し、境界格子の原始性、$\pi_1(F_s)=\mathbb Z$, $H_2(F_s)=\mathbb Z^7$を証明した。HK境界鏡も同じ基本群・整数ホモロジーを持つ。torus fiberとの相対整数MHSは不変であり、実際の包含が消滅格子の等長同型 $K_T\simeq K\simeq\langle0\rangle\oplus U\oplus\left(\begin{smallmatrix}0&3\\3&4\end{smallmatrix}\right)$ を与える（格子の $U$ は双曲平面）。六消滅サイクルはrank5・原始関係一つ。B側では境界restrictionの核が六線束基底の点関係 $(-1,1,2,-2,-1,1)$ で生成され、その像の負のEuler格子が $K$ と抽象的に一致する。順序付きvanishing basisやHMS関手の同定は未証明である。
 - **完全なexact transportと六つの球面。** 相対SNC解消と正係数ample境界から、標準の代数的Stein構造とdeformation同値なcomplete finite-type convex構造を構成した。正則値の有限経路に沿うexact平行移動は完全であり、六つの実際のcompact exact Lagrangian球面・thimbleを得る。選んだthimble全体を保持するcompact exact convex Lefschetz coreも構成した。全空間のcompletionと指定stopの比較、HKのWeinstein同定、Floer生成は未完成である。
 - **B側の比較代数と境界の非形式性。** $s_\tau=uyz(ev-\tau(y+z))$ はtoric五成分境界を指定四成分境界へ移す。六直線束のfull strong collectionから16矢・14関係・84次元の代数 $A$ を得る。境界Koszul dg模型の一つのdual入力を持つ $m_4$ のbar類は $s_\tau\in\operatorname{Ext}^3_{A^e}(A^\vee,A)\simeq H^0(-K_V)=\mathbb C^{30}$ で、非零切断では非formalである。Seidelの一意性定理により、固定した $A,P=A^\vee[-3]$ 上の全高次構造はsection classで標識を保つ同型まで決まる。canonicalなCY構造や標識を忘れた圏の分類は含まない。[相対模型の証明ノート](research/relative-threefold-model.tex) が再開先であり、既知のK3格子鏡対称性はDHKOPの成果と区別する。
+- **directed代数の比較を二係数へ絞る。** Cox重みと二つの追加因子への非負交叉重みを満たす、固定頂点上の平坦な結合代数変形は、二つのcubic関係の補正 $c_aq_a uy+c_bq_b uz$ で分類される。対応する二つの重みの $\operatorname{HH}^2$ は各一次元であり、重みだけによるrigidityは成立しない。全198組の合成可能な三入力についてPBW積の結合則を検算した。**実際のFloer代数への適用には、toric模型と六thimbleの同定・因子交叉で重み付けた平坦なminimal模型・compact coreへの特殊化比較の三入力が未証明であり、$c_a,c_b$ も未計算である。** 境界の30次元section classの比較はその後に残る。
+- **曲線blow-upの相対的なB側公式。** smooth curveがSNC反標準境界の一成分に含まれ、二重曲線と横断し三重点を避ける場合に、ambient pullbackと境界pushforwardの差をOrlov成分で表す自然な三角を証明した。境界切断の変換は法方向の一次jetで決まり、全surface/curve/point strataへのrestrictionも記述した。種数やtiltingの仮定は不要である。最初の例では、六線束を $\mathbb P^3$ の四対象と曲線由来の二つのconeへ明示的に変換し、点関係を $(-1,3,-3,1,0,0)$ にした。これらは既知のOrlov・Koszul公式の具体化であり、鏡側のsurgeryは未構成である。
+- **切断の変形と圏のKodaira–Spencer。** 任意の非零反標準切断に対し、$\kappa_s:H^0(-K_V)\to\operatorname{HH}^2(B_s)$ の核は $\mathbb Cs+\{\mathcal L_\xi s:\xi\in H^0(T_V)\}$。切断族の像の次元はtoric境界で21、指定四成分境界で19、滑らかなK3境界で18となる。後者は $H|_S,F|_S$ を固定する幾何的変形に一致する。これらは**族の像の次元**であり、$\operatorname{HH}^2$ 全体の次元や全非可換変形のunobstructednessを主張しない。
 - **引用の訂正と最新結果。** Gammageのopen HMSは [2026 Corrigendum](https://doi.org/10.1112/blms.70463) と組で使用し、Abouzaid–Sylvan Theorem 1.2も独立入力とする。Gammage–Leは旧§5を削除したv5を参照する。 Sheridan–Smith／GHHPSのrelative HMSの旧基礎条件はGanatra–Sheridan, arXiv:2511.04498とその前提文献による解消を反映する。2026年のHlavinka、Hu–Shende、Koževnikov、Bai–Haney、Abouzaid–Groman–Varolgunesのpreprintを含め、既知定理・追加仮定・予想・進行中の構想を区別する。
 - **五次模型への接続。** 既存稿の五つの三次元成分・十個の二重曲面・十個の三重曲線・五つの四重点を持つ鏡中心を、具体的な貼り合わせの試験例にする。weighted graphによる曲線中心blowupとの同定は未証明である。その相対図式を完成させ、BP型を越える対象へ広げることを次の優先課題とする。
 
@@ -35,12 +38,12 @@
 | [papers/integral-mirror.tex](papers/integral-mirror.tex) | 論文III。整数五次鏡、ordinary Hochschild／Connes、高次mixed作用、文字格子、整数巡回群と残る比較問題。 |
 | [research/literature-review.md](research/literature-review.md) | 三次元の相対HMS・gluingについての一次資料調査。定理・版・適用範囲と、今回の幾何に残る比較。 |
 | [research/notes.md](research/notes.md) | 記法、主張の所在、現行の未知量をまとめたノートの入口。「三次元の相対HMSと貼り合わせ」が主目標の再開先。 |
-| [research/relative-threefold-model.tex](research/relative-threefold-model.tex) | 主目標の証明ノート。K3開fiber・積分消滅格子と境界Euler形式・相対MHS・HKのhomology・完全なexact transportとcompact Lefschetz core・Cox quiver・境界section classと非形式性。 |
+| [research/relative-threefold-model.tex](research/relative-threefold-model.tex) | 主目標の証明ノート。K3開fiber・積分消滅格子・exact Lefschetz幾何・境界高次構造に加え、Orlovの具体的生成元、曲線blow-upの相対公式、切断族のKS核、正交叉重みの二係数PBW分類。 |
 | [research/research-notes.tex](research/research-notes.tex) | 論文外の有用な計算・反例・障害・未構成の比較を保持する研究ノート。 |
 | [research/verification.md](research/verification.md) | 一次資料・証明点検・実行・組版・保存の実際の確認範囲。 |
 | [verification/README.md](verification/README.md) | 検算コード、必要な証明書、依存関係、再現手順。 |
 
-既知の開鏡とopen HMSを起点に、指定境界を伴う三次元相対HMSの構成を最優先とする。直近の課題は、六thimbleのdirected Floer代数を $A$ と同定し、Fukaya側のnoncommutative divisorとquotientを構成して、そのsection classを $euvyz-uy^2z-uyz^2$ と比較することである。この入力が揃えば標識付き一意性を使えるが、生成・cup関手・指定stop・全strataの貼り合わせは別に証明する必要がある。整数HMS、複素wrapped圏による偏極の識別、五次鏡のactualな係数 $c_5$ などの独立した未解決課題も保持する。詳細な着手方法は研究方針と研究ノート・各原稿に置く。
+既知の開鏡とopen HMSを起点に、指定境界を伴う三次元相対HMSの構成を最優先とする。直近は、六thimbleをtoric模型に対応させ、交叉重み付きFloer比較の三入力を満たし、二つの係数 $c_a,c_b$ を求める。両者が零ならdirected代数を $A$ と同定できる。その上でFukaya側のnoncommutative divisorとquotientを構成し、section classを $euvyz-uy^2z-uyz^2$ と比較する。固定marking下の一意性、生成・cup関手・指定stop・全strataの貼り合わせを別々の達成基準とする。整数HMS、複素wrapped圏による偏極の識別、五次鏡のactualな係数 $c_5$ などの独立課題も保持する。
 
 ## LuaLaTeXによる組版
 
@@ -73,6 +76,6 @@ python3 verification/run_checks.py --suite restart
 python3 verification/run_checks.py --suite all
 ```
 
-`new_math` はCY4の厳密多項式・一般偏極復元・有限標数の3本、`restart` は整数巡回・文字格子などの8本、`relative_model` は今回の境界格子・判別式・Cox Homの1本、`all` は既存67本・CY4の3本・相対模型の1本の計71本である。suite間には重複がある。実行入口はソースと必要な証明書を `build/verification/<suite>/` へ写し、そこで結果と終了コードを生成する。登録数と実際に確認した成功件数は区別し、現在の実行成否は [検証状態](research/verification.md) に記す。
+`new_math` はCY4の厳密多項式・一般偏極復元・有限標数の3本、`restart` は整数巡回・文字格子などの8本、`relative_model` は境界格子・Orlov生成元・切断変形・二係数PBW比較の4本、`all` は既存67本・CY4の3本・相対模型の4本の計74本である。suite間には重複がある。実行入口はソースと必要な証明書を `build/verification/<suite>/` へ写し、そこで結果と終了コードを生成する。登録数と実際に確認した成功件数は区別し、現在の実行成否は [検証状態](research/verification.md) に記す。
 
 現行資料だけから再開できる構成とし、旧bundleや過去の会話を取得する必要はない。保存・hub更新・並行作業の扱いは [AGENTS.md](AGENTS.md) に従う。

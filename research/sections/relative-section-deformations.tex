@@ -1,0 +1,372 @@
+% !TeX root = ../relative-threefold-model.tex
+% 2026-12-12 / v0.7
+\section{切断の一次変形と標識を忘れる写像}
+\label{sec:section-deformations}
+
+本節では固定した$V,A,P$から得られる切断の族だけを扱う。
+Seidelの同型類の一意性から、derived deformation functorの同値を推論しない。
+証明するのは、切断方向の実際の変形の存在、標識を保つ場合の検出、
+および標識を忘れてHochschild cohomologyへ移したときの核である。
+滑らかな反標準K3の幾何学的変形論は
+Beauville\cite[Propositions 1.1, 1.4, \S3]{Beauville02}の既知の理論の具体化である。
+本節の寄与は現行のsection--$m_4$模型との具体的な比較にあり、
+この比較自体の初出性も未確認である。
+
+\subsection{切断の形式的な族と標識付きの一次検出}
+
+$L=K_V^{-1}$、$\mathcal S=H^0(V,L)$、$I=P[1]=A^\vee[-2]$とする。
+六idempotentの代数を$R_0=\C^6$と書き、Artin基礎環と区別する。
+第\ref{sec:boundary-algebra}節のminimal模型を
+\[
+ (E,\mu(s)),\qquad E=A\oplus I
+\]
+と書く。各$\mu_k$の次数は$2-k$であり、$\mu_2$は$s$に依存しない。
+
+\begin{proposition}[実現された切断変形]
+\label{prop:realized-section-deformations}
+固定した非零$s\in\mathcal S$と、極大イデアル$\mathfrak m_R$を持つ
+局所Artin $\C$-代数$R$について、任意の
+\[
+ s_R=s+\eta,\qquad \eta\in\mathcal S\otimes\mathfrak m_R
+\]
+は$R$上のflatなCartier因子と、固定した$A_R,P_R$上の
+uncurved noncommutative divisorを与える。
+そのsection classは$\theta_{s_R}=\theta_s+\theta_\eta$である。
+この族の異なる$s_R$は、$A_R$と$P_R$をともに標識通り保つ同型では同一視されない。
+切断の族の任意のArtin小拡大への持ち上げは存在する。
+\end{proposition}
+
+\begin{proof}
+固定したKoszul--\v{C}ech模型において$d\epsilon=s_R$と置く。
+$s$がnonzerodivisorなので、$R$の冪零イデアルによるfiltrationに関する帰納法から、
+$s_R$も$\OO_V\otimes R$上のnonzerodivisorである。
+同じfiltration、またはrelative Cartier divisorのflatness criterionから
+その商は$R$-flatである。
+従ってこの模型は実際の因子のendomorphism代数を表す。
+
+命題\ref{prop:polynomial-nc-pencil}の転送の証明は、二つに限らず
+有限個の切断係数に対してそのまま成立する。
+未摂動のcontractionを一度固定すれば、各arityのoperationは$s_R$に多項式的であり、
+$E_R=A_R\oplus I_R$上で定義される。
+cohomologyの次数は0と2だけなので転送後も$\mu_1=0$である。
+section triangleを基底変換すると、定理\ref{thm:section-m4}の同定は
+\[
+ \Hom_{D(A_R^e)}(P_R,A_R)
+ \simeq\mathcal S\otimes R
+\]
+となり、classは$s_R$に一致する。
+ここでは$P$のperfectなbimodule resolutionを$R$へtensorしており、
+$\C$上の基底変換による追加のTorはない。
+標識を保つ同型はこのclassを保つため、異なる$s_R$を同一視できない。
+小拡大$R'\twoheadrightarrow R$では$\eta$の30個の係数を持ち上げればよい。
+\end{proof}
+
+この命題は、実現された切断の部分族の非障害性を述べる。
+任意のnoncommutative divisor変形がこの部分族に入ることや、
+変形groupoidの自己同型・高次homotopyまでの同値は述べない。
+
+\begin{corollary}[標識付き接写像の単射性]
+\label{cor:marked-section-tangent}
+$R=\C[\varepsilon]/(\varepsilon^2)$とする。
+$t\in\mathcal S$に対応する一次変形の一dual入力の$m_4$類の微分は$\theta_t$である。
+従って$A,P$の標識を保つ一次変形としては、30個の切断方向が全て検出される。
+\end{corollary}
+
+\subsection{標識を忘れたHochschild classの核}
+
+各arityで微分し
+\[
+ \nu_s(t)=\left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0}
+           \mu(s+\varepsilon t)
+\]
+と置く。$A_\infty$方程式の微分は$[\mu(s),\nu_s(t)]=0$を与えるので、
+標識を忘れた一次Hochschild class
+\begin{equation}
+ \kappa^{\mathrm{cat}}_s:\mathcal S\longrightarrow HH^2(B_s),
+ \qquad t\longmapsto[\nu_s(t)]
+ \label{eq:categorical-section-ks}
+\end{equation}
+が定まる。転送の変更はこのclassを変えない。
+ここで$HH^2$は通常のMorita不変なHochschild cohomologyである。
+これは固定したambient $V$の切断の族からの写像であり、
+境界圏の全変形空間をこの族で尽くすとする記法ではない。
+
+$\mathfrak g=H^0(V,\mathcal T_V)$とする。
+$L=-K_V$の自然なlinearizationを用い、$\xi\in\mathfrak g$の切断への
+無限小作用を$\mathcal L_\xi s$と書く。
+Cox多項式への作用を使う場合のlinearizationの差は$s$のscalar倍であり、
+以下の部分空間には影響しない。
+
+\begin{theorem}[切断族の圏的Kodaira--Spencer写像の核]
+\label{thm:section-ks-kernel}
+全ての非零$s\in\mathcal S$について
+\begin{equation}
+ \ker\kappa^{\mathrm{cat}}_s
+ =\C s+\{\mathcal L_\xi s:\xi\in\mathfrak g\}.
+ \label{eq:section-ks-kernel}
+\end{equation}
+これは滑らかな切断にも特異な切断にも成り立つ。
+右辺はsectionのscalar変更とambientの無限小自己同型による方向である。
+\end{theorem}
+
+\begin{proof}
+まずHochschild coboundaryとなる方向を調べる。
+$R_0$はseparableなので、$R_0$に関してnormalizedな相対Hochschild複体で
+通常の$HH^*$を計算できる。
+$\kappa^{\mathrm{cat}}_s(t)=0$なら
+\[
+ \nu_s(t)=[\mu(s),f],\qquad \deg f_k=1-k
+\]
+となるHochschild cochain $f$が存在する。
+$f$は単位に関してnormalizedとし、$f_1|_{R_0}=0$と取る。
+次数0と2しかない$E$では、arity 0のgauge成分は$E^1=0$のため零である。
+従ってcurvedなgauge変換を暗黙に用いてはいない。
+また$\mu_1=\mu_3=0$、$\nu_s(t)_2=0$である。
+arity 2の式は$[\mu_2,f_1]=0$となり、$f_1$はgraded algebraのderivationである。
+
+$f_1$は次数により$A$と$I$を別々に保つ。
+$\delta=f_1|_A$と置けば$\delta\in\operatorname{Der}(A)$であり、
+$h=f_1|_I$は$\delta$に関するbimodule derivationである。
+$\delta$の双対作用は$q\mapsto-q\circ\delta$なので、これを$h$から引くと
+$A$-bimodule endomorphismが残る。
+一方、$P$のinvertibilityから
+\[
+ \End_{A^e}(I)=\End_{D(A^e)}(P)=H^0(V,\OO_V)=\C.
+\]
+従って残る作用はscalarだけである。
+
+次にarity 4で一つだけ$I$を入力する成分を取る。
+寄与し得るものは$[\mu_4,f_1]$と$[\mu_2,f_3]$だけである。
+$\mu_1,\mu_3,f_0$は零であり、より高いarityはarity 4に寄与できない。
+$f_1$は$A,I$を保つため、複数の$I$入力を持つ$\mu_4$成分も混入しない。
+$[\mu_2,f_3]$は二側bar複体でcoboundaryである。
+定理\ref{thm:section-m4}より、従って
+\[
+ \theta_t\in \C\theta_s+\operatorname{Der}(A)\cdot\theta_s.
+\]
+ここでscalar作用の符号はgaugeの規約によるが、右辺の部分空間は変わらない。
+
+inner derivationは$A$とその双対の同時の基底変更であり、
+$\Hom_{D(A^e)}(P,A)$上の作用は自明である。
+tilting MoritaとHKR同型\cite[Theorem 2.5]{Toda07}により
+\[
+ \operatorname{Der}(A)/\operatorname{Inn}(A)
+ =HH^1(A)=HH^1(V)
+ =H^0(V,\mathcal T_V)\oplus H^1(V,\OO_V)
+ =\mathfrak g.
+\]
+この同定がsectionへの作用と両立することも確認する。
+$\xi$の$T_V$への無限小liftの障害は
+$H^1(V,\mathcal End(T_V))=0$に入るのでliftを選べる。
+二つのliftの差は$A$の元であり、そのcommutatorはinner derivationである。
+選んだliftから得られる$A$上のderivationの$HH^1(A)$のclassは、Moritaの自然性により
+HKRのvector field成分に対応するので、上の同型を実現する。
+幾何学的なpullbackはKoszul三角を保ち、
+$\Delta_*K_V\to\Delta_*\OO_V$の写像を$\xi$のLie作用で移す。
+したがって上記のouter derivation作用は、Morita同定の下で
+$\mathcal L_\xi$と一致する。quotientの同定の変更はscalarに吸収される。
+これで左辺が右辺に含まれることを得る。
+
+逆に$s\mapsto(1+\varepsilon c)s$は、Koszulの次数$-1$の生成元の
+scalar変更によって同型なdg代数を与える。
+ambientの無限小自己同型$s\mapsto s+\varepsilon\mathcal L_\xi s$も、
+上記の$T_V$へのliftとともに、$\varepsilon=0$でidentityとなる
+境界dg模型の同型を与える。
+これらの一次Hochschild classは零であり、逆包含を得る。
+\end{proof}
+
+\subsection{Cox微分作用による計算とpencilの退化}
+
+次数零のCox derivation全体を$\mathfrak d$と書く。その基底は
+\begin{equation}
+ \begin{split}
+ &e\partial_e,\quad
+ u\partial_u,v\partial_u,u\partial_v,v\partial_v,\\
+ &y\partial_y,z\partial_y,eu\partial_y,ev\partial_y,
+ y\partial_z,z\partial_z,eu\partial_z,ev\partial_z.
+ \end{split}
+ \label{eq:cox-degree-zero-derivations}
+\end{equation}
+したがって$\dim\mathfrak d=13$である。
+toric Euler列
+\begin{equation}
+ 0\longrightarrow\OO_V^{\oplus2}\longrightarrow
+ \OO_V(H-F)\oplus\OO_V(F)^{\oplus2}\oplus\OO_V(H)^{\oplus2}
+ \longrightarrow\mathcal T_V\longrightarrow0
+ \label{eq:toric-euler-section}
+\end{equation}
+の大域切断を取ると、$\mathfrak g$は$\mathfrak d$を二つのEuler作用
+\[
+ E_H=e\partial_e+y\partial_y+z\partial_z,
+ \qquad E_F=u\partial_u+v\partial_v-e\partial_e
+\]
+で割ったものになる。これらは$\mathcal S$上でそれぞれ$3\,\mathrm{id}$、
+$\mathrm{id}$として作用するから、定理\ref{thm:section-ks-kernel}は
+\begin{equation}
+ \ker\kappa^{\mathrm{cat}}_s=\mathfrak d(s)
+ \label{eq:cox-kernel}
+\end{equation}
+とも書ける。
+
+\begin{proposition}[指定pencilの接写像と階数]
+\label{prop:pencil-categorical-ks}
+$s_\tau=euvyz-\tau(uy^2z+uyz^2)$について
+\[
+ \begin{array}{c|c|c}
+ &\dim\ker\kappa^{\mathrm{cat}}_{s_\tau}
+ &\dim\operatorname{im}\kappa^{\mathrm{cat}}_{s_\tau}\\ \hline
+ \tau=0&9&21\\
+ \tau\ne0&11&19
+ \end{array}
+\]
+である。右列は30次元切断族の像の次元であり、$HH^2(B_{s_\tau})$全体の次元ではない。
+さらに$\dot s_\tau=-(uy^2z+uyz^2)$について
+\[
+ \kappa^{\mathrm{cat}}_{s_\tau}(\dot s_\tau)=0\quad(\tau\ne0),
+ \qquad
+ \kappa^{\mathrm{cat}}_{s_0}(\dot s_0)\ne0.
+\]
+一方、標識を保つ一次変形では$\dot s_\tau$は全ての$\tau$で非零である。
+\end{proposition}
+
+\begin{proof}
+一般の$D\in\mathfrak d$を
+\[
+ \begin{split}
+ D={}&a e\partial_e+(b u+c v)\partial_u+(d u+f v)\partial_v\\
+ &+(g y+h z+i eu+j ev)\partial_y
+ +(k y+\ell z+m eu+n ev)\partial_z
+ \end{split}
+\]
+と書く。
+$s_0$は五変数の積なので$D(s_0)=0$なら全ての非対角係数が零となり、
+対角係数に$a+b+f+g+\ell=0$だけが課される。
+従って$D\mapsto D(s_0)$の核は4次元、像は9次元である。
+
+$\tau\ne0$では$u,y,z,R_\tau=ev-\tau(y+z)$はCox多項式環で互いに素な素元である。
+$D(s_\tau)=0$なら、それぞれの因子の微分はその因子で割り切れる。
+従って
+\[
+ c=h=i=j=k=m=n=0,\quad d=0,
+ \qquad g=\ell=a+f,\quad b=-3(a+f).
+\]
+逆にこれらの条件なら$D(s_\tau)=0$である。
+核は$a,f$による2次元なので、像は11次元である。
+式\eqref{eq:cox-kernel}から表を得る。
+
+非零$\tau$では
+\begin{equation}
+ \tau\dot s_\tau=s_\tau-e\partial_e s_\tau
+ \label{eq:pencil-orbit-identity}
+\end{equation}
+であり、右辺は$\mathfrak d(s_\tau)$に属する。
+これは$g_\tau:e\mapsto\tau e$が
+$g_\tau^*s_\tau=\tau s_1$を満たすという、punctured pencilの
+実際のisotrivialityを微分した式である。
+他方、$\mathfrak d(s_0)$の全要素は$e$で割り切れるが、$\dot s_0$はそうでない。
+従って特殊点のclassは非零である。
+最後の標識付きの主張は系\ref{cor:marked-section-tangent}による。
+\end{proof}
+
+\subsection{滑らかなK3 locusでの独立した幾何学的比較}
+
+$S=D_s$が滑らかであるとする。$V$はFanoであるから$S$はK3であり、
+$H_S=H|_S,F_S=F|_S$は
+\begin{equation}
+ \begin{pmatrix}H_S^2&H_S\cdot F_S\\H_S\cdot F_S&F_S^2\end{pmatrix}
+ =\begin{pmatrix}4&3\\3&0\end{pmatrix}
+ \label{eq:smooth-section-picard-pairing}
+\end{equation}
+を持つ。特に二つのclassは独立である。
+
+\begin{theorem}[滑らかな切断の18方向]
+\label{thm:smooth-section-ks}
+滑らかな$S=D_s$について、通常のKodaira--Spencer写像は完全列
+\begin{equation}
+ 0\longrightarrow H^0(V,\mathcal T_V)
+ \longrightarrow \mathcal S/\C s
+ \xrightarrow{\ \kappa_s^{\mathrm{geom}}\ }
+ H^1(S,\mathcal T_S)
+ \xrightarrow{\ (\smile c_1(H_S),\smile c_1(F_S))\ }
+ H^2(S,\OO_S)^{\oplus2}
+ \longrightarrow0
+ \label{eq:smooth-section-ks-sequence}
+\end{equation}
+を与える。
+各項の次元は順に$11,29,20,2$であり、$\rank\kappa_s^{\mathrm{geom}}=18$である。
+
+また$HH^2(B_s)\simeq HH^2(S)$のHKR表示において
+\begin{equation}
+ \kappa_s^{\mathrm{cat}}(t)
+ =I_{\mathrm{HKR}}\bigl(0,\kappa_s^{\mathrm{geom}}(t\bmod\C s),0\bigr)
+ \label{eq:smooth-categorical-geometric-ks}
+\end{equation}
+となる。従って$\dim HH^2(S)=22$のうち、切断族の像は
+$H_S,F_S$を同時に$(1,1)$に保つ18次元の幾何学的方向である。
+\end{theorem}
+
+\begin{proof}
+射影束表示から、式\eqref{eq:toric-euler-section}の五つの直線束は
+高次cohomologyを持たず、大域切断の次元は$1,2,2,4,4$である。
+従って
+\[
+ h^0(V,\mathcal T_V)=13-2=11,\qquad
+ H^{>0}(V,\mathcal T_V)=0.
+\]
+射影束のHodge cohomologyは対角に集中するので
+$H^0(V,\Omega_V^2)=H^1(V,\Omega_V^2)=0$、$h^2(V,\Omega_V^2)=2$である。
+$\mathcal T_V\otimes K_V\simeq\Omega_V^2$を用いたrestriction完全列から
+\[
+ H^0(V,\mathcal T_V)\simeq H^0(S,\mathcal T_V|_S),
+ \qquad h^1(S,\mathcal T_V|_S)=2
+\]
+を得る。
+また$H^{>0}(V,L)=0$、$H^{>0}(V,\OO_V)=0$から
+\[
+ H^0(S,N_{S/V})=\mathcal S/\C s,\qquad H^1(S,N_{S/V})=0.
+\]
+normal完全列と$H^0(S,\mathcal T_S)=0$により
+\[
+ 0\to\C^{11}\to\C^{29}\to H^1(S,\mathcal T_S)
+ \to H^1(S,\mathcal T_V|_S)\to0
+\]
+を得る。そのconnecting mapが$\kappa_s^{\mathrm{geom}}$である。
+
+幾何学的な切断の変形には$H_S,F_S$がともに延長するので、
+その像は式\eqref{eq:smooth-section-ks-sequence}のcup-product写像の核に含まれる。
+同写像は、Serre双対により独立な二つのChern classの包含の双対であるから全射である。
+その核も18次元なので、両者は一致する。
+式\eqref{eq:smooth-section-picard-pairing}は
+$H^3=H^2F=1,F^2=0,S=3H+F$から直接従う。
+
+最後に、滑らかな$S$のaffine開被覆上で一次変形を自明化する。
+重なりでの同一視は$1+\varepsilon\xi_{ij}$となり、
+$\{\xi_{ij}\}$が通常のKodaira--Spencer classを表す。
+この幾何学的変形は局所の積を非可換にせず、三重交叉のgerbeも導入しない。
+従って\v{C}ech--Hochschild表示でのclassは
+$H^1(S,\mathcal T_S)$成分だけを持つ。
+これは\cite[Theorem 2.5, \S4]{Toda07}のHKR同型と変形の構成に一致する。
+$T_V|_S$は族上に実際に延長するgeneratorであり、そのendomorphism模型を取る操作は
+このclassをMorita同定で送る。これで式\eqref{eq:smooth-categorical-geometric-ks}を得る。
+K3のHKR分解
+\[
+ HH^2(S)\simeq H^2(S,\OO_S)\oplus H^1(S,\mathcal T_S)
+                  \oplus H^0(S,\wedge^2\mathcal T_S)
+\]
+の次元は$1+20+1=22$である。
+\end{proof}
+
+\begin{remark}[障害について証明した範囲]
+\label{rem:section-deformation-obstructions}
+切断の30方向は命題\ref{prop:realized-section-deformations}によって全次数へ持ち上がる。
+滑らかな対$(V,S)$についても
+$0\to\mathcal T_V\langle S\rangle\to\mathcal T_V\to i_*N_{S/V}\to0$
+と上の消滅から$H^2(V,\mathcal T_V\langle S\rangle)=0$となる。
+従って対の変形は非障害的である。
+$H_S,F_S$を保持するK3変形の非障害性と、Fano--K3のforgetful mapが
+相対次元$b_3(V)/2=0$でsmoothになることはBeauvilleの既知の定理である
+\cite[Proposition 1.4, \S3]{Beauville02}。
+本節は、非可換divisorの任意の高次変形の障害群の消滅、
+cyclic/Calabi--Yau構造を備えた変形の同値、特異fiberでのlog平滑化や
+nearby-cycle/Hodge実現を証明していない。
+\end{remark}
