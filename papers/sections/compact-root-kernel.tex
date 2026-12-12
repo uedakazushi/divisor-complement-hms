@@ -1,0 +1,438 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.33
+\subsection{旧部分への制限と根対象の混合射の復元}
+\label{subsec:root-kernel}
+
+第\ref{sec:root-windows}節で得た生成代数を、指標ごとの関手と
+中心での射の次数から認識する。異なる指標間の高次積を仮定せず、
+旧部分に対する両側加群の導来積を使う。まず、旧部分への制限だけでは
+どの情報が失われるかを確認する。
+
+$R=\C[[s]]$、$Z=Z_d$、$\mathcal E=\Perf(Z)$とし、
+$h:\Y_d\to Z$、$u:Z\to\Y_H$は定理\ref{thm:root-tilting}の射とする。
+$H=u^*\mathcal H$、$G=u^*P=\bigoplus_{j=0}^3H^j$と書く。
+ここで$\mathcal H,P$は定理\ref{thm:root-algebra}のものであり、
+この項で$G$は旧生成束を表す。
+旧部分の各コピーとその制限を
+\[
+   J_\alpha(X)=T_\alpha\otimes Lh^*X,\qquad M_\alpha=Rh_*T_\alpha
+\]
+とする。$Z$は正規Gorensteinで、$M_\alpha$は階数一の
+極大Cohen--Macaulay層である。定理\ref{thm:root-tilting}と
+式\eqref{eq:root-defect-hom}を合わせると
+\begin{equation}\label{eq:kernel-root-hom}
+ Rh_*(T_\alpha^\vee\otimes T_\beta)
+       =M_{\beta-\alpha}
+       =\mathcal Hom_Z(M_\alpha,M_\beta).
+\end{equation}
+後の等号は有理関数の積による同定である。
+
+\begin{example}[旧部分への制限が同じ二つの選択]\label{ex:root-kernel-mutation}
+$d=2$、$I=\{1,3\}$、$J=\{1,2\}$とし、指示ベクトルを添字に用いる。
+線束$T_J$を
+\[
+                 T'_J=\pi^*\mathcal O(E_J)\otimes T_J^{-1}
+\]
+に替える。$J$は連続区間なので、補題\ref{lem:chain-cap-action}の
+可逆化したイデアル$(x,s)$は$T_J^{-1}$である。
+$x$は$E_J$の局所方程式である。
+$\pi^*\mathcal O(-E_J)\oplus\mathcal O$からこのイデアルへの
+全射の核を行列式で計算して双対化すると
+\[
+        0\to T_J\to\pi^*\mathcal O(E_J)\oplus\mathcal O\to T'_J\to0
+\]
+となる。従って旧部分も含めて張る部分圏は変わらない。
+また$-\mathbf1_J=\mathbf1_J-2\mathbf1_J$と
+式\eqref{eq:root-shift}、\eqref{eq:kernel-root-hom}により
+\[
+ Rh_*T'_J=M_{\mathbf1_J},\qquad
+ Rh_*((T'_J)^\vee)=M_{-\mathbf1_J}.
+\]
+従って旧部分への左右の制限は、旧perfect対象による捻りも含めて一致する。
+両線束の自己準同型層はともに構造層である。
+
+ところが$E_1\cap E_4$の一般点で横断模型は$xy=s^2$の最小解消である。
+ここで$T_I=T_J$、例外因子を$D'$とすると
+$T_I^\vee\otimes T'_J=\mathcal O(-D')$となる。
+実際、$\pi^*E_J$と$2A_{\mathbf1_J}$の係数は、
+両端では等しく中点で順に一、二である。この近傍では
+\[
+ Rh_*(T_I^\vee\otimes T_J)=\mathcal O_Z,\qquad
+ Rh_*(T_I^\vee\otimes T'_J)=(x,y,s).
+\]
+第二式は例外因子の完全列を直像すればよい。逆向きには
+$\mathcal O(D')|_{D'}$が例外曲線上で次数$-2$なので一次の高次直像も現れる。
+よって同じCalabi--Yau圏の中でも、旧部分への制限から
+各指標を指定した混合射の両側加群は一意には決まらない。
+\end{example}
+
+以下で増強付き関手はgraph両側加群で表してよい。
+$R$上のproper圏とは、射複体が$R$上でperfectな圏とする。
+下添字$0,\eta$はそれぞれ剰余体と分数体への導来基底変更を表し、
+必要に応じてperfect包絡を取る。
+
+\begin{theorem}[中心での次数集中による混合射の認識]\label{thm:root-kernel}
+定理\ref{thm:root-algebra}の局所指標を覆う集合$C$とその代表を固定する。
+$R$上のproperな増強付き三角圏$\mathcal C$を直和因子で閉じ、
+各$\alpha\in C$に対し$R$線型な増強付き完全関手
+$F_\alpha:\mathcal E\to\mathcal C$を与える。次を仮定する。
+\begin{enumerate}
+\item $F_0$は全忠実である。一般fiberでは$F_{0,\eta}(G_\eta)$が
+全ての$F_{\alpha,\eta}(G_\eta)$をsplit生成する。
+\item 各$\alpha$で旧部分への制限の同型
+\begin{equation}\label{eq:kernel-old-restriction}
+ R\Hom_{\mathcal C}(F_0X,F_\alpha Y)
+       \simeq R\Hom_Z(X,M_\alpha\otimes^L Y)
+                  \qquad(X,Y\in\mathcal E)
+\end{equation}
+を$\mathcal E$の両側加群の導来圏で与える。
+$\alpha=0$では全忠実性の同定を使う。
+\item 中心で$F_{\alpha,0}(G_0)$の張る部分圏に弱い三次元
+Calabi--Yau構造がある。すなわち対角両側加群はその線型双対の
+$[-3]$シフトと同型である。
+\item 全ての$\alpha,\beta\in C$について、十分大きい全ての整数$n$で
+\begin{equation}\label{eq:kernel-positive-test}
+ \Hom_{\mathcal C_0}^j
+   \big(F_{\alpha,0}(H_0^{-n}),F_{\beta,0}(H_0^n)\big)=0
+                 \qquad(j\ne0).
+\end{equation}
+\end{enumerate}
+このとき全忠実な増強付き関手
+\[
+       \Psi:\Perf(\Y_d)\longrightarrow\mathcal C,\qquad
+                  \Psi J_\alpha\simeq F_\alpha
+\]
+が存在し、像は$F_\alpha(G)$の張る部分圏である。
+特に中心および各有限精度で、この有限族の導来自己射代数は
+定理\ref{thm:root-algebra}の$B_{d,n}$に準同型同値である。
+\end{theorem}
+
+仮定\eqref{eq:kernel-old-restriction}には指標ごとに旧代数の作用が含まれる。
+新対象から得る一つの右加群の指定だけでこの作用の存在を主張していない。
+逆に、幾何側の$J_\alpha$は式\eqref{eq:kernel-root-hom}と
+射影公式によりこの制限を持ち、式\eqref{eq:kernel-positive-test}は
+中心の直像層に対するSerre消滅で成り立つ。
+
+\begin{proof}
+\paragraph{旧代数と核.}
+$G$は$\mathcal E$をsplit生成する。実際、中心で共通零点を持たない
+$H$の四切断を選んで持ち上げれば、固有性により全空間でも共通零点がない。
+ここで旧全空間の射影埋め込みの超平面切断を使える。
+Koszul複体から全ての冪を得る。以下の導来Morita表示には
+perfect複体による準連接導来圏のcompact生成を使う
+\cite[Theorems~2.1.2, 3.1.1]{BVdB03}。
+$A=R\Hom_Z(G,G)$をdg代数で表し、積は写像の通常の合成とする。
+$W=Z\times_R Z$、対角を$\Delta$、射影を$p_1,p_2$とする。
+$Z$は$R$上平坦なので通常の積でよい。
+$G\boxtimes G^\vee$も$W$のcompact生成対象である。
+両因子の任意の冪の外積を生成し、特に$H\boxtimes H$の全ての冪を含む。
+その自己射代数はK\"unneth公式で$A\otimes_R^L A^{\mathrm{op}}$となる。
+従って$\mathcal E$の両側加群は$D_{\mathrm{qc}}(W)$の核$K$により
+\begin{equation}\label{eq:kernel-convention}
+           (X,Y)\longmapsto
+ R\Gamma(W,p_1^*X^\vee\otimes^L p_2^*Y\otimes^L K)
+\end{equation}
+と表される。実際、$X=Y=G$における値は
+$R\Hom_W(G\boxtimes G^\vee,K)$である。
+右から始域の$A$、左から終域の$A$が作用する。
+この表示とその基底変更は、生成対象との導来Homと
+その逆の導来tensor積で行う。
+
+$R\Hom_{\mathcal C}(F_\alpha X,F_\beta Y)$の核を$K_{\alpha\beta}$とする。
+これは$D^b_{\mathrm{coh}}(W)$に入る。
+実際、$L=H\boxtimes H$で任意の整数だけ捻った核の導来大域切断は
+式\eqref{eq:kernel-convention}とproper性で$R$上perfectである。
+$L$による射影空間$\Pp_R^N$への閉埋め込みで押し出すと、
+対角の解像の各項$\mathcal O(-j)\boxtimes\Omega^j(j)$、
+$0\le j\le N$を作用させて有界連接性が分かる。
+この解像は第一の直線から第二の普遍商束への写像の零点が対角であることによる
+Koszul解像である。閉埋め込みの直像は有界連接性を検出する。
+中心と一般fiberでも、核の導来制限は同じ式で基底変更した両側加群を表す。
+例えば有限アフィン被覆で平坦解像の大域切断を計算して確認できる。
+
+\paragraph{中心から全空間への層の復元.}
+中心の核を$K_{\alpha\beta,0}$とする。
+式\eqref{eq:kernel-positive-test}は
+$R\Gamma(W_0,K_{\alpha\beta,0}\otimes L_0^n)$の次数集中である。
+各コホモロジー層に対するSerre消滅と大域生成性から、
+$K_{\alpha\beta,0}$は次数零の層である。
+$K=K_{\alpha\beta}$と略記すれば
+\[
+ 0\to\mathcal H^i(K)/s\to \mathcal H^i(K_0)
+                       \to\mathcal H^{i+1}(K)[s]\to0 .
+\]
+ここで中央の層は$W$に押し出し、$[s]$は$s$倍の核を表す。
+固有性から空でない閉じた台は中心に会う。
+従ってNakayamaの補題で$K$も次数零の層となり、$s$倍は単射である。
+
+一般fiberでは$M_{\alpha,\eta}=\mathcal O_{Z_\eta}$なので、
+式\eqref{eq:kernel-old-restriction}と$F_{0,\eta}$の像による生成から
+$F_{\alpha,\eta}$は$F_{0,\eta}$に同型である。
+実際、この像の張る圏では旧対象に対する制限Yonedaが全忠実で、
+仮定の両側加群の同型は$Y$にも自然である。
+よって$K_\eta$は対角層となる。
+対角のイデアルを$K$に掛けた像は$s$で局所化すると零であり、
+$R$平坦性から既に零である。従って
+\[
+                  K_{\alpha\beta}=\Delta_*Q_{\alpha\beta}
+\]
+となる階数一の連接層$Q_{\alpha\beta}$を得る。
+
+\paragraph{中心の双対性と反射性.}
+$W_0$は双対化層が自明な六次元Gorensteinスキームである。
+因子の交換を$\iota$とすると、中心の弱いCalabi--Yau構造から
+\[
+ K_{\beta\alpha,0}\simeq
+       \iota^*R\mathcal Hom_{W_0}
+                    (K_{\alpha\beta,0},\mathcal O_{W_0})[3]
+\]
+を得る。式\eqref{eq:kernel-convention}の双対をSerre双対性で取ると
+$[6]$が生じ、仮定の$[-3]$と合わせてこの式になる。
+両側加群の同型を用いているため、これは核の同型である。
+従って局所双対性から$K_{\alpha\beta,0}$は余次元三の
+Cohen--Macaulay層である。より具体的には各閉点で構造層への
+局所Extが次数三以外で消え、台上の深さは三である。
+対角への閉埋め込みで層の深さは変わらないので、
+$Q_{\alpha\beta}/s$は$Z_0$上の極大Cohen--Macaulay層である。
+$s$が正則元であることと一般fiberの同定により、
+$Q_{\alpha\beta}$も極大Cohen--Macaulayで、特に正規な$Z$上で反射的である。
+ここでは全空間の巡回構造を選んでいない。
+
+\paragraph{関手の合成から両側加群の積へ.}
+以下の比較では核を導来圏の対象として同定することに加え、
+積を保つ準同値を作る必要がある。まず積を持つ模型を固定する。
+増強にはdg模型を使い、$A$には$R$上半自由なdg代数解像を取っておく。
+各関手のgraphを$G$で評価したものを、左$A$、右$\mathcal C$の
+dg両側加群$V_\alpha$で表す。これは右$\mathcal C$加群として
+$\mathcal C(-,F_\alpha G)$を表す。
+例えば$A$の一対象の部分への制限を取り、両側加群の半自由解像を使う。
+右$\mathcal C$加群としてもホモトピー射影的にできる。
+実際、両側の自由な項を右側に制限すると
+$R$上半自由な$A$と右表現可能加群のテンソル積である。
+従って
+\[
+ D_{\mathcal C}=\bigoplus_{\alpha,\beta}
+     \Hom_{\mathrm{mod}\text{-}\mathcal C}(V_\alpha,V_\beta),
+ \qquad \mathbf A=\prod_{\alpha\in C} A
+\]
+は合成による$\mathbf A$の下のdg代数であり、
+各成分は導来Homを計算する。
+ここで$\mathbf A$からの写像は各$V_\alpha$への左作用による。
+この模型は像の対象の導来射代数で、各成分の両側加群が
+式\eqref{eq:kernel-convention}の$K_{\alpha\beta}$に対応する。
+実際、$\Perf(A)$上で関手を右perfect加群と$V_\alpha$との
+導来tensor積により表すと、$G$に対応する正則加群でこの記述を得る。
+射と合成の両方がこの模型に含まれる。
+同様に$J_\alpha$から得る代数を$D_{\Y_d}$と書く。
+
+合成の定める導来射は、$\beta$の位置で$A$上の両側barの増大を用いて
+\[
+     D_{\beta\gamma}\otimes_A^L D_{\alpha\beta}
+                    \longrightarrow D_{\alpha\gamma}
+\]
+となる。ここで$D_{\alpha\beta}$は今扱う代数の対応する成分とする。
+対角上の核$\Delta_*Q$に対応する両側加群を
+$D(Q)=R\Hom_Z(G,Q\otimes^L G)$と書けば、
+\begin{equation}\label{eq:kernel-convolution}
+               D(Q')\otimes_A^L D(Q)\simeq D(Q'\otimes_Z^L Q)
+\end{equation}
+である。実際、右加群$R\Hom_Z(G,U)$に右から$D(Q)$をテンソルすると
+$R\Hom_Z(G,Q\otimes^L U)$となる。標準写像は$U=G$で同型であり、
+両辺は直和と可換で$G$はcompact生成対象なので全ての$U$で同型である。
+$U=Q'\otimes^L G$として因子を交換すれば式を得る。
+この同定は導来tensor積の結合と整合し、$Q$のperfect性を要しない。
+
+従って合成は、$W$上で
+\[
+     \Delta_*(Q_{\beta\gamma}\otimes_Z^L Q_{\alpha\beta})
+                          \longrightarrow \Delta_* Q_{\alpha\gamma}
+\]
+として読める。始域はコホモロジー次数零以下で終域は層だから、
+この射の同型類は
+$Q_{\beta\gamma}\otimes_Z Q_{\alpha\beta}\to Q_{\alpha\gamma}$という
+通常の層の射と同じデータである。
+このことは任意の個数の因子にも成り立ち、
+層上の合成は結合的である。さらに同じ始域から終域への
+負次数の導来射は全て零である。
+
+\paragraph{旧部分を通る評価.}
+仮定により$Q_{00}=\mathcal O_Z,\ Q_{0\alpha}=M_\alpha$である。
+合成の随伴
+\begin{equation}\label{eq:kernel-evaluation}
+       Q_{\alpha0}\longrightarrow
+                   R\mathcal Hom_Z(M_\alpha,\mathcal O_Z)
+\end{equation}
+が同型であることを示す。右辺は極大Cohen--Macaulay性と
+Gorenstein性から次数零の双対層である。これは中心への導来制限とも可換である。
+実際、局所有限階数の自由解像を双対化し$s$倍のconeを取ればよい。
+あるいは標的を$\mathcal O_{Z_0}$に替えて導来随伴を使えば、
+$s$倍のconeは$Z_0$上の導来双対の直像になる。
+
+中心で式\eqref{eq:kernel-evaluation}を検査する。
+この段落だけ$F_\alpha,\mathcal E,\mathcal C$などを中心で読み、
+$\mathcal C$は指定された像の張る部分に限る。合成の随伴を
+両側加群で書いたものは
+\begin{equation}\label{eq:kernel-center-pairing}
+ \begin{split}
+ R\Hom_{\mathcal C}(F_\alpha Y,F_0 X)
+  \longrightarrow R\Hom_{\mathrm{mod}\text{-}\mathcal E}\big(
+    \mathcal C(F_0(-),F_\alpha Y),\mathcal E(-,X)\big).
+ \end{split}
+\end{equation}
+実際、右辺はMorita表示で$R\Hom_{Z_0}(M_{\alpha,0}\otimes^L Y,X)$であり、
+式\eqref{eq:kernel-convolution}の合成を随伴で移した写像がこれである。
+この写像は同型である。左辺を二つの右表現可能加群間の射に直すと、
+これは$F_0$に沿う制限である。
+第二の右表現可能加群$\mathcal C(-,F_0X)$を弱いCalabi--Yau構造で
+$\mathcal C(F_0X,-)^\vee[-3]$に置き換える。
+制限後も全忠実性により同じ置換ができる。
+左表現可能加群との導来tensor積と双対の随伴を使えば、
+制限前後とも$\mathcal C(F_0 X,F_\alpha Y)^\vee[-3]$を得て、
+制限写像はこの同定のもとで恒等となる。従って中心で
+式\eqref{eq:kernel-evaluation}は同型であり、
+全空間でも導来Nakayamaにより同型となる。
+
+次に合成の随伴
+\begin{equation}\label{eq:kernel-reflexive-map}
+   Q_{\alpha\beta}\longrightarrow\mathcal Hom_Z(M_\alpha,M_\beta)
+\end{equation}
+を取る。$M_\beta\otimes Q_{\alpha0}\to Q_{\alpha\beta}$と合成すれば、
+結合性により式\eqref{eq:kernel-evaluation}を用いた通常の評価である。
+余次元一では$M_\alpha$が可逆だから式\eqref{eq:kernel-reflexive-map}は全射となる。
+両辺とも階数一で反射的なので、そこでは同型であり、従って全体でも同型である。
+この写像は旧部分との合成で定義したため、全ての積を写像の合成に送る。
+単位も保つ。式\eqref{eq:kernel-root-hom}から、幾何側と同じ
+$M_{\beta-\alpha}$とその積を得た。
+
+\paragraph{両側加群の同定を全高次の比較へ移す.}
+ここまでで$D_{\Y_d}$から$D_{\mathcal C}$への
+$\mathbf A$両側加群の導来圏での同型があり、導来積と単位を保つ。
+次の持ち上げで、この同型に高次の比較を与える。
+用いる消滅は、$D=D_{\Y_d}$、$D'=D_{\mathcal C}$として
+\begin{equation}\label{eq:kernel-obstruction-vanishing}
+ \Hom_{D(\mathbf A^e)}
+    (D^{\otimes^L_{\mathbf A} k},D'[j])=0
+         \qquad (k\ge1,\ j<0)
+\end{equation}
+である。これは式\eqref{eq:kernel-convolution}の直後に示した消滅を、
+始点と終点を固定した全ての指標列に用いたものである。
+
+$\mathbf A$の下で$D$を半自由なdg代数$B$で解像する。
+具体的には、$\mathbf A$に順次生成元を自由に加え、
+まず各コホモロジー類への全射を作り、核のcycleを境界にする生成元を加える
+操作を繰り返す。核のcycleの像が$D$で境界なので写像も延長できる。
+各生成元の微分はそれ以前の生成元の語である。
+$\bar B=B/\mathbf A$の各テンソル冪$\bar B^{\otimes_{\mathbf A} k}$は
+$\mathbf A$両側加群としてホモトピー射影的であり、導来積を計算する。
+実際、新しい生成元にその微分中のどの語よりも大きい正の重みを帰納的に付け、
+$\mathbf A$の重みは零として語の重みで濾過する。
+各商は外側の$\mathbf A$二因子の間に$R$上半自由な複体を挟んだ項の直和である。
+各段は次数付きで分裂するので、非輪状な標的への写像の
+零ホモトピーは濾過順に延長できる。
+片側平坦性についても各商がホモトピー平坦であり、
+濾過の和を取って結論を得る。$B$自体も各片側でホモトピー平坦である。
+
+まず線型項$f_1:B\to D'$を、$\mathbf A$の上で指定された写像を保つ
+両側加群の鎖写像として取る。ここでは$\mathbf A$自体が
+両側加群として射影的とは限らないので、持ち上げを確認する。
+次数付きの延長の微分は$\bar B$から$D'$への次数一の障害である。
+これは三角$\mathbf A\to B\to\bar B$の連結写像による単位の像であり、
+導来圏で単位を保つ同型があるので零である。
+$\bar B$のホモトピー射影性により鎖写像に直せる。
+指定された導来同型との残る差は同じ三角により$\bar B$を経由するから、
+それも鎖写像で補正できる。
+
+$k\ge2$では、$\mathbf A$の入力で消える次数$1-k$の両側線型写像
+$f_k:\bar B^{\otimes_{\mathbf A} k}\to D'$を求める。
+二入力での積の差はこの正規化された複体の閉元であり、
+正規化を忘れれば導来積の一致から零類である。
+ここで$\mathbf A\to B$は導来圏で対角成分全体への同型である。
+実際、式\eqref{eq:kernel-reflexive-map}で
+$Q_{\alpha\alpha}=\mathcal O_Z$となり、単位がその同定を与える。
+従って$B\to\bar B$は導来圏で分裂し、そのテンソル冪も分裂する。
+ゆえに積の差は正規化したままでも零類であり、$f_2$を取れる。
+
+$k\ge3$では$k$入力の関手方程式で、既知の項は次数$2-k$の閉元となる。
+実際、bar写像と微分との交換子にもう一度微分を施すと零となり、
+入力数$k$未満の交換子は既に零である。
+また$\mathbf A$の入力があれば、隣の文字との積の二項が
+テンソル積の釣合いで相殺し、端では$f_1$による作用と相殺する。
+従って障害は$\bar B^{\otimes_{\mathbf A} k}$からの写像である。
+式\eqref{eq:kernel-obstruction-vanishing}と上の分裂でその類は消える。
+ホモトピー射影性から$f_k$が求まり、全入力数の準同値を得る。
+この比較は$\mathbf A$の上で厳密に指定されたものであり、
+各指標の作用を保つ。$R$上の射空間で高次積が消えるとは主張していない。
+
+最後に、$G$が$\Perf(Z)$をsplit生成するので、定理\ref{thm:root-tilting}の
+根の表示と定理\ref{thm:root-algebra}の局所指標による生成の証明から、
+$J_\alpha(G)$は全空間でも$\Perf(\Y_d)$をsplit生成する。
+実際、各根で捻った直像の消滅は旧アフィン開集合に制限でき、
+全局所指標があるため全ての成分の消滅となる。
+従って上の導来射代数の比較をperfect包絡に延長すれば
+$\Psi$を得る。各$\mathbf A$成分の作用を保つことが
+$\Psi J_\alpha\simeq F_\alpha$を与える。
+射代数の準同値を$R/(s^n)$に導来基底変更し、
+定理\ref{thm:root-algebra}を用いれば有限精度の結論も従う。
+\end{proof}
+
+\begin{corollary}[有限個の捻りによる検査]\label{cor:root-kernel-finite}
+定理\ref{thm:root-kernel}の前三条件を仮定する。
+式\eqref{eq:kernel-positive-test}の条件は、適当な七つの連続する
+正の整数での同式と、次に述べる射影空間上の有限複体の完全性で検査できる。
+また、七つの整数を固定すると、完全性の代わりに十分大きいもう一つの
+整数での同式を使える。その整数の存在には混合射の積の指定を要しない。
+\end{corollary}
+\begin{proof}
+記号$W,L,K_{\alpha\beta}$は上の証明の通りとする。
+$W_0$は六次元で$L_0$は非常に豊富だから、
+七つの切断で共通零点のないものを選べる。
+これらの定める$f:W_0\to\Pp^6$は有限である。
+実際、$f^*\mathcal O(1)=L_0$の豊富性から正次元のfiberはない。
+従って$f_*$は層について完全かつ忠実である。
+
+整数$n_0>6$を取り、$n=n_0-j$、$0\le j\le6$で
+式\eqref{eq:kernel-positive-test}が成立したとする。
+指標対を一つ固定し、同式の次数零の空間を$V_j$と書く。
+$\mathcal U=f_*K_{\alpha\beta,0}$とすると
+$R\Gamma(\Pp^6,\mathcal U(n_0-j))=V_j$である。
+従って上と同じ対角のKoszul解像で$\mathcal U(n_0)$を計算すると、
+各項の大域切断のコホモロジーが一行だけになり、
+\[
+  \Omega^6(6)\otimes V_6\longrightarrow\cdots\longrightarrow
+             \Omega^1(1)\otimes V_1\longrightarrow\mathcal O\otimes V_0
+\]
+の次数$-6,\ldots,0$でのコホモロジー層が
+$\mathcal U(n_0)$の対応するコホモロジー層となる。
+微分は七切断の作用と普遍商束の双対の外冪の縮約である。
+切断は両因子の切断の外積の和であるから、
+その作用は各$F_\alpha,F_\beta$の像での射による前後の合成で計算できる。
+例えば外積の二因子は、それぞれ
+$H_0^{-n-1}\to H_0^{-n}$と$H_0^n\to H_0^{n+1}$を与える。
+負次数で完全なら中心の核は層であり、逆に核が層なら
+$n_0$を十分大きく取ることでこの検査を満たす。
+
+最後に$n_0$を固定する。各$V_j$の次元は
+$\chi(Z_\eta,H_\eta^{2(n_0-j)})$である。
+対応する全空間の射複体は$R$上perfectであり、一般fiberの核は
+次数集中の条件を使う前に対角層と分かるからである。
+従って上の複体の各項は固定でき、微分は有限次元の写像空間内で
+隣接する合成が零という代数的条件を満たす。
+この有限型のパラメータ空間を、各コホモロジー層が平坦で
+点への制限と可換になる有限個の局所閉部分に分けられる。
+実際、各既約成分の被約構造上で一般平坦性を項、核、像、余核に施し、
+残りの閉集合に帰納すればよい。
+各部分上の相対Serre消滅と大域生成性から、全ての点の各コホモロジー層に
+共通に使える十分大きい捻り$k$が存在する。
+このとき$\mathcal U(n_0+k)$の大域切断の次数集中は、
+上の複体の負次数での完全性を含意する。
+従って$n_0+k$を追加の整数にできる。
+これは一様な整数の存在証明であり、具体的な上界は与えていない。
+\end{proof}
+
+この判定では、中心の圏が必要な弱い双対性を備え、
+全空間の射複体が$R$上でperfectならば十分である。
+例えば有限自由な射複体を持つ有限個の球面の圏から出発しても、
+有限coneと直和因子を取った射複体のperfect性は保たれる。
+一方、各指標について関手$F_\alpha$と式\eqref{eq:kernel-old-restriction}を
+実現すること、ならびに指標の異なる対象間で実際に次数集中を示すことは
+この定理の入力である。

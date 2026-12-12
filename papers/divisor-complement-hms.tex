@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.32}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.33}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.32}
+\date{2026年12月12日\quad 研究草稿 v0.33}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -94,6 +94,11 @@ Hochschild次元が補空間のシンプレクティックコホモロジー次�
 中心と全ての有限近傍の生成代数を計算する。
 さらに旧球面族を含む全忠実な像を仮定して、変形の最初の非零次数から
 平滑化への基底変更の位数を決める。
+この全忠実性の十分条件を、各指標の八つの捻りについての
+旧部分の四対象からの射、指標、前向きの射と二項積で与える。
+旧比較を保つ全忠実な像は直交直和因子となり、全ての実際の球面を含む。
+超平面では中心に台を持つ複体の射の交代長から因子の原始交叉形式を復元し、
+二次切断では二重被覆上で中間球面の移送の効果を求める。
 
 一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
 Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
@@ -110,7 +115,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.32）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.33）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -144,6 +149,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 複数の列の全高次積の同時実現は未解決である。
 第\ref{sec:root-windows}節の根のスタックとの同値は鏡側の結果である。
 定理\ref{thm:root-extension}の中心の全忠実関手の存在は仮定である。
+系\ref{cor:root-sphere-test}の条件を満たす複体の構成は残っている。
 依存関係・検証範囲は\path{research/verification.md}に記す。
 \end{quote}
 
@@ -440,6 +446,26 @@ compact exact圏のtraceを使い、旧部分での両端の対応から関手�
 定理\ref{thm:root-extension}では、旧球面を含む全忠実な像があれば、
 その像が補空間で生成することを使わずに平滑化の一般fiberへ延長できる。
 
+第\ref{sec:root-ladder}節では旧部分を経由する合成の余錐を計算する。
+次にDrinfeldの商\cite[Main Theorem~1.6.2]{DrinfeldQuot}を用いて、
+正の捻りへの射から、逆向きの射も含む全忠実関手を構成する。
+定理\ref{thm:root-eight}では、出発点として指標ごとに八つの対象で足りる。
+命題\ref{prop:root-four-probes}では、旧部分に制限した右加群の比較も
+四つの負の捻りからの射と二項積に帰着させる。
+既に指標ごとの関手が得られている場合には、
+定理\ref{thm:root-kernel}が混合射の核を同定する別の十分条件を与える。
+
+さらに定理\ref{thm:root-admissible}は、中心の平滑化類が周囲の圏から
+来るとき、制限した右加群が中心でもperfectとなることを示す。
+系\ref{cor:root-all-spheres}でこれを使い、中心での生成の残る範囲を絞る。
+
+第\ref{sec:root-transport}節では、旧端点の同定のために
+超平面上の整数原始格子を支持付き複体から取り出す。
+また、二次切断の中間球面の移送に対して、
+二重被覆で二つの指標のEuler数を分ける。
+Deligneの消滅類の共役性\cite[(4.1), (5.1)--(5.5)]{DeligneWeilI}を使い、
+定理\ref{thm:double-orbit}で一球面の移送による差の張る空間を求める。
+
 \subsection{四次元で現れる限界と整数情報}
 
 定理\ref{thm:cy4-hilbert-collision}は、同一の四次元$X$上で
@@ -513,6 +539,9 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-sphere-tree}
 \input{sections/compact-endpoint-obstruction}
 \input{sections/compact-root-windows}
+\input{sections/compact-root-ladder}
+\input{sections/compact-tube-form}
+\input{sections/compact-double-transport}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
@@ -699,10 +728,18 @@ arXiv:1712.09126v4, Theorems~1.1 and~1.4, Remark~1.3, \S11.4.
 \url{https://arxiv.org/abs/1612.08961v3},
 Propositions~4.12, 5.5, 6.12.
 
+\bibitem{DrinfeldQuot} V.~Drinfeld,
+\emph{DG quotients of DG categories}, Main Theorem~1.6.2,
+\url{https://arxiv.org/abs/math/0210114v7}.
+\bibitem{SeidelGraded} P.~Seidel,
+\emph{Graded Lagrangian submanifolds},
+Bull. Soc. Math. France \textbf{128} (2000), 103--149,
+\S2.d, (i), (ii), (vi), pp.~115--116.
+\url{https://www.numdam.org/item/BSMF_2000__128_1_103_0/}.
 \bibitem{DeligneWeilI} P.~Deligne,
 \emph{La conjecture de Weil. I},
 Publ. Math. IH\'ES \textbf{43} (1974), 273--307,
-(4.1), (5.1)--(5.4).
+(4.1), (5.1)--(5.5).
 \url{https://www.numdam.org/item/PMIHES_1974__43__273_0/}.
 \bibitem{DeligneHodgeIII} P.~Deligne,
 \emph{Th\'eorie de Hodge, III}, Publ. Math. IH\'ES \textbf{44} (1974), 5--77,

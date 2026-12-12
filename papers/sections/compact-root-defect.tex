@@ -1,0 +1,424 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.33
+\subsection{旧部分を経由する合成の余錐}
+\label{subsec:root-defect}
+
+定理\ref{thm:root-tilting}の全指標の比較を使う。
+零指標に対応する部分を経由する合成を、各対の射の中で調べる。
+以下の計算は$Z_d$上の層で行い、$s=0$では$Z_d$の中心$Y_H$上の層で行う。
+$\rho:\mathfrak R_d\to Z_d,\ h:\Y_d\to Z_d,\ u:Z_d\to\Y_H$とし、
+\[
+  M_\alpha=\rho_*N^\alpha=h_*T_\alpha,\qquad
+  C_{\alpha\beta}=\operatorname{Cone}\left(
+      M_{-\alpha}\otimes^L_{Z_d}M_\beta
+                   \xrightarrow{\ \mathrm{mult}\ } M_{\beta-\alpha}\right)
+\]
+と置く。右の項は次数零である。全空間では自然な積により
+\begin{equation}\label{eq:root-defect-hom}
+     M_{-\alpha}=M_\alpha^\vee,\qquad
+     M_{\beta-\alpha}=\mathcal H om_{Z_d}(M_\alpha,M_\beta)
+\end{equation}
+となる。実際、$Z_d$は正規で、$u_*M_\alpha$は式\eqref{eq:root-push}により
+正則な旧全空間上で局所自由である。旧底の局所パラメータ系が有限射の上でも
+正則列となるから$M_\alpha$は極大Cohen--Macaulayであり、
+階数一の反射的層である。余次元一では根の商の安定化群は自明である。
+局所表示で零となる$z_i$が高々一つであり、スカラーの積が一だからである。
+従って積による同定は余次元一で成り立ち、両辺の反射性から全体で成り立つ。
+
+\paragraph{旧部分を経由する合成との関係.}
+$\Perf(Z_d)$からの引き戻しを旧部分とする。
+これは$Rh_*\mathcal O_{\Y_d}=\mathcal O_{Z_d}$によって全忠実であり、
+$u$が有限なので$Lu^*\Perf(\Y_H)$の像によってsplit生成される。
+後者は旧底の豊富な線束の全冪を引き戻せば分かる。
+中心では同様に$L\pi_0^*\Perf(Y_H)$を取る。
+全空間で$T_\alpha$から旧部分への射と旧部分から$T_\beta$への射を
+旧部分上で導来テンソル積して合成すると、上で定義した射の
+$R\Gamma(Z_d,-)$が得られる。実際、旧対象$P$を変数とする二つの加群は
+\[
+    R\Gamma(Z_d,M_{-\alpha}\otimes^L P),\qquad
+    R\Hom_{Z_d}(P,M_\beta)
+\]
+である。第二の式で$M_\beta$を変数$G\in D_{\mathrm{qc}}(Z_d)$に替えれば、
+導来テンソル積から$R\Gamma(Z_d,M_{-\alpha}\otimes^L G)$への評価は
+$G$がperfectのときYonedaの補題で同型である。
+両辺は直和を保つのでcompact生成により一般の$G$でも同型である。
+ここで$Z_d$は準コンパクトかつ分離的で、導来大域切断には
+有限アフィン被覆が使える。積との両立は局所的に通常の積による。
+同じ議論は中心でも使える。従って以下で求めるのは大域切断を取る前の
+余錐のコホモロジー層である。これにより旧perfect対象で捻った場合も、
+両端の捻りの導来内部Homを掛けてから導来大域切断を取ればよい。
+
+\paragraph{文字と因子の記号.}
+$D_j^{\alpha\beta},S_j^{\alpha\beta}$を定理\ref{thm:root-algebra}の通りとし、
+\[
+ \begin{aligned}
+   F_j&=\mathcal O_{\Y_H}(D_j^{\alpha\beta}),&
+   U_a&=D_a^{\alpha0},& V_b&=D_b^{0\beta},\\
+   P_{j,a}&=\mathcal O_{\Y_H}(U_a+V_{j-a}),&
+   Q_{j,a}&=\mathcal O_{\Y_H}(U_a+V_{j-a-1}),&
+   S_j&=S_j^{\alpha\beta}.
+ \end{aligned}
+\]
+$a$は$\Z/d\Z$を動く。$D_{j+d}^{\alpha\beta}=D_j^{\alpha\beta}+Y_H$なので、
+$P_{j,a},Q_{j,a}$は$a$の持ち上げによらない。
+$j$は整数で表し、$u_*$後の重み$j$の成分では共通の記号$s^j$を省く。
+$j+d$の表示から$j$の表示への同定には$t$倍を用いる。
+
+$[b]_d$を$0,\ldots,d-1$に取った剰余とする。
+\[
+  r_i=[j+\beta_i-\alpha_i]_d,\qquad b_i=[a-\alpha_i]_d,\qquad
+  W_{j,a}=\{i:b_i>r_i\}
+\]
+と書けば、床関数の繰り下がりから
+\begin{equation}\label{eq:root-defect-ideals}
+ \begin{aligned}
+       P_{j,a}&=F_j(-E_{W_{j,a}}),&
+       Q_{j,a}&=F_j(-E_{\{i:b_i\ge r_i\}}),\\
+       Q_{j,a}&\subset P_{j,a}\cap P_{j,a+1},&
+       \bigcap_a Q_{j,a}&=F_j(-Y_H)=tF_j .
+ \end{aligned}
+\end{equation}
+最後の等式では各$i$について$b_i=d-1$となる$a$があることを使った。
+
+\begin{theorem}[全空間での合成の余錐]\label{thm:root-defect}
+$\Sigma$を有理関数の和、$\partial$を
+$(\partial q)_a=q_a-q_{a-1}$とする。$C=C_{\alpha\beta}$は正次数で零であり、
+任意の$k\ge0$に対し
+\begin{equation}\label{eq:root-defect-periodic}
+ \begin{aligned}
+    (u_*\mathcal H^{-2k}C)_j
+       &= F_j\big/\sum_a P_{j,a},\\
+    (u_*\mathcal H^{-2k-1}C)_j
+       &=\ker\left(\Sigma:\bigoplus_a P_{j,a}\to F_j\right)
+                            \big/\partial\left(\bigoplus_a Q_{j,a}\right).
+ \end{aligned}
+\end{equation}
+$s$倍は$j$から$j+1$への自然な包含によって誘導される。
+従ってこれらの式は$Z_d$上の層を決める。全てのコホモロジー層は
+$s^{d-1}$倍で零となる。
+\end{theorem}
+
+\begin{proof}
+$\mathcal V=u_*M_{-\alpha}$とし、この局所自由層上の$s$倍を$\Theta$と書く。
+$\Theta^d=t$である。$\mathcal V$を旧底上の多項式環$\mathcal O_{\Y_H}[s]$に
+延長して、二つの写像
+\[
+       D=s-\Theta,\qquad B=\sum_{\ell=0}^{d-1}s^{d-1-\ell}\Theta^\ell
+\]
+を取る。$DB=BD=s^d-t$である。$D$の余核は$s$を$\Theta$で作用させた
+$\mathcal V$である。実際、多項式を$D$で割って定数項だけを残せる。
+$D,B$は多項式環上で単射であり、法$s^d-t$では交互に並べて
+$M_{-\alpha}$の局所自由解像を得る。例えば$Dx=(s^d-t)y$なら
+$D(x-By)=0$だから$x=By$であり、もう一方も同様である。
+
+これを$M_\beta$とテンソルし、評価射の余錐を取る。
+解像の第零項を余錐の次数$-1$に置く。
+$D$は重み一、$B$は重み$d-1$の式なので、解像の奇数番目の項には
+元の重みに一を加える（重みは$d$を法とする）。
+$\mathcal V$の重み$a$の因子$s^a\mathcal O(U_a)$と
+$u_*M_\beta$の重み$j-a$の因子から$P_{j,a}$、
+同じく重み$j-a-1$の因子から$Q_{j,a}$を得る。
+従って$u_*$後の重み$j$の複体は、各項の符号を調整すると
+\begin{equation}\label{eq:root-defect-complex}
+ \cdots\xrightarrow{\partial}
+ \bigoplus_a P_{j,a}\xrightarrow{\,t\Delta\Sigma\,}
+ \bigoplus_a Q_{j,a}\xrightarrow{\partial}
+ \bigoplus_a P_{j,a}\xrightarrow{\Sigma}F_j
+\end{equation}
+である。ここで$\Delta$は対角写像である。
+$D$の第一項は第二因子での$s$倍、第二項は第一因子での$s$倍の負であり、
+二通りの包含の差を与える。$B$の各項では$a$から$a+\ell$に移り、
+出力側で省いた冪は$s^{j-1}$、入力と係数を合わせた冪は$s^{j+d-1}$となる。
+従って各出力に全ての入力が一度ずつ$t$倍で現れる。
+この計算は各線束の有理関数としての包含を使うので大域的である。
+
+$\ker\partial$は式\eqref{eq:root-defect-ideals}から$\Delta(tF_j)$であり、
+$\ker(t\Delta\Sigma)=\ker\Sigma$である。これで両式と$s$作用が従う。
+最後に多項式環上で$DB=BD=s^d-t$を$s$で微分する。
+$D'B+DB'=B'D+BD'=ds^{d-1}$であるから、
+解像の周期部分では$D',B'$が交互に$ds^{d-1}$倍の零ホモトピーを与える。
+$M_\beta$とのテンソル積の後にも使え、十分負の次数での消滅から
+式\eqref{eq:root-defect-periodic}の周期性と標数零により全次数で従う。
+\end{proof}
+
+\paragraph{各交叉での読み方.}
+偶数次は$F_j$を、イデアル$\sum_a\mathcal O(-E_{W_{j,a}})$で切り出す
+被約閉部分に制限したものである。これはSNC座標で平方因子のない
+単項式が生成するイデアルだからである。奇数次にも次の局所的な判定がある。
+$F_j$を自明化し、旧成分の局所方程式について一つの単項式を固定する。
+点を通る成分のうちその指数が零の添字の集合を$J$とする。
+頂点$\Z/d\Z$と各$a$から$a+1$への辺を持つ円周グラフで、
+$i\in J$ごとに$\alpha_i$から正方向へ$r_i$本の辺をたどる閉弧を取る。
+$r_i=0$なら一点とする。全ての閉弧の共通部分を$K$とし、
+$J=\varnothing$では円周全体とする。
+式\eqref{eq:root-defect-ideals}から、単項式が入る$P_{j,a}$は$K$の頂点、
+$Q_{j,a}$は$K$の辺に一致する。従ってこの単項式での偶数次は
+$K$が空のときだけ一次元であり、奇数次は$\widetilde H_0(K;\C)$である。
+これは閉点で正則パラメータによる完備化を行い、各冪級数の係数ごとに
+式\eqref{eq:root-defect-complex}を読むことでも確認できる。
+
+\subsection{中心における射の像と余錐の各次数}
+\label{subsec:root-defect-center}
+
+$\iota:Y_H\hookrightarrow Z_d$を$s=0$とする。
+$\bar M_\alpha=M_\alpha/sM_\alpha$と書く。$M_\alpha$は$s$捩れを持たないので、
+これは導来制限と一致する。定理\ref{thm:root-algebra}により、
+細分側の二線束の間の中心での導来射の$\pi_0$による直像は
+$\bar M_{\beta-\alpha}$である。一方、各線束を先に直像にしてから
+旧中心で通常の内部Homを取ることもできる。積による射
+\begin{equation}\label{eq:root-defect-map}
+    \lambda:\bar M_{\beta-\alpha}
+       \longrightarrow \mathcal H om_{Y_H}(\bar M_\alpha,\bar M_\beta)
+\end{equation}
+の像をまず決定する。
+
+重み$j$を固定し、各$a\in\Z/d\Z$に対し
+\[
+ \begin{aligned}
+    A_a&=\{i:\alpha_i\equiv a\bmod d\},&
+    B_{j,a}&=\{i:j+\beta_i\equiv a\bmod d\},\\
+    G_{j,a}&=A_a\cap B_{j,a},&
+    H_{j,a}&=(A_a\cup B_{j,a})^c
+ \end{aligned}
+\]
+と置く。$S_j$は$G_{j,a}$の非交和である。
+以下、各項でこれらの集合の添字を省略し、$A,B,G,H,W$と書く。
+$b_i=0$なら$i\in A$、$b_i=r_i$なら$i\in B$で、逆も成り立つ。
+従って
+\begin{equation}\label{eq:root-defect-sets}
+         S_j\setminus G\ \subset\ W\ \subset\ H .
+\end{equation}
+閉部分への制限は必要に応じて旧底への直像とみなし、
+空な閉部分への制限は零とする。
+
+\begin{proposition}[中心での通常の内部Homへの単射]\label{prop:root-defect-image}
+射\eqref{eq:root-defect-map}は単射である。重み$j$では
+\begin{equation}\label{eq:root-defect-image}
+   F_j|_{E_{S_j}}\longrightarrow
+      \bigoplus_a P_{j,a}(E_H)|_{E_G}
+        =\bigoplus_a F_j(E_{H\setminus W})|_{E_G}
+\end{equation}
+と表され、各項は制限と標準包含の合成である。
+右辺の切断が像に入るための必要十分条件は次の二つである。
+\begin{enumerate}
+ \item 各項が$E_G$上で$E_{H\setminus W}$の標準切断で割り切れる。
+ \item 割って得た$F_j|_{E_G}$の切断どうしが、全ての
+      $E_{G_{j,a}}\cap E_{G_{j,a'}}$上で一致する。
+\end{enumerate}
+特に$\beta=0$では同型であり、$\bar M_{-\alpha}=(\bar M_\alpha)^\vee$となる。
+\end{proposition}
+
+\begin{proof}
+始域の加群$\bar M_\alpha$で重み$-a$、終域の加群$\bar M_\beta$で重み$j-a$
+を取る。各項はそれぞれ
+\[
+       \mathcal O_{E_A}(D_{-a}^{0\alpha}),\qquad
+       \mathcal O_{E_B}(V_{j-a})
+\]
+である。旧底で$E_L$の局所方程式を$x_L$と略記する。
+$\mathcal O_{E_B}$の中で$x_A$が殺す部分は$x_{B\setminus A}$が生成し、
+$\mathcal O_{E_G}(-E_{B\setminus A})$と同型になる。
+実際、$x_B=x_G x_{B\setminus A}$であり、$x_{B\setminus A}$は
+$x_A$と共通の素因子を持たない。よってこの対の内部Homは
+\[
+ \mathcal O_{E_G}(V_{j-a}-D_{-a}^{0\alpha}-E_{B\setminus A})
+        =P_{j,a}(E_H)|_{E_G}
+\]
+となる。ここで$D_{-a}^{0\alpha}+U_a=-E_{A^c}$を使った。
+式\eqref{eq:root-defect-sets}から右辺は
+$F_j(E_{H\setminus W})|_{E_G}$である。
+
+有理関数の表示で$s^j f$と$s^{-a}g$の積は$s^{j-a}fg$であり、
+上の内部Homの表示でも係数$f$をそのまま使う。
+従って写像は$E_G$への制限の後に
+$F_j|_{E_G}\hookrightarrow F_j(E_{H\setminus W})|_{E_G}$を施すものとなる。
+$E_{H\setminus W}$は$E_G$のどの成分も含まないのでこの包含は単射である。
+また$E_{S_j}$は被約で、$E_{G_{j,a}}$がその全成分を分けたものだから、
+これら全体への制限は単射である。
+
+割った後の切断が貼り合わさる条件は第二の条件で尽きる。
+実際、$\mathcal O_{E_{S_j}}$から各$\mathcal O_{E_{G_{j,a}}}$の直和への
+制限の像は二重交叉上の差の核である。
+SNC座標で完備化すると、各単項式についてそれが残る全ての群で
+係数が一致するという条件であり、これで元の和の上の切断を復元できる。
+完備化は忠実平坦であり、線束で捻っても同じである。
+最後に$\beta=0$では$B_{j,a}$は$a=j$のときだけ全添字となり、
+他は空である。従って一つの項だけを考えればよく、
+そこでは$H=\varnothing$である。
+\end{proof}
+
+\begin{theorem}[中心での合成の余錐]\label{thm:root-defect-center}
+$\bar C=L\iota^* C_{\alpha\beta}$と置く。これは
+\[
+      \bar M_{-\alpha}\otimes^L_{Y_H}\bar M_\beta
+              \longrightarrow\bar M_{\beta-\alpha}
+\]
+の余錐であり、コホモロジーは非正次数に限られる。各重み$j$で
+\begin{equation}\label{eq:root-defect-center}
+ \begin{aligned}
+   (\mathcal H^0\bar C)_j
+      &= F_j\big/\left(F_{j-1}+\sum_aP_{j,a}\right),\\
+   (\mathcal H^{-2k}\bar C)_j
+      &=\bigoplus_a P_{j,a}(-E_{A\cup B})|_{E_G\cap E_H}
+                                                 &&(k\ge1),\\
+   (\mathcal H^{-2k-1}\bar C)_j
+      &=\bigoplus_a P_{j,a}(-E_G)|_{E_{A\setminus B}\cap E_{B\setminus A}}
+                                                 &&(k\ge0).
+ \end{aligned}
+\end{equation}
+終域を射\eqref{eq:root-defect-map}で通常の内部Homに替えた余錐を
+$C^{\mathrm{int}}$と書く。その負次数は$\bar C$と同じであり、
+次数零は式\eqref{eq:root-defect-center}の負の偶数次と同じ式になる。
+このとき
+\[
+     0\longrightarrow\mathcal H^0\bar C
+       \longrightarrow\mathcal H^0 C^{\mathrm{int}}
+       \longrightarrow\coker\lambda\longrightarrow0
+\]
+が完全である。
+\end{theorem}
+
+\begin{proof}
+局所自由解像を法$s$で制限しても$\bar M_{-\alpha}$の解像である。
+これは$M_{-\alpha}$に$s$捩れがないことから従う。
+従って余錐の記述を得る。次数零については
+式\eqref{eq:root-defect-complex}の最後の写像の余核を法$s$で取ればよい。
+$s$倍の像は重み$j$で$F_{j-1}$である。
+
+\paragraph{負の周期部分.}
+法$s$で行列因子分解の写像は$-\Theta$と$\Theta^{d-1}$となる。
+第二因子の重み$j-a$が保たれるため、この重みで複体が分かれる。
+各項で$L=P_{j,a}$と置く。
+次数$-1$には$L|_{E_B}$が現れ、次数$-2$には
+\[
+       Q_{j,a-1}|_{E_B}=
+       \mathcal O_{E_B}(U_{a-1}+V_{j-a})=L(-E_A)|_{E_B}
+\]
+が現れる。実際、第二因子での$s$倍による剰余は
+$V_{j-a}-V_{j-a-1}=E_B$への制限である。
+負次数に現れる複体は符号を除いて
+\[
+       \cdots\longrightarrow
+       L|_{E_B}\xrightarrow{\ t\ } L(-E_A)|_{E_B}
+             \xrightarrow{\ \mathrm{incl}\ }L|_{E_B}
+\]
+の繰り返しとなる。第一の写像は制限前の$L\to L(-E_A)$で$t$を掛ける写像を
+制限したものである。実際、第一因子で$d-1$回添字を進めて$a-1$の表示に
+戻す際に$t$が現れる。局所自明化では、$\prod x_i=t$として、
+この二写像は順に$x_{A^c}$倍と$x_A$倍である。
+
+偶数次で第二の写像の核は、旧全空間上の層を使って
+\[
+     \frac{L(-E_A)\cap L(-E_B)}{L(-E_A-E_B)}
+          =\frac{L(-E_{A\cup B})}{L(-E_A-E_B)}
+\]
+となる。第一の写像の像で割ると分母にはさらに$L(-Y_H)$が加わる。
+分子から共通因子をくくれば分母は$x_G,x_H$の生成するイデアルになる。
+従って負の偶数次の式を得る。
+一方、$x_{A^c}f$が$x_B$で割り切れる条件は$x_G$が$f$を割ることである。
+従って次数$-3$以下の奇数次では
+\[
+      \frac{L(-E_G)}{L(-E_A)+L(-E_B)}
+       =L(-E_G)|_{E_{A\setminus B}\cap E_{B\setminus A}}
+\]
+となる。
+
+\paragraph{次数$-1$と内部Homとの比較.}
+次数$-1$を一つ前の写像の像で割った項は
+$\bigoplus_a L|_{E_A\cap E_B}$である。
+ここで$E_A\cap E_B$はイデアル$(x_A,x_B)$によるスキーム論的交叉を表す。
+各項から$F_j|_{E_{S_j}}$への積は
+\[
+   L|_{E_A\cap E_B}\longrightarrow L|_{E_G}
+                       \longrightarrow F_j|_{E_{S_j}}
+\]
+と分解する。実際、$L=F_j(-E_W)$で$S_j\setminus G\subset W$だから、
+$L$の局所切断を$F_j$の切断として制限すると他の群では零となり、
+$L(-E_G)$の切断なら$E_{S_j}$全体で零となる。
+$E_G$上では$W$がそのどの成分も含まないので、第二の写像は単射である。
+他の群で零となることから、第二の写像の直和も単射である。
+従って次数$-1$では最初の写像の核だけを取ればよく、
+これは上の奇数次の式に等しい。
+
+命題\ref{prop:root-defect-image}の単射により、
+終域を通常の内部Homに替えても負次数は変わらない。
+この場合の次数零は各$a$で
+\[
+    L(E_H)|_{E_G}\big/L|_{E_G}
+       =L(E_H)|_{E_G\cap E_H}
+       \simeq L(-E_{A\cup B})|_{E_G\cap E_H}
+\]
+となる。最後は$Y_H=\operatorname{div}(t)$による同定である。
+両終域への積の像を$\lambda$が同定するので、その像で割っても
+$\lambda$は単射で余核は変わらない。これが最後の完全列である。
+\end{proof}
+
+\begin{corollary}[二次で二元集合に対応する二対象]\label{cor:root-defect-pairs}
+$d=2,\ \alpha=\mathbf1_I,\ \beta=\mathbf1_J,\ |I|=|J|=2$とする。
+この系に限り次の四つの因子と二つの層を使う。
+\[
+ \begin{gathered}
+    W=E_{I\cap J},\qquad X=E_{I\setminus J},\qquad
+    Y=E_{J\setminus I},\qquad Z=E_{(I\cup J)^c},\\
+    K=\mathcal O_{W\cap Z}(-X),\qquad L=\mathcal O_{X\cap Y}(Y).
+ \end{gathered}
+\]
+重み零、一の二項を順に括弧で表す。
+全空間では$s$が全てのコホモロジーを殺し、$k\ge0$について
+\[
+      u_*\mathcal H^{-2k}C_{\alpha\beta}=(K,L),\qquad
+      u_*\mathcal H^{-2k-1}C_{\alpha\beta}=(L,K).
+\]
+中心への導来制限では
+\[
+ \begin{aligned}
+        \mathcal H^0\bar C&=(K,L),\\
+        \mathcal H^{-2k}\bar C&=(K^{\oplus2},L^{\oplus2}) &&(k\ge1),\\
+        \mathcal H^{-2k-1}\bar C&=(L^{\oplus2},K^{\oplus2}) &&(k\ge0).
+ \end{aligned}
+\]
+通常の内部Homを終域とした場合には次数零も$(K^{\oplus2},L^{\oplus2})$となり、
+$\mathcal H^0\bar C$からの写像は各重みで対角写像である。
+\end{corollary}
+
+\begin{proof}
+$F_0=\mathcal O(-X), F_1=\mathcal O(Y)$であり、
+$R_j=P_{j,0}\cap P_{j,1}$と置くと、式\eqref{eq:root-defect-ideals}は
+\[
+ \begin{array}{c|cc|cc}
+ j&P_{j,0}&P_{j,1}&Q_{j,0}&Q_{j,1}\\ \hline
+ 0&F_0(-W)&F_0(-Z)&R_0(-X)&R_0(-Y)\\
+ 1&F_1(-X)&F_1(-Y)&R_1(-W)&R_1(-Z)
+ \end{array}
+\]
+となる。従って偶数次は主張の通りである。
+奇数次では和の核を$R_j$に同定して二つの$Q_{j,a}$の和で割ればよい。
+$R_0=\mathcal O(-W-X-Z)\simeq\mathcal O(Y)$、
+$R_1=\mathcal O(-X)$から全空間の式を得る。
+
+中心では$r_i,b_i$が零か一なので$H_{j,a}=W_{j,a}$である。
+従って命題\ref{prop:root-defect-image}の写像は各重みで
+\[
+ \begin{aligned}
+       F_0|_{W+Z}&\longrightarrow F_0|_W\oplus F_0|_Z,\\
+       F_1|_{X+Y}&\longrightarrow F_1|_X\oplus F_1|_Y
+ \end{aligned}
+\]
+という制限である。いずれも両側の切断の交叉上での一致だけが像の条件である。
+重み零では二組の$(E_G,E_H)$は$(W,Z),(Z,W)$であり、
+重み一では$(X,Y),(Y,X)$である。
+$P_{j,a}(E_H)=F_j$なので、通常の内部Homを終域とした次数零は
+これら各交叉への$F_j$の制限の二つのコピーとなる。
+実際の射を終域とした次数零からは交叉上の同じ切断を両方に送る。
+任意の切断は局所的に$F_j$から持ち上がるから、その像は対角全体である。
+これで次数零と負の偶数次が従う。
+奇数次は式\eqref{eq:root-defect-center}で、重み零では両項とも
+$R_0|_{X\cap Y}$、重み一では両項とも$R_1|_{W\cap Z}$となる。
+\end{proof}
+
+例えば$I=J$では$K=\mathcal O_{E_I\cap E_{I^c}},\ L=0$であり、
+$I\cap J=\varnothing$では$K=0,\ L=\mathcal O_{E_I\cap E_J}(E_J)$である。
+$|I\cap J|=1$では両方の層が残る。
+一方、$I\ne J$で系\ref{cor:cap-triple}に現れた大域射$s$自体は
+$T_\alpha\xrightarrow{s}\mathcal O_{\Y_2}\xrightarrow{1}T_\beta$
+と合成できる。余錐の各層の非消滅と、この特定の射の因数分解は両立する。

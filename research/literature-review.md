@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.32
+2026-12-12 / v0.33
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -615,6 +615,12 @@ Remark 1.2(1)(2)、(9.25)、(9.32)、(9.36)、(11.1)、Condition 12.2 と §12.3
 - [Scherotzke–Sibilla–Talpo, arXiv:1612.08961v3](https://arxiv.org/abs/1612.08961v3) Proposition 4.12 は局所で任意の単模三角形分割について導来McKay対応を記す。Propositions 5.5, 6.12 では指定された整合的な細分列での大域化とfiberへの制限を扱う。Theorems 3.8, 6.6 は極限での比較である。[定理15.1](../papers/sections/compact-root-tilting.tex) は五次鏡で固定された各次数の細分と、積を自明化した根の商を比較する。根線束の像の指定、合成と旧部分の同定、全ての非被約な $s^n=0$ 上の比較を直接証明した。同文献のFourier–Mukai核と本稿の関手の一致は主張しない。
 
 [定理15.8](../papers/sections/compact-root-windows.tex) は中心に旧球面族を含む全忠実な像があるとき、主稿の曲率付き比較、超平面での入力および定理12.4を使う。一般の最大退化からこの像を与える先行定理を確認したという主張は含まない。十列の共通二切断による構成とその適用限界、指標の被覆数、基底変更の位数の判定についても初出性は未確定。
+
+### 前向きの圏の商と球面の移送
+
+- [V. Drinfeld, DG quotients of DG categories, arXiv:math/0210114v7](https://arxiv.org/abs/math/0210114v7), Main Theorem 1.6.2。三角包絡でのVerdier商と準関手についての普遍性を [補題16.5](../papers/sections/compact-root-ladder.tex) で使う。底が体でないので導来テンソル積による記述を使う。冪のKoszul複体を使って商の射を計算する部分は本文で証明する。
+- [P. Seidel, Graded Lagrangian submanifolds](https://www.numdam.org/item/BSMF_2000__128_1_103_0/), Bull. Soc. Math. France 128 (2000), 103–149, §2.d (i), (ii), (vi), pp.115–116。gradingの変更、Maslov指数と向きの関係を [定理17.1](../papers/sections/compact-tube-form.tex) に使う。絶対符号を要しないよう、横断平面対上での比が共通であることだけを使う。
+- [P. Deligne, La conjecture de Weil. I](https://www.numdam.org/item/PMIHES_1974__43__273_0/) (4.1), (5.1)–(5.5)。超平面で原始部分の非退化性を確認して既約性を使う。[定理17.7](../papers/sections/compact-double-transport.tex) では曲線のpencilでの共役性と、二重被覆の三次元節点のPicard–Lefschetz公式を区別して用いる。直交補の次元と十枝への同時の制約は本文で計算する。
 
 ### 変数変換の一意性
 

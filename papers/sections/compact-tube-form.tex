@@ -1,0 +1,326 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.33
+\section{球面の端点と二重被覆のモノドロミー}\label{sec:root-transport}
+\subsection{中心に台を持つ複体の対称形式と因子上の交叉形式}
+\label{subsec:tube-form}
+
+五次三次元多様体$X$と滑らかな次数$d\ge1$の切断$D$を取り、
+$U_D=X\setminus D$、$h_D=c_1(\mathcal O_D(1))$と置く。
+以下、位相的な群は断らない限り有理係数である。
+$h_D^2=5d$なので、式\eqref{eq:sphere-span-sequence}の左端を
+$V_D=h_D^\perp\subset H^2(D)$と同定できる。
+$\partial_D a$は$a$のPoincar\'e双対の上に正の法円周を取った類である。
+その像は$H_3(U_D)$上の交叉形式の根基に等しい。
+実際、交叉数は$X$で計算でき、$H_3(U_D)\to H_3(X)$は全射である。
+超平面の場合、この根基の上に平滑化を使って別の非退化な対を得る。
+
+\paragraph{有限長のEuler数.}
+命題\ref{prop:subdivision-family}の族で$i_d:Y_d\hookrightarrow\Y_d$、
+$R_s=\C[[s]]$とする。$d=1$では$(Y_d,\Y_d,s)=(Y_H,\Y_H,t)$と読む。
+一般点で零となるperfect複体$P,Q$について
+\begin{equation}\label{eq:tube-length}
+ \begin{aligned}
+   z_d(P)&=\operatorname{ch}(Li_d^*P)\in H^{\mathrm{even}}(Y_d),\\
+   b_d(z_d(P),z_d(Q))&=
+   \sum_j(-1)^j\operatorname{length}_{R_s}\Ext^j_{\Y_d}(P,Q)
+ \end{aligned}
+\end{equation}
+と置き、$z_d(P)$の張る部分空間を$Z_d^{\mathrm{supp}}$と書く。
+ここでChern指標は中心上のperfect複体の通常の位相的Chern指標である。
+
+右辺は$Z_d^{\mathrm{supp}}$上の対称双線型形式を定める。
+実際、固有性と一般点での消滅から各加群は有限長である。
+相対Serre双対性で射複体の$R_s$双対は逆向きの射複体の$[3]$であり、
+有限長加群の$R_s$双対は次数一だけに同じ長さを持つ。
+従って二つの符号が相殺して対称となる。
+$Q$の各コホモロジー層を$s$の冪で濾過し、中心上の層に分ける。
+さらに成分のイデアルを順に掛ければ、積イデアルが零なので、
+各成分上の連接層の直像に分けられる。
+このとき各商に対する長さの交代和は、導来随伴により、
+$Li_d^*P$をその滑らかな成分へ導来制限したものからの通常のEuler数である。
+Riemann--Rochにより第一変数には$z_d(P)$しか使わず、
+対称性から第二変数についても同じである。
+なお有限平坦な変数変更$s=\varphi(q)$では射複体も基底変更され、
+長さは$\operatorname{ord}_q\varphi$倍になる。
+
+\begin{theorem}[超平面での対称形式]\label{thm:tube-hyperplane}
+$d=1$とし、定理\ref{thm:fermat-relative-disk}の五次の中心の同値を固定する。
+そのcompact側の逆を$J_H:\Perf(Y_H)\to D^\pi\F_{\mathrm{ex}}(U_H)$とする。
+実際の埋め込み型compact exact graded spin球面$K\simeq J_H(E)$について
+$\Phi_H(\operatorname{ch}(E))=[K]$となる一意な線型同型
+\[
+                 \Phi_H:H^{\mathrm{even}}(Y_H)\xrightarrow{\sim} H_3(U_H)
+\]
+がある。ここでは自明な定数接続を使い、向きは以下のgradingの規約で取る。
+このとき$\Phi_H(Z_1^{\mathrm{supp}})=\partial_H V_H$であり、
+\begin{equation}\label{eq:tube-isometry}
+ b_1\big(\Phi_H^{-1}\partial_H a,\Phi_H^{-1}\partial_H c\big)
+                 =-(a,c)_H\qquad(a,c\in V_H).
+\end{equation}
+また$\Phi_H$は各perfect複体のChern指標を整数類に送る。
+\end{theorem}
+
+証明のうち次数に依らない部分を先に述べる。
+一般の$d$で増強された全忠実関手
+\[
+              J:\Perf(Y_d)\longrightarrow D^\pi\F_{\mathrm{ex}}(U_D)
+\]
+を考える。右辺のbraneの範囲は定理\ref{thm:root-extension}と同じとする。
+
+\paragraph{Chern指標から基本類へ.}
+$J$の像に入る実際の球面の基本類が$H_3(U_D)$を張ると仮定する。
+十分大きい凸レベル領域の完備化を用いる。
+因子を定義する切断の負の対数ノルムを内部でMorse関数に微小摂動し、
+必要ならK\"ahler形式もそのポテンシャルに合わせて変える。
+境界近くで一定な変形なのでMoser同定によりexactな領域を同定できる。
+実際、原始形式の差は閉じており$H^1(U_D;\mathbb R)=0$である。
+Morse--SmaleなWeinstein構造を取り、指数三のhandleのcocoreを$T$と書く
+\cite[\S2.2, Example~2.19]{CDRGG}。
+完備化するとこれらは円筒端を持ち、gradingとspinを取れる。
+領域内の円板の相対基本類は$H_3(W_D,\partial W_D;\Z)$を生成する。
+実際、双対handle分解で相対指数は三以上であり、
+相対指数三の生成元がこの円板である。
+従って$[K]\mapsto[K]\cdot[T]$は整数係数の双対を張る。
+
+体積形式の位相の二乗が$\exp(2\pi\sqrt{-1}\,\theta)$となる実数値の
+持ち上げ$\theta$に対し、正の実基底での位相が
+$\exp(\pi\sqrt{-1}\,\theta)$となる向きを使う。
+巻き付けた射について、全ての対で共通の符号$\epsilon_3$により
+\begin{equation}\label{eq:tube-cocore}
+         \chi HW^*(K,T)=\epsilon_3 [K]\cdot[T]
+\end{equation}
+である。実際、\cite[\S3.2, (3.21)--(3.22)]{Gan13}の弦の模型で
+$K$の近くでは小摂動を使い、無限遠の巻き付けはその外で行える。
+始点がコンパクトな$K$にあるので、新たな無限遠の弦はなく、
+各横断交点がその絶対Maslov次数に一次元を与える。
+次数の偶奇と向きについては\cite[\S2.d, (i), (ii), (vi), pp.~115--116]{SeidelGraded}
+の規約の違いによらない部分を使う。
+局所符号を第一接平面、第二接平面の順で取る。
+位相の持ち上げを一だけ変えれば、二平面を結ぶ道にMaslov指数一の
+ループを付けるので、次数の偶奇と一方の向きが同時に変わる。
+横断的な順序付きLagrange平面対の空間は連結である
+（第一平面を固定すると第二平面は対称行列で書ける）。
+従って$(-1)^{\deg x}$と局所交叉符号の比は一定で、
+これを$\epsilon_3$とした。compactな二球面の間でも同じ式である。
+gradingの一つのshiftは基本類とGrothendieck群の類の両方に負号を付ける。
+
+各$T$について$E\mapsto R\Hom_{\W(U_D)}(J(E),T)$は
+$\Perf(Y_d)$上の右加群で、各値の全コホモロジーは有限次元である。
+これはcompact braneについて弦が有限個で、有限coneと直和因子で保たれるためである。
+この加群はある$F_T\in D^b_{\mathrm{coh}}(Y_d)$からの制限Yoneda加群である。
+実際、$D_{\mathrm{qc}}(Y_d)$はperfect複体でcompact生成される
+\cite[Theorems~2.1.2, 3.1.1]{BVdB03}。
+従って制限Yonedaはその加群の導来圏との同値を与える。
+これは表現可能加群を対応させ、任意直和を保つので、生成元上の全忠実性から従う。
+得られる準連接複体を射影空間に閉埋込みで押し出すと、
+全ての捻りの導来大域切断が有界有限次元である。
+射影空間の対角の有限解像を使えば直像は有界連接である。
+実際、対角は第一因子のtautological直線から第二因子の普遍商束への
+射の正則零点なので、そのKoszul解像を使える。
+閉埋込みの直像は完全かつ忠実であり、もとの複体も有界連接となる。
+
+従って$\chi(J(E),T)=\chi_{Y_d}(E,F_T)$は上の成分ごとの議論により
+$\operatorname{ch}(E)$を経由する。ゆえに球面の逆像のChern指標の間の
+全ての線型関係は、式\eqref{eq:tube-cocore}により基本類の間でも成り立つ。
+補題\ref{lem:subdivision-forms}と式\eqref{eq:sphere-span-sequence}から
+\[
+             \dim H^{\mathrm{even}}(Y_d)=e_d+1=\dim H_3(U_D)
+\]
+なので、張るという仮定から一意な同型$\Phi_D$が得られる。
+全ての$T$に対する評価が整数だから、任意のperfect複体のChern指標の像も
+整数類である。ここでは$H_3(U_D;\Z)$が自由であることを使った。
+
+さらに$\Phi_D(Z_d^{\mathrm{supp}})\subset\partial_D V_D$である。
+実際、像に入る各球面の逆像$E$は自己$\Ext^2$が消えるため、
+命題\ref{prop:lift-generation-steps}により全空間に持ち上がる。
+持ち上げから$P$への射複体は一般点で零なので中心でのEuler数は零である。
+球面の逆像のChern指標が全体を張り、perfect対象間のEuler数は
+両Chern指標を経由する。後者は構造層の交代解像と各閉交叉の
+Riemann--Rochによる。よってcompactな二球面での交叉数の式を
+双線型に延ばせば、$\Phi_D(z_d(P))$は交叉形式の根基に入る。
+
+\paragraph{一つのtubeを与える二球面.}
+定理\ref{thm:period-spheres}の実五次と実球面$L$を使う。
+ここでは全ての$d\ge1$で、$Z_4Z_0^{d-1}$に十分近い一般の実係数の切断
+$\sigma$で$D$を定める。$D$と$H_\infty=(Z_0=0)$の滑らかさを同時に課せる。
+$f=(\sigma/Z_0^d)|_L$は実数値で高さ関数に$C^2$で近い。
+従って二臨界点だけを持ち、$Q=f^{-1}(0)$は二球面である。
+$Q$は複素曲面$D$の実部の成分でLagrangianであるから、自己交叉数は$-2$である。
+実際、複素構造で接束を法束へ移すと、接基底の後にその像を並べる向きは
+複素向きと反対になる。また$Q$は$L$内で球を境界付けるから
+その双対類は$h_D$と直交する。
+
+同定理の符号で$u\,df$のグラフを$K_u$とし、十分小さい$\eta>0$で
+$K_\pm=K_{\pm\eta}$とする。gradingはグラフに沿って運ぶ。
+$[-\eta,\eta]\times L$の軌跡は$D$と$\{0\}\times Q$だけで横断的に交わる。
+実際、$Q$の近くでは$\operatorname{Im}(\sigma/Z_0^d)$の$u$微分は
+$u=0$で$|\nabla f|^2>0$であり、実部は$u=0$で$f$である。
+従って軌跡の定義域で交叉の小管状近傍を除けば
+\[
+       [K_+]-[K_-]=\partial_D\delta,\qquad
+       \delta\in V_D,\qquad (\delta,\delta)_D=-2 .
+\]
+ここで軌跡は$u$方向を先に向き付け、法円周の規約に合わせて
+$Q$の双対類の符号を選んだ。
+
+二つの極を結ぶ弧を$K_-$で行き、$K_+$で戻れば
+$\sigma/Z_0^d$の巻数は符号を除き一である。
+実際、零レベルを一度だけ横切る弧を取り、上の虚部の符号を使えばよい。
+両者は$H_\infty$の補空間内でHamiltonian同位である。
+従って命題\ref{prop:period-product}の証明のうち
+$a_D=d a_\infty\pm1$を使う計算により、絶対側の交点数模型で
+両方向の次数零の生成元の往復は$q$倍の単元となる。
+この計算には$d=1$でも同じ二重の重みを使える。
+小相対側への移行は$d\ge2$では命題\ref{prop:period-jet}を法$q^2$で使う。
+$d=1$では命題\ref{prop:support-finite}で旧$G$にこの二球面を加える。
+この場合は$\chi(q)=q+O(q^2)$であり、やはり位数一を保つ。
+一般位置のための十分小さい移動では、二交点、巻数と$H_\infty$を避ける
+同位を保てる。両模型で自己射と混合射は次数零と三に各自由階数一である。
+実際、中心の自己射と二交点がこの次数だけにあるので、転送後の微分は零である。
+
+これらを任意の滑らかな対へ、さらに切断のループに沿って運ぶ。
+補題\ref{lem:coordinate-transport}および定理\ref{thm:subdivision-compact}の
+証明末尾により、有限個の球面を同時に運ぶと小相対側の比較は
+$\C[[q]]$上で$q$を保つ。ループでは$X$のHamiltonian同位を使い、
+gradingの向きは基本類の移送と一致する。補空間内のHamiltonian移動で
+代表を変えても同様である。実際、移動前後を同じ小相対圏に入れれば、
+中心の同型を持ち上げる障害は次数一で消え、逆射との合成は単位に合同である。
+こうして運んだ順序付き二球面を以下では一対と数える。
+
+\paragraph{一対のconeと有限個の同時比較.}
+$J$の像に旧球面族$G$のほか、上で構成した対が有限個（一対以上）入るとする。
+その逆像を同時に全空間へ持ち上げる。自己$\Ext^1,\Ext^2$の消滅により
+持ち上げは存在し同型を除き一意である。
+小相対圏のこれらの球面上の射と演算は、ある非分岐の変数変更
+$s=\psi(q)$で、持ち上げのfull部分圏に同定できる。
+ここで必要な中心の指定と非分岐性を確認する。
+
+定理\ref{thm:root-extension}の証明の通り、逆像に有限生成線束族を加え、
+その$J$による像を作るのに必要な有限個のbraneを用意する。
+指定した球面も含むこれらのbraneの小相対圏を法$q$で極小に取る。
+法$q$の圏はexact圏の対応する部分であり、この同定で$J$を使う。
+中心で$J$による線束族の像を添字に加えても、
+もとのbraneからsplit生成されるため、補題\ref{lem:period-curved}で
+曲率付き構造をこの和集合に延ばせる。
+次いで線束族と球面の逆像に対応する部分へ制限する。
+線束にも自己次数一、二の消滅があるので、中心で極小な模型では
+この制限の曲率と比較の零入力は零である。
+線束族が中心をsplit生成し、定理\ref{thm:subdivision-hh}で
+$\HH^2$は一次元、補題\ref{lem:finite-window-ks}で幾何側の一次類は非零である。
+従って同じ次数ごとの帰納で$\psi$を取れる。これは$d=1$でも成立する。
+中心で往復が零で、その一次係数は非零だから、$\psi'(0)\ne0$である。
+実際、二入力のHochschild完全項では、関手の零入力は自己次数一にあり、
+線型項は次数零の二射の各々にスカラーで作用するので、この値を変えられない。
+この比較には補助的なbraneの解も、絶対側と小相対側の全次数での
+同一座標も仮定しない。
+
+一対の持ち上げを$E_-,E_+$とし、次数零の生成元$p:E_-\to E_+$の
+coneを$P_\delta$とする。逆向きとの往復の位数が一なので一般点で零となる。
+相対Serre双対性から
+\[
+ \sum_j(-1)^j\operatorname{length}\Ext^j(E_\pm,P_\delta)=\pm1,
+ \qquad b_d(z_d(P_\delta),z_d(P_\delta))=2 .
+\]
+実際、$E_-$から見た$p$の後合成は次数零で同型、次数三で一様化元の単元倍である。
+後者は逆向きの次数零の射への前合成を双対化すれば分かる。
+$E_+$から見たときはこの二つが入れ替わる。
+第二式は第一変数の三角から従う。使った双対性は幾何側のもので、
+形式円板上の弱いCalabi--Yau構造の比較は要らない。
+
+また、二対を同時に同じループで移送し、移送の前後とも$J$の像に入るとする。
+二つのcone間の式\eqref{eq:tube-length}の値は移送前後で等しい。
+実際、両側とも小相対側の対応するcone間の長さで計算できる。
+次数零の生成元の選択は単元倍しか違わず、coneの同型類を変えない。
+非分岐の$\psi$の選択も長さを変えず、移送は二対のfull部分圏の
+比較を与えるからである。ここでは異なる対の間の射も含めて移送している。
+
+\begin{proof}[定理\ref{thm:tube-hyperplane}の証明]
+$G$の基本類が整数基底なので$\Phi_H$の構成を適用できる。
+一般のLefschetz pencilの滑らかな一員に基点を移して考える。
+消滅類は$V_H$を張り、原始部分の表現は絶対既約である。
+実際、定理\ref{thm:sphere-span}の証明でpencilの軸を吹き上げて
+核を計算した部分は$d=1$にも適用できる。
+この核の交叉形式は非退化だから
+\cite[(5.2.1), Theorem~(5.4), Corollary~(5.5)]{DeligneWeilI}を使える。
+従って一つの非零な$\delta$の軌道は$V_H$を張る。
+上記の各対について
+$\Phi_H(z_1(P_\delta))=[K_+]-[K_-]=\partial_H\delta$である。
+これにより$\Phi_H(Z_1^{\mathrm{supp}})=\partial_H V_H$を得る。
+
+軌道から基底を取り、その対と各モノドロミー生成元による移送対について
+同時比較を使えば、$V_H$に移した$b_1$はモノドロミー不変である。
+非退化な交叉形式でこの双線型形式を自己準同型に直せば、
+絶対既約性によりスカラー倍である。
+$(\delta,\delta)_H=-2$とconeの自己対$2$から係数が$-1$と決まる。
+\end{proof}
+
+\begin{corollary}[超平面での整数格子]\label{cor:tube-integral}
+中心に台を持つ$P\in\Perf(\Y_H)$の$z_1(P)$全体を$Z_{1,\Z}^{\mathrm{supp}}$
+と置く。これは直和とshiftで有理コホモロジーの加法部分群となり、
+\[
+ \Phi_H\big(\operatorname{ch}K_0(\Perf(Y_H))\big)=H_3(U_H;\Z),
+ \qquad
+ \Phi_H(Z_{1,\Z}^{\mathrm{supp}})=
+ \partial_H\big(h_H^\perp\cap H^2(H;\Z)\big).
+\]
+\end{corollary}
+\begin{proof}
+第一式は前定理の整数性と$G$の整数基底性から従う。
+第二式で左辺の元を$\partial_H a$、$a\in H^2(H;\Z)$と書く。
+式\eqref{eq:tube-isometry}では$a$をその原始射影で読むので、
+自己対は$-a^2+(a,h_H)^2/5$である。
+これは整数だから$5\mid(a,h_H)$であり、原始射影も整数類となる。
+
+逆に$M=H^2(H;\Z)$、$V=h_H^\perp\cap M$とする。
+$M$は単模、$h_H$は原始的で、$V\oplus\Z h_H$の$M$での指数は
+$( -,h_H)$を法五で取れば五である。従って$|\det V|=5$である。
+上の赤道の類$\delta\in V$について$(\delta,V)$の正の生成元は一である。
+実際、$\delta^2=-2$なので二を割り、もし二なら$\delta/2$が
+$V^\vee/V$に位数二の元を与える。ここで$\delta$は平方から原始的である。
+消滅類$\alpha$は定理\ref{thm:sphere-span}のpencilの議論により
+$V$を整数上で張る。赤道の軌道が生成する格子は反射による差
+$(\delta,\alpha)\alpha$を全て含む。
+消滅類は符号を除いて共役だから、これらの係数を一つの消滅類の前に集め、
+最大公約数が一であることを使うと、全消滅類がこの格子に属する。
+赤道の各移送対のconeは実際の支持付き複体を与えるので第二式を得る。
+\end{proof}
+
+\begin{corollary}[高次切断への制限と拡張]\label{cor:tube-higher}
+$d\ge2$とする。定理\ref{thm:sphere-span}の証明と同じく、
+$D$を超平面切断$H$の$d$乗に近く取り、管状近傍からの射影を$p:D\to H$とする。
+他の切断へは対に沿って移送する。高次切断の中心のHMSを仮定せずに、
+$x,y\in Z_1^{\mathrm{supp}}$について
+\[
+ \pi_0^*x\in Z_d^{\mathrm{supp}},\qquad
+ b_d(\pi_0^*x,\pi_0^*y)=d\,b_1(x,y).
+\]
+従って$\Phi_H(x)=\partial_H a$なら$\pi_0^*x\mapsto\partial_D p^*a$
+により、旧部分上で$b_d$と負の交叉形式が一致する。
+
+さらに定理\ref{thm:root-extension}の$J$を$\Y'=\Y_d$について仮定する。
+$J$は旧部分の指定を保つとする。
+このとき定理\ref{thm:tube-hyperplane}と同じ結論が
+$J,\Phi_D,Z_d^{\mathrm{supp}},V_D,b_d$について成立する。
+この$\Phi_D$は上の旧部分の写像を延長する。
+\end{corollary}
+\begin{proof}
+$L\pi^*$は中心への導来制限と可換である。
+命題\ref{prop:subdivision-family}の$Rh_*\mathcal O=\mathcal O$と
+射影公式から、引き戻した複体間の射は旧射複体の$t=s^d$による基底変更である。
+従って長さは$d$倍となる。一方、$p^*h_H=h_D$、$\deg p=d$なので
+$p^*V_H\subset V_D$であり、交叉形式も$d$倍になる。
+いずれも非退化な旧形式の定数倍だから、旧部分の写像は良定義な単射である。
+
+系\ref{cor:root-all-spheres}から一対の球面とその全ての移送対が
+$J$の像に入る。旧$G$が$H_3(X)$への像を張り、
+移送対の基本類の差が$\partial_D V_D$を張る。
+従って$\Phi_D$が存在し、支持付きの像も全根基となる。
+基底上の二対と生成ループごとの移送を使えば形式の不変性を得るので、
+超平面の場合の証明がそのまま成立する。
+旧部分の指定があれば、旧256球面の逆像のChern指標で
+$\Phi_D\pi_0^*$は$\Phi_H$の後に領域の包含を施したものに一致する。
+これらは旧偶数次全体の基底だから、式\eqref{eq:sphere-span-sequence}の
+可換図式により旧部分への制限も従う。
+\end{proof}
+
+ここでは旧部分の指定を使った。補空間の全体でのsplit生成は要求していない。

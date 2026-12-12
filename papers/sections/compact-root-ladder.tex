@@ -1,0 +1,619 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.33
+\section{旧部分からの射と八つの捻りによる全忠実性の判定}
+\label{sec:root-ladder}
+
+第\ref{sec:root-windows}節では、中心の全忠実関手を作るために
+比較すべき代数を決定した。本節では旧部分への制限から何が分かるかを調べる。
+まず旧対象を経由しない射を計算する。次に、形式円板上の旧加群を指定したとき、
+各指標に対して八つの捻りを取るだけで、逆向きの射と高次積に
+別々の比較を課さずに済む条件を与える。
+ここでは$R=R_s$、$K=\C((s))$、$Z=Z_d$とし、
+$u:Z\to\Y_H$と$h:\Y_d\to Z$を使う。
+$\rho:\mathfrak R_d\to Z$は根の商で、$M_\alpha=\rho_*N^\alpha$とする。
+
+\input{sections/compact-root-defect}
+
+\subsection{正の捻りの間の射とKoszul複体}\label{subsec:root-positive}
+
+相対的に非常に豊富な線束の十分高い冪を$\Y_H$上で取り、
+その$Z$と$\Y_d$への引き戻しも$H$と書く。
+指標の代表の有限集合$C$は定理\ref{thm:root-algebra}の通りとし、
+当分は零だけの集合など、任意の空でない部分集合$C'$も許す。
+\[
+       B_{\alpha,i}=T_\alpha\otimes H^i,\qquad
+       S^{\alpha\beta}_n=H^0(Z,M_{\beta-\alpha}\otimes H^n)
+             \quad(\alpha,\beta\in C',\ i\ge0).
+\]
+$H$は以下の二条件を満たすように取る。
+\begin{enumerate}
+\item $n>0$で$R\Gamma(Z,M_{\beta-\alpha}\otimes H^n)$は
+次数零に集中し、$S^{\alpha\beta}_n$は$R$上有限自由である。
+\item $n\ge1$で
+$S^{\alpha\beta}_n\otimes_R H^0(Z,H)\to S^{\alpha\beta}_{n+1}$
+は全射である。
+\end{enumerate}
+第一は有限個の層のSerre消滅と$s$捩れのないことから従う。
+第二は、一旦非常に豊富な束で$Z$を射影空間に埋め込んで
+これらの層を順に直像し、切断加群を考えればよい。
+大きい次数以降は射影座標の乗法が全射なので、その範囲から始まる
+共通のVeronese部分を取ればよい。
+$\Y_H$上の$H$の四切断$x_1,\ldots,x_4$を共通零点がないように選ぶ。
+中心での次元と固有性により可能である。
+
+$\mathcal D$を対象$(\alpha,i)$に対し$i<j$の射だけを
+$S^{\alpha\beta}_{j-i}$とし、これに各単位とその$R$倍を加えた次数零の圏とする。
+積は式\eqref{eq:root-push}の積である。同じ高さの異なる指標間に射を入れない。
+四切断に沿って、同一指標で高さ$i$から$i+4$までを使う複体
+\begin{equation}\label{eq:root-four}
+ K_{\alpha,i}:\quad
+ (\alpha,i)\longrightarrow(\alpha,i+1)^4\longrightarrow
+ (\alpha,i+2)^6\longrightarrow(\alpha,i+3)^4
+                   \longrightarrow(\alpha,i+4)
+\end{equation}
+を取る。左端が次数零で、微分は$(x_1,\ldots,x_4)$との外積である。
+
+\begin{lemma}[前向きの圏の商]\label{lem:root-roof}
+$\mathcal D$の有限twisted complexの圏を、式\eqref{eq:root-four}の全ての
+複体の生成する三角部分圏でdg商にし、冪等完備化したものは、
+$\Perf(\Y_d)$の$B_{\alpha,i}$たちが生成する部分に準同値である。
+また、$R$線型な増強三角圏に同じラベルの対象があり、
+$i<j$の導来射が次数零で指定した$S^{\alpha\beta}_{j-i}$に積を保って一致し、
+全ての$K_{\alpha,i}$が零に移れば、同じ商からその増強圏の冪等完備化への
+全忠実関手が得られる。
+\end{lemma}
+
+\begin{proof}
+いずれの圏でも前向きの部分を取り出せる。
+実際、dg模型で厳密に前向きの射に切断$\tau_{\le0}$を施し、
+同じ高さでは単位の倍だけを使う。次数零のコホモロジーに射影する
+dg関手は準同値なので、その逆を経由すればよい。
+例えば$A_\infty$模型からは、表現可能な右加群を使うdg模型を取れる。
+鏡側での前向きの導来射の同定は定理\ref{thm:root-tilting}による。
+ここでは直像に高次がなく、切断の間の比較は実際の線束の準同型で与えられる。
+鏡側で式\eqref{eq:root-four}は共通零点がないため完全である。
+上の二つの場合ともDrinfeld \cite[Main Theorem~1.6.2]{DrinfeldQuot}により
+dg商からの準関手を得る。必要なら平坦な解像を取って同定理の導来版を使う。
+
+この商の射を調べる。$m\ge1$とし、
+$x_1^m,\ldots,x_4^m$を使う高さ$i,i+m,\ldots,i+4m$のKoszul複体も
+指定した三角部分圏に入る。実際、各方向で異なる正の冪を許し、
+指数の和について帰納する。一つの切断の冪を二つの冪の積に分け、
+残りの三方向のKoszul複体の間の二射の合成と見る。
+そのconeは二つのconeの拡大である。これを各方向で繰り返せば、
+途中の高さが全て非負のまま単位間隔の複体に帰着する。
+従って$Y=(\beta,j)$について、左端を除いた四項を次数零から並べた
+$C_m(Y)$への射$Y\to C_m(Y)$は、商で可逆である。
+
+商に移る前の任意の有限twisted complex $P$を固定する。
+$m$を十分大きくすると、$C_m(Y)$の全ての項は$P$の全ての項より高い。
+従って$P$から$C_m(Y)$への各次数の射は、比較先での射に同型に移る。
+これは各項での前向きの比較から有限回のconeで従う。
+商での射$X\to Y[l]$を$X\leftarrow P\to Y[l]$で表し、
+左の矢のconeが指定部分に入るように取る。
+比較先で零となるなら、$P\to Y[l]\to C_m(Y)[l]$は元の圏で既に零である。
+逆に比較先での任意の射は、$X\to C_m(Y)[l]$への変更後に元の圏で表せる。
+よって各次数で全単射であり、有限coneと直和因子に閉じても同じである。
+\end{proof}
+
+\subsection{旧加群を指定した八段階の判定}
+
+$\mathcal A$を$R$上のproperな増強三角圏とする。
+以下、properとは全ての射複体が$R$上perfectであることとし、
+冪等完備化と有限coneを許す。旧部分の全忠実関手
+$\iota:\Perf(Z)\to\mathcal A$を固定する。
+対象$X$の旧部分に制限した右Yoneda加群を
+\[
+        U(X)(P)=\operatorname{RHom}_{\mathcal A}(\iota P,X)
+             \qquad(P\in\Perf(Z))
+\]
+と書く。$D_{\mathrm{qc}}(Z)$の対象も対応する右加群と同一視する。
+実際、perfect対象はcompact生成系であり、
+制限Yoneda関手は直和を保ってこれらを表現可能加群に送る。
+生成系からの射についての同型と直和に閉じた生成により同値を得る。
+従って$U$は増強された完全関手として使える。
+
+\begin{theorem}[八つの捻りの判定]\label{thm:root-eight}
+各$\alpha\in C'$について$\mathcal A$に八対象$X_{\alpha,0},\ldots,X_{\alpha,7}$
+があり、零指標を使うときは$X_{0,i}=\iota H^i$とする。
+次を仮定する。
+\begin{enumerate}
+\item 右加群の同型
+$U(X_{\alpha,i})\simeq M_\alpha\otimes H^i$があり、零指標では標準のものとする。
+\item 法$s$で各対象の自己射は次数零と三に一次元ずつである。
+これらと旧部分を含む中心の圏は弱い三次元Calabi--Yau構造を持つ。
+\item $0\le i<j\le7$に対し、法$s$で
+$\Hom^*(X_{\alpha,i},X_{\beta,j})$は次数零に集中し、
+その次元は$\operatorname{rank}_R S^{\alpha\beta}_{j-i}$である。
+\item $0\le i<7$に対し、旧部分への制限による写像
+\begin{equation}\label{eq:root-edge}
+ \Hom^0_{\mathcal A}(X_{\alpha,i},X_{\beta,i+1})\longrightarrow
+ \Hom_Z(M_\alpha H^i,M_\beta H^{i+1})=S^{\alpha\beta}_1
+\end{equation}
+は法$s$で全射である。ここで右辺は全空間での射の剰余を取る。
+$M_\alpha H^i$は$M_\alpha\otimes H^i$を略記した。
+\end{enumerate}
+このとき$B_{\alpha,i}\mapsto X_{\alpha,i}$を与える
+$R$線型全忠実関手が$B_{\alpha,i}$たちの生成部分から$\mathcal A$へ存在する。
+その$U$との合成は$Rh_*$に自然同型である。
+$C'=C$なら定義域は$\Perf(\Y_d)$であり、旧部分上では
+$Lh^*P$を$\iota P$に送る関手として一致する。
+$C'=\{\alpha\}$なら$\Perf(Z)$の一つのコピーの全忠実関手を与える。
+\end{theorem}
+
+\begin{proof}
+\paragraph{前向きの射.}
+法$s$での射の次数が零と三に限られる全ての対で、
+全空間上の射は同じ階数の自由加群であり、剰余とコホモロジーが可換である。
+実際、有限自由複体の可縮対を消せば残りの次数には微分がない。
+反対向きの射には中心での双対性も使う。
+式\eqref{eq:root-edge}はNakayamaの補題と階数から同型である。
+$\mathcal H om_Z(M_\alpha,M_\beta)=M_{\beta-\alpha}$であり、
+この式は余次元一で通常の線束間の射、全体では反射的延長による。
+$U$は合成を保つ。初めの一歩に$\alpha$から$\beta$への射を、
+その後に指標$\beta$を保つ射を用いると、$H$に課した乗法の全射性により
+全ての$i<j$で$U$は次数零の射を同型に移す。
+したがって八段階での前向きの圏とその二項積が決まる。
+
+\paragraph{同じ指標での次数三の格子.}
+$\alpha$を一つ固定し、$X_i=X_{\alpha,i}$と略記する。
+$U$を一般点にさらに制限した関手を$U_K$とする。
+$M_\alpha$は一般点では自明な線束であり、$U_K X_i=H_K^i$である。
+この関手が各自己次数三の$R$格子を
+$H^3(Z,\mathcal O_Z)\subset H^3(Z_K,\mathcal O_{Z_K})$に同型に送ることを示す。
+$Z$は平坦な基底変更で得られた相対Gorenstein族であり、相対双対化層は自明である。
+旧族の構造層のコホモロジーから、この格子は階数一である。
+
+旧対象$P=\iota H^{-b}$を$b$が十分大きくなるように取る。
+$P$から$X_i$への射は旧加群の指定により、次数零に集中する非零の自由加群である。
+従って逆向きは次数三の自由加群となる。
+法$s$で非退化な対をなす$f:P\to X_i$、$g:X_i\to P[3]$を持ち上げると、
+$gf$と$f[3]g$はそれぞれの自己次数三を生成する。
+ここでは中心のtraceの巡回性と自己次数三の一次元性だけを使う。
+$U_K(gf)$は旧部分の格子の生成元である。
+二つの線束の間では両順序の積は$H^3(\mathcal O)$上で同じだから、
+$U_K(f[3]g)$も同じ生成元である。
+
+次に$i<j$で
+\[
+ \Hom^0_{\mathcal A}(X_i,X_j)\otimes_R\Hom^3_{\mathcal A}(X_j,X_i)
+             \longrightarrow\Hom^3_{\mathcal A}(X_i,X_i)
+\]
+は中心で完全なので$R$上でも完全である。
+左の因子と値の格子は既に分かっている。
+$Z$上の相対Serre双対性と一般点の積との両立性から
+$U_K$は右の因子をちょうど$H^3(Z,H^{i-j})$に移す。
+特に全空間の$\mathcal A$に巡回的構造を仮定する必要はない。
+
+\paragraph{四切断の複体を消す.}
+$0\le i\le3$で$K_{\alpha,i}$を$\mathcal A$へ移した複体を考える。
+この複体には補題\ref{lem:root-roof}で説明した前向きの準関手を使う。
+$U$で移すと、層$M_\alpha H^{i+a}$の間の通常のKoszul複体である。
+実際、層の間に負次数の射がないから、
+次数零の圏からこれらに入る準関手は通常の関手で決まる。
+これは標的の射を$\tau_{\le0}$で切った圏から次数零の圏への準同値で分かる。
+特に$U_K$で移すと一般点の線束の完全なKoszul複体となる。
+
+元の複体が零であることを、その自己射の有限フィルトレーションで確かめる。
+行列の列の差を$p$、内部コホモロジー次数を$b$と取り、
+全次数を$p+b$とする。第一頁は
+\[
+ E_1^{p,b}=\bigoplus_a
+ \Hom^b_{\mathcal A}
+ \left(X_{i+a}^{\binom4a},X_{i+a+p}^{\binom4{a+p}}\right)
+ \quad(0\le a,a+p\le4)
+\]
+で、第一微分は四切断による交換子である。
+$b=0,3$の二行だけがあり、それぞれ$p\ge0,p\le0$である。
+従って第二頁から先に恒等射の類を消せる微分は
+\[
+                 d_4:E_4^{-4,3}\longrightarrow E_4^{0,0}
+\]
+だけである。両端とも第一微分の核であり、商は取らない。
+特に$E_4^{0,0}$は自由加群の部分加群である。
+
+同じ計算を$Z$の線束$H^{i+a}$で行う。
+こちらでは複体は全空間上で完全であるから、恒等射は
+ある$h_4\in E_4^{-4,3}$の像である。
+二つの第一頁は前段の格子の比較により一般点の同じ第一頁の中で一致し、
+第一微分も一致する。従って$h_4$は元の圏でも第四頁の元である。
+一般点での比較はフィルトレーションを保つ。
+実際、$U_K$をtwisted complexに施した射の主項は各成分への線型項で、
+前向きの微分を挿入する項は列の差を増す。
+さらに移した複体は線束の複体と、列ごとの同定を主項とする
+フィルトレーション付き同型で結ばれる。これは上で用いた負次数の消滅による。
+従って一般点で二つの$d_4(h_4)$は一致する。
+$E_4^{0,0}$に捩れがないので、元の圏でも既に$d_4(h_4)$は恒等射である。
+全次数零には$(0,0)$のほかに$(-3,3)$しかなく、
+恒等射はフィルトレーション零以上にある。よって恒等射はコホモロジーで零である。
+これで八段階に含まれる全ての$K_{\alpha,i}$が零と分かった。
+この議論は五入力演算の値を個別に算出せずに、その必要な寄与を決定する。
+
+\paragraph{高さを一つ増す.}
+$n\ge7$とし、高さ$n$まで前向きの射が$U$によって指定した切断に一致し、
+その範囲の四切断の複体が全て零であるとする。
+$X_{\beta,n+1}$を、$K_{\beta,n-3}$の最後の一項を除き、
+残る四項の右端を次数零に置いたtwisted complexとして作る。
+その$U$での像は四切断の完全性から$M_\beta H^{n+1}$となり、
+最後の項からの自然な射は所定の四切断を与える。
+零指標では既存の$\iota H^{n+1}$を選べる。
+
+$i<n-3$からこの新対象への射は、四項全てへの射が既知で、
+次数零しかないため、通常の切断の複体で計算できる。
+これは鏡側で$B_{\alpha,i}$から対応する四項への導来射と一致するので、
+次数零に集中して$S^{\alpha\beta}_{n+1-i}$となる。
+$U$による同定は、最後の項への射からこの余核への写像が
+切断の乗法であることから従う。
+
+次に$i=n-3,\ldots,n$の順に進む。$i\ge4$なので、
+消えている$K_{\alpha,i-4}$により$X_{\alpha,i}$を
+直前の四項の複体で置き換えられる。
+これらから新対象への射は帰納的に全て分かっているから、
+再び鏡側と同じ切断の複体が得られる。
+今度は次数零が核であり、最後の項からの前合成で埋め込まれる。
+旧加群の間でも$M_\alpha H^{i-1}$の四つのコピーから
+$M_\alpha H^i$への射は全射なので、同じ前合成が単射となる。
+従ってこの核の同定も$U$によるものである。全ての積の一致は関手性から従う。
+
+こうして拡張した前向きの圏で$K_{\beta,n-3}$を取ると、
+最後の項への射は構成に使った四項の複体からの同型となる。
+実際、その射は直前の項からの射で一意に決まる。
+より左の項から新対象への負次数の射が零なので、
+四項の複体からの次数零の射を直前の項に制限する写像は単射である。
+$U$の下で直前の射は指定した四切断だから、構成時の同型の制限に一致する。
+前向きの準関手には全ラベルで同じ$\tau_{\le0}\to H^0$の準同値を使うので、
+前段への制限も元の準関手に同型である。これで帰納が閉じる。
+
+\paragraph{全忠実関手.}
+補題\ref{lem:root-roof}を両側で使う。
+前向きの圏から$U$と$Rh_*$で層の圏に入る二つの関手は、
+上の構成と負次数の消滅で同型である。
+有限twisted complexへ延ばしてdg商の普遍性を使えば、
+得られる全忠実関手上でも両者の同型が従う。
+同様に零指標だけの商を使うと、旧部分では$\iota$と一致する。
+実際、$Rh_*\mathcal O_{\Y_d}=\mathcal O_Z$かつ$H$は$Z$上豊富なので、
+一つの指標$\alpha$の生成部分は$T_\alpha\otimes Lh^*\Perf(Z)$である。
+非負冪だけでも四切断で全冪が作れる。
+$C'=C$では、定理\ref{thm:root-tilting}の局所生成と
+定理\ref{thm:root-algebra}の局所指標の被覆を全空間に使えば
+$\Perf(\Y_d)$全体を生成する。
+\end{proof}
+
+\begin{remark}[隣接する射の判定]\label{rem:root-edge}
+式\eqref{eq:root-edge}の法$s$での全射性には、
+$U$の中心への導来制限で誘導される射を使える。
+実際、$M_\alpha H^i,M_\beta H^{i+1}$は$R$上平坦なので、
+後者の$s$倍の三角から
+\[
+  \Hom_Z(M_\alpha H^i,M_\beta H^{i+1})/s
+   \ \hookrightarrow\
+  \Hom_{Y_H}\big((M_\alpha H^i)_0,(M_\beta H^{i+1})_0\big)
+\]
+がある。左辺の像は実際の射の剰余であり、
+定理\ref{thm:root-algebra}と命題\ref{prop:root-defect-image}で調べられる。
+右辺の全てを持ち上げる必要はない。
+\end{remark}
+
+\subsection{中心の指標から旧加群を決める}
+
+以下では空添字の記号$0$を零指標に使い、法$s$の制限には下付きの
+$\mathrm{sp}$も使う。$Z$に$s\mapsto\zeta s$の作用を入れる。
+$M_\alpha$の自然な線型化では、式\eqref{eq:root-push}の$s^j$を含む項の
+重みは$j\bmod d$である。
+
+\begin{lemma}[指標を保つ持ち上げ]\label{lem:root-weight-lift}
+$N\in D^b_{\mathrm{coh}}(Z)$が$\boldsymbol\mu_d$同変で、
+法$s$での導来制限が重みを含めて$(M_\alpha H^i)_{\mathrm{sp}}$と
+同型であるとする。このとき$N\simeq M_\alpha H^i$である。
+\end{lemma}
+\begin{proof}
+$H^{-i}$で捻り戻す。$s$倍の三角とNakayamaの補題から、$N$は
+$s$捩れのない層である。ここでは$Z$が局所底上固有なので、
+閉fiberを避ける閉な台は空であることを使う。
+法$s$の層は、定理\ref{thm:root-algebra}の零指標からの射により、
+重み$j$で
+\[
+ L_j|_{E_{J_j}},\qquad L_j=\mathcal O_{\Y_H}(D_j^{0\alpha}),\qquad
+ J_j=\{a:j+\alpha_a\equiv0\bmod d\}
+\]
+である。空の$J_j$は零を与える。
+非零の各項は旧正則全空間のCartier因子上の線束だから、
+その台の各閉点で深さ三である。
+従って$u_*N$は閉点で深さ四であり、旧全空間上で局所自由になる。
+実際、$s$は$N$に正則で、$t=s^d$も正則である。
+$N/tN$の$s$進フィルトレーションの商が全て$N/sN$に同型なので、
+旧局所環上で深さを計算できる。この同型は重みを忘れたもので、
+$s^aN/s^{a+1}N$では重みが$a$だけ移る。
+非局所自由な点の閉集合も閉fiberで検出できる。
+
+重み$j$の直和因子を$V_j$とする。
+互いに素な添字集合$J_j$は全添字を分割する。
+従って各旧成分の一般点で$N/tN$は各重みを一回ずつ持つ。
+ゆえに$V_j$は全て線束であり、$s:V_{j-1}\to V_j$の余核から、
+この写像の零因子は正確に$E_{J_j}$である。
+一方で$L_{j-1}\subset L_j$の零因子も同じであり、
+一周では$L_d\to L_0$の同定に$t$倍を使う。
+従って$V_0=L_0\otimes P$と書くと、各段で
+$V_j=L_j\otimes P$の同定を$s$倍と整合させて延長できる。
+最後の写像も積が$t$なので自動的に整合する。
+
+各余核の同定から$P$は各成分上で自明である。
+二重交叉上の自明化の違いは定数である。双対複体が$S^3$なので、
+三重交叉の条件により定数を取り直して一致させられ、
+構造層の交代解像で$P|_{Y_H}$の自明化を得る。
+$H^1(Y_H,\mathcal O)=0$と$t$倍の完全列から
+$H^1(\Y_H,P)=0$である。よって中心の自明化切断が持ち上がり、
+固有性からその零点はない。これで$P$は自明であり、結論を得る。
+\end{proof}
+
+\begin{corollary}[中心での八段階の判定]\label{cor:root-central-eight}
+定理\ref{thm:root-eight}の旧部分の同定は$s\mapsto\zeta s$と両立し、
+$X_{\alpha,i}$の旧加群は同変であるとする。
+このとき第一条件は中心での同変右加群の同定だけでよい。
+さらに第三条件のもとで第四条件を次に置き換えられる。
+一つの十分大きい$b$を取り、$P=\iota H^{-b}$とする。
+中心での全ての隣接対$X=X_{\alpha,i},Y=X_{\beta,i+1}$について
+\begin{equation}\label{eq:root-probe}
+ \Hom^0(X,Y)\longrightarrow
+ \Hom_\C\big(\Hom^0(P,X),\Hom^0(P,Y)\big),\qquad
+                   a\longmapsto (f\mapsto af)
+\end{equation}
+が単射である。ここでは全対象を中心に制限している。
+\end{corollary}
+\begin{proof}
+$U(X)$は有界連接である。実際、$Z$を$R$上の射影空間に閉埋め込みし、
+その直像に射影空間の対角解像を使う。
+各捻りの導来大域切断は旧対象から$X$への射なので$R$上perfectである。
+従って直像は有界連接であり、閉埋め込みの前でも同じである。
+$s$倍のconeと旧perfect対象からの導来射を取る操作は可換であり、
+これらの制限が中心の旧部分を生成するので、
+$U(X)$の導来制限は中心での制限Yoneda加群を表す。
+よって補題\ref{lem:root-weight-lift}が使える。
+
+式\eqref{eq:root-edge}の両辺は同階数の自由加群である。
+注意\ref{rem:root-edge}の単射に続けて$H_{\mathrm{sp}}^{-b}$からの
+射に作用させると、式\eqref{eq:root-probe}になる。
+$b$が十分大きいと、各$(M_\alpha H^{i+b})_{\mathrm{sp}}$は大域切断で生成され、
+この作用も単射である。従って二つの条件は同値である。
+\end{proof}
+
+\begin{proposition}[旧部分の四対象による判定]\label{prop:root-four-probes}
+中心で$P_j=\iota H^{-b-j}$と置く。ただし$b\ge2$は
+系\ref{cor:root-central-eight}の通りに取る。
+同系での各$X=X_{\alpha,i}$の同変右加群の条件は、次と同値である。
+$F=(M_\alpha H^i)_{\mathrm{sp}}$とし、$H$の中心への制限も$H$と書く。
+$j=0,1,2,3$で$\Hom^*(P_j,X)$は次数零に集中し、重みを保つ同型
+\[
+ \Hom^0(P_j,X)\simeq H^0(Y_H,F\otimes H^{b+j})
+\]
+を、隣接する$P_{j+1}\to P_j$との二項積が
+$H^0(Y_H,H)$による切断の乗法になるように選べる。
+\end{proposition}
+
+\begin{proof}
+$N=U(X)_{\mathrm{sp}}$は有界連接であり、左辺の全次数の射は
+$R\Gamma(N\otimes H^{b+j})$のコホモロジーである。
+$F$の側では全ての$j\ge0$で高次が消える。
+これは正の捻りでの消滅と$s$による基底変更から従う。
+従って必要性は明らかである。
+
+十分性のため、最後の添字$j=n\ge3$まで条件が成立したとする。
+$A=N,F$に対し$A_k=A\otimes H^{b+k}$と書く。
+四切断のKoszul複体を$A_{n-3}$とテンソルして導来大域切断を取ると、
+$R\Gamma(A_{n+1})$は右端を次数零とする
+\[
+ H^0(A_{n-3})\to H^0(A_{n-2})^4\to H^0(A_{n-1})^6\to H^0(A_n)^4
+\]
+で表せる。実際、各項は仮定で次数零に集中し、複体の射は四切断である。
+従って両側で新しい次数も零に集中し、最後の余核で同型が決まる。
+この同型は$H^0(A_n)$からの四切断の作用を保つ。
+任意の切断$z\in H^0(H)$にもこれを示すため、
+$v\in H^0(A_n)$を$\sum_a x_a v_a$と書く。
+この表示は$F$のとき、$F_{n-4}$から$F_{n-1}$までの高次消滅と
+一段手前のKoszul複体の完全性から存在する。
+ここで$n=3$でも$b+n-4>0$である。$N$側にも既知の同型で移せる。
+すると$zv=\sum_a x_a(zv_a)$の右辺の作用は全て同定済みである。
+これで隣接する全ての作用について帰納が閉じる。
+
+Serre消滅により十分大きい$k$では
+$\mathbb H^l(N_k)=H^0(\mathcal H^l(N)\otimes H^{b+k})$であり、
+右辺の層は大域切断で生成される。従って$N$は層である。
+$H$による射影埋め込みで、上の全ての同型は斉次座標の作用を保つ。
+よって次数付き加群の層化で$N\simeq F$を得る。
+実際、各座標が零でないアフィン開集合上で、その座標で局所化して
+次数零を取れば両層の切断が得られる。全ての比較は重みを保つ。
+これで導来右加群の同型まで従う。
+\end{proof}
+
+\begin{corollary}[五次の高次切断での適用]\label{cor:root-sphere-test}
+定理\ref{thm:subdivision-compact}の入力と旧比較を使い、
+$C'=C$とする。旧部分の中心の対象は
+$\Perf(Y_H)\subset D^\pi\F_{\mathrm{ex}}(X\setminus D)$と書く。
+$\alpha\ne0$の各指標に八つずつ、中心の候補$X_{\alpha,i}$を取る。
+これらは$G$と、さらに有限個の小相対圏で使える埋め込み型の
+compact exact graded spin球面から、有限cone、シフト、直和因子で作られるとする。
+球面は自明な定数接続を持ち、系\ref{cor:period-character}の根の被覆で
+各球面の枠を選ぶ。$G$では共通の枠を使う。
+候補はこの作用に対して線型化されているとし、
+中心で次の条件を置く。
+\begin{enumerate}
+\item 候補の自己射は次数零と三に一次元ずつである。
+旧部分への右加群は、重み$j$で層
+\[
+ \mathcal O_{E_{J_j}}(D_j^{0\alpha})\otimes H^i|_{E_{J_j}},
+        \qquad J_j=\{a:j+\alpha_a\equiv0\bmod d\}
+\]
+の表す加群となる。これは命題\ref{prop:root-four-probes}の
+四対象からの射と二項積で判定してよい。
+\item 零指標を含めた前向きの射について定理\ref{thm:root-eight}の
+第三条件と式\eqref{eq:root-probe}の単射性が成り立つ。
+\end{enumerate}
+このとき中心に全忠実関手
+$\Perf(Y_d)\to D^\pi\F_{\mathrm{ex}}(X\setminus D)$があり、
+旧比較の逆を延長する。さらにこれらの候補と旧部分が補空間を
+split生成するならcompact側の中心の同値である。
+いずれの場合も定理\ref{thm:root-extension}の非分岐の延長が得られる。
+\end{corollary}
+
+\begin{proof}
+中心の作用は、各球面上の平坦枠に対する交点の倍率$r(x)$を用いたものとする。
+系\ref{cor:period-character}の式により$q\mapsto\zeta q$、
+$x\mapsto r(x)x$の半線型作用が小相対模型の演算を保つ。
+球面の自己演算は$q^d$の級数なので、解も$q^d$上で選べる。
+$G$上の比較には定理\ref{thm:subdivision-compact}の
+$s=\psi_d(q)$を使う。$\psi_d(\zeta q)=\zeta\psi_d(q)$であり、
+$G$の模型は$q^d$上から来るから、旧比較はこの作用と両立する。
+
+候補の線型化には、球面の圏上の同変perfect加群の表示を使う。
+中心の有限族とこれらを合わせた極小模型を取る。
+実際、表現可能加群と同変な射影的置き換えを使い、
+射複体の分裂を各指標ごとに選べる。
+元の有限族への制限は同変Yoneda準同値を誘導し、
+極小模型での同型により元の変形の中心をこれに合わせられる。
+補題\ref{lem:period-curved}をこの和集合に適用するとき、
+各次数の持ち上げと核の原始元の選択では有限群で平均する。
+係数の$q$の重みも入れて平均するので、作用を保つ延長が得られる。
+全ラベルの自己次数二が零なので、法$q$で極小な模型で曲率は零である。
+この和集合のperfect包絡を$\mathcal A$に使う。
+$G$から生成した部分が定理\ref{thm:subdivision-compact}の旧部分である。
+
+中心の弱い三次元Calabi--Yau構造には、
+定理\ref{thm:endpoint-trace-gluing}の直前と同じく
+\cite[Theorem~2, Lemma~15]{GanCY}を使う。
+対角とその双対の間の同型は、各変数で有限coneと直和因子に延びる。
+従って系\ref{cor:root-central-eight}で全忠実関手を得る。
+射が$R$上perfectなのでその導来制限も全忠実である。
+中心の像は初めの候補と旧部分から生成される。
+旧部分は$G$を含むので、定理\ref{thm:root-extension}から残りも従う。
+\end{proof}
+
+従って候補とその線型化を与えた後に必要な比較は、
+中心での有限個の次数付き射空間、重み、二項積に限られる。
+例えば$d=2$では系\ref{cor:root-cover}の選択で
+旧部分のほかに$10\cdot8=80$ラベルで足りる。
+この数は必要最小数を主張するものではない。
+補空間での候補の構成とその生成判定は残る。
+
+\input{sections/compact-root-kernel}
+
+\subsection{全忠実な像の直交分解と球面の生成}\label{subsec:root-admissible}
+
+中心が特異なので、固有性だけでは制限Yoneda加群がperfectとは言えない。
+ここでは、平滑化の一次類が周囲の圏から来ることを使う。
+
+\begin{theorem}[中心における直交分解]\label{thm:root-admissible}
+$Y=Y_d$とする。$\mathcal A$は$\C$上properな冪等完備増強三角圏で、
+弱い三次元Calabi--Yau構造を持つとする。
+増強された全忠実関手$J:\Perf(Y)\to\mathcal A$と、
+$\Perf(Y)$をsplit生成する有限充満部分圏$\mathcal T$を取る。
+任意の$L\in\mathcal A$について$J\mathcal T$と$L$を含む充満部分圏
+$\mathcal B\subset\mathcal A$があり、
+\[
+          \HH^2(\mathcal B)\longrightarrow\HH^2(J\mathcal T)
+\]
+が非零とする。このとき$J$は両側随伴を持ち、
+\[
+            \mathcal A\simeq J\Perf(Y)\oplus (J\Perf(Y))^\perp .
+\]
+\end{theorem}
+\begin{proof}
+$L$の制限右加群$M=\operatorname{RHom}_{\mathcal A}(J(-),L)$を考える。
+$M\in D^b_{\mathrm{coh}}(Y)$であることは、
+系\ref{cor:root-central-eight}の証明の射影埋め込みの議論と同じである。
+$Y$の正則全空間$V$への埋め込みを$i$とする。
+系\ref{cor:subdivision-hh-module}の証明の対角の三角
+\[
+ \mathcal O_\Delta[1]\longrightarrow L(i\times i)^*\mathcal O_{\Delta_V}
+        \longrightarrow\mathcal O_\Delta
+        \xrightarrow{\kappa}\mathcal O_\Delta[2]
+\]
+を$M$に作用させると
+\[
+               M[1]\to Li^*i_*M\to M\xrightarrow{\kappa_M}M[2]
+\]
+となる。中項の同定は対角の射影公式による。
+実際、核の第一因子に沿うテンソル積は
+$\mathcal O_Y\otimes^L_{\mathcal O_V}\mathcal O_Y$の一方の
+$\mathcal O_Y$を$M$に置き換える。これは埋め込みと対角からの
+自然な同定であり、各アフィン開集合で確認できる。
+$V$は正則なので$i_*M$はperfectであり、中項は$Y$上perfectである。
+
+一方、定理\ref{thm:subdivision-hh}とMorita不変性により
+$\HH^2(J\mathcal T)$は一次元である。
+従って$\kappa$を$\widetilde\kappa\in\HH^2(\mathcal B)$に持ち上げられる。
+表現可能右加群$\mathcal B(-,L)$に対する$\widetilde\kappa$の作用を
+$J\mathcal T$に制限すると、$M$に対する$\kappa$の作用になる。
+この両立性は両側加群で次のように分かる。
+$D_{\mathcal B}$を対角、$I:J\mathcal T\to\mathcal B$を包含とし、
+$\mathcal B(I-, -)$をそのgraphとする。
+$D_{\mathcal B}$上の射をこのgraphに作用させるには
+一変数を制限すればよい。graphと$D_{J\mathcal T}$上の制限射との
+導来テンソル積も同じ射になる。実際、二つの間の比較は
+\[
+ \mathcal B(I-,-)\otimes^L_{J\mathcal T} I^*D_{\mathcal B}
+        \longrightarrow D_{\mathcal B}(I-,-)
+\]
+の合成であり、$I^*$は両変数への制限を表す。
+これは$D_{\mathcal B}$の位置に任意の両側加群を置いて自然に定まり、
+対角およびそのshiftでは全忠実性とYonedaにより同型である。
+第二変数を$L$に取って主張を得る。
+
+$\mathcal A$の固有性により$\Hom^{2r}(L,L)=0$が十分大きい$r$で成立する。
+従って$\kappa_M^r=0$である。三角から$\kappa_M$は
+$D^b_{\mathrm{coh}}(Y)/\Perf(Y)$で可逆だから、この商で$M=0$となる。
+よって$M$はperfectである。ここで$L$自体を平滑化へ持ち上げる必要はない。
+
+以上の表現可能性で右随伴を得る。余単位のconeは右直交に入り、
+弱いCalabi--Yau双対性で左直交にも入る。よって三角は分裂し、
+両側直交分解と左随伴を得る。充満部分圏の間の射は両方向とも非輪状なので、
+分解は増強圏での準同値である。
+\end{proof}
+
+\begin{corollary}[全ての球面を含む像]\label{cor:root-all-spheres}
+五次の滑らかな次数$d\ge2$の切断について、
+定理\ref{thm:root-extension}の仮定を$\Y'=\Y_d$で置き、
+$J$は旧部分の指定を保つとする。
+このとき$J$の像は同定理のcompact exact圏の直交直和因子である。
+連結な実際のbrane $L$が次のいずれかを満たせば、その像に入る。
+\begin{enumerate}
+\item $H_3(X;\Q)$で$[L]\ne0$である。
+\item 小相対変形の正付値の解があり、一般点で非零対象を与える。
+\end{enumerate}
+特に$H^1(L;\C)=0$なら第二条件を満たす。
+系\ref{cor:root-sphere-test}の仮定のもとでは、
+$J$の像は全ての実際の球面のsplit閉包とちょうど一致する。
+\end{corollary}
+\begin{proof}
+$\mathcal T$を定理\ref{thm:root-extension}の証明の有限族とする。
+任意の中心の対象を作るのに使った有限個のbraneを同証明の
+$\mathcal S$に加え、補題\ref{lem:period-curved}により、
+これらの中心の対象も含む圏に曲率付き変形を延長する。
+その一次係数は零入力を含むHochschild複体の閉元である。
+$J\mathcal T$への制限は非零である。実際、同定理の証明で
+$k=d$、$\operatorname{ord}_q\psi=1$となり、幾何側の一次類は非零である。
+追加対象を含めても$G$上では同じ小相対変形を使っている。
+従って定理\ref{thm:root-admissible}が適用できる。
+弱いCalabi--Yau構造は系\ref{cor:root-sphere-test}と同じものを使う。
+
+$L$は連結で自明な定数接続を持つので、中心の自己射の次数零は$\C$である。
+よって$G$のいずれかから非零の射を持てば像に属する。
+第一条件のもとでは、$G$の基本類が$H_3(X;\Q)$を張るため、
+いずれかの球面からのEuler数が非零である。
+ここでは次節の式\eqref{eq:tube-cocore}と同じ交叉符号を使う。
+第二条件のもとでは定理\ref{thm:subdivision-compact}の一般点での生成から、
+いずれかの球面からの一般点の射が非零である。
+中心の射が零なら、有限自由な射複体の法$q$での縮約を
+正付値の摂動後にも持ち上げられるため、これは起こらない。
+
+$H^1(L;\C)=0$なら向き付けとPoincar\'e双対性から$H^2(L;\C)=0$である。
+中心で極小な自己射模型の次数は零と三だけなので、
+曲率も微分も消え、単位は一般点でも非零である。
+最後に系\ref{cor:root-sphere-test}では、像の生成系そのものが
+有限個の球面から作られるので逆向きの包含も従う。
+\end{proof}
+
+従ってこの場合、残る直交因子が非零であれば、そこには連結な実際の
+braneで$H_3(X;\Q)$では$[L]=0$となり、$b_1(L)>0$であり、
+小相対圏の一般点で非零な解を持たないものがある。
+実際、中心の圏は連結な実際のbraneからsplit生成され、
+各々は分解の一方のみに属する。この可能性の排除は残る。
