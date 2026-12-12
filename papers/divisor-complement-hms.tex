@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.15}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.16}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.15}
+\date{2026年12月12日\quad 研究草稿 v0.16}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -46,6 +46,10 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 六対象の次数零の合成の余核は、形式変数変換の生成するイデアルを決める。
 さらに、特殊fiberでの生成に使う射と直和因子の持ち上げ条件を与え、
 中心における幾何的な対象の実現から全空間の生成に進む判定を得る。
+四重点を持つ狭義半安定退化で、相対対角の恒等射がperfect複体を経由する
+最小の冪は$t^3$である。これを使い相対一次類の三乗と有限長のHochschild鎖で
+非分岐性と生成を同時に検出する。さらに有向箙の積の三次自明拡大に対し、
+中心の二項積から全空間の生成を導く数値条件を与える。
 
 一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
 Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
@@ -62,7 +66,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.15）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.16）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -167,6 +171,16 @@ Sheridan\cite{SherVers}のversality、Perutz--Sheridan\cite{PerSher}の相対圏
 Ganatra--Sheridan\cite[Theorem 1.12]{GaSh25}の生成判定との関係を
 第\ref{sec:compact-smoothing}節で述べる。
 指定された幾何的中心での同値とbraneの実現はこの定理の入力である。
+定理\ref{thm:diagonal-ideal}では局所的な行列分解と四重点の留数から
+相対対角の恒等射の分解に必要な冪を決める。
+定理\ref{thm:diagonal-generation}と定理\ref{thm:relative-cubic}は、
+一般fiberでの生成を仮定する代わりに通常の相対Hochschild鎖で検査する。
+命題\ref{prop:maximal-jump}では、正則な全空間と球面状の双対複体を持っても
+一般にはこの検査を一様な有限次数で済ませられないことを示す。
+他方、定理\ref{thm:length-generation}は、中心の二項積について
+特定の次数のHochschildホモロジーが長い語で消えるとき、
+中心での生成から全空間での生成を導く。命題\ref{prop:dynkin-length}で
+二例の鎖の長さに対し51と78の上界を得る。
 一方、系\ref{cor:raw-quintic-obstruction}は五つの座標超平面の和そのものを
 滑らかな五次三次元多様体の超平面補集合の中心候補から除く。
 
@@ -257,6 +271,9 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/all-dimensional-log-degeneration}
 \input{sections/compact-smoothing}
 \input{sections/compact-generation-example}
+\input{sections/compact-diagonal}
+\input{sections/compact-maximal-example}
+\input{sections/compact-bar-bound}
 \input{sections/compact-fermat}
 \input{sections/compact-neck}
 \input{sections/compact-coordinate}
@@ -320,6 +337,9 @@ arXiv:2104.11129v2, Theorems~4.1, 5.3 and~5.4.
 \emph{Functorial Homological Mirror Symmetry for Acyclic Cluster Varieties},
 arXiv:2611.12751v1 (2026), Theorems~4.4 and~4.16.
 \url{https://arxiv.org/abs/2611.12751v1}.
+\bibitem{Fujisawa} T.~Fujisawa,
+\emph{Polarizations on limiting mixed Hodge structures},
+\href{https://arxiv.org/abs/1305.4811v2}{arXiv:1305.4811v2}.
 \bibitem{KellerHH} B.~Keller,
 \emph{Derived invariance of higher structures on the Hochschild complex},
 Theorem~4.6(b),(c).

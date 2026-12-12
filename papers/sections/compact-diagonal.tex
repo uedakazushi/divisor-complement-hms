@@ -1,0 +1,322 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.16
+\subsection{四重点と相対対角の恒等射}
+\label{subsec:diagonal-ideal}
+以下では一般fiberの生成と相対一次類の非零性を一つの条件で検出する。
+このため、まず幾何側で必要な分母を決める。
+$R=\C[[t]],\,K=\C((t))$とし、
+$\Y\to\Spec R$は射影的な狭義半安定退化とする。
+全空間は正則、一般fiberは滑らかな幾何的連結三次元多様体で、
+$\omega_{\Y/R}$の自明化$\Omega$を固定する。
+中心$Y_0$には少なくとも一つの四重点があると仮定する。
+$Z=\Y\times_R\Y$、$\delta\colon\Y\to Z$を対角、
+$D_\Delta=\delta_*\mathcal O_\Y$と書く。
+$H^0(\mathcal O_\Y)=R$であり、中心はStein分解により連結で被約である。
+従って$H^3(\mathcal O_\Y)$は自由階数一で中心への還元と可換である。
+実際、一般階数は一であり、相対次元から$H^4(\mathcal O_\Y)=0$、
+中心の$h^3$は双対性により一である。
+
+\begin{theorem}[対角で必要な冪]\label{thm:diagonal-ideal}
+$D^b\coh(Z)$で
+\[
+ I_\Delta=\{f\in R\mid
+ f\,1_{D_\Delta}\text{ はある }P\in\Perf(Z)\text{ を経由する}\}
+       =(t^3).
+\]
+\end{theorem}
+
+\begin{proof}[上からの評価]
+任意の連接層$G$について、$q>3$なら
+$\mathcal E xt_Z^q(D_\Delta,G)$は対角上の非平滑 locusに台を持ち、$t$で消える。
+台の主張は平滑 locusでの対角の正則埋込みから従う。
+後半は特殊fiberの閉点で完備化して調べればよい。局所模型は
+\[
+ B=\C[[x_1,\ldots,x_4,y_1,\ldots,y_4]],\quad
+ g=x_1\cdots x_r-y_1\cdots y_r,\quad S=B/(g),\quad
+ D_\Delta=S/(x_i-y_i)_{i=1}^4 .
+\]
+$t=x_1\cdots x_r$である。対角の$B$上の射影次元はKoszul解像で四、
+自由$S$加群のそれは一である。従って対角の$S$上の第三syzygy $M$は
+$B$上射影次元が一以下である。
+自由解像$0\to F_1\xrightarrow{a} F_0\to M\to0$を$B$上で取り、
+$gM=0$から$ab=g,\ ba=g$となる$b$を取る。
+$x_1$について微分すると$a'b+ab'=\partial_1g$となる。
+すなわち$M$上の$\partial_1g$倍は$b$に続いて$a'$を使い$F_1/gF_1$を経由する。
+$t=x_1\partial_1g$なので次元移動で主張が従う。
+
+局所から大域へのExtスペクトル系列で全次数八を見る。
+$q\le3$では台は高々四次元なので$p=8-q\ge5$の項は零である。
+$q>3$では台は高々二次元なので$p=0,1,2$だけが残る。
+従って$t^3\Ext^8_Z(D_\Delta,G)=0$である。
+対角層のベクトル束解像の初めの八項を取り、その切断から得る三角を
+$P\to D_\Delta\to G[8]\to P[1]$と書く。ここで$G$は第八syzygyである。
+第二の射を$t^3$倍すると零だから$t^3\,1_{D_\Delta}$は$P$を経由する。
+\end{proof}
+
+\begin{lemma}[対数三次積の単元性]\label{lem:log-cubic-unit}
+$L_\ell$を相対対数一形式の束とし、絶対対数一形式の列
+\[
+ 0\to\mathcal O_\Y\,d\log t\to
+ \Omega^1_\Y(\log Y_0)\to L_\ell\to0
+\]
+の拡大類を$\kappa_\ell$とする。
+$\det L_\ell=\omega_{\Y/R}$の同定のもとで、外積を伴う三重cup積は
+\[
+ u=\langle\kappa_\ell^3,\Omega\rangle
+ \quad\text{により}\quad H^3(\Y,\mathcal O_\Y)\text{ を生成する。}
+\]
+絶対微分は基底で連続微分を用いる。すなわち基底の微分を形式微分
+$a\mapsto a'(t)\,dt$で押し出し、対数列では$dt=t\,d\log t$とする。
+\end{lemma}
+
+\begin{proof}
+半安定座標で$d\log t=\sum_{i=1}^r d\log x_i$だから列は局所分裂する。
+中心の成分に順序を入れ、交叉の連結成分ごとに項を取る交代解像を使う。
+各成分$Y_i$上では留数$\rho_i$が左の射の左逆である。
+ゆえに$\kappa_\ell|_{Y_0}$は二重交叉上の$\rho_i-\rho_j$で表される
+（全体の符号を固定する）。実際、双対列で$1$を各成分上に持ち上げて差を取ったものである。
+交代解像は局所自由層とtensorしても完全で、
+順序付きの前半・後半の添字で積を取ることによりcup積を計算できる。
+従って$u$の還元は四重点ごとの値
+\[
+ r_{ijkl}=
+ \big((\rho_i-\rho_j)\wedge(\rho_j-\rho_k)\wedge
+                   (\rho_k-\rho_l)\big)(\Omega)
+\]
+を持つ次数三のcochainである。これは共通符号を除いて
+$d\log t\wedge\Omega$の順序付き四重留数である。
+実際、$\rho_i$と上の三つの差を並べる基底変換の行列式は$\pm1$である。
+体積形式が生成元なので全ての値が非零である。
+
+この値を係数とする向き付き三鎖はcycleである。
+各三重交叉曲線で$d\log t\wedge\Omega$の三重留数を取ると、
+四重点だけに高々単純な極を持つ一形式になる。
+残りの添字を最後に動かす符号が境界の符号と一斉符号を除き一致するので、
+各滑らかな完備曲線での留数定理が境界零を与える。
+従って共役三鎖とのpairingは$\sum |r_{ijkl}|^2>0$である。
+
+最後に、この$H^0$行のcohomologyは$H^3(Y_0,\mathcal O)$に単射する。
+実際、複素解析化して各交叉上で構造層の大域切断をDolbeault複体で導来する。
+正則形式の共役を零微分で入れる写像は、滑らかな射影多様体の
+K\"ahler理論により準同型であり、全ての制限と可換である。
+従って行ごとの直和で計算できる。射影的な中心上で解析的計算と代数的計算は一致する。
+以上より$u$は法$t$で非零である。
+\end{proof}
+
+通常の相対微分$L=\Omega^1_{\Y/R}$についても、
+$dt$で始まる絶対微分の列の類$\kappa\in\Ext^1_\Y(L,\mathcal O_\Y)$を取る。
+左端の単射性は一般fiberでの単射性と平坦性による。
+対角のイデアルを$J$とし、$J/J^2=\delta_*L$により
+\[
+ \beta\colon D_\Delta
+ \xrightarrow{\,\mathcal O_Z/J^2\,}\delta_*L[1]
+ \xrightarrow{\,\delta_*\kappa[1]\,}D_\Delta[2]
+\]
+を定める。最初の矢は一次近傍の拡大類である。次の写像は$R$上で定義される。
+\[
+ T\colon H^{-3}(\Y,L\delta^*D_\Delta)
+ \xrightarrow{\,L\delta^*(\beta^3)\,}
+ H^3(\Y,L\delta^*D_\Delta)\longrightarrow H^3(\Y,\mathcal O_\Y).
+\]
+最後は増大写像である。$T_0$は全てを中心に導来制限した写像とする。
+
+\begin{lemma}[分解のスカラーと三次積]\label{lem:diagonal-trace}
+$D_\Delta\xrightarrow{h}P\xrightarrow{v}D_\Delta$、$P$はperfect、$vh=f$とする。
+$\Omega$による双対性で$h$に対応する
+$\alpha\in H^{-3}(\Y,L\delta^*P)$に対して
+\[
+ z=(L\delta^*v)_*\alpha,\qquad
+ T(z)=\pm(f/t^3)u\qquad\text{in }H^3(\Y,\mathcal O_\Y)\otimes_R K .
+\]
+従って$f\in(t^3)$であり、$T_0(z_0)\ne0$と$(f)=(t^3)$は同値である。
+\end{lemma}
+\begin{proof}
+対角の双対は
+$R\mathcal Hom_Z(D_\Delta,\mathcal O_Z)=
+ \delta_*\omega_{\Y/R}^{-1}[-3]$である。
+実際、上の完備局所模型で$B$上のKoszul双対と
+$R\Hom_B(S,B)=S[-1]$による環の変更から、第三Extだけが残り対角上可逆となる。
+平滑 locusでは正則埋込みの標準的な同定であり、補集合は正則な$\Y$の中で
+余次元二以上なので延長は一意である。従って
+\[
+ R\Hom_Z(D_\Delta,P)\simeq
+ R\Gamma(\Y,L\delta^*P\otimes\omega_{\Y/R}^{-1})[-3].
+\]
+これはperfectな第二変数について自然で、右辺は中心への導来基底変更と可換である。
+
+一般fiber上では対角自身もperfectである。上の同定の自然性から
+$T(z)_K$は$\beta_K^3vh$の
+$\Ext^6_{Z_K}(D_{\Delta,K},D_{\Delta,K})\to
+ H^3(Y_K,\det T_{Y_K/K})$による像を$\Omega$と組ませたものである。
+実際、増大写像は対角のKoszul解像で双対の最高次項への射影に当たり、
+これが局所から大域へのスペクトル系列の最上次数の同定を与える。
+
+この系列で$\beta_K$はfiltration一以上にあり、
+$(1,1)$の代表は$\kappa_K$である。
+対角一次近傍の拡大は局所Koszul解像の次数一から余法束への恒等写像で、
+第二の拡大を開被覆上で分裂して差を取ると、この恒等写像と
+微分列の分裂の差との合成を得るからである。積は局所Extで外積となる。
+$(3,3)$には入出する高次微分がないので$\beta_K^3$は符号を除き
+$\kappa_K^3$に対応する。一般fiber上で$dt=t\,d\log t$により
+$\kappa_{\ell,K}=t\kappa_K$である。これで等式を得た。
+左辺の整性と補題\ref{lem:log-cubic-unit}、および増大写像と還元の可換性で結論が従う。
+これで定理\ref{thm:diagonal-ideal}の残る包含も示された。
+\end{proof}
+
+\subsection{有限長のHochschild鎖による生成の必要十分条件}
+$\Y$上の有限個のperfect complexesの和を$E$とし、
+$E_0$は$\Perf(Y_0)$をsplit生成すると仮定する。
+$A=R\Hom_\Y(E,E)$は$R$上perfectなdg代数である。
+以下、tensorは導来し、鎖の次数は$\HH_i=H^{-i}$とする。
+$Q=E^\vee\boxtimes_R E$、$A^e=A^{\mathrm{op}}\otimes_R A$とおく。
+K\"unneth公式と随伴により
+\[
+ R\Hom_Z(Q,Q)\simeq A^e,\qquad R\Hom_Z(Q,D_\Delta)\simeq A
+\]
+であり、後者は正則両側加群である。
+$B_N$を、この右$A^e$加群の通常のbar解像を長さ$0$から$N$までで切り
+$Q$と$A^e$上tensorしたものとする。評価射を
+$v_N\colon B_N\to D_\Delta$と書く。各項は$Q$と有限個の$A$の$R$上のtensorからなり、
+$B_N\in\operatorname{thick}(Q)$である。
+$B_\infty=\hocolim_N B_N$、$v=\hocolim v_N$と書く。
+構成は両fiberへの基底変更と可換である。
+
+\begin{theorem}[生成と三次積の検出]\label{thm:diagonal-generation}
+上記のもとで次は同値である。
+\begin{enumerate}
+\item $E_K$が$\Perf(Y_K)$をsplit生成する。
+\item $E$が$\Perf(\Y)$をsplit生成する。
+\item ある$N$で$t^3\,1_{D_\Delta}$が$v_N$を通って持ち上がる。
+\item ある$z\in\HH_3(A/R)$の還元$z_0$が
+$\beta_0^3\cap z_0\ne0$を満たす。ここで$\beta_0$は$\beta$の中心への制限で、
+$E_0$によるMorita同定を用いる。
+\end{enumerate}
+最後の条件の鎖は長さに関して直和を取る。長さの上界が$t$進精度とともに
+発散し得る完備鎖についての主張はしない。
+\end{theorem}
+\begin{proof}
+第一条件のもとでは$Q$は両fiberで生成する。
+実際、双対を取っても生成性は保たれ、各因子で豊富線束の全冪を作れば
+外積で積空間の豊富線束の全冪が得られる。
+$R\Hom(Q,v)$はbar解像の増大から同型である。
+従って$v$は両fiberで同型である。ここではperfect生成系が非有界準連接導来圏も
+検出することを使った。$\operatorname{Cone}(v)$では法$t$での消滅から$t$が可逆となり、
+$t$を逆にすると零なので$v$自体が同型となる。
+定理\ref{thm:diagonal-ideal}の分解に現れるperfectな中間対象はcompactなので、
+そこから$D_\Delta\simeq B_\infty$への射はある$B_N$を経由する。これで第三条件を得る。
+
+第三条件の核に第一因子から$M\in\Perf(\Y)$を掛け第二因子へ押す。
+$Q$からは$R\Hom(E,M)\otimes_R E$を得るので、
+$t^3\,1_M$は$\operatorname{thick}(E)$を経由する。
+一方、$i\colon Y_0\hookrightarrow\Y$について
+$\operatorname{Cone}(t\colon M\to M)=i_*Li^*M$も同じ部分圏に属する。
+実際、$E_0$が生成し$i_*E_0=\operatorname{Cone}(t\colon E\to E)$である。
+従ってVerdier商で$t$は可逆かつ三乗零となり商は零である。これが第二条件である。
+第二条件から第一条件は豊富線束の冪を制限して従う。
+
+最後に、$R\Gamma L\delta^*$は直和と可換で、$Q$の像は正則両側加群$A$である。
+従って
+\[
+ \operatorname*{colim}_N H^{-3}(\Y,L\delta^*B_N)
+   =H^{-3}(\Y,L\delta^*B_\infty)=\HH_3(A/R).
+\]
+中心で$Li_{Z,0}^*v$（$i_{Z,0}$は特殊fiberの包含）は仮定から同型である。
+この同定で対角の自己射の作用はcap積になる。
+より詳しくは、中心で$Q_0$によるMorita同値の逆は
+$M\mapsto M\otimes_{A_0^e} Q_0$なので、対角は$A_0$、
+$R\Gamma L\delta_0^*$は$M\mapsto M\otimes_{A_0^e} A_0$に移る。
+これに両側加群の射を入れるのがcap積である。
+また$H^3(Y_0,L\delta_0^*D_{\Delta,0})\to H^3(Y_0,\mathcal O)$は同型である。
+増大のfiberが負次数にあり、中心の次元が三だからである。
+従って第四条件は、ある有限段の$\alpha$の像について$T_0(z_0)\ne0$となることに等しい。
+補題\ref{lem:diagonal-trace}を$P=B_N$で使い、必要なら単元で割れば
+これは第三条件と同値である。
+\end{proof}
+
+\subsection{小相対圏だけを使う判定}
+\begin{theorem}[一般fiberの生成と非分岐性の同時判定]\label{thm:relative-cubic}
+第\ref{subsec:diagonal-ideal}項の族と、系\ref{cor:central-hh-rank}の
+包含を保つ同値、$b_2(X)=1$を仮定する。
+定理\ref{thm:compact-smoothing-criterion}と同じ一変数の小相対設定で、
+実際のcompact exact graded spin branesの有限full部分圏$\mathcal S$が
+$\Perf(Y_0)$のsplit生成系$(P_i)$に対応し、各$P_i$の自己$\Ext^1,\Ext^2$が零とする。
+bounding後の非曲率変形を$\mathcal S_q$、その一次類を
+$c\in\HH^2(\mathcal S)$とする。次の二条件は同値である。
+\begin{enumerate}
+\item 長さ有限の通常の相対Hochschild鎖で表される
+$z\in\HH_3(\mathcal S_q/\C[[q]])$が存在し、
+\[
+                   c^3\cap z_0\ne0\quad\text{in }\HH_{-3}(\mathcal S).
+\]
+\item $(P_i)$は$\Y$に持ち上がり、一般fiberでsplit生成し、しかも
+形式比較$t=\psi(q)$は$\psi'(0)\ne0$を満たす。
+\end{enumerate}
+これらが成り立てば定理\ref{thm:proper-relative-generation}の離散付値環上の同値と
+\[
+ D^\pi\F^{\mathrm{sm}}(X,D;\Lambda^{\mathrm{sm}})^{\mathrm{bc}}
+ \simeq \Perf(\Y\times_{t\mapsto\psi(T^\lambda)}\Spec\Lambda^{\mathrm{sm}})
+\]
+が従う。巻数一との比較は仮定しない。
+\end{theorem}
+\begin{proof}
+まず$\beta_0^3\ne0$である。実際、定理\ref{thm:diagonal-ideal}の$t^3$の分解に
+補題\ref{lem:diagonal-trace}を適用すれば$T_0\ne0$を得る。
+一方、$\beta_0$は第一射影の導来直像で零になる。一次近傍の列が第一射影で
+押すと構造写像で分裂するからである。この分裂は導来還元でも保たれる。
+$\delta_{0*}$で入れた$H^2(Y_0,\mathcal O)$には同じ直像が左逆である。
+従って系\ref{cor:central-hh-rank}の一次元性から
+$H^2(Y_0,\mathcal O)=0$、双対性から$H^1(Y_0,\mathcal O)=0$となる。
+
+命題\ref{prop:lift-generation-steps}の証明の出発対象の議論だけで
+各$P_i$の持ち上げを得る。これらの和を$E$とする。
+補題\ref{lem:finite-window-ks}を一般二重交叉で用い、
+系\ref{cor:alternate-brane-generators}の合併と制限を用いると
+$E$の定める変形の一次類は非零である。ここまでに一般fiberでの生成は不要である。
+命題\ref{prop:compact-formal-dichotomy}の形式比較の部分も同様で、
+$t=\psi(q)$と$\mathcal S_q$上の比較を得る。特に
+$c\ne0$と$\psi'(0)\ne0$は同値で、非零の場合には中心で
+$c$は$\beta_0$の非零定数倍である。特異な中心上で二つの一次類の
+正規化まで同定する必要はない。
+
+従って第一条件からも第二条件からも、基底変更は完備環の同型になる。
+この同型のもとで通常のHochschild鎖を比較できることを確かめる。
+自己$\Ext^1$消滅により、共通極小模型上の比較関手には零入力成分がない。
+従って鎖を移す公式の分割数は各長さで有限であり、長さは増えない。
+Homの転送も曲率を消した後に行う。長さfiltrationの各商での準同型性は
+平坦な複体上の一次成分のtensorによる。有限段で帰納し、直和による極限に移れる。
+ここでHomには有限自由模型、またはその転送前の有界平坦模型を使い、
+有限対象の和では対象の冪等元上の相対barを使える。
+従って第一条件の積の非零性は定理\ref{thm:diagonal-generation}の第四条件である。
+同定理から同値と全空間での生成を得る。後は
+定理\ref{thm:proper-relative-generation}と
+定理\ref{thm:compact-smoothing-criterion}の一般fiberの議論を適用する。
+\end{proof}
+
+特に第\ref{sec:compact-fermat}節の二つの模型で
+定理\ref{thm:coordinate-extension}の入力を置くと、同定理と
+定理\ref{thm:fermat-relative-disk}の証明の生成性から、
+指定球面の圏には上記の$z$が存在する。この帰結は鎖の明示的構成を与えない。
+一般の場合、中心で$c^3$が非零というだけでは、
+それを検出する鎖が長さを有界に保って持ち上がるとは限らない。
+
+\subsection{有限精度で十分となる条件}
+\begin{proposition}[固定した長さでの誤差]\label{prop:finite-jet}
+$C_N=R\Hom_Z(D_\Delta,B_N)$とし、
+$H^1(C_N)$のtorsionを$t^{e_N}$が消すとする。
+$n\ge e_N+4$のとき、法$t^n$で$t^3\,1_{D_\Delta}$が$v_N$を通って持ち上がれば
+$R$上でも同じである。相対圏側で長さ$N$以下の鎖複体を$C$とし、
+$q^e$が$H^{-2}(C)$のtorsionを消すなら、定理\ref{thm:relative-cubic}の
+第一条件をこの長さで判定するには法$q^{e+1}$でのcycleと法$q$での積で足りる。
+\end{proposition}
+\begin{proof}
+$C_N$は補題\ref{lem:diagonal-trace}の双対性により$R$上perfectである。
+法$t^n$の導来Homもこの複体の導来還元で計算できる。実際、
+第二変数の$t^n$倍のconeと閉埋込みの随伴を使えばよい。
+$H^0(C_N\otimes_R R/(t^n))$の元の持ち上げ障害は
+$H^1(C_N)[t^n]$にあり、法$t^{n-e_N}$へ制限すると$t^{e_N}$倍になる。
+従って低い精度の射は持ち上がる。持ち上げと$v_N$の合成は
+$t^3$と法$t^4$で一致するスカラーなので単元で割ればよい。
+鎖側も同じ完全列を次数$-3$で使う。有限自由模型で次の次数への微分の
+一般階数を$r$とすると、非零な$r$次小行列式一つの付値が指数の上界となる。
+これは余核のSmith標準形による。$r=0$では上界を零とできる。
+\end{proof}

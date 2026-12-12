@@ -1,6 +1,6 @@
 # 因子補空間のHMS・圏論的復元・整数構造
 
-2026-12-12 / v0.15
+2026-12-12 / v0.16
 
 ## 研究固有の目標
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 局所の一般定理 | toric対と境界内の曲線のblow-upから得る幾何的なクラスについて、指定境界の鏡、cup–pushforward、stop removal–restriction、全surface/curve/point strataを比較する。正種数の中心にはdg ambient圏を許す。 | 任意種数の横断的な曲線blow-upに対するB側の補正三角・全strata restrictionを証明。最初の例では六thimbleのtorus内配置と、double-star経路のFloer代数がPBW型であれば無補正となる剛性を証明。停止付き圏と商等を仮定した境界・cup復元判定を得た。相対HMSは未証明。 |
 | 研究の中心 | 最大NC CY3中心 $Y_0$ から実際のWeinstein空間 $M(Y_0)$ を貼り、指定された $X\setminus H$ と同定する。wrapped/coherentとcompact/perfectの同値を証明する。 | 局所相対関手、実際のsector cover、補空間同定が未完成。 |
-| 平滑化と族 | 相対Fukaya変形とlog smoothing $\mathcal Y/R$ のKodaira–Spencer類・障害・高次変形を比較し、基底変更と生成のもとで $\mathcal F(X;\Lambda)\simeq\operatorname{Perf}(\mathcal Y_\eta)$ へ延長する。 | 五次・二重八次の指定SNC模型で小相対圏の分裂閉包を $\mathbb C[[q]]$ 上で比較（定理4.1）。命題3.12で中心の生成手順を持ち上げる条件を得た。第5節に巻数一の比較、二例と条件付き一般形の非分岐延長の証明案。定理6.6では二例で全座標因子の既知計算を入力とし、共通の摂動と一語の検出により非分岐延長を証明。第5節には依存しない。一般の貼り合わせと別定義の絶対圏への比較は未完成。 |
+| 平滑化と族 | 相対Fukaya変形とlog smoothing $\mathcal Y/R$ のKodaira–Spencer類・障害・高次変形を比較し、基底変更と生成のもとで $\mathcal F(X;\Lambda)\simeq\operatorname{Perf}(\mathcal Y_\eta)$ へ延長する。 | 五次・二重八次の指定SNC模型で小相対圏の分裂閉包を $\mathbb C[[q]]$ 上で比較（定理4.1）。定理3.18で非分岐性と生成を同時判定。定理3.21で次数付き代数から一般fiberの生成を導く。第5節に巻数一の比較、二例と条件付き一般形の非分岐延長の証明案。定理6.6では二例で全座標因子の既知計算を入力とし、共通の摂動と一語の検出により非分岐延長を証明。第5節には依存しない。一般の貼り合わせと別定義の絶対圏への比較は未完成。 |
 | Hodge理論 | cyclic realizationの接続とpairingを比較し、整数markingとlog nearby cyclesを加えてミラーの周期・monodromy・LMHS・mirror map・Yukawa結合を記述する。 | 未構成。compact relative VSHSの既知一般定理と、NC貼り合わせ・整数・極限への拡張を区別する。 |
 
 [Lekili–Ueda](https://arxiv.org/abs/2111.06541)と[Hacking–Keating](https://arxiv.org/abs/2503.05680)の二次元の構成が出発点である。元の因子補空間HMSの目標を中心に保ち、局所の数値的一致から実際の関手・空間・変形・整数構造の比較へ進む。大域目標を既証明の成果として扱わない。正値性、曲線中心、交叉、法束、log構造など、幾何的に検査できる条件で適用クラスを定める。双対複体が $S^3$ であるだけで鏡や平滑化を決めず、各境界にはHK25 §2のmaximal NC CY surfaceを使い、Kulikovのd-semistabilityは一律に課さない。
@@ -32,6 +32,8 @@ B側では $s_\tau=uyz(ev-\tau(y+z))$ の境界pencil、六直線束のfull stro
 **コンパクトHMSへの延長。** [主稿第3節](papers/sections/compact-smoothing.tex) でGorenstein中心におけるHochschild制限、包含を保つ中心の同値のもとでの変形次元 $b_2(X)$、有限線束族による射影平滑化の一次検出を証明した。$b_2(X)=1$ なら定理3.5の幾何入力のもとで高次変形の差を変数変換で除け、一般fiberのsmooth性からsmall relative圏での生成が従う。系3.6により自己Extの次数1,2が零で両fiberを生成する別の族も使える。通常の五座標超平面の和は105方向のため除外。[命題3.11の反例](papers/sections/compact-generation-example.tex) では六線束の生成が一般fiberで失われる。最大退化でなく、中心の $\dim HH^2\ge98$ なので定理の適用範囲外である。
 
 **中心上で検査する十分条件。** 命題3.12は、自己 $\operatorname{Ext}^2$ が零の有限族から偏極の連続冪を作る際、coneの射と直和分解の交差項に $\operatorname{Ext}^1$ 消滅を課すと、どの持ち上げも全空間を生成することを示す。例3.13で六線束の反例の一次障害を特定した。[定理5.7](papers/sections/compact-neck.tex) は中心の同値、$b_2(X)=1$、基点自由な滑らかな豊富因子、一次非自明な族、自己 $\operatorname{Ext}^{1,2}$ が零で上記条件を満たす有限個の実際のbrane等を入力とする。一般の中心でこの入力の存在は未証明である。
+
+**四重点を持つ狭義半安定退化。** [定理3.14–3.18](papers/sections/compact-diagonal.tex) は相対対角の恒等射のperfect複体を経由する倍数のイデアルを $(t^3)$ と決める。中心の同値、$b_2=1$、自己Ext条件を満たす実際の有限brane生成系等のもとで、通常の相対 $HH_3$ の鎖の還元が一次類の三乗を検出することは、非分岐性と一般fiberでの生成の必要十分条件となる。[命題3.20](papers/sections/compact-maximal-example.tex) は最大退化でも中心での生成だけからは一般には従わないことを示す。この例は変形次元が68以上である。[定理3.21・命題3.22](papers/sections/compact-bar-bound.tex) では、中心の二項積で長さを抑えて生成を証明した。五次・二重八次の鎖長の上界は51・78である。
 
 **五次と二重八次の到達点。** [主稿第4節](papers/sections/compact-fermat.tex) は論文IIの五成分・四成分の最大退化と既知のMilnor fiber HMSを使う。商と解消を同時に導来基底変更し、256個・343個の消滅球面から $\mathbb C[[q]]$ 上で小相対圏全体を $t=\psi(q)$ の引き戻しと比較した。$\psi=0$ も許す。命題4.6で六対象の合成の余核は $\mathbb C[[q]]/(\psi)$ となる。分岐を許しても $\psi\ne0$ なら一般fiberの同値に進める。命題4.8で相対一次類を一標点の円板計数に移した。[主稿第5節](papers/sections/compact-neck.tex) では有限長のStokes評価、巻数一のcapと円板の接着、有限傾斜の入力とwrapped写像の比較から $\psi'(0)\ne0$ を導く証明案を得た。[主稿第6節](papers/sections/compact-coordinate.tex) では全座標因子の既知の積から、長さ5・8の列で一次類を検出した。共通の正則な摂動で追加交点のない部分を比較し、残る係数を決めずに極小模型へ移す。四枚の補助切断を保ったまま滑らかな組に移送し、定理6.6で $\psi'(0)\ne0$ と $t=\psi(T^\lambda)$ での一般fiberの同値を得た。定理5.6と定理6.6の左辺はbounding cochain付き小相対圏の分裂閉包である。論文I・IIIの周期座標の規格化は別に照合する。
 
@@ -79,7 +81,7 @@ Brieskorn–Pham型のstack HMSと、五次・二重八次などの具体的な�
 
 ## 優先課題と具体的な着手方法
 
-1. **非分岐延長の精査と適用範囲。** 定理6.6を他の模型に移すには、追加の切断を同時に保つ条件、相対格子の核、残る変数を含む全ての完全項を消す入力列を特定する。一般の巻数一の比較については命題5.3の一標点円板からのパラメータ付き接着を零入力を含めて点検し、命題5.5では向きの線の順序と、二種類の開弦データを用いた混合円板の面ごとの整合を確認する。系4.7の $\ell M'(0)k$ の直接計算は独立した検査で、B側の $t$ 微分だけでは値を決められない。定理5.7の新しい適用には、指定した中心の同値で実際のcompact braneを認識し、偏極の連続冪までの各射と直和分解について命題3.12の消滅条件を検証する。
+1. **非分岐延長の精査と適用範囲。** 新しい中心の候補ではまず定理3.21の次数の間隔と二項積での消滅を調べる。該当すれば一般fiberの生成を別途仮定せず一次類の非零性に集中できる。定理6.6を他の模型に移すには、追加の切断を同時に保つ条件、相対格子の核、残る変数を含む全ての完全項を消す入力列を特定する。一般の巻数一の比較については命題5.3の一標点円板からのパラメータ付き接着を零入力を含めて点検し、命題5.5では向きの線の順序と、二種類の開弦データを用いた混合円板の面ごとの整合を確認する。系4.7の $\ell M'(0)k$ の直接計算は独立した検査で、B側の $t$ 微分だけでは値を決められない。定理5.7の新しい適用には、指定した中心の同値で実際のcompact braneを認識し、偏極の連続冪までの各射と直和分解について命題3.12の消滅条件を検証する。
 2. **同じdouble-star経路に対する三Floer入力。** [相対三次元模型ノート](research/relative-threefold-model.tex) の `thm:cyclic-directed-rigidity`, `sec:remaining` から始める。固定被覆の分岐transposition $(01),(01),(02),(02),(03),(03)$ を持つ経路を共通に選び、(i) toric六対象の順序・grading・Cox重みを同定し、(ii) 二因子への交叉で重み付けた平坦なminimal模型を作り、(iii) $q_a=q_b=1$ を対称なcompact coreへ移送する。二因子保存模型と対称模型のbrane比較も(iii)に含む。これができれば四つのtrace $(2,1,2,1)$ が二係数を消すため、個別のpolygon countだけに依存せずdirected代数を $A$ に同定できる。正実thimbleのopen image $\mathcal O_U$ を基準点とし、Hanlonのadapted divisionへの有限metric証明書を使って(i)を進める。標準toric primitiveの非exact性は未解消。指定stopと作用付き商を比較して定理22.1を適用する。fiberのcocore対で系22.2の消滅を検査し、像の生成、HK境界鏡、全strataの自然性へ進む。
 3. **B側で得た曲線操作とKS公式の鏡側実現。** `thm:blowup-section-compatibility` の補正三角とfirst normal jet、全strata restrictionをWeinstein surgeryの比較目標にする。最初の例では `thm:orlov-six-generators` の二cone・Koszul複体・cross RHomを実際のthimble図式へ対応させる。`thm:section-ks-kernel` により固定markingの30方向と非標識の族の像21/19/18次元を区別できたので、鏡側でそのKS像を実現する。全derived変形の同値やcyclic pairingは別に構成する。正種数中心には曲線のdg圏を保持し、CY構造・normal data・整数marking・log平滑化方向を局所段階から指定する。
 4. **実際の五次模型の部品と貼り合わせ。** 論文IIの五次節とfan証明書から、五つの三次元成分・十個の二重曲面・十個の三重曲線・五つの四重点を持つ $\partial\Delta^4$ の図式を抽出する。各成分の境界鏡を整合させ、sectorial descentで貼り、得られたWeinstein多様体を五次超曲面の滑らかな超平面補空間と同定する。座標平面内の四曲線に沿うweighted graph模型との同定は未証明であり、既存の幾何模型の検証と分けて扱う。
@@ -99,7 +101,7 @@ Brieskorn–Pham型のstack HMSと、五次・二重八次などの具体的な�
 | `research/research-notes.tex` | 論文外の有効な計算・反例・障害・着想と辞書。 |
 | `research/literature-review.md` | 三次元の相対HMS・境界・貼り合わせの一次資料、版・定理・適用範囲と残る具体的な比較。 |
 | `research/notes.md` | 現在の証明と課題の索引。「三次元の相対HMSと貼り合わせ」が主目標の再開先。 |
-| `verification/` | 数学的Pythonソース79本（78実行入口＋共用モジュール）、driver、六つのfan証明書。 |
+| `verification/` | 数学的Pythonソース80本（79実行入口＋共用モジュール）、driver、六つのfan証明書。 |
 
 四論文・二研究ノートの全六原稿をLuaLaTeX・latexmkで組版する。リポジトリ直下で `latexmk -norc -r .latexmkrc`。LuaTeX-jaとHarano AjiまたはNotoを要し、PDF・SyncTeXは `build/` に出る。Python 3.10以降と `verification/requirements.txt` の依存を用い、`python3 verification/run_checks.py --suite all` で全計算を再実行する。詳細はREADME・検証記録を参照する。依存の導入以外に旧資料・外部サービスは不要。pushとhub更新にはGitHub書込認証が必要。
 

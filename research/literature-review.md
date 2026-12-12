@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.15
+2026-12-12 / v0.16
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -546,6 +546,10 @@ $$N_{S/V_i}\otimes N_{S/V_j}\otimes\mathcal O_S(C)\cong\mathcal O_S$$
 という smoothing に必要な法束条件も確認する。この局所条件だけで大域 smoothing が存在するとはしない。GPS/GR の descent により圏を貼った後も、構成した Weinstein 多様体を指定 $X\setminus H$ と同定し、compact Fukaya と $\operatorname{Perf}(Y_0)$ の比較を別途証明する。
 
 五次は既知の LU / Nohara–Ueda 等と比較する検証例として用いる。公表価値の候補は、**指定された非toric境界を保つ相対比較、非toricな部品への拡張、または既知の特殊族を越える補空間への適用**に置く。文献に同じ主張が存在しないとの確定はまだ行っていない。
+
+### 射影的半安定中心の対数モノドロミー
+
+Taro Fujisawa, [Polarizations on limiting mixed Hodge structures, arXiv:1305.4811v2](https://arxiv.org/abs/1305.4811v2) の Theorem 5.9 (5.9.1)–(5.9.6)、Theorem 5.21、Remark 5.22、Theorem 5.29、Corollary 8.12 を使用する。標準log点上のproperなlog deformationで各既約成分がKählerであり、偏極には射影性を使う。[主稿命題3.20](../papers/sections/compact-maximal-example.tex) の中心では交叉の $H^0$ の交代複体が双対複体の複体となる。$H^3$ 上の同文献の $W$ の添字 $-3$ は重み零に対応し、$N_K^3$ は添字 $3$ から $-3$ への同型である。形式族に解析的円板の存在を仮定しない。補題3.15の留数による単元性はこの比較から独立に証明した。相対対角の分解イデアルと有限長の生成判定を同文献の定理として引用していない。これらの初出性は未確認である。
 
 ## 9. 確認範囲と、残している照合事項
 
