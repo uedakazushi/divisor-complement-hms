@@ -7,7 +7,7 @@
 \usepackage{fancyhdr}
 \setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small 最初の三次元相対鏡模型}\fancyhead[R]{\small 研究ノート v0.8}
+\fancyhead[L]{\small 最初の三次元相対鏡模型}\fancyhead[R]{\small 研究ノート v0.9}
 \fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
@@ -28,7 +28,7 @@
 \newcommand{\diag}{\operatorname{diag}}\newcommand{\disc}{\operatorname{disc}}
 \title{最初の三次元相対鏡模型\\exact Lefschetz構造・相対dg模型・directed積の有限判定}
 \author{}
-\date{2026年12月12日\quad 研究ノート v0.8}
+\date{2026年12月12日\quad 研究ノート v0.9}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -50,6 +50,7 @@ $0\oplus\mathbb U\oplus\left(\begin{smallmatrix}0&3\\3&4\end{smallmatrix}\right)
 
 B側では、境界の最初の本質的な高次積$m_4$の不変類を30次元の反標準切断空間に同定する。
 固定したambient代数と双対bimoduleのもとでは、Seidelの既知の一意性定理が適用できる。
+開部分を固定した被約SNC反標準境界を二軌道に分類し、例外因子の射で区別する。
 六線束の模型を二つのconeとKoszul複体により四対象と二対象へ変換し、
 曲線blowupにおけるdg gluing、境界pushforwardの補正三角、第一正規jetと全strataの制限を記述する。
 切断族の圏的Kodaira--Spencer写像の核はscalarとambient自己同型の方向であり、
@@ -139,6 +140,10 @@ $\kappa_s^{\mathrm{cat}}:H^0(-K_V)\to HH^2(B_s)$を構成し、その核を求�
 HKRと幾何学的な一次変形の比較には\cite[Theorem 2.5, \S4]{Toda07}を用いる。
 これは切断族の接写像の記述であり、非可換divisorの全derived deformation functorの同値、
 cyclic構造、平滑化のnearby cyclesの比較を含まない。
+
+定理\ref{thm:open-recognition}は開部分の単元による射から境界を分類する。
+既知のopen HMSに加えてどの射を追跡すべきかを系\ref{cor:open-arrow-test}が明示する。
+これは本模型の代数幾何的判定であり、初出性は未確認である。
 
 \paragraph{directed Floer比較への条件付き適用.}
 Hanlon--Hicks\cite[Corollary D, Remark 1.1]{HanlonHicks22}のtoric HMSは既知入力だが、
@@ -738,6 +743,8 @@ exact symplectic deformationをこの式から主張しない。
 局所式$ev=\tau h$のsurgeryと鏡側の部分コンパクト化の対応が、
 今後比較すべき具体的な箇所となる。
 
+\input{sections/relative-open-recognition}
+
 \section{境界のperfect圏を表すdg代数}
 \label{sec:dg}
 ここではFukaya側と比較するため、B側の生成元と構造を固定する。
@@ -899,6 +906,8 @@ ambient代数を$A$へ同定した後も、Fukaya側のnoncommutative divisor構
 quotient bimodule $P[1]=A^\vee[-2]$の標識を構成する必要がある。
 これらが得られれば、定理\ref{thm:section-m4}と系\ref{cor:boundary-uniqueness}により、
 境界の全高次構造の比較は30次元空間内のsection classの一致へ帰着する。
+別の判定として系\ref{cor:open-arrow-test}の局所化とstop removalを比較し、
+$e_1$の非可逆性で軌道を、四射の可逆性で切断の直線を検査できる。
 指定境界の標的は$euvyz-uy^2z-uyz^2$である。
 $c_a,c_b$はambientの積の補正であり、このsection classを表す二係数ではない。
 ambient係数の消滅は上記三入力を仮定した結論であり、

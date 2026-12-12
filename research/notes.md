@@ -1,6 +1,6 @@
 # 研究ノートの入口
 
-2026-12-12 / v0.8
+2026-12-12 / v0.9
 
 最初に [研究方針](../00_research_plan.md) を読む。本書は現行の数学的資料と証明の所在を示す。再開に旧bundleや過去の会話は必要ない。研究の主目的・優先課題は研究方針、実際に確認した範囲は [検証状態](verification.md) を正本とする。
 
@@ -440,6 +440,8 @@ $$
 $$
 \theta_D=euvyz-uy^2z-uyz^2\in H^0(V,3H+F).
 $$
+
+[開部分による境界認識](sections/relative-open-recognition.tex) は、同じ $U$ と四面体境界を持つ $uyz(ev-y-z)$ と $euy(vz-u(eu+y))$ を区別する。被約SNCならこれで全軌道である。局所化で $e_1$ が非可逆なら第一の型であり、これは $s\bmod e$ が8次元の商で非零という第一段の条件である。正実thimbleを頂点0へ対応させ、その局所化後のEndを $\mathbb C[U]$ と同定し、頂点1から2への唯一の矢のconeが消えないことを調べる。固定標識では $u,y,z,ev-y-z$ の各射 $g$ について $hg=s$ を第一段で解けば切断の直線が決まる。stop removalとこの極限の一致、全体scalar、対象・射の標識は未確認である。
 
 Seidelの一意性を使うには、Fukaya側のdirected代数と $A$ の同定、quotientと $P[1]$ の同定、およびnoncommutative divisor構造を先に構成する。この条件のもとでsection classが一致すれば、全高次積の各構造定数を列挙せずに境界の $A_\infty$ 構造を比較できる。directed代数については、下記の三つのFloer入力を同じdouble-star pathsとbraneの移送を保って構成すれば、三巡回対称性から二係数の消滅が従う。境界側では上記の三単項式で表される切断を30次元空間内のclassとして同定する必要があり、他の27座標の消滅を自動的に仮定しない。全境界圏の生成、cup–$i_*$、stop removal–restriction、全strataの自然性はこの代数的判定とは別の課題である。
 

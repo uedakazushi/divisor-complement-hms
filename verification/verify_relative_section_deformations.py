@@ -20,6 +20,30 @@ def main():
         for j in range(4 - q)
     ]
     assert len(basis) == len(set(basis)) == 30
+    assert sum(not m.has(e) for m in basis) == 8
+    # Test both representatives on all six base/fiber Cox charts.
+    from itertools import combinations
+    target = (u, y, z, e*v-y-z)
+    other = (e, u, y, v*z-u*(e*u+y))
+    for factors in (target, other):
+        assert set(sp.Poly(sp.prod(factors), *variables).monoms()) <= {
+            sp.Poly(m, *variables).monoms()[0] for m in basis
+        }
+        for base in (u, v):
+            for fiber in (e, y, z):
+                free = [w for w in variables if w not in (base, fiber)]
+                eq = [g.subs({base: 1, fiber: 1}) for g in factors]
+                for k in range(1, 5):
+                    for subset in combinations(eq, k):
+                        jac = sp.Matrix(subset).jacobian(free)
+                        minors = [jac[:, cols].det() for cols in combinations(range(3), k)]
+                        assert list(sp.groebner([*subset, *minors], *free)) == [1]
+    assert target[-1].subs({u: 1, z: 1, e: z}, simultaneous=True) == other[-1].subs({u: 1, e: 1})
+    a, b, c, d, f = sp.symbols("a b c d f")
+    general = e*(a*u**2+b*u*v+c*v**2)+y*(d*u+f*v)+z*v
+    shifted = general.subs(z, z-e*(b*u+c*v)-f*y)
+    assert sp.expand(shifted - (z*v + a*e*u**2 + d*y*u)) == 0
+    print("Two anticanonical forms, 180 chart tests, open equation and shear: verified")
     # Each pair is a coefficient and a differentiated variable.
     derivations = [
         (e, e),

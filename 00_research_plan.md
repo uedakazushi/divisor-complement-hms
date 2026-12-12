@@ -1,6 +1,6 @@
 # 因子補空間のHMS・圏論的復元・整数構造
 
-2026-12-12 / v0.8
+2026-12-12 / v0.9
 
 ## 研究固有の目標
 
@@ -26,6 +26,8 @@
 境界の相対SNC解消と正係数のample境界から、標準の代数的Stein構造とdeformation同値なcomplete finite-type convex構造、正則値の有限経路に沿う完全なexact平行移動、六つの実際のcompact exact Lagrangian球面とthimbleを構成した。選んだthimble全体を保つcofinal endの修正により、compact exact convex Lefschetz coreも得た。全空間のcompletionを既知open HMSの指定されたstop・polarizationと比較すること、HK境界鏡とのWeinstein同定、Floer生成は未証明である。
 
 B側では $s_\tau=uyz(ev-\tau(y+z))$ の境界pencil、六直線束のfull strong collection、16矢・14関係・84次元の代数 $A$、boundary Koszul dg模型を固定した。$H^*(B_\tau)=A\ltimes A^\vee[-2]$ の一つのdual入力を持つ $m_4$ のbar類は、$\operatorname{Ext}^3_{A^e}(A^\vee,A)\simeq H^0(-K_V)\simeq\mathbb C^{30}$ の切断 $s_\tau$ そのものであり、非零切断の境界代数は非formalである。Seidelの既知一意性定理の仮定を確認し、固定した $A,P=A^\vee[-3]$ 上ではsection classが全高次構造を標識を保つ同型まで決めることも示した。**次の中心課題は、Fukaya側のdirected代数を $A$ と同定し、noncommutative divisorのquotientとsection classを構成して、指定境界の $euvyz-uy^2z-uyz^2$ と比較することである。** canonicalなCalabi–Yau構造や標識を忘れた圏の分類は主張せず、相対HMS・cup・全strataの貼り合わせは引き続き未完成とする。
+
+**境界を認識する別の経路。** [定理13.1・系13.2](research/sections/relative-open-recognition.tex) により、開部分が $U$ である被約SNC反標準境界は $V$ 上で二軌道に分類された。次はsectionの作用によるHomの極限とstop removalを比較し、正実生成元の自己準同型環と $e_1$ の非可逆性を追う。これで指定軌道が決まり、さらに $u,y,z,ev-y-z$ の可逆性から固定座標での切断を定数倍まで決められる。全体係数の規格化と局所化の幾何的構成は残る。
 
 先行研究の版・定理・仮定・比較は [先行研究調査](research/literature-review.md)、具体的な幾何と証明は [研究ノート](research/notes.md#三次元の相対hmsと貼り合わせ) を正本とする。Hlavinka Theorem 4.16はcluster modelの境界全体のpushforwardとstop removalまで扱うが、そのquasi-affine模型に射影的な $V$ はそのまま入らない。Koževnikovのvery affine完全交叉、Bai–Haneyの条件付きintrinsic HMSも、指定した単一の滑らかな豊富因子補空間との同定を自動的には与えない。今回の対を直接扱う完成定理は調査では確認できなかったが、初出性を確定したとはしない。 Sheridan–Smith／GHHPSのrelative HMSの旧基礎条件はGanatra–Sheridan, arXiv:2511.04498とその前提文献により解消されている。MPCS・embeddedness等の幾何的条件と採用するrelative圏の範囲を保ち、古い条件付き表示を現在の未解決事項として残さない。
 

@@ -1,6 +1,6 @@
 # divisor-complement-hms
 
-2026-12-12 / v0.8
+2026-12-12 / v0.9
 
 **最初に [研究方針：00_research_plan.md](00_research_plan.md) を読む。** 現在の目標、主張の確実性、優先する次の課題をそこにまとめる。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本リポジトリのmainを、因子補空間HMSと圏論的復元に関する現行資料の正本とする。
 
@@ -15,6 +15,7 @@
 - **正則fiberと積分消滅格子。** $F_s$をK3から19本の有理曲線を除く模型として記述し、境界格子の原始性、$\pi_1(F_s)=\mathbb Z$, $H_2(F_s)=\mathbb Z^7$を証明した。HK境界鏡も同じ基本群・整数ホモロジーを持つ。torus fiberとの相対整数MHSは不変であり、実際の包含が消滅格子の等長同型 $K_T\simeq K\simeq\langle0\rangle\oplus U\oplus\left(\begin{smallmatrix}0&3\\3&4\end{smallmatrix}\right)$ を与える（格子の $U$ は双曲平面）。六消滅サイクルはrank5・原始関係一つ。B側では境界restrictionの核が六線束基底の点関係 $(-1,1,2,-2,-1,1)$ で生成され、その像の負のEuler格子が $K$ と抽象的に一致する。順序付きvanishing basisやHMS関手の同定は未証明である。
 - **六thimbleをトーラス内へ置く完全な接続。** 相対SNC解消によるcomplete exact transportに加え、閉埋込み $(a,b,W,abc,(abc)a,(abc)b,(abc)c)$ から二因子 $a=0,b=0$ を保つcomplete finite-type構造を構成した。この模型では全六thimbleとvanishing sphereが $T_M$ 内にあり、各々に $a,b,z$ のsmooth logarithmを選べる。対称な模型では $S_3$ が各sphereを保ち、$C_3$ に対するgrading・spinを整合できる。ただし二因子保存模型と対称模型は別の選択であり、標準toric primitiveや指定stopとの比較は未完成である。
 - **B側の比較代数と境界の非形式性。** $s_\tau=uyz(ev-\tau(y+z))$ はtoric五成分境界を指定四成分境界へ移す。六直線束のfull strong collectionから16矢・14関係・84次元の代数 $A$ を得る。境界Koszul dg模型の一つのdual入力を持つ $m_4$ のbar類は $s_\tau\in\operatorname{Ext}^3_{A^e}(A^\vee,A)\simeq H^0(-K_V)=\mathbb C^{30}$ で、非零切断では非formalである。Seidelの一意性定理により、固定した $A,P=A^\vee[-3]$ 上の全高次構造はsection classで標識を保つ同型まで決まる。canonicalなCY構造や標識を忘れた圏の分類は含まない。[相対模型の証明ノート](research/relative-threefold-model.tex) が再開先であり、既知のK3格子鏡対称性はDHKOPの成果と区別する。
+- **開部分と一本の射による境界の認識。** [定理13.1・系13.2](research/sections/relative-open-recognition.tex) は、固定した $V$ 上で補空間が $U$ と同型な被約SNC反標準境界を自己同型を除きちょうど二種類に分類する。いずれも双対複体は四面体境界である。開部分で $e:\mathcal O(F)\to\mathcal O(H)$ が非可逆なら、被約性やSNCを仮定せず指定境界の軌道が決まる。標識付きでは四射の可逆性が切断の直線を決める。Fukaya側の局所化・射との比較は未証明。
 - **open HMSの生成元を実際のthimbleとして認識。** $L_+=\{a,b,c>0,\ abc>1\}$ は、$r^3-r-1=0$ の正根の臨界点から正実rayへ延びるthimbleである。log座標でのproper strict convexityによって証明した。Abouzaid–Sylvanの正実生成元と一致し、既知open HMSで $\mathcal O_U$ に対応する。六対象全体やcompact側の $\mathcal O_V$、cup関手の対応はこの結果に含まない。
 - **三巡回対称性による二係数消滅。** 正交叉重みを持つdirected代数は二係数 $c_a,c_b$ の84次元PBW模型に分類される。固定被覆 $3t+(t^3-1)^{-1}$ のdouble-star経路を構成し、通常のgeneric Floer dataとcontinuationを使う固定点trace公式を証明した。同じ経路のdirected cohomology代数が対象を保ってこのPBW型に同定されれば、四つのHomの次元 $(2,1,2,4)$ とtrace $(2,1,2,1)$ が **$c_a=c_b=0$ を強制する**。これは条件付き剛性定理である。同じ経路でのtoric対象・順序・grading・Cox重みの同定、交叉重み付き平坦模型、対称なcompact coreへの特殊化・brane移送の三入力は未証明。境界の30次元section classも別の比較として残る。
 - **曲線blow-upの相対的なB側公式。** smooth curveがSNC反標準境界の一成分に含まれ、二重曲線と横断し三重点を避ける場合に、ambient pullbackと境界pushforwardの差をOrlov成分で表す自然な三角を証明した。境界切断の変換は法方向の一次jetで決まり、全surface/curve/point strataへのrestrictionも記述した。種数やtiltingの仮定は不要である。最初の例では、六線束を $\mathbb P^3$ の四対象と曲線由来の二つのconeへ明示的に変換し、点関係を $(-1,3,-3,1,0,0)$ にした。これらは既知のOrlov・Koszul公式の具体化であり、鏡側のsurgeryは未構成である。
