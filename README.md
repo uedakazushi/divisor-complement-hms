@@ -1,6 +1,6 @@
 # divisor-complement-hms
 
-2026-12-12 / v0.19
+2026-12-12 / v0.20
 
 **最初に [研究方針：00_research_plan.md](00_research_plan.md) を読む。** 現在の目標、主張の確実性、優先する次の課題をそこにまとめる。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本リポジトリのmainを、因子補空間HMSと圏論的復元に関する現行資料の正本とする。
 
@@ -16,6 +16,7 @@
 - **五次・二重八次の平滑化。** [定理4.1](papers/sections/compact-fermat.tex) は既知のMilnor fiber HMSと論文IIの解消を使い、256個・343個の消滅球面から小相対圏全体の分裂閉包を $\mathbb C[[q]]$ 上で比較する。[第5節・定理5.6](papers/sections/compact-neck.tex) に、相対一次類の非零性から $\psi'(0)\ne0$ と $t=\psi(T^\lambda)$ での滑らかなfiberへの同値を導く証明案を記した。有限長の円筒で因子上の軌道への分裂を排除し、compactな境界条件に制限してwrapped写像と比較する。新しい解析部分は接着と向き、混合データの整合を含め精査中。二例の中心の同値を局所貼り合わせから構成する課題は残る。
 - **二例での非分岐延長。** [主稿第6節・定理6.6](papers/sections/compact-coordinate.tex) は全座標因子でのSheridan–SmithとGHHPSの計算を使う。一因子の圏の円板に追加の交点数を記録し、その全てが零の項だけを共通の摂動で比較する。長さ5・8の積で相対一次類の非零性を検出するので、定理4.1の $\psi$ は可逆である。$t=\psi(T^\lambda)$ で、指定した解消族の一般fiberとbounding後の小相対圏の分裂閉包の同値を得る。第5節の解析的証明案には依存しない。[検算](verification/verify_coordinate_word.py) は次数条件と球面木の次元式の有限部分を扱う。
 - **二例の絶対Fukaya圏。** [定理7.11–注意7.16](papers/sections/compact-absolute.tex) では五次・二重八次について、AFOOOの絶対圏で生成系を含む横断的な有限族を扱う。順序付きコピーで零次を比較し、6・9球面の列で一次を検出する。消滅球面がsplit生成し、$t=\psi_{\mathrm{abs}}(T^\lambda)$ で指定平滑化の一般fiberに対応する。定理7.15では中心の同定を選び、小相対変形との比較を $\chi(q)=q+O(q^2)$ とした。法 $q^2$ では変数を固定できる。正則性の局所化、標点の極限、向きの線の照合は新たに書いた証明であり、独立の精査を要する。一般の最大退化からの貼り合わせは残る。
+- **六次・十次の平滑化。** [主稿第8節](papers/sections/compact-stack.tex) は有限群商上の対角とHochschild鎖から一般fiberの生成を示す。250個・324個の消滅球面を使い、商の中心で比較してから一般fiberの滑らかな射影的解消に移す。定理8.5は小相対圏と第7節の有限族の絶対圏で非分岐の基底変更を与える。絶対側の解析的比較は第7節と同じ精査を要し、十次では指数二を含むLekili–Uedaの定理文を用いる。
 - **六対象による判定。** 合成行列は五次で $5\times8$、二重八次で $6\times13$。余核が $\mathbb C[[q]]/(\psi)$ となるので、一般点で全射なら平滑化へ進める。[検算](verification/verify_fermat_smoothing.py) はB側の全極大小行列式を確認する。相対Floer積自体の計算は残る。[命題3.11](papers/sections/compact-generation-example.tex) は特殊fiberでの生成だけでは足りない理由を示す別のSNC例である。
 - **五次の中心の選別。** 通常のスキームとして五つの座標超平面を合わせただけでは一次変形が少なくとも105方向あり、滑らかな五次と超平面切断に必要な1方向と矛盾する。有限群商・半安定化後の中心は対象外である。
 - **三次元相対HMSの最初の部品。** $Y=\operatorname{Bl}_C\mathbb P^3$、$C=\{x_0=0,x_1+x_2+x_3=0\}$、$D$ は四座標平面のstrict transformの和。境界の整数格子から $H^2(D;\mathbb Z)\simeq\mathbb Z(0)\oplus\mathbb Z(-1)^2$ の分裂を確認し、Hacking–KeatingのTheorems 2.22, 2.52による境界HMSを適用できる。入力となる開部分 $U=Y\setminus D\simeq\{uv=1+x+y\}\subset\mathbb A^2\times\mathbb G_m^2$ の開鏡は既知で、$M=\{(a,b,c,t)\in\mathbb A^3\times\mathbb G_m:abc=1+t\}\simeq\mathbb A^3\setminus\{abc=1\}$。[Gammage, arXiv:2105.12863v2](https://arxiv.org/abs/2105.12863v2), Theorem 1.2のstable polarizationのもとで $\mathcal W(M)\simeq\operatorname{Coh}(U)$ を得る。

@@ -6,7 +6,7 @@ from itertools import product
 from fractions import Fraction
 from math import comb, prod
 
-from verify_coordinate_word import EMPTY, E0, SUBSETS, coefficient, in_lattice
+from verify_coordinate_word import EMPTY, E0, FERMAT_DATA, SUBSETS, coefficient, in_lattice
 
 
 def test_word(d):
@@ -58,7 +58,7 @@ def test_word(d):
 
 def test_weights():
     # 作用補正が、中間に自己射を含む場合も辺ごとに相殺されること。
-    for k in range(2, 9):
+    for k in range(2, 11):
         c = [Fraction((-1)**i*(2*i+1), 11) for i in range(k)]
         lam = Fraction(5, 3)
         out = Fraction(1, 2)
@@ -152,7 +152,7 @@ def test_normalization(h):
 
 def test_signs():
     # 一項を正規化した符号について、全ての二頂点木の比が等しい条件を解く。
-    for bound in (5, 8, 12):
+    for bound in (5, 6, 8, 10, 12):
         solutions = []
         for rest in product((-1, 1), repeat=bound-1):
             s = (None, 1) + rest
@@ -165,10 +165,9 @@ def test_signs():
 
 
 if __name__ == "__main__":
-    test_word((5,)*5)
-    test_word((8, 2, 8, 8, 8))
+    for powers, _, _ in FERMAT_DATA:
+        test_word(powers)
+        test_normalization(powers[0])
     test_weights()
     test_orientation()
-    test_normalization(5)
-    test_normalization(8)
     test_signs()

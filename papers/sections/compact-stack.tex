@@ -1,0 +1,442 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.20
+\section{有限群商の平滑化と六次・十次の比較}\label{sec:compact-stack}
+
+六次と十次の標準鏡には、同じパラメータのまま狭義半安定な
+スキーム模型を取ることに整数モノドロミーの障害がある。
+そこで中心の有限群作用を保って比較する。
+まず、四重点での三次積の計算を使わずに生成を証明する。
+特殊化が零になり得る対角の類を扱うため、長さを制限した鎖から来る
+像が$t$進位相で閉じていることを使う。
+
+\subsection{一般fiberの恒等射を有限長の鎖で検出する}
+
+$R=\C[[t]]$, $K=\C((t))$, $R_n=R/(t^n)$とする。
+$Z$は$R$上射影的平坦なスキーム、$G$はその上に$R$線型に作用する有限群、
+$\mathfrak Z=[Z/G]$とする。$Z_K$は滑らかで純次元三、
+$G$不変な体積形式を持つと仮定する。
+中心の特異点の型および全空間の正則性には条件を置かない。
+
+\begin{theorem}[有限群商での生成]\label{thm:quotient-generation}
+$E\in\Perf(\mathfrak Z)$の制限$E_0$が$\Perf(\mathfrak Z_0)$をsplit生成するとする。
+$A=R\Hom(E,E)$、$B=H^*(A\otimes_R^L\C)$とおく。
+$B$に隣り合う二次数が同時には現れず、ある$N$について
+$\HH_{d,d-3}^{(2)}(B)=0$ が全ての$d>N$で成り立つなら、
+$E$は全空間および一般fiberでsplit生成する。一般fiberでの生成は
+任意の体拡大後にも成立する。
+\end{theorem}
+\begin{proof}
+\paragraph{相対対角とその引き戻し.}
+$P=\mathfrak Z\times_R\mathfrak Z$、$\delta\colon\mathfrak Z\to P$を対角、
+$D_\Delta=\delta_*\mathcal O_{\mathfrak Z}$、
+$Q=E^\vee\boxtimes_R E$とする。$\delta$は有限であり、
+$D_\Delta$を$Z\times_R Z$へ引き戻すと各群元のグラフの構造層の直和となる。
+K\"unneth公式と射影公式から
+$R\Hom_P(Q,Q)\simeq A^e$、$R\Hom_P(Q,D_\Delta)\simeq A$である。
+$A$は$R$上perfectである。
+以下で使う準連接複体の大域切断は、被覆スキームの有限affine被覆の
+\v{C}ech複体と平均による不変部分で計算できる。とくに直和と可換であり、
+平坦な族での各$R_n$および$K$への導来基底変更とも可換である。
+
+定理\ref{thm:diagonal-generation}と同じbar解像による評価
+$v_d\colon B_d\to D_\Delta$とその帰納極限$v$を取る。
+$B_d\in\operatorname{thick}(Q)$である。特殊fiberで$Q_0$は
+非有界準連接導来圏を生成する。実際、$G$線型化した豊富線束は
+豊富線束の全ての群移動のtensor積で得られる。その全冪に正則表現を
+掛けたものは忘却との随伴から生成し、外積でも同じ議論が使える。
+$E_0^\vee$も生成するのでこれらの外積は$\operatorname{thick}(Q_0)$に入る。
+従って$R\Hom(Q_0,v|_{t=0})$がbar解像の増大による同型であることから、
+$v$の特殊fiberへの制限は同型である。$R_n$のfiltrationにより各$R_n$上でも同型となる。
+
+$R\Gamma L\delta^*$を施すと得られる射は
+\[
+   \operatorname{CC}_*(A/R)\longrightarrow
+          C_\Delta=R\Gamma(\mathfrak Z,L\delta^*D_\Delta).
+\]
+実際、$R\Gamma L\delta^*Q\simeq A$を両側加群のbar解像に入れたものが
+左辺の長さに関して直和を取るHochschild鎖である。
+この射は各$R_n$への導来還元で擬同型となる。
+$L\delta^*D_\Delta$は上に有界で各cohomology層が連接である。
+射影性と大域切断の有限cohomological dimensionから
+$H^i(C_\Delta)$は各$i$で有限生成$R$加群である。
+
+\paragraph{長さを制限してから精度を上げる.}
+$A$を有限自由な極小模型に移す。実際、DVR上のperfect複体の可縮な対を
+取り除けば微分は法$t$で零となり、隣接次数の仮定から微分は零となる。
+射影的なdg模型からのhomotopy transferを使い、基底変更にも同じ収縮を使う。
+この曲率零の模型のHochschild鎖で長さ$N$以下の部分複体を$V$とする。
+$V$は有界有限自由である。$H=H^{-3}(C_\Delta)$とし、
+$W=\operatorname{im}(H^{-3}(V)\to H)$とおく。
+
+任意の$z\in H$と$n\ge1$について$z\bmod t^n$の逆像を鎖で取る。
+定理\ref{thm:length-generation}の証明と同じく、最大長$d>N$の部分は
+$b_2$で閉じており、内部次数$d-3$の複体は法$t^n$でも長さ$d$で完全である。
+長さ$d+1$の原始元の全微分を引いて長さを下げる。
+従って各$n$で$V\otimes_R R_n$に代表がある。
+
+$t^e$が$H^{-2}(V)$のtorsionを殺すとし、任意の$m\ge1$に対し$n\ge m+e$と取る。
+代表を持ち上げた$x\in V^{-3}$について$dx=t^n y$と書くと
+$dy=0$、$t^e y=dw$である。よって$x-t^{n-e}w$は$R$上のcycleである。
+その像は法$t^m$で$z$と同じ像を持つので、
+$t^m$倍の三角から$z\in W+t^m H$となる。
+$H/W$は有限生成だからKrullの共通部分定理により$W=H$である。
+
+\paragraph{対角の分裂.}
+一般fiberで任意のperfectな核$L$に対し、自然に
+\[
+ H^{-3}R\Gamma L\delta_K^*L
+       \simeq\Hom_{P_K}(D_{\Delta,K},L)
+\]
+となる。実際、被覆上の各グラフは余次元三の正則埋込みで、
+法束の行列式は不変体積形式で自明化される。Koszul双対を取り不変部分に降ろせばよい。
+$D_{\Delta,K}$自身もperfectであり、ある$a\ge0$に対して
+$t^a 1_{D_{\Delta,K}}$に対応する類は$H$から来る。
+$W=H$より直和を取る鎖から来るので、ある有限な$d$で
+$H^{-3}R\Gamma L\delta^* B_d$の元がこの類に写る。
+$d$は幾何的なbar模型での長さで、転送後の$N$と同一視しない。
+双対性により$D_{\Delta,K}\to B_{d,K}$と$v_{d,K}$の合成が
+$t^a 1_{D_{\Delta,K}}$となる。従って対角は直和因子となり、核を作用させて
+$E_K$の生成を得る。この分裂は体拡大でも保たれる。
+
+いまや$Q$が両fiberで生成するので$v$は両fiberで同型である。
+そのcone上で$t$は可逆であり、局所化すると零なので$v$は同型である。
+$M\in\Perf(\mathfrak Z)$に核を作用させれば、$M$は
+$\operatorname{thick}(E)$の対象の逐次homotopy colimitとなる。
+ここでは$R\Hom(E,M)$が$R$上perfectであることを使った。
+$M$のcompact性により恒等射は有限段を経由し、全空間での生成も従う。
+\end{proof}
+
+\begin{lemma}[群作用を保つ持ち上げ]\label{lem:equivariant-lifts}
+上記の族で$P_0\in\Perf(\mathfrak Z_0)$、
+$\Ext^{1,2}_{\mathfrak Z_0}(P_0,P_0)=0$なら、
+$P_0$には全空間上のperfectな持ち上げがあり、特殊化を固定して
+同型を除き一意である。
+\end{lemma}
+\begin{proof}
+$R_n$までの持ち上げを固定し、まず被覆スキームで
+\cite[Theorem~3.1.1, Corollary~3.1.2]{LieblichComplexes}を使う。
+障害類は自然性から$G$不変である。有限群の不変部分は完全なので
+被覆上の$\Ext^2$の不変部分は商での$\Ext^2$に一致し、従って障害は零である。
+$R_n$への制限の同型を付けた持ち上げの同型類は
+被覆上の$\Ext^1$に$(t^n)/(t^{n+1})$を掛けた空間のtorsorである。
+$G$はアフィンに作用するから、一つの軌道の重心を取れば不変な同型類がある。
+
+その代表に各群元について指定された同型の持ち上げを選ぶ。
+$R_n$上で恒等となる自己同型群は$1+I$の形である。
+実際、$I$は自己射を還元する写像の核で、射は$t^n$倍の特殊fiberを
+経由し、そこへの制限も零なので$I^2=0$である。
+従って合成のずれは加法群$I$に値を持つ二次群cocycleであり、
+$H^2(G,I)=0$により同型を修正して消せる。
+導来圏でのこの線型化は商のperfect対象を与える。
+実際、忘却した対象の全ての移動の直和を誘導対象とし、
+線型化で各成分を同一視して平均する冪等元を取る。
+商での射は不変射なのでこの冪等元は商で分裂し、
+その像を忘れると元の線型化付き対象となる。
+
+得られた系を被覆上で\cite[Proposition~3.6.1]{LieblichComplexes}により代数化する。
+命題\ref{prop:lift-generation-steps}の剰余体判定によりperfectである。
+二つのperfect対象間の導来Homを$J$とすると
+\[
+ H^0(J)\simeq\varprojlim_n H^0(J\otimes_R^L R_n).
+\]
+実際、$J$は$R$上perfectで、右辺の各段に現れる
+$H^1(J)[t^n]$の遷移写像は$t$倍であり逆極限で消える。
+従って同型とその関係も代数化でき、上と同じ分裂を使える。
+二つの持ち上げの間では商での導来Homの$H^1$が
+特殊化と中山の補題から零になるので、指定した中心の同型を持ち上げられる。
+そのconeは固有性により零である。
+\end{proof}
+
+\subsection{標準鏡の商と滑らかな一般fiber}
+
+以下の二行を扱う。$w_0=1$、$a_i=h/w_i$ $(i>0)$、
+$\mu=\prod_{i>0}(a_i-1)$とする。
+\[
+\begin{array}{c|c|c|r|r|r}
+h & (w_1,w_2,w_3,w_4)&(a_1,a_2,a_3,a_4)& |G|&\mu& N\\ \hline
+6 &(2,1,1,1)&(3,6,6,6)&108&250&60\\
+10&(5,2,1,1)&(2,5,10,10)&100&324&96
+\end{array}
+\]
+$G=\ker(\prod_{i>0}\boldsymbol\mu_{a_i}\xrightarrow{\prod}\boldsymbol\mu_h)$は
+$x_0$を固定し、$x_i$に対角的に作用する。$R$上で
+\[
+ F_t=\sum_{i>0}x_i^{a_i}+x_0x_1x_2x_3x_4+t x_0^h,\qquad
+ Z=(F_t=0)\subset\Pp(w)_R,\qquad \mathfrak Z=[Z/G]
+\]
+とする。重み付き射影stackで慣性のある点は重みが一より大きい
+座標の点だけで、純冪の項により$Z$はこれらを避ける。
+従って$Z$は射影スキームで$\mathcal O_Z(1)$は可逆である。
+各fiberで正則切断なので平坦であり、随伴公式と積条件から
+一般fiberに$G$不変体積形式を得る。構造層の超曲面完全列と
+重み付き多項式環の中間局所cohomologyの消滅から
+$H^1(\mathcal O_{Z_0})=H^2(\mathcal O_{Z_0})=0$である。
+
+\begin{lemma}[一般fiberでのスキーム模型]\label{lem:generic-toric}
+$\mathfrak Z_K$は滑らかであり、商の粗空間の滑らかな射影的crepant解消
+$\mathcal Y_K$との間に、体拡大にも延びる同値
+$\Perf(\mathfrak Z_K)\simeq\Perf(\mathcal Y_K)$がある。
+この$\mathcal Y_K$は標準鏡の最大退化の一般fiberである。
+\end{lemma}
+\begin{proof}
+全ての座標点は$Z_K$の外にある。真の座標層では残った純冪の和が
+零点を横断的に切る。稠密トーラスでは$x_0=1$として$P'=\prod_{i>0}x_i$とおくと、
+臨界点の条件は$a_i x_i^{a_i}=-P'$であり、各式の$w_i$乗を掛けて
+$(P')^h=(-P')^{h-1}/\prod_{i>0}a_i^{w_i}$となる。
+従って$P'$は非零定数であり、$t=-P'/h$は$K$では成立しない。
+
+$\mathfrak P=[\Pp(w)/G]$からトーラス固定点を全て除いた開部分を
+$\mathfrak P^\circ$、その粗空間を$P^\circ$とする。
+補題\ref{lem:fermat-relative-ambient}の安定化群の計算は
+$a_iw_i=h$と$\sum_{i>0}w_i=h-1$だけを使う。従って$\mathfrak P^\circ$は
+余次元一で慣性のないcanonical stackである。
+反標準線束$\mathcal O(h)$は粗空間に降り、扇の各錐はGorensteinである。
+残っている錐は次元三以下なので、高さ一の格子点を順に星状細分すれば
+射影的crepant解消$\widetilde P^\circ\to P^\circ$を得る。
+実際、各操作は射影的であり、共通面の細分も同時に行われる。
+高さ一の断面は最後には原始線分または空格子三角形に分かれ、
+後者はPickの公式によりunimodularである。
+
+この細分での$F_t$の引き戻しの零点を$\mathcal Y_K$とする。
+各軌道から像の軌道への写像は滑らかであり、上で示した横断性から
+零点は滑らかで例外因子を余分に含まない。粗超曲面は射影的なので
+その上で射影的な$\mathcal Y_K$も射影的である。crepant性は随伴公式による。
+補題\ref{lem:fermat-relative-ambient}と同じく、準射影的な二つのambientに
+\cite[Theorem~3.1]{BP10}を適用し、粗空間上で線型な同値を$K$に延ばし、
+降下した切断の零点へ導来基底変更する。両側で非零因子を切っており、
+通常の零点のperfect圏の同値となる。
+
+これは論文II\cite[標準鏡の実整数モノドロミーの節]{CompanionII}の
+全Greene--Plesser商と同じ$t$の族である。同稿の計算で三次モノドロミーは
+非零、自由整数格子での指数$\kappa$は順に$3,1$である。
+ここで固定点を除く操作は一般fiberだけに施した。
+中心の$[1:0:0:0:0]$を含む商の上で同じ解消があるとはしていない。
+\end{proof}
+
+\subsection{実際の球面の持ち上げと一次類}
+
+A側で$X$を$\Pp(w)$内のFermat超曲面
+$x_0^h+\sum_{i>0}x_i^{a_i}=0$とし、$D=(x_0=0)|_X$、
+$[\omega]=\lambda[D]$、$\lambda>0$とする。
+以下では重み付き射影空間の特異点を避ける滑らかな超曲面と
+滑らかな重み一の切断の組への連結な変形も許す。
+$U=X\setminus D$のFermat代表は変数の定数倍を除いて
+$\sum_{i>0}x_i^{a_i}=1$である。Milnor fiberの球面のbouquetによる
+記述とGysin完全列から$H^1(U)=H^2(U)=0$、$b_2(X)=1$となる。
+正の計量の対数ポテンシャルは$D$に近いところで一様に臨界点を持たず、
+滑らかな道上で大きい正則レベルのLiouville領域を連続に取れる。
+従って補集合の計算はFermat代表で行ってよい。
+
+\begin{proposition}[中心での比較と生成]\label{prop:weighted-central}
+分裂閉包で包含を保つ整数次数付き同値
+\[
+ (\W(U),\F_{\mathrm{ex}}(U))\simeq
+ (D^b_{\mathrm{coh}}(\mathfrak Z_0),\Perf(\mathfrak Z_0))
+\]
+を取れる。$\mu$個の消滅球面の像は$\mathfrak Z$へ持ち上がり、
+全空間と一般fiberをsplit生成する。その上で$\HH^2$は中心で一次元であり、
+$t$による一次変形はその生成元である。
+\end{proposition}
+
+\begin{proof}
+\paragraph{用いる中心の定理.}
+$\sum_{i>0}w_i=h-1$なので追加重みは$1$である。
+Brieskorn--Phamに対する\cite[Theorem~6]{LU26}と正の追加重みでの
+Orlov対応\cite[\S\S1.4,4]{LU22}を使う。
+重み付きスカラーで$x_0$への作用を除いた群は上記の$G$であり、
+積の符号は$x_0$の符号で変更できる。
+包含については\cite[Theorem~6.11, \S8]{LU22}と
+\cite[arXiv版Proposition~4.4]{LU26}による有限値の加群の記述を使い、
+compact対象に表現可能加群を対応させる。
+ここで引用しているのは指数二も含む定理文である。
+\cite{LU26}のarXiv版Proposition~4.3の直前の制限$p_i>2$は
+十次では満たされないため、その箇所の議論単独から十次を導かない。
+以下の生成系にも同命題のpantsの持ち上げを指定する必要はない。
+
+$\check d_0=1$なので\cite[(6.14)--(6.19)]{LU22}から
+distinguished basisの消滅球面はcompact側をsplit生成する。
+命題\ref{prop:gorenstein-hh-restriction}の証明はここでも使える。
+実際、Gorenstein双対は被覆で計算して群作用を付ければよく、
+perfect対象のcompact生成性は定理\ref{thm:quotient-generation}の証明で確認した。
+従って系\ref{cor:central-hh-rank}と同じく$\dim\HH^2=1$である。
+
+\paragraph{次数と積.}
+\cite[Theorem~1.1, \S3]{FU11}で計算される消滅球面の列を使う。
+有向部分のcohomologyは各因子内で隣接頂点間の次数一の矢のみを持つ
+単位的な代数の次数付きtensor積である。各因子で長さ二の積は零である。
+頂点$\mathbf i=(i_1,\ldots,i_4)$の対象を$[\sum i_j]$だけずらすと、
+有向部分の全ての射は次数零になる。この代数を$C'$とする。
+定義から有向部分では異なる頂点の前向きの全Floer群を計算している。
+各球面の自己射は次数$0,3$にあり、逆向きは三次元双対により次数三である。
+中心の反標準方程式と積条件から双対化層は同変に自明なので、
+Serre traceは次数三の部分を$C'$の双対両側加群に同定する。
+次数六はないので総代数は
+\[
+                      B=C'\oplus(C')^\vee[-3]
+\]
+である。
+
+\paragraph{長さの評価.}
+$C=\bigotimes_{i=1}^4 C_{a_i-1}$とする。
+$C'$はこの道代数の積と導来Morita同値である。
+実際、一因子の単純加群$S_i$は$i<a-1$で解像$P_{i+1}\to P_i$を持ち、
+$S_{a-1}$は射影的である。従って外積単純加群$S_{\mathbf i}$の間の
+Ext代数は上の有向部分と一致する。異なる因子の積の符号も
+解像のtensor積のKoszul符号である。
+$\bigoplus S_{\mathbf i}[\sum i_j]$は単純加群を全て含むshiftの和で生成し、
+次数零以外の自己Extがなく、その自己射代数が$C'$である
+（左右を逆に取るときは全ての箙の向きも逆にする）。
+
+命題\ref{prop:dynkin-length}の双対因子数$l$による分解は任意の$C'$で成り立つ。
+そこでの$U_l$はこの導来Morita同値で変わらない。
+実際、同値と逆同値の両側加群を両端に付ければ、
+Serre関手を表す$C^\vee$は$(C')^\vee$になる。
+これは有限射影加群上のHomの双対を取る公式をtilting複体の二項間に
+適用して得る両側加群の同型である。$l$乗の間の逆の対を消し、
+両端もtraceで巡回して消せばよい。最後の巡回同型は
+二つの代数に対する両側barを一周に並べて切る位置を変えることで得られる。
+従って同命題の下界$b_{a_i}(l)$をそのまま使える。指数二では$b_2(l)=0$である。
+$f(l)=\sum_i b_{a_i}(l)-2l$と書くと、
+$\sum_i(1-2/a_i)=2+2/h$より$f(l+h)=f(l)+2$である。最初の一周期は
+\[
+ \begin{array}{c|rrrrrrrrrr}
+ h\backslash l&0&1&2&3&4&5&6&7&8&9\\ \hline
+ 6&0&-2&0&1&2&4\\
+ 10&0&-2&-1&0&1&1&1&2&3&4
+ \end{array}
+\]
+となる。従って$f(l)\le4$を許す最大の$l$は$19,31$であり、
+$d=3l+3$の上界は表の$N$である。
+各球面の像を補題\ref{lem:equivariant-lifts}で持ち上げ、
+定理\ref{thm:quotient-generation}を適用すると生成を得る。
+
+\paragraph{平滑化の一次類.}
+注意\ref{rem:fermat-path-ks}をこの二行で適用する。
+具体的には重み$0$から$h$までの線束に全指標の捻りを付けて持ち上げに併合する。
+各変数$x_j$の乗法では重みを$w_j$増やし、指標をその変数の指標だけ変える。
+$F_0$の五つの道は全て$\mathcal O$から自明指標の$\mathcal O(h)$に至る。
+中心で生成系へのHochschild制限はMorita同型である。
+従って生成系上で一次類が零なら併合した圏でも零である。
+自己$\Ext^1$が消えるので、極小模型で自明化のarity zeroは零となり、
+arity一、二の式から次数零の矢を関係を保って法$t^2$へ持ち上げられる。
+ところが$F_0=-t x_0^h$であり、各道の一つの矢を一次補正で置き換えた項は
+中心の$[1:0:0:0:0]$で消える。十次の$x_1^2$でも少なくとも一つ$x_1$が残る。
+$t$の係数を中心の切断としてこの点で評価すると$-1=0$になり矛盾する。
+\end{proof}
+
+\subsection{非分岐の比較}
+
+\begin{theorem}[六次・十次の平滑化]\label{thm:weighted-comparison}
+上の滑らかな組で$R_q=\C[[q]]$とし、全座標因子の入力として
+式\eqref{eq:coordinate-input}を使う。$q$は$D$との交点数を記録する。
+$\psi,\psi_{\mathrm{abs}}\in qR_q$があり、
+$\psi'(0)=\psi_{\mathrm{abs}}'(0)\ne0$と選べる。
+定理\ref{thm:proper-relative-generation}の小相対圏について
+\[
+ D^\pi\mathcal C_{R_q}
+ \simeq \Perf(\mathfrak Z\times_{t\mapsto\psi(q)}\Spec R_q)
+\]
+となる。補題\ref{lem:generic-toric}のスキーム模型を使い、
+定理\ref{thm:coordinate-extension}および第\ref{sec:compact-absolute}節の
+それぞれの係数体と圏に対して
+\begin{align*}
+ D^\pi\F^{\mathrm{sm}}(X,D;\Lambda^{\mathrm{sm}})^{\mathrm{bc}}
+  &\simeq\Perf(\mathcal Y_K\times_{K,\,t\mapsto\psi(T^\lambda)}
+                     \Spec\Lambda^{\mathrm{sm}}),\\
+ D^\pi\F_{\mathrm{abs}}(X;\Lambda)
+  &\simeq\Perf(\mathcal Y_K\times_{K,\,t\mapsto\psi_{\mathrm{abs}}(T^\lambda)}
+                     \Spec\Lambda)
+\end{align*}
+を得る。いずれも六次で250個、十次で324個の消滅球面がsplit生成する。
+第二式はこの生成系を含む横断的な有限拡大での主張である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{座標の検査.}
+第\ref{sec:compact-coordinate}節で順に$d=(6,3,6,6,6),(10,2,5,10,10)$とする。
+$M=\sum_i\Z d_i e_i+\Z\mathbf1$に対し、単体の点は頂点と$\mathbf1$、
+さらに十次だけ$(2,0,2,2,2)$である。
+実際、$s=1,\ldots,h-1$について各剰余の最小非負代表を使うと、
+$\sum_i(s\bmod d_i)/d_i$は順に
+\[
+ (1,2,2,3,4),\qquad (1,1,2,2,2,2,3,3,4)
+\]
+であり、$s=0$からは頂点を得る。追加点はfacetの内部である。
+従って$\Xi_0$は五頂点で、重みの対ごとの互いに素性から特異点は
+固定点に限られ、MPCS条件を満たす。
+各座標因子の正の倍数は非常に豊富にでき、補集合に対応する各面の
+絶対類への像は同じ半直線なので、正象限についてのnice条件も同じである。
+従って\cite[Proposition~3.5, \S3.4]{GHHPS}と\cite[\S3]{SSGP}の
+第\ref{sec:compact-coordinate}節冒頭の入力を使う。
+
+$G_c=\Z^I/M$の位数は$648,1000$で、$[e_0]$の位数は$h$である。
+$[e_J]\in\langle[e_0]\rangle$なら、$i>0$で$\mathbf1_{i\in J}$は
+共通の$s$の法$d_i$での像である。$i>0$にも$d_i=h$があるので
+これらは全て同じ$0$または$1$である。
+従って$J=\varnothing,I,\{0\},I\setminus\{0\}$だけであり、
+最初の二つだけが$[e_J]=0$を満たす。特に持ち上げは埋込み球面である。
+
+\paragraph{相対一次類.}
+十次で重み一の線形系には$x_0=x_3=x_4=0$、$x_1^2+x_2^5=0$に
+基点がある。命題\ref{prop:coordinate-face}では$D$の正の計量を使い、
+補助切断は$h$の十分大きい倍数$m,m_i$で$mD,m_iD_i$の近くに取る。
+補題\ref{lem:coordinate-transport}でも$D$を保ち、近くの三枚には
+$mD$近傍の一般の重み$m$の切断を使う。高い倍数でのBertiniにより
+$D$も含めた全交叉を横断的にでき、同じ多項式を近くの組に制限できる。
+$D$を動かす場合は重み一の座標を先に取り直せる。
+これで同補題の法線速度の同時指定と襟の比較が使える。
+補助切断との交点数は$ma_0$または$m_i a_i'$である
+（ここで$a_i'$は座標因子との交点数）。指数はあくまで$a_0$であり、
+この操作で面積変数を取り替えることはない。
+
+命題\ref{prop:coordinate-face}で用いた次元評価は複素次元三、
+絶対球面の正の交点数、追加因子との交点数の非負性によるので同じである。
+補題\ref{lem:coordinate-model}で重み$0,e_0$を比較する。
+式\eqref{eq:coordinate-degree}の各$d_i-2$は非負であり、
+命題\ref{prop:coordinate-word}の不等式はそのまま成立する。
+従って$[e_0]$をたどる長さ$6,10$の語で相対一次類は非零である。
+この球面と消滅球面の和集合から後者へのHochschild制限は
+命題\ref{prop:weighted-central}によりMorita同型である。
+
+\paragraph{形式比較と全対象.}
+中心で消滅球面の自己射の次数一、二は消える。曲率を消し、
+定理\ref{thm:compact-smoothing-criterion}の帰納法を用いる。
+命題\ref{prop:weighted-central}により各段の差の類は
+$t$の一次類のスカラー倍であり、$\psi$の次の係数を選んで消せる。
+一次では両側非零なので$\psi'(0)\ne0$である。従って完備環の同型となり、
+同命題の全空間生成を保つ。
+
+定理\ref{thm:proper-relative-generation}の証明は商でも成立する。
+実際、制限Yoneda加群を表す準連接対象を被覆スキームに引き戻し、
+その上の豊富線束の冪で捻って大域切断を取る。
+これは商で誘導対象からの導来Homを取ることなので$R_q$上perfectである。
+被覆の射影埋込みと射影空間の対角解像で有界連接性を得る。
+中心での表現対象は生成性によりperfectであり、被覆上の剰余体判定と
+固有性から全体でもperfectとなる。perfect性は被覆で検出できる。
+最後は同定理のconeと中山の補題で小相対圏の全対象を得る。
+$q=T^\lambda$で基底変更し、補題\ref{lem:generic-toric}を使うと
+滑らかな射影スキームのperfect圏を得る。従って滑らかな部分圏による
+\cite[Theorem~1.12]{GaSh25}の生成も適用できる。
+
+\paragraph{独立に定義された絶対圏.}
+定理\ref{thm:absolute-fermat}の比較で、終点を始点の小さい
+Hamiltonian像とした相異なる$7,11$個の球面を取る。
+上の部分集合の検査により補題\ref{lem:ordered-word}の前向きHomは
+距離$1,h-1,h$だけで非零である。同じ入出力の交点数の差は
+$\Z w$であり、$w_0=1$なので重み$0,e_0$だけで必要な二係数が決まる。
+命題\ref{prop:absolute-weights}、補題\ref{lem:ordered-regular}、
+命題\ref{prop:sign-explicit}の議論は固定した有限列と上記の横断的な補助切断に適用する。
+二つの領域での順序付き比較と補題\ref{lem:ordered-recovery}により、
+消滅球面上で中心の同定と一次類の非消滅を得る。
+既にB側の生成と一次非零性があるので、同じ形式比較と
+補題\ref{lem:absolute-generation}から絶対圏の結論が従う。
+さらに命題\ref{prop:finite-joint}と定理\ref{thm:absolute-tangent}の証明で
+上の列を先頭に固定すれば二つの一次係数を同じにできる。
+従って消滅球面上の二変形を結ぶ変数変換は
+$\psi^{-1}\circ\psi_{\mathrm{abs}}=q+O(q^2)$となる。
+\end{proof}
+
+ここで全空間上の比較は商と行い、滑らかなスキームとの比較は
+$t$を逆にしてから行った。このため、厳密な半安定模型のための分岐と
+HMSの係数変更は別々に扱える。一般の最大退化については、
+中心の包含を保つ同値、実際のbraneの生成系、相対一次類の検出がなお必要である。

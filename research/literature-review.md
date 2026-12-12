@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.19
+2026-12-12 / v0.20
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -559,6 +559,12 @@ Taro Fujisawa, [Polarizations on limiting mixed Hodge structures, arXiv:1305.481
 - K. Fukaya, [Rationality and Galois symmetries in open-closed Gromov-Witten-Floer theories, arXiv:2612.16486v1](https://arxiv.org/abs/2612.16486v1) §5.4 の Conjecture 5.13 と Remark 5.14 は有理係数の関手とopen–closedの両立を含む。主稿第7節では複素係数の有限生成系に対する零次・一次の比較へ問題を絞り、この予想を引用して結論を得ていない。
 - A. Perrier, [arXiv:1808.01849v1](https://arxiv.org/abs/1808.01849v1) Corollary 1、Propositions 9, 23–26、Remark 4 は実次元6の横断的かつ三重点なしの有限族で参照する。相異なる境界条件と繰り返しを含む条件を区別する。変分の台の制限は追加の議論であり主稿補題7.7で部分的に重なる像を扱う。補題7.8では同文献 Theorem 1、Proposition 11、Corollary 3 を使い、境界評価に内部評価を加える。PS Lemma 5.7 の交点数を用いた同一ラベルのstrip排除も本稿での追加である。命題7.14は同文献の定義5.8の条件を保ち、補助標点を置かない追加因子について命題6.3の層別化を適用する。定理7.15の一次規格化に対応する結論を原典から直接引用してはいない。
 - [Seidel, arXiv:math/0310414v4](https://arxiv.org/abs/math/0310414v4) §8c、Propositions 9.4–9.5 のprojectiveな議論はCY曲面、[Mak–Wu, arXiv:1509.08028v2](https://arxiv.org/abs/1509.08028v2) Theorem 1.3 はexactnessまたはmonotonicityの条件下である。閉じたCY3の絶対圏における関手の三角をこれらの直接の帰結とはしていない。
+
+### 有限群商の平滑化と消滅球面
+
+- [Futaki–Ueda, 0912.0316v2](https://arxiv.org/abs/0912.0316v2) Theorem 1.1 と §3 のdistinguished basisを使う。各因子は隣接矢の次数が一で長さ二の積が零となる有向代数。主稿命題8.4でshiftした外積単純加群を通じて道代数への導来Morita比較を行う。
+- [Lekili–Ueda, 2406.15915v2](https://arxiv.org/abs/2406.15915v2) Conjecture 3.2、Theorem 4.1（[刊行版](https://doi.org/10.5802/crmath.791) Theorem 6）、Proposition 4.4 および [1806.04345](https://arxiv.org/abs/1806.04345) §§1.4, 4、(6.14)–(6.19)、Theorem 6.11 と §8 を使用。追加重みは一。六次・十次を旧論文Theorem 1.7の直接の例とはしていない。新論文の定理文は全ての非Calabi–Yau型Brieskorn–Phamを含む一方、arXiv版Proposition 4.3直前には指数が二より大きいという制限がある。十次の中心には定理文を外部入力とし、ここで同文献の証明の全てを再検証したとはしない。
+- [Baranovsky–Pecharich, 0907.3717](https://arxiv.org/abs/0907.3717) Theorem 3.1 を固定点を除いた共通のトーリック粗空間上で使用。補題8.3では非分岐の中心に同じ細分を要求しない。補題8.2の障害と代数化にはLieblichの定理を被覆スキームで使い、商での線型化は別に示す。
 
 ## 9. 確認範囲と、残している照合事項
 

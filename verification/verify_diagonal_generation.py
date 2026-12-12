@@ -4,7 +4,7 @@
 導来圏での分解の存在、双対性、HMS 自体の証明ではない。
 """
 from itertools import combinations, product
-from math import prod
+from math import lcm, prod
 
 from sympy import Matrix, expand, eye, symbols, zeros
 
@@ -124,19 +124,33 @@ def check_trace_bound():
                         low.append(i)
             if r < a:
                 assert low == list(range(n-r+2, r))
-    for a, k, size, length in ((5, 4, 16, 51), (8, 3, 25, 78)):
-        # 各剰余類で m の係数は正。したがって探索は無限尾部も含む。
-        slope = k*(a-2)-2*a
+    def trace_offset(powers, ell):
+        lower = 0
+        for a in powers:
+            quotient, remainder = divmod(ell, a)
+            lower += quotient*(a-2) + max(remainder-1, 0)
+        return lower - 2*ell
+
+    for powers, size, length in (((5, 5, 5, 5), 16, 51), ((3, 6, 6, 6), 19, 60),
+                                 ((8, 8, 8), 25, 78), ((5, 10, 10), 31, 96)):
+        # 一頂点の C_1 因子は b_2(l) = 0 で寄与しない。
+        # l = m h + r とし、混合型でも各剰余類で f(l) は m の一次式。
+        h = lcm(*powers)
+        slope = sum((h//a)*(a-2) for a in powers)-2*h
         assert slope == 2
         possible = []
-        for r in range(a):
-            offset = k*max(r-1, 0)-2*r
-            for m in range((4-offset)//slope + 1):
-                ell = a*m+r
-                assert k*(m*(a-2)+max(r-1, 0))-2*ell <= 4
+        for r in range(h):
+            offset = trace_offset(powers, r)
+            assert trace_offset(powers, h+r) == offset+slope
+            limit = max(0, (4-offset)//slope + 1)
+            for m in range(limit):
+                ell = h*m+r
+                assert trace_offset(powers, ell) == m*slope+offset <= 4
                 possible.append(ell)
+            assert trace_offset(powers, h*limit+r) > 4
         assert max(possible) == size
         assert 3*max(possible)+3 == length
+        print(f"h={h}, f(l) ≤ 4 の最大 l={size}, 長さ上界 N={length}")
     # 先頭が M の部分複体、先頭が C の商の両方で、消す C の
     # 間隔番号と前の区切り数が一致する。最後の巡回項も含む。
     for l in range(1, 6):
@@ -151,7 +165,7 @@ def check_trace_bound():
                     prefix = sum(runs[:p])
                     for u in range(j+1):
                         assert (prefix+p+u+after-twist) % 2 == (prefix+u) % 2
-    print("区間表現と trace の低次数、bar 符号、長さ上界 51, 78 OK")
+    print("区間表現と trace の低次数、bar 符号、長さ上界 51, 60, 78, 96 OK")
 
 
 if __name__ == "__main__":

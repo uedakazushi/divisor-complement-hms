@@ -1,6 +1,6 @@
 # 計算と再現
 
-2026-12-12 / v0.19
+2026-12-12 / v0.20
 
 ここには現行四論文・二研究ノートの証明を補助する数学的計算ソースを置く。原稿の一般証明、一次資料の適用確認、有限計算、形式証明器による証明は異なる。各プログラムのコメントと出力に検証の射程を明示している。Floer多角形やactualなpolygon countや五次鏡の係数 $c_5$ を算出したプログラムは含まれていない。
 
@@ -26,11 +26,11 @@ python3 verification/run_checks.py --suite all
 
 | 分野 | 主な実行入口 | 対応する本文 |
 | --- | --- | --- |
-| 絶対圏の順序付き比較 | [verify_absolute_ordered.py](verify_absolute_ordered.py) | 主稿第7節。前向きの射、部分列の次数、二頂点の作用補正、行列式線の順列、懸垂、二通りの基底変更と小野の境界公式、検出列の分割・評価の規格化と二次の変更。向きの幾何学的な一致は検査外 |
-| 相対対角と生成 | [verify_diagonal_generation.py](verify_diagonal_generation.py) | 主稿定理3.14–系3.23。行列分解、留数と境界、48項の次数、有限精度の模型、区間表現とbar符号、長さの上界51・78 |
+| 絶対圏の順序付き比較 | [verify_absolute_ordered.py](verify_absolute_ordered.py) | 主稿第7・8節。四例の前向きの射、部分列の次数、二頂点の作用補正、行列式線の順列、懸垂、二通りの基底変更と小野の境界公式、検出列の分割・評価の規格化と二次の変更。向きの幾何学的な一致は検査外 |
+| 相対対角と生成 | [verify_diagonal_generation.py](verify_diagonal_generation.py) | 主稿定理3.14–系3.23。行列分解、留数と境界、48項の次数、有限精度の模型、区間表現とbar符号、主稿命題8.4を含む長さの上界51・60・78・96 |
 | 生成手順の持ち上げ | `verify_generation_projector.py` | 主稿命題3.12・例3.13。冪等元の補正、非対角項、二開被覆での $z^{-1}$ の係数 |
 | 五次・二重八次の平滑化 | `verify_fermat_smoothing.py` | 主稿命題4.6・系4.7。群の全元、不変単項式、六対象の合成の極大小行列式、中心の関係と一次評価 |
-| 座標因子からの一次類の検出 | `verify_coordinate_word.py` | 主稿命題6.2–6.3。格子、被覆次数、閉じた列、完全項の消滅、球面木の次元差の組合せ式 |
+| 座標因子からの一次類の検出 | `verify_coordinate_word.py` | 主稿命題6.2–6.3・8.4、定理8.5。四例の鏡の指標と一次関係、格子、被覆次数、閉じた列、完全項の消滅、球面木の次元差の組合せ式 |
 | 三次元相対模型 | `verify_relative_threefold_model.py` | 相対模型ノートの臨界値・楕円判別式・境界Gram/Smith・判別形式・rim residue・Euler格子・Cox quiverと30反標準単項式 |
 | Orlovの六生成元 | `verify_relative_orlov_generators.py` | 三つのchartのKoszul contracting homotopy、全次数、二cone・基底変更・ExtからのEuler形式・点関係 |
 | 反標準切断の変形 | `verify_relative_section_deformations.py` | Cox微分作用とEuler関係、toric/specified切断のrank9/11と像21/19、pencilの軌道恒等式、smooth K3の数値、三軌道の代表、トーラスの周期・単元格子、twistのEuler差、五次の126−21=105 |

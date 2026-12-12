@@ -1,4 +1,4 @@
-"""Check §6 on the two Fermat covers using the unreduced grading.
+"""Check §6 on the four Fermat covers using the unreduced grading.
 
 We check lattice data, possible coefficients and induced forests.  The nonzero
 coefficient is a separate input from GHHPS.  No disc moduli are counted.
@@ -9,6 +9,13 @@ from math import prod
 SUBSETS = tuple(product(range(2), repeat=5))
 EMPTY = (0,) * 5
 E0 = (1, 0, 0, 0, 0)
+# (Fermat exponents, order of the pants deck group, order of the mirror group)
+FERMAT_DATA = (
+    ((5, 5, 5, 5, 5), 625, 125),
+    ((6, 3, 6, 6, 6), 648, 108),
+    ((8, 2, 8, 8, 8), 1024, 128),
+    ((10, 2, 5, 10, 10), 1000, 100),
+)
 
 
 def in_lattice(v, d):
@@ -43,9 +50,14 @@ def check(d, deck_size):
     expected = {tuple(di if i == j else 0 for i in range(5))
                 for j, di in enumerate(d)}
     expected.add((1,)*5)
-    if h == 8:
+    if h in (8, 10):
         expected.add((2, 0, 2, 2, 2))
     assert simplex == expected
+    # Only the five vertices enter Xi_0. No two non-unit ambient
+    # weights share a factor, so singularities are confined to fixed points.
+    assert {v for v in simplex if v.count(0) >= 2} == expected - {
+        (1,)*5, (2, 0, 2, 2, 2)}
+    assert all(sum(wi % p == 0 for wi in w) <= 1 for p in range(2, h+1))
 
     # Inner factors of [mu_*,b] can have any arity from zero to h.
     # Include q^1 and a higher-order check of the w-translation law.
@@ -70,6 +82,39 @@ def check(d, deck_size):
     print(f"h={h}, deck={deck_size}, simplex={len(simplex)}, "
           f"q^1 pure=(arity {h}, unit, r0), inner/outer q^0 exclusions "
           f"{len(SUBSETS)*(h+1)}/{outer}")
+
+
+def check_mirror_paths(d, group_order):
+    """Check the five paths O -> O(h) before imposing F_t=0 (§4).
+
+    Characters are evaluated on every element of ker(product), in units
+    of 1/h. This is a different group from the pants deck group.
+    """
+    h = d[0]
+    w = tuple(h//di for di in d)
+    group = [(0, *g) for g in product(*(range(0, h, wi) for wi in w[1:]))
+             if sum(g) % h == 0]
+    assert len(group) == group_order
+    chars = list(zip(*group))
+    trivial = (0,)*len(group)
+    assert chars[0] == trivial and all(c != trivial for c in chars[1:])
+    paths = [(i,)*di for i, di in enumerate(d) if i] + [tuple(range(5))]
+    for path in paths + [(0,)*h]:
+        degree, twist = 0, trivial
+        for i in path:
+            degree += w[i]
+            twist = tuple((a+b) % h for a, b in zip(twist, chars[i]))
+        assert (degree, twist) == (h, trivial)
+    # At [1:0:0:0:0], even after replacing any one arrow, every path
+    # in F_0 has an unchanged vanishing factor. The t-derivative x_0^h
+    # evaluates to one, so the linearized relation cannot be restored.
+    point = E0
+    for path in paths:
+        for j in range(len(path)):
+            assert prod(point[i] for i in path[:j]+path[j+1:]) == 0
+    assert point[0]**h == 1
+    print(f"h={h}, |G|={len(group)}, five paths + smoothing term: "
+          "trivial final character, first-order obstruction at coordinate point")
 
 
 def check_cycle(d):
@@ -145,8 +190,8 @@ def check_tree_refinement():
 
 
 if __name__ == "__main__":
-    check((5, 5, 5, 5, 5), 625)
-    check((8, 2, 8, 8, 8), 1024)
-    check_cycle((5, 5, 5, 5, 5))
-    check_cycle((8, 2, 8, 8, 8))
+    for powers, deck, group in FERMAT_DATA:
+        check(powers, deck)
+        check_cycle(powers)
+        check_mirror_paths(powers, group)
     check_tree_refinement()
