@@ -1,0 +1,103 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.40
+\subsection{有限個の交点と三入力までの演算による判定}
+\label{subsec:outer-test}
+
+$Y=Y_H$、$M_a=H^k|_{E_{I^c}}$とし、重みを忘れた旧特異圏で
+\[
+ s_{ab}=\dim\Hom^0_{\mathcal S}(\bar M_a,\bar M_b)
+             +\dim\Hom^1_{\mathcal S}(\bar M_a,\bar M_b)
+\]
+と置く。ここでは二つの次元の\emph{和}を使う。
+$a=(I,0),\ b=(J,n)$、$n>0$とする。
+$R=(I\cup J)^c,\ S=I\setminus J,\ T=J\setminus I,\ U=I\cap J$とし、
+次元二の閉部分上の層
+\[
+ B_{IJ}=\mathcal O_{E_R\cap E_U}(-E_S),\qquad
+ C_{IJ}=\mathcal O_{E_S\cap E_T}(E_T)
+\]
+を使う。空な台の層は零とする。定理\ref{thm:lift-mirror}の証明の
+旧中心の層Extと式\eqref{eq:tube-singular-colimit}により
+\begin{equation}\label{eq:outer-rank}
+ s_{ab}=p_{IJ}(n):=
+       \chi(B_{IJ}\otimes H^n)+\chi(C_{IJ}\otimes H^n).
+\end{equation}
+実際、旧中心の正の偶数次と奇数次の層Extはそれぞれ上記の二つの層の
+$H^n$捻りであり、十分高い共通冪により高次コホモロジーが消えている。
+
+\begin{theorem}[三項複体による有限判定]\label{thm:outer-test}
+定理\ref{thm:star-mixed}の二条件は、上の二元集合の組と$1\le n\le3$に対する
+次の条件に同値である。
+\begin{enumerate}
+\item $n=1,2$または$I=J$のとき$P^r_{ab}=0$が$r\ne0$で成り立つ。
+\item $n=3$かつ$I\ne J$なら$P^r_{ab}=0$が$r<-1$で成り立つ。
+\end{enumerate}
+一つの組ごとに式\eqref{eq:outer-complex}の係数の選択は任意である。
+この判定を満たすとき、全ての$1\le n\le7$について
+\[
+     P^r_{ab}=0\quad(r\ne0),\qquad \dim P^0_{ab}=p_{IJ}(n)
+\]
+となり、系\ref{cor:proper-hms}の中心と平滑化の同値を得る。
+\end{theorem}
+\begin{proof}
+式\eqref{eq:outer-bounds}により第一条件は$h_{ab}\le0,\ h_{ba}\le2$、
+第二条件は$h_{ba}\le3$である。従って系\ref{cor:outer-third}で十分である。
+逆に定理\ref{thm:star-mixed}の二条件の下では、
+系\ref{cor:outer-four}の証明の式\eqref{eq:outer-four-sections}により、
+全ての正の差で補正後の零次の射は旧加群への制限で検出できる。
+従って定理\ref{thm:star-mixed}の証明の「逆向きの三次」により
+$Q^3_{ba}=0$となり、$P^*_{ab}$は次数零に集中する。
+
+このとき式\eqref{eq:outer-meridian}で$D^*_{ab}$は
+次数$-1,0$に$\dim P^0_{ab}$ずつである。
+式\eqref{eq:outer-cone}の完全列で$Q^{r+1}_{ab}\to Q^r_{ab}$は
+$r\le-2$で同型、$r=-1$で単射となり、
+\[
+     Q^0_{ab}\simeq D^0_{ab},\qquad
+     0\longrightarrow Q^0_{ab}\longrightarrow Q^{-1}_{ab}
+                    \longrightarrow D^{-1}_{ab}\longrightarrow0
+\]
+を得る。十分負の次数では補題\ref{lem:replace-square}により
+式\eqref{eq:star-test}は同型である。式\eqref{eq:star-markings}で
+$\overline{VK_a}\simeq\bar M_a\oplus\bar M_a[-1]$であり、
+$b$でも同様なので、この範囲では各次数の次元が$2s_{ab}$となる。
+従って$2\dim P^0_{ab}=\dim Q^{-1}_{ab}=2s_{ab}$である。
+\end{proof}
+\paragraph{一つの組で必要な演算.}
+$K_b,A_{b,0},A_{b,1}$と$L_a$の射の極小模型を使う。
+$U^j=\Hom^j(L_a,K_b)$、$W^j=\bigoplus_i\Hom^j(L_a,A_{b,i})$と書くと、
+式\eqref{eq:outer-complex}の三列の第一頁と微分は各$j$で
+\[
+                U^j\xrightarrow{p_*} W^j\xrightarrow{q_*} U^j
+\]
+である。$q_*$には係数$\lambda_i$を含める。
+最初の列の内部次数$j$の全次数は$j-2$である。
+次の微分は
+\[
+        d_2^j:\ker(p_*:U^j\to W^j)\longrightarrow
+                      \coker(q_*:W^{j-1}\to U^{j-1})
+\]
+であり、全体の符号を除いて
+$x\mapsto\sum_i\lambda_i\mu^3(q_i,p_i,x)$で与えられる。
+実際、極小模型では長さ二の積は零で、$K_b$の自己射に
+次数$-1$はないため接続行列の追加成分は零である。
+従って二列を飛び越す成分はこの三入力だけである。
+これ以上の微分はなく、各$r$で
+\begin{equation}\label{eq:outer-dim}
+ \dim P^r_{ab}
+   =\dim\ker d_2^{r+2}
+      +\dim\frac{\ker(q_*:W^{r+1}\to U^{r+1})}
+                       {\operatorname{im}(p_*:U^{r+1}\to W^{r+1})}
+      +\dim\coker d_2^{r+1}
+\end{equation}
+となる。特に消滅は三項を別々に調べてよい。
+
+ここで$L_a$は一辺にだけ現れ、他は全てcompactである。
+計算にはこの形の列、およびcompactな列だけを使う。
+無限遠の弦はなく、横断的な代表での交点の複体と、
+その間の積、三入力演算、極小模型への転送で足りる。
+実際、終点がcompactな場合もHamiltonianの逆流を終点から見れば
+式\eqref{eq:tube-cocore}と同じ交点の模型を使える。
+また、転送での三入力の追加項は二項積二回と複体の縮約だけである。
+この方法で商の両側barの長さに上限を仮定する必要はない。
+式\eqref{eq:outer-dim}に現れる異なる高さの間の具体的な演算の決定は残っている。

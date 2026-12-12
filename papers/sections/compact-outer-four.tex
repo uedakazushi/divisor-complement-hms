@@ -1,0 +1,229 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.40
+\subsection{連続する四つの高さからの復元}
+\label{subsec:outer-four}
+
+定理\ref{thm:star-mixed}では、高さの差が四以上の組を
+短い差の組から復元できる。三切断の共通零点を旧中心の滑らかな部分に取り、
+四項のKoszul複体が旧部分に入ることを使う。
+
+\begin{corollary}[高さの差が三までの判定]\label{cor:outer-four}
+定理\ref{thm:star-mixed}の設定で、第一条件の範囲を
+$1\le n\le3$に替え、第二条件をそのまま保ってよい。
+従って二元集合の順序対と高さの差については$10^2\cdot3=300$組で足りる。
+このうち隣接する$100$組では逆向きの三次も調べる。
+\end{corollary}
+
+\begin{proof}
+短い範囲の二条件を仮定する。$Y=Y_H$、$J:\Perf(Y)\to\mathcal A$、
+$U:\mathcal A\to D^b_{\mathrm{coh}}(Y)$を定理\ref{thm:star-mixed}の通りとする。
+補正後の対象を$X_{\alpha,i}$と書き、$X_{0,i}=JH^i$も加える。
+ここで$\alpha$は二元集合の指示ベクトルまたは零で、$0\le i\le7$である。
+第\ref{sec:root-ladder}節の記号で
+\[
+       F_{\alpha,i}=UX_{\alpha,i}=\bar M_\alpha H^i,\qquad
+       \bar M_\gamma=M_\gamma/sM_\gamma,
+\]
+\[
+       \bar S^{\alpha\beta}_n=S^{\alpha\beta}_n/sS^{\alpha\beta}_n
+                    =H^0(Y,\bar M_{\beta-\alpha}H^n)\quad(n>0)
+\]
+と置く。最後の等式は$s$倍の完全列と
+第\ref{subsec:root-positive}項の消滅による。同じ理由で正の捻りでは
+右辺の層の高次コホモロジーが消える。
+
+\paragraph{短い範囲の積.}
+定理\ref{thm:star-mixed}の証明で共通の高さを引けば、
+$1\le j-i\le3$で前向きの射は次数零に集中し、
+次元は$\operatorname{rank}_R S^{\alpha\beta}_{j-i}$である。
+また全ての隣接対で式\eqref{eq:root-probe}は単射である。
+このとき上の範囲で、制限$U$は次数零の射を
+\begin{equation}\label{eq:outer-four-sections}
+ \bar S^{\alpha\beta}_{j-i}
+       \hookrightarrow\Hom_Y(F_{\alpha,i},F_{\beta,j})
+\end{equation}
+の像に同型に移し、積は切断の積となる。
+
+実際、系\ref{cor:root-sphere-test}の証明で有限族を同変に形式変形し、
+系\ref{cor:root-central-eight}と補題\ref{lem:root-weight-lift}の
+旧加群の同定を各対象に適用する。この部分には異なる対象間の射の
+条件は要らない。全空間$Z=Z_2$で$M_\alpha H^i$との同型を一つずつ固定し、
+その制限を上の$F_{\alpha,i}$の同定に使う。
+この範囲の各対の中心での次数集中から、形式変形での射は
+次数零で自由となり、基底変更と可換である。
+従って制限の像は注意\ref{rem:root-edge}の単射
+\eqref{eq:outer-four-sections}に入る。隣接対では単射性と次元で
+この像全体になる。差が二以上では、最初の一歩で指標を$\beta$に替え、
+以後は$\beta$を保つ。全空間での後合成は$M_{\beta-\alpha}$の切断に
+$H$の切断を掛ける操作なので、第\ref{subsec:root-positive}項の
+乗法の全射性を法$s$で用いると合成だけで
+式\eqref{eq:outer-four-sections}の像を尽くす。
+次元が等しいので主張が従う。この議論は、前向きの次数集中と
+所定の次元がある差まで全ての組で分かった段階で、その範囲に適用できる。
+
+\paragraph{三切断による旧対象.}
+$H$の一般の三切断$x_1,x_2,x_3$の共通零点を$P\subset Y$とする。
+$H$は非常に豊富で、$Y$の特異部分は次元二以下なので、
+$P$を滑らかな部分にある横断的な有限個の点に取れる。
+各点の近くで$\bar M_\gamma$は線束である。実際、旧成分は一つだけで、
+重みごとの制限の式でその一成分が一度だけ現れる。
+
+$0\le h\le4$に対し、次の複体を左端が次数零となるように取る。
+\begin{equation}\label{eq:outer-four-koszul}
+ R_{\beta,h}:\quad
+ X_{\beta,h}\longrightarrow X_{\beta,h+1}^{\,3}
+             \longrightarrow X_{\beta,h+2}^{\,3}
+             \longrightarrow X_{\beta,h+3}.
+\end{equation}
+微分は三切断との外積である。式\eqref{eq:outer-four-sections}により
+この四つの高さで同一指標の前向きの射は$H$の冪の切断である。
+従って補題\ref{lem:root-roof}の証明と同じく、厳密に前向きの射を
+$\tau_{\le0}$で切って次数零に射影する準同値により、
+この複体を$\mathcal A$のtwisted complexとして取れる。
+$U$で移すと通常の層のKoszul複体になる。層の間の負次数の射は零なので、
+前向きの関手をその次数零の写像で決められるからである。
+共通零点の近くでの正則列と、その外での完全性から
+\[
+        UR_{\beta,h}\simeq (F_{\beta,h+3}|_P)[-3]\in\Perf(Y)
+\]
+となる。点上の層は$Y$への直像も同じ記号で書く。
+
+$R'=R_{\beta,h}$と略す。補題\ref{lem:replace-square}の証明により
+片側が旧対象なら$U$は射を保つ。従って$JUR'\to R'$と
+$R'\to JUR'$をともに$UR'$の恒等射の持ち上げに取れ、
+前者に後者を続けた合成は恒等射となる。よって
+\[
+                 R'\simeq JUR'\oplus R'',\qquad UR''=0 .
+\]
+この$R''$が零であることを示す。
+
+$h\le l\le h+3$とし、$X_{\beta,l}$から式\eqref{eq:outer-four-koszul}への
+射を項でフィルターする。第一頁には内部次数零と三の二行しかない。
+第一微分を含め、この頁は$Y$上で$H^l$から
+$H^h,\ldots,H^{h+3}$の同じKoszul複体への射を計算したものに同型である。
+実際、零次の行は式\eqref{eq:outer-four-sections}と単位による。
+三次の行は三次元双対性で、各項から$X_{\beta,l}$への零次の射の行の
+双対であり、微分も切断による前合成の双対である。
+同じ記述が$Y$のSerre双対性で成り立つ。
+ここで$\mathcal O_Y$のコホモロジーは零次と三次に各一次元で、
+正の捻りでは高次が消えている。
+二行を結ぶ高次微分は$d_4$だけであるが、列は零から三までなので存在しない。
+従って$\Hom^*(X_{\beta,l},R')$の総次元は$\#P$である。
+一方、既に
+\[
+ \Hom^*(X_{\beta,l},JUR')\simeq
+          \Ext^*_Y(F_{\beta,l},F_{\beta,h+3}|_P[-3])
+\]
+の総次元が$\#P$である。よって$R''$は四項全てからの射を持たない。
+$UR''=0$から旧部分からの射もない。$R''$自身がそれらの分裂閉包に
+属するので零である。以上で$R_{\beta,h}\simeq JUR_{\beta,h}$を得た。
+
+\paragraph{長い差への帰納.}
+$n=4,\ldots,7$の順に、$j-i=n$の全ての対を考える。
+$h=j-3$、$X=X_{\alpha,i}$とする。
+式\eqref{eq:outer-four-koszul}の最後の項を除いた三項を
+次数零から二に置いて$B$とすれば、項のフィルトレーションから
+\[
+          X_{\beta,j}[-3]\longrightarrow R_{\beta,h}
+             \longrightarrow B\longrightarrow X_{\beta,j}[-2]
+\]
+がある。$X$から$R_{\beta,h}$への射は、直前の旧対象の同定と
+$P$の近くでの局所自由性により次数三に集中する。
+
+$X$から$B$の各項への高さの差は正で$n$未満である。従って帰納法により
+射は内部次数零に集中し、式\eqref{eq:outer-four-sections}で
+微分も含めた一行は
+\[
+       \bar S^{\alpha\beta}_{n-3}\longrightarrow
+       (\bar S^{\alpha\beta}_{n-2})^3\longrightarrow
+       (\bar S^{\alpha\beta}_{n-1})^3
+\]
+となる。これは$\bar M_{\beta-\alpha}H^{n-3}$に三切断のKoszul複体を
+掛け、大域切断を取った四項の初めの三項である。
+全項の高次コホモロジーが消え、層の複体は最後の項以外で完全なので、
+この三項のコホモロジーは次数二にしかない。
+従って上の三角の完全列から$\Hom^*(X,X_{\beta,j})$は次数零に集中する。
+定理\ref{thm:star-mixed}のEuler対の式で次元も決まるので、
+式\eqref{eq:outer-four-sections}と積の同定が差$n$まで延びる。
+
+これで全ての高さの差で前向きの次数集中を得た。
+隣接対の条件は初めから満たされているから、
+定理\ref{thm:star-mixed}の同値により逆向きも含む元の条件が従う。
+逆の含意は範囲の制限だけである。
+\end{proof}
+
+\begin{corollary}[高さの差が三の異なる指標]\label{cor:outer-third}
+系\ref{cor:outer-four}で、$n=3$かつ$I\ne L$のときは
+逆向きの$Q^r_{ba}=0$（$r>3$）だけでよい。
+ここで$(I,L)$と$(L,I)$の両方を調べる。
+\end{corollary}
+
+\begin{proof}
+系\ref{cor:outer-four}の証明で差が二までの積は既に決まっており、
+同一指標では差が三まで決まっている。
+従って式\eqref{eq:outer-four-koszul}とその旧対象への同定を使える。
+非零で相異なる二指標$\alpha,\beta$と$0\le i\le4$を固定し、
+\[
+        E_{\alpha\beta}^r=\Hom^r(X_{\alpha,i},X_{\beta,i}),\qquad
+        D_{\alpha\beta}^r=\Hom^r(X_{\alpha,i},X_{\beta,i+3})
+\]
+と置く。定理\ref{thm:star-mixed}の証明の共通の高さの移動、
+逆向きの射の比較と三次元双対性により、
+仮定は$D_{\alpha\beta}^r=0$（$r<0$）を与える。
+
+$X=X_{\alpha,i}$、$R'=R_{\beta,i}$とし、最後の項を除いた複体を$B$とする。
+二つの三角
+\[
+ X_{\beta,i+3}[-3]\longrightarrow R'\longrightarrow B
+                    \longrightarrow X_{\beta,i+3}[-2],
+ \qquad
+ B_+\longrightarrow B\longrightarrow X_{\beta,i}\longrightarrow B_+[1]
+\]
+を使う。$B_+$は$B$の次数一、二の二項である。
+$X$から$R'$への射は次数三、$B_+$への射は次数一、二にしかない。
+第一の三角で$r\le1$なら$\Hom^r(X,B)=D_{\alpha\beta}^{r-2}=0$である。
+第二の三角から$E_{\alpha\beta}^{<0}=0$となり、
+\[
+ E_{\alpha\beta}^0\longrightarrow
+      \Hom^0(X,X_{\beta,i+1})^{\oplus3}
+\]
+は単射である。実際、境界射で$\Hom^1(X,B_+)$に入れ、
+その最初の項への射影を取ればよい。次の項は次数二にしか寄与しないので
+この射影も単射である。この写像は三切断による後合成であり、
+右辺は$U$で検出できるから、$E_{\alpha\beta}^0$も$U$で検出できる。
+
+二指標を入れ替えても同じなので、三次元双対性で
+$E_{\alpha\beta}^{>3}=0$である。
+第二の三角で$r\ge3$なら$\Hom^r(X,B)=E_{\alpha\beta}^r$となる。
+従って第一の三角から$D_{\alpha\beta}^{>1}=0$となり、残るのは
+\[
+ \Hom^3(X,R')\longrightarrow E_{\alpha\beta}^3
+                   \longrightarrow D_{\alpha\beta}^1\longrightarrow0
+\]
+の最初の射の全射性である。その双対は第一項への射影
+$\pi:R'\to X_{\beta,i}$による前合成
+\[
+       E_{\beta\alpha}^0\longrightarrow\Hom^0(R',X),\qquad
+                          f\longmapsto f\pi
+\]
+である。$U\pi$は三切断のKoszul複体から初項への射影で、
+$P$の各点では正則列のKoszul解像が与える
+$\Ext^3$の局所生成元である。実際、初項の線束に値を取る双対複体で
+射影は一であり、その類は三切断の生成するイデアルを法とした一である。
+よって$U(f\pi)=0$なら$Uf$は$P$上で零になる。
+
+最後に、$P$への制限は
+$\mathcal L=\mathcal H om_Y(F_{\beta,i},F_{\alpha,i})$の大域切断で単射である。
+実際、命題\ref{prop:root-defect-image}の証明により
+$\mathcal L$は旧成分の部分和に台を持つ線束の直和である。
+各部分和は旧全空間のCartier因子で次元三のGorensteinスキームだから、
+Serre双対性と消滅により$H^p(Y,\mathcal L H^{-a})=0$
+（$1\le a\le3,\ p<3$）となる。ここでは有限種類の層に対して
+初めから$H$の共通冪を十分高く取る。
+従って$\mathcal L H^{-3}$から$\mathcal L$までのKoszul複体を
+次数$-3$から零に置くと、その大域切断のスペクトル系列で
+$H^0(Y,\mathcal L)$に入る微分はない。複体は
+$\mathcal L|_P$を解消するので、求める単射を得る。
+$E_{\beta\alpha}^0$上での$U$の単射性と合わせると$f=0$となる。
+これで$D_{\alpha\beta}^1=0$も分かり、系\ref{cor:outer-four}に帰着する。
+\end{proof}

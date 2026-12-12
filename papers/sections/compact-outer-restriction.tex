@@ -1,0 +1,213 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.40
+\subsection{外側のcocoreへの制限と旧部分による商}
+\label{subsec:outer-restriction}
+
+命題\ref{prop:meridian-restriction}の制限を
+\[
+   V:\mathcal W\longrightarrow\mathcal D=D^b\coh(Y_H),\qquad
+   \mathcal T=\ker V,\qquad
+   J:\mathcal E=\Perf(Y_H)\hookrightarrow\mathcal W
+\]
+と書く。$\mathcal W$は二次切断の補空間のwrapped圏の分裂閉包、
+$\mathcal P$はその右proper部分である。
+$V$は内側のWeinstein領域への制限であり、$\mathcal T$は外側で
+追加した臨界cocoreの厚い包絡である。
+以下の$\operatorname{Mod}$は右dg加群の導来圏の増強を表し、
+$\operatorname{Mod}_{\mathrm{prop}}$では各対象での値が
+$\C$上perfectなものを取る。
+
+\begin{lemma}[外側の射だけによる商の計算]\label{lem:outer-restriction}
+$X\in\mathcal W$について$R_X=\mathcal W(-,X)|_{\mathcal T}$と置く。
+制限Yonedaは全忠実な増強関手
+\[
+     \mathcal W/J\mathcal E\longrightarrow
+                  \operatorname{Mod}(\mathcal T),\qquad \bar X\longmapsto R_X
+\]
+を誘導する。さらに$R_X$が各値でproperであることと
+$X\in\mathcal P$は同値である。
+従って第\ref{subsec:star-mixed}項の
+$\mathcal Q=\mathcal A/J\mathcal E$は
+$\operatorname{Mod}_{\mathrm{prop}}(\mathcal T)$に全忠実に入り、
+式\eqref{eq:star-test}の左辺は
+\begin{equation}\label{eq:outer-restriction}
+     Q^r_{ab}\simeq H^r R\Hom_{\mathcal T}(R_{K_a},R_{K_b})
+\end{equation}
+である。ここでは加群の導来Homを用いる。
+\end{lemma}
+\begin{proof}
+\paragraph{二つの商.}
+右表現可能加群を$h_X=\mathcal W(-,X)$と書く。
+命題\ref{prop:meridian-restriction}により$VJ$は標準の包含で、
+$J\mathcal E$と$\mathcal T$の間の射は両方向で零である。
+また$V$は冪等完備化まで$\mathcal W/\mathcal T$への商である。
+特に式\eqref{eq:meridian-quotient}から
+\begin{equation}\label{eq:outer-two-restrictions}
+   \mathcal W(JP,X)\simeq\mathcal D(P,VX),\qquad
+   \mathcal W(X,JP)\simeq\mathcal D(VX,P)
+                  \qquad(P\in\mathcal E)
+\end{equation}
+を得る。実際、どちらの場合も$\mathcal T$を経由する両側barは零である。
+
+$q:\mathcal W\to\mathcal W/J\mathcal E$とし、
+$H_X=\mathcal D(V(-),VX)$、$C_X=(\mathcal W/J\mathcal E)(q(-),qX)$
+と置く。式\eqref{eq:meridian-quotient}を二つの商に用いると、
+右$\mathcal W$加群の自然な三角
+\[
+ \begin{aligned}
+       \operatorname{Ind}_{\mathcal T}R_X
+          &\longrightarrow h_X\xrightarrow{u_X}H_X\longrightarrow
+                           (\operatorname{Ind}_{\mathcal T}R_X)[1],\\
+       I_X:=\operatorname{Ind}_J(h_X|_{J\mathcal E})
+          &\longrightarrow h_X\xrightarrow{v_X}C_X\longrightarrow I_X[1]
+ \end{aligned}
+\]
+がある。$\operatorname{Ind}$は導来誘導である。
+$H_X$は$\mathcal T$で、$C_X$は$J\mathcal E$で消える。
+また$I_X$は$\mathcal T$で消えるため$C_X|_{\mathcal T}\simeq R_X$である。
+従って第一の三角から
+\begin{equation}\label{eq:outer-obstruction}
+  R\Hom_{\mathcal W}(H_X,C_Z)\longrightarrow
+      (\mathcal W/J\mathcal E)(qX,qZ)\longrightarrow
+                       R\Hom_{\mathcal T}(R_X,R_Z)
+\end{equation}
+がfiber列になる。右の射は$h_X\to C_Z$の制限であり、
+制限Yonedaを商に通して得る関手の射そのものである。
+以下では左項の消滅を証明する。
+
+\paragraph{第二変数が固有の場合.}
+$X\in\mathcal W$は任意、$Z\in\mathcal P$とする。体上の双対を$\vee$と書く。
+系\ref{cor:proper-right}の双対性は両側加群の同型に由来し、
+$Z$からの射も$Z$への射も総有限である。従って右加群として
+$h_Z\simeq\mathcal W(Z,-)^\vee[-3]$であり、任意の右加群$N$に対し
+\begin{equation}\label{eq:outer-module-dual}
+ \begin{aligned}
+  R\Hom_{\mathcal W}(N,h_Z)
+      &\simeq\big(N\otimes^L_{\mathcal W}\mathcal W(Z,-)\big)^\vee[-3]\\
+      &\simeq N(Z)^\vee[-3]
+ \end{aligned}
+\end{equation}
+となる。第一式は導来テンソル積と内部Homの随伴、
+第二式はYonedaによる。$N$のperfect性は必要ない。
+特に$N=H_X$では右辺は$\mathcal D(VZ,VX)^\vee[-3]$である。
+
+第二の三角に$R\Hom_{\mathcal W}(H_X,-)$を施す。
+$I_Z|_{\mathcal T}=0$より最初の射の始域は
+\[
+ \begin{aligned}
+     R\Hom_{\mathcal W}(H_X,I_Z)
+         &\xrightarrow[\sim]{u_X^*} R\Hom_{\mathcal W}(h_X,I_Z)\\
+         &\simeq \mathcal W(J-,Z)\otimes^L_{\mathcal E}\mathcal W(X,J-)
+                 =:P_{XZ}.
+ \end{aligned}
+\]
+従って示すべきことは合成による射
+\[
+             \alpha:P_{XZ}\longrightarrow
+                       R\Hom_{\mathcal W}(H_X,h_Z)
+\]
+が同型であることである。
+各$JP$は固有なので、系\ref{cor:proper-right}の双対性と
+式\eqref{eq:outer-two-restrictions}から
+\[
+     P_{XZ}^\vee[-3]\simeq
+      R\Hom_{\mathcal E}\big(\mathcal D(-,VZ)|_{\mathcal E},
+                              \mathcal D(-,VX)|_{\mathcal E}\big).
+\]
+両側barの長さについて直和の双対は積であり、
+上式は完備な加群写像複体を計算している。
+
+この同定の下で$\alpha^\vee[-3]$は制限Yonedaの射
+\begin{equation}\label{eq:outer-old-yoneda}
+   \mathcal D(VZ,VX)\longrightarrow
+      R\Hom_{\mathcal E}\big(\mathcal D(-,VZ)|_{\mathcal E},
+                              \mathcal D(-,VX)|_{\mathcal E}\big)
+\end{equation}
+である。左辺は各次数で有限次元のコホモロジーを持つので、
+式\eqref{eq:outer-module-dual}で出る二重双対を外した。
+この射の一致を確認する。$h_{JP}\to H_{JP}$は同型であり、
+$X\to JP$から$H_X\to h_{JP}$への延長は$V$を施した射による後合成である。
+より正確には$\mathcal T$上で消える加群への写像について
+$u_X^*$が同型であるから、左$\mathcal E$加群の同型
+\[
+  \mathcal W(X,J-)\simeq R\Hom_{\mathcal W}(H_X,h_{J-})
+\]
+を得る。この同型の下で$\alpha$は
+$\mathcal W(J-,Z)$と右辺との$\mathcal E$上の導来テンソル積からの
+合成である。実際、$u_X^*$を施すと誘導加群$I_Z$の評価に戻る。
+従って$\alpha$の随伴は$P_{XZ}\otimes H_X(Z)\to\C[-3]$として、
+$f:JP\to Z,\ u:X\to JP,\ g:VZ\to VX$に対し、
+$V(u)g$を式\eqref{eq:outer-two-restrictions}で$Z\to JP$に戻し、
+$f$と対を取る写像である。これを$JP$でのtraceで書くと
+$V(u)gV(f)$のtraceであり、$gV(f)$と$u$の対である。
+ここでは$Z,JP$上の同じ弱いCalabi--Yau構造を使った。
+すなわち導来加群での評価
+\[
+   H_X(Z)\otimes\mathcal W(J-,Z)\longrightarrow H_X(J-)
+\]
+と$\mathcal W(X,J-)$との対を取るのと一致する。
+実際、式\eqref{eq:outer-module-dual}は$N$と固有な$Z$の両変数で自然であり、
+$N=H_X$から$N=h_{JP}$への射との自然性、次いで固有対象間の
+合成との自然性が上の二段の等式を与える。
+いずれも$\mathcal E$上の両側加群の評価と随伴で、
+因子の交換には複体のKoszul符号を用いる。
+従ってこれは各対象でのコホモロジーの等式にとどまらず、
+導来テンソル積を通した射の一致である。
+
+旧中心における制限Yonedaの完全忠実性
+（命題\ref{prop:meridian-restriction}の証明）により
+式\eqref{eq:outer-old-yoneda}は同型である。
+体上の双対は同型を検出するので$\alpha$も同型であり、
+式\eqref{eq:outer-obstruction}の左項が消える。
+
+\paragraph{任意の第二変数への延長.}
+$m\in\HH^2(\mathcal W)$を定理\ref{thm:meridian-period}の非零元とする。
+対角上の射を右加群と導来テンソルして得る
+$m_N:N\to N[2]$は全ての加群で自然であり、
+表現可能加群では$m_X$による後合成となる。
+第一の三角から$u_X$との前合成は
+\[
+      R\Hom_{\mathcal W}(H_X,H_X)\xrightarrow{\sim}
+      R\Hom_{\mathcal W}(h_X,H_X)
+\]
+を与える。$m_{H_X}u_X=u_X[2]m_{h_X}$はYonedaで
+$V(m_X)$となり、命題\ref{prop:meridian-restriction}で零である。
+従って$m_{H_X}=0$である。同様に$v_Z$との前合成を使うと、
+$m_{C_Z}$は$C(m_Z)$と一致する。実際、両者とも前合成後は
+$v_Z[2]m_{h_Z}$である。
+
+従って式\eqref{eq:outer-obstruction}の左項のコホモロジーにおいて
+$m_Z$による後合成は$m_{H_X}$による前合成に等しく、零である。
+他方、$\operatorname{Cone}(m_Z)$は固有なので、既に示した消滅を
+このconeに適用すれば同じ後合成は同型である。
+これで任意の$X,Z$に対して左項が消え、全忠実性を得た。
+
+\paragraph{固有性の検出.}
+$R_X$が各値でproperとする。任意の$A\in\mathcal W$で
+$V(m_A)=0$だから、$m_A$はある$T_A\in\mathcal T$を経由する。
+実際、Verdier商で零となる射は、coneが$\mathcal T$に属する
+分母との前合成で零となるので、そのconeを経由する。
+冪等完備化をしても既存の射の零性は変わらない。
+従って
+\[
+       \Hom^j_{\mathcal W}(A,X)
+             \xrightarrow{\ m\ }\Hom^{j+2}_{\mathcal W}(A,X)
+\]
+は$A\to T_A\to A[2]$との前合成で計算でき、
+$\Hom^{j+2}_{\mathcal W}(T_A,X)$を経由する。十分高次では零であり、
+定理\ref{thm:meridian-period}により同時に同型である。
+命題\ref{prop:proper-cover}の下有界性と各次数の有限性から
+$X\in\mathcal P$となる。逆は定義による。
+
+最後に$\mathcal A/J\mathcal E\to\mathcal W/J\mathcal E$は
+式\eqref{eq:meridian-quotient}で同じ両側barを使うため全忠実である。
+従って式\eqref{eq:outer-restriction}が従う。
+\end{proof}
+
+特に$X\in\mathcal W$で$R_X=0$となるものはちょうど$J\mathcal E$である。
+これは全忠実性と$J\mathcal E$が厚いことから従う。
+また外側の追加臨界cocoreの直和を$T$とすれば、
+式\eqref{eq:outer-restriction}は$CW^*(T,T)$上で
+$CW^*(T,K_a)$から$CW^*(T,K_b)$への導来Homとして計算できる。
+これは$\mathcal T$の生成系でのMorita同定による。
+任意の各値でproperな$\mathcal T$加群の実現はこの補題では主張しない。

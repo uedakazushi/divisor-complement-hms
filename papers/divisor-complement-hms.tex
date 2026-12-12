@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.39}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.40}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.39}
+\date{2026年12月12日\quad 研究草稿 v0.40}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -120,6 +120,8 @@ wrapped圏と有界連接圏の同値も誘導する。
 両重みの類を一つの比較のもとで実現する。
 さらに星状細分で選んだ五次の解消では、線束を掛ける作用を特異圏で移送により実現する。
 これから二次切断の八十組について、指定された両重みの旧加群を持つ球面対象を構成する。
+これらの混合射の条件を、円板から三項複体への三百組の射の消滅に帰着する。
+この条件には二次切断の反不変部分で長さ三のJordanブロック十個が必要となる。
 超平面では中心に台を持つ複体の射の交代長から因子の原始交叉形式を復元し、
 二次切断では二重被覆上で中間球面の移送の効果を求める。
 
@@ -138,7 +140,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.39）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.40）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -175,7 +177,8 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 第\ref{sec:point-reflections}節で複数の列を同時に扱うのは
 旧特異圏の整数群においてである。第\ref{sec:star-section}節では
 星状細分による別の解消を用い、特異圏で各対象を同定する。
-補正後の混合射の比較は未解決である。
+第\ref{sec:outer-section}節で補正後の混合射の比較を有限個の計算に帰着する。
+消滅を実現する移送の構成は未解決である。
 第\ref{sec:root-windows}節の根のスタックとの同値は鏡側の結果である。
 定理\ref{thm:root-extension}の中心の全忠実関手の存在は仮定である。
 系\ref{cor:proper-hms}では旧比較を保つとき生成の追加仮定を外す。
@@ -610,6 +613,18 @@ Ballard--Favero--Katzarkov\cite{BFKtoric}の壁越えにおける窓を
 さらに定理\ref{thm:star-mixed}で混合射のEuler対を決定し、
 残る条件を旧部分による商での射の消滅に帰着する。
 
+系\ref{cor:outer-four}では三つの切断の共通零点を旧中心の滑らかな部分に取り、
+高さの差が三までの比較から残りを復元する。
+定理\ref{thm:outer-bounds}では旧領域への制限で消える三項複体を作り、
+一つの円板からの射の両端の次数で、商での両向きの最高次数を決める。
+従って定理\ref{thm:outer-test}で二百十組に対する零次への集中と、
+残り九十組に対する次数$-2$以下の消滅で十分である。
+各組では三入力までの演算で判定できる。
+定理\ref{thm:outer-height}ではこの消滅の下で、二次切断の二重被覆としての
+反不変部分における高さの移送を、有限位数部分を除き決定する。
+定理\ref{thm:outer-monodromy}では、旧側の指定を保ったまま
+全ての組で消滅を破る持ち上げを構成する。
+
 \subsection{四次元で現れる限界と整数情報}
 
 定理\ref{thm:cy4-hilbert-collision}は、同一の四次元$X$上で
@@ -716,6 +731,14 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-star-points}
 \input{sections/compact-star-transport}
 \input{sections/compact-star-mixed}
+\input{sections/compact-outer-section}
+\input{sections/compact-outer-four}
+\input{sections/compact-outer-restriction}
+\input{sections/compact-outer-complex}
+\input{sections/compact-outer-test}
+\input{sections/compact-outer-boundary}
+\input{sections/compact-outer-height}
+\input{sections/compact-outer-monodromy}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}

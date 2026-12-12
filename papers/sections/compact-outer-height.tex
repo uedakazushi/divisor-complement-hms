@@ -1,0 +1,180 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.40
+\subsection{高さの移送が二次切断の格子に残す条件}
+\label{subsec:outer-height}
+
+線束の作用を実現する旧移送には、式\eqref{eq:old-height-rank}の
+階数四の条件があった。ここでは二次切断への持ち上げについて、
+異なる階数の条件が得られる。
+補題\ref{lem:outer-boundary}の反不変部分を
+\[
+        V^- = H_2(D;\Q)^-,\qquad
+        v_I=q^+_{(I,0)}-q^-_{(I,0)}\in V^-
+\]
+と書く。同じ高さ一の持ち上げによる$V^-$上の移送を$T$とし、
+$N=T-1$と置く。共通のgradingの移動があればその符号も含める。
+従って$q^+_{(I,k)}-q^-_{(I,k)}=T^k v_I$である。
+
+\begin{theorem}[十個の長さ三のJordanブロック]\label{thm:outer-height}
+定理\ref{thm:outer-test}の消滅条件が成り立つとする。
+このとき$V^-$の次元は$85$、交叉形式の符号数は$(20,65)$であり、
+以下が成り立つ。
+\begin{enumerate}
+\item 全ての整数$n$について
+\begin{equation}\label{eq:outer-height-pair}
+                 v_I\cdot T^n v_J=-2p_{IJ}(n)
+\end{equation}
+となる。右辺は式\eqref{eq:outer-rank}のEuler数の多項式を使う。
+さらに$q_I^\pm=q_{(I,0)}^\pm$とし、$T$を同じ移送の$H_2(D;\Q)$全体での
+作用にも使うと、
+\[
+       q_I^+\cdot T^n q_J^+=-\chi(B_{IJ}\otimes H^n),\qquad
+       q_I^+\cdot T^n q_J^-=\chi(C_{IJ}\otimes H^n).
+\]
+特に$q_I^+\cdot q_J^+=-2\delta_{IJ}$である。
+\item $N^3v_I=0$である。三十個の$N^jv_I$（$0\le j\le2$）は
+一次独立で、張る部分空間の符号数は$(20,10)$である。
+ここで$T$は長さ三の冪単Jordanブロック十個を持つ。
+\item 直交補上の$T$は有限位数である。従ってある$e\ge1$について、
+$V^-$上で
+\[
+          (T^e-1)^3=0,\qquad
+          \operatorname{rank}(T^e-1)=20,\qquad
+          \operatorname{rank}(T^e-1)^2=10 .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\paragraph{二次切断と旧領域.}
+$D$は$(2,5)$型の完全交叉曲面であり、$b_2(D)=138$である。
+随伴公式で$K_D=\mathcal O_D(2)$なので、二次式を一つ除いて
+$p_g(D)=15-1=14$である。実際、完全交叉のKoszul解像を二だけ捻れば
+大域切断のこの表示を得る。超平面切断$H_*$は$b_2=53,\ p_g=4$である。
+K\"ahler曲面の交叉形式の正指数は$1+2p_g$だから、
+不変部分が$H_*$の形式の二倍であることから所定の符号数を得る。
+
+命題\ref{prop:meridian-restriction}の内側の領域を$W$、
+二次切断の補空間を$U_D$とする。式\eqref{eq:sphere-span-sequence}の
+$H_*$から$D$への可換図式で、
+$H_3(W)\to H_3(U_D)$は管状類では$\pi^*$、$H_3(X)$への商では恒等である。
+従って係数を有理数にすると同型
+\begin{equation}\label{eq:outer-relative}
+ V^-\xrightarrow[\sim]{\partial_D\operatorname{PD}_D}
+        H_3(U_D)/\operatorname{im}H_3(W)
+\end{equation}
+を得る。実際、超平面類は不変部分に入るので、左端の二つの商格子の間の
+写像の余核はちょうど反不変部分である。
+\paragraph{商の関係を相対ホモロジーに移す.}
+$W_D$を補題\ref{lem:outer-boundary}のように取り、$W$をその内部に置く。
+式\eqref{eq:outer-relative}の右辺は対の完全列で
+$H_3(W_D,W;\Q)$に単射を持つ。この像を検出するには、
+命題\ref{prop:meridian-restriction}の追加した臨界cocoreとの交叉で足りる。
+実際、$W_D\setminus\operatorname{int} W$を外側の境界から見ると、
+双対handle分解の指数は三以上であり、指数三の相対鎖は
+上記のcocoreで生成される。従って
+$H_3(W_D\setminus\operatorname{int}W,\partial W_D;\Q)$はこれらで生成され、
+切除と境界を二分したPoincar\'e双対性で主張を得る。
+
+追加した各cocoreからの射のEuler数は$\mathcal P$上で定義され、
+式\eqref{eq:outer-two-restrictions}で$J\mathcal E$上では零となる。
+実際、射複体を取る関手自体が商を経由する。
+式\eqref{eq:tube-cocore}により球面に対しては符号を除き上の交叉数である。
+従って$K_a$たちの間に商のGrothendieck群で関係があれば、
+それらの基本類は式\eqref{eq:outer-relative}の右辺で同じ関係を満たす。
+
+特に両端の旧球面は移送後にも式\eqref{eq:pair-loops}で$J\mathcal E$に入るため、
+その基本類は追加した全てのcocoreとの交叉数が零で、$H_3(W)$から来る。
+従って式\eqref{eq:outer-boundary-tube}と式\eqref{eq:outer-relative}により
+$T^k v_I$は共通の符号を除き$2[K_{I,k}]$に対応する。
+
+系\ref{cor:outer-four}の証明により式\eqref{eq:outer-four-koszul}の
+$R_{\beta,0}$は旧部分に入る。補正の前後は商で同型であるから
+$\beta$を$I$の指示ベクトルとして
+\[
+        \sum_{k=0}^3(-1)^k\binom3k[\bar K_{I,k}]=0
+                   \quad\text{in }K_0(\mathcal P/J\mathcal E)
+\]
+となる。これを上の議論で移せば$N^3v_I=0$である。
+従って任意の整数$n$に対して
+$T^nv_I=v_I+nNv_I+\binom n2N^2v_I$となる。
+定理\ref{thm:outer-test}と式\eqref{eq:outer-boundary}により
+式\eqref{eq:outer-height-pair}は$n=1,2,3$で成り立つ。
+両辺とも高々二次の多項式なので全ての$n$で成り立つ。
+
+\paragraph{各シートの交叉数.}
+旧赤道の類を$r_{I,k}=\pi_*q_{(I,k)}^+$とする。
+定理\ref{thm:thimble-branch}と系\ref{cor:thimble-cap}により、
+$r_{I,k}$の管状類は共通の符号を除き旧両端の差であり、
+重み一の旧加群の類に$\Phi_{H_*}\sigma_1$を施したものである。
+実際、移送前の差は$[B]-[A]$で、式\eqref{eq:thimble-cap}の中央の項が
+$Li^*i_*F_1$である。この三角を旧移送で動かすと、中央の項は
+移送した$F_1$に対する同じ構成になる。これは
+$\Hom^2(F_1,F_1)$が一次元であることと、移送後も$\kappa$が非零であることによる。
+後者は特異圏で非零対象の同型になるためである。
+旧赤道は超平面類に直交するから、式\eqref{eq:tube-isometry}、
+\eqref{eq:tube-singular-euler}と\eqref{eq:star-markings}により
+\[
+ r_{I,0}\cdot r_{J,n}
+       =-\chi_{\mathrm{sg}}(M_{(I,0)},M_{(J,n)})
+       =-\chi(B_{IJ}\otimes H^n)+\chi(C_{IJ}\otimes H^n).
+\]
+二つの重み一の類は重み零の類とそれぞれ符号だけ異なる。
+第二の等式は十分大きい正の$n$では式\eqref{eq:outer-rank}と同じ計算である。
+任意の$n$についても、式\eqref{eq:old-height-rank}と高さの移送が
+特異圏で$H$倍を与えることにより両辺は高々二次であり、等式が従う。
+ここで八つの高さの外にも同じ移送を反復した。
+この等式が$q_I^+\cdot T^n q_J^\pm$の和を与え、
+式\eqref{eq:outer-height-pair}の半分が差を与える。
+
+$n=0$で$I=J$なら自己交叉は既に分かっている。
+$I,J$が互いに素なら$B_{IJ}=0$である。
+残る場合には$R$が二元、$U,S$が各一元であり、
+$E_R\cap E_U$は有理曲面二つが有理曲線で交わる和である。
+これをさらに$E_S$で切ったものは一点で交わる有理曲線二つである
+（補題\ref{lem:star-fan}）。二つの構造層のEuler数はともに一なので、
+差を取って$\chi(B_{IJ})=0$となる。
+
+\paragraph{最高次の係数と符号数.}
+五頂点の各辺$e=\{i,j\}$について
+$d_e=\int_{E_i\cap E_j}c_1(H)^2>0$と置く。
+$A_{I,e}$を$|I\cap e|=1$なら一、それ以外では零とする。
+式\eqref{eq:outer-rank}の二つの層の台の曲面は
+$I,J$の両方で両端が分かれる辺に対応する。
+実際、両端が$R,U$にあるか、$S,T$にあるかのどちらかである。
+各曲面で一般階数は一、重なりは高々曲線なのでHilbert多項式から
+\[
+ p_{IJ}(n)=\tfrac12 G_{IJ} n^2+O(n),\qquad
+ G=A\operatorname{diag}(d_e)A^{\mathsf t}
+\]
+となる。頂点と辺の接続行列を$F$とすると、
+$A=F^{\mathsf t}F-2\,\mathrm{id}$、
+$FF^{\mathsf t}=3\,\mathrm{id}+\mathbf 1\mathbf 1^{\mathsf t}$である。
+従って$A$の固有値は$6,1,-2$がそれぞれ重複度$1,4,5$であり、
+$G$は正定値である。
+
+$T^av_I\cdot T^bv_J=-2p_{IJ}(b-a)$の$a,b$について
+それぞれ$j,k$回の前進差分を取って原点で評価すると
+\[
+ (N^jv_I)\cdot (N^kv_J)=
+ \begin{cases}
+     0&j+k>2,\\
+     -2(-1)^jG_{IJ}&j+k=2 .
+ \end{cases}
+\]
+従って三十個のベクトルのGram行列は反対角の三ブロックが
+$-2G,2G,-2G$で非退化である。これらの張る空間の中で
+$N^2v_I$の張る十次元は全等方的で、その直交空間をこの十次元で
+割ったものは$2G$を形式に持つ。従って符号数は$(20,10)$である。
+三十次元の直交補は負定値であり、$T$はそこでも格子を保つので
+有限位数である。その位数を$e$に取れば、三十次元上では
+$T^e-1=N(e+\binom e2 N)$である。これで全て従う。
+\end{proof}
+
+特にこの$T^e$を負の平方を持つベクトルに関する鏡映の積として
+$V^-$上で実現するなら、少なくとも二十二個を要する。
+実際、$(T^e-1)V^-$は$Nv_I,N^2v_I$の張る半正定値の二十次元である。
+像は鏡映の法ベクトルの張る空間に入るので二十個では足りず、
+行列式は一なので個数は偶数である。
+この下界は有限位数部分を消した冪に対するものである。
+定理\ref{thm:outer-height}は必要条件であり、このような移送の存在も、
+交叉数からのFloer次数の集中も主張しない。

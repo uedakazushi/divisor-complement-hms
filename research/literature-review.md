@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.39
+2026-12-12 / v0.40
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -628,6 +628,12 @@ Remark 1.2(1)(2)、(9.25)、(9.32)、(9.36)、(11.1)、Condition 12.2 と §12.3
 - [Seidel, Graded Lagrangian submanifolds](https://arxiv.org/abs/math/9903049v2) Lemmas 4.15–4.16、[A long exact sequence for symplectic Floer cohomology](https://arxiv.org/abs/math/0105186v2) (1.2), Proposition 1.15、[Homological mirror symmetry for the quartic surface](https://arxiv.org/abs/math/0310414v4) (6.34), Proposition 9.1 を確認した。最後の命題の証明末尾で *Fukaya categories and Picard–Lefschetz theory* (2008), Corollary 17.17 との同値が明記される。書籍の番号はこの相互参照による。閉じたexact球面への三角を使用し、非コンパクトなcocoreへの拡張を文献から仮定しない。
 - [Ganatra–Pardon–Shende, v4](https://arxiv.org/abs/1809.03427v4) Theorem 1.10、(7.7)–(7.9)、§§9.1–9.2、Corollary 9.2、(11.4)–(11.5)、Proposition 11.2 を [命題18.7](../papers/sections/compact-proper-cover.tex) に使用。新しいhandleの外側の商と、安定化後にstopと一回交わる弧を用いて、coneの固有性と両端の次数を別々に調べる。
 - [Abouzaid, v3](https://arxiv.org/abs/1005.0358v3) §6.1 の被覆での弦と積の記述を参照した。今回の標数零の比較では、引き戻したSpin構造と線型化の同定を使う。被覆からの一般のpushforward関手は主張しない。
+
+### 二次切断での外側の三項複体と高さの移送
+
+[第28節](../papers/sections/compact-outer-section.tex) の二つの商のうち、外側で加えたcocoreを殺す商には第19節で確認した [Ganatra–Pardon–Shende, v4](https://arxiv.org/abs/1809.03427v4) §11.1, Proposition 11.2 を使う。旧perfect部分を殺す商から外側の加群への全忠実性は [補題28.3](../papers/sections/compact-outer-restriction.tex) で両側bar、固有対象との双対性、巻数一の作用から導く。後者の商の射を有限個の交点を使って判定する [定理28.5・28.7](../papers/sections/compact-outer-test.tex) には、さらに第20・22節の一列の比較を用いる。
+
+[定理28.9](../papers/sections/compact-outer-height.tex) で使う $D\to H_*$ の二次元の類は、[定理28.10](../papers/sections/compact-outer-monodromy.tex) の $\bar X\to X$ の三次元の類と異なる。後者の共役と交叉公式には第17節で確認した [Deligne, La conjecture de Weil. I](https://www.numdam.org/item/PMIHES_1974__43__273_0/) (4.1), (5.1)–(5.4) と第17節の節点の局所計算を用いる。外側の交叉形式には根基があるので、この空間に非退化な場合の既約性を適用せず、横断小円の作用の整数冪から軌道の閉包を直接求めた。旧側の作用から消滅を満たす持ち上げを特定する結果はここには含まれない。
 
 ### 五次の星状細分で窓を動かす作用
 

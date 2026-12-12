@@ -1,0 +1,151 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.40
+\subsection{中間球面を二度使う複体}
+\label{subsec:outer-complex}
+
+定理\ref{thm:star-markings}の各$a=(I,k)$で、最初の一列を同じ移送で運んだ
+二つの旧球面を$A_{a,0},A_{a,1}$、中間球面を$K_a$とする。
+定理\ref{thm:lift-geometric}の完成円板も同じ移送で運び$L_a$とする。
+旧部分を経由する補正はどれにも施さない。
+以下、射を取るときは線型化を忘れる。
+添字$a$を一度省き、$V(K)=N_0\oplus N_1$を二つの重みで分ける。
+$N_0,N_1$はここでは補正前の旧加群である。
+補題\ref{lem:replace-push}と式\eqref{eq:pair-loops}の三角を
+\[
+              N_{1-j}\xrightarrow{u_j}V(A_j)
+                    \xrightarrow{v_j}N_j\longrightarrow N_{1-j}[1]
+\]
+と書く。$K\to A_j$と$A_j\to K$の射$p_j,q_j$を
+それぞれ$u_j,v_j$で指定する。他の成分は零とする。
+これは式\eqref{eq:outer-two-restrictions}で可能である。
+どちらも非零である。実際、三角の両端の$N_j$は特異圏で非零で、
+中項は非零のperfect対象である。例えば$u_j=0$なら
+$N_j$は$V(A_j)$を直和因子とするが、定理\ref{thm:replace-one}の
+証明で$\Hom^0(N_j,N_j)=\C$である。$v_j$についても同じである。
+従ってどちらの射も対応する零次の基底である。
+
+\begin{lemma}[旧制限が消える三項複体]\label{lem:outer-complex}
+$\lambda_0,\lambda_1\in\C^\times$を任意に選ぶ。右端を次数零として
+\begin{equation}\label{eq:outer-complex}
+ Z_a:\quad
+ K_a\xrightarrow{\ (p_0,p_1)^{\mathsf t}\ }
+          A_{a,0}\oplus A_{a,1}
+       \xrightarrow{\ (\lambda_0 q_0,\lambda_1 q_1)\ }K_a
+\end{equation}
+はtwisted complexを与え、$Z_a\in\mathcal P\cap\mathcal T$である。
+特に旧対象との射は両向きに消える。
+$\mathcal P/J\mathcal E$ではある射$\gamma_a$について
+\begin{equation}\label{eq:outer-cone}
+           \bar K_a[1]\xrightarrow{\gamma_a}\bar K_a
+                     \longrightarrow\bar Z_a\longrightarrow\bar K_a[2]
+\end{equation}
+が完全三角であり、$\gamma_a$の旧特異圏での像は同型である。
+さらに$\mathcal W/J\mathcal E$で
+$\bar K_a\simeq\overline{B_{L_a}}$である。
+\end{lemma}
+\begin{proof}
+$v_ju_j=0$であり、$\Hom^0(K,K)=\C$の単位は$V$で零にならないので、
+各$q_jp_j$が零である。従って長さ二の合成の零ホモトピーが取れ、
+$\Hom^{-1}(K,K)=0$なのでその選択によらず同型な複体を得る。
+$V$で移した複体は二つの三角の直和の全複体と同型である。
+実際、矢印は直和そのもので、非零定数倍は端で吸収できる。
+零ホモトピーの差も$\Hom^{-1}(N_i,N_j)=0$によって消える。
+この負次数の消滅には定理\ref{thm:replace-one}の証明と
+旧移送が同値であることを使った。よって$V(Z_a)=0$である。
+
+商で中央の二対象は零なので、項のフィルトレーションから
+式\eqref{eq:outer-cone}を得る。特異圏での同型は$V(Z_a)=0$から従う。
+最後の同型は式\eqref{eq:lift-geometric-triangle}で旧端点を消し、
+$C_L=B_L[1]$と式\eqref{eq:pair-loops}を用いて得る。
+\end{proof}
+\subsection{商での最高次数を有限次元の射で測る}
+\label{subsec:outer-bounds}
+
+前項の任意の二組について
+\[
+ h_{ab}=\sup\{r:Q^r_{ab}\ne0\},\qquad
+ P^r_{ab}=\Hom^r_{\mathcal W}(L_a,Z_b),\quad D^r_{ab}=\Hom^r(K_a,Z_b)
+\]
+とし、空集合の上限と下限を$-\infty,+\infty$とする。
+$h_{ab}<+\infty$である。実際、補題\ref{lem:replace-square}で、
+十分高い次数では旧加群間の射から特異圏への写像が同型であり、
+球面間の射は有界である。このとき商の射も消える。
+$\mathcal Q$を$\mathcal P/J\mathcal E$、
+あるいは$\mathcal W/J\mathcal E$に拡大しても、両側barに現れる
+旧部分とその両側の射は同じなので$Q^r_{ab}$は変わらない。
+
+\begin{theorem}[円板からの射の両端]\label{thm:outer-bounds}
+$P^*_{ab}$は総有限次元で、係数$\lambda_j$の任意の非零な選択について
+\begin{equation}\label{eq:outer-bounds}
+       \sup\{r:P^r_{ab}\ne0\}=h_{ab},\qquad
+       \inf\{r:P^r_{ab}\ne0\}=2-h_{ba}.
+\end{equation}
+特に一方の向きに全次数で商の射が消えれば、逆向きも全次数で消える。
+\end{theorem}
+\begin{proof}
+$Z_a,Z_b$を片方に持つ射は、旧対象との両向きの直交性により商で変わらない。
+$Z_b$は右properなので円板からの射も総有限次元である。
+式\eqref{eq:outer-cone}を第二変数に使うと
+\[
+       Q^{r+1}_{ab}\longrightarrow Q^r_{ab}\longrightarrow
+       D^r_{ab}\longrightarrow Q^{r+2}_{ab}\longrightarrow Q^{r+1}_{ab}
+\]
+を得る。従って$D^*_{ab}$の上端は$h_{ab}$である。
+第一変数で同じ三角を使うと、$B^r_{ab}=\Hom^r(Z_a,Z_b)$に対し
+\[
+ D^{r-2}_{ab}\longrightarrow B^r_{ab}\longrightarrow D^r_{ab}
+                    \longrightarrow D^{r-1}_{ab}
+\]
+となる。従って$B^*_{ab}$の下端は$D^*_{ab}$と同じであり、
+上端は$h_{ab}+2$である。実際、上端では
+$D^{h_{ab}}_{ab}\to B^{h_{ab}+2}_{ab}$が同型となる。
+$\mathcal P$の三次元双対性で$B^*_{ab}$の下端は$1-h_{ba}$である。
+
+最後に第一変数で$\bar K_a$を$\overline{B_{L_a}}$に替える。
+$m$は$\mathcal W$上の巻数一の類を表す。
+$Z_b$と旧部分の直交性を使い、$B_{L_a}$の定義の三角から
+\begin{equation}\label{eq:outer-meridian}
+  P^{r-1}_{ab}\xrightarrow{m} P^{r+1}_{ab}\longrightarrow D^r_{ab}
+              \longrightarrow P^r_{ab}\xrightarrow{m}P^{r+2}_{ab}
+\end{equation}
+が完全である。従って$D^*_{ab}$の上端は$P^*_{ab}$の上端に等しく、
+下端は$P^*_{ab}$の下端より一小さい。
+以上はいずれも零のときには両側が零となる。これで式を得る。
+\end{proof}
+
+\begin{lemma}[同じ一列からの計算]\label{lem:outer-self}
+全ての$a$で
+\[
+ D^r_{aa}\simeq
+ \begin{cases}\C&-1\le r\le2,\\0&\text{その他},\end{cases}
+ \qquad
+ P^r_{aa}\simeq
+ \begin{cases}\C&r=0,2,\\0&\text{その他}.\end{cases}
+\]
+特に$h_{aa}=2$であり、$\chi_{\mathcal W}(L_a,Z_a)=2$である。
+\end{lemma}
+\begin{proof}
+$K_a$から式\eqref{eq:outer-complex}への射を三つの項でフィルターする。
+定理\ref{thm:thimble-branch}で、内部次数零と三に
+$\C\to\C^2\to\C$の二行を得る。
+零次の行では第一の射が単射、第二の射が零である。
+三次の行は逆向きの零次の射の双対なので、第一の射が零、
+第二の射が全射である。二行を結ぶ微分は列の幅から存在しない。
+これで$D^*_{aa}$を得る。
+
+式\eqref{eq:outer-meridian}で$P^*_{aa}$は零次から二次までにあり、
+両端は一次元である。中間をEuler数から求める。
+添字を省く。式\eqref{eq:lift-geometric-hw}と式\eqref{eq:lift-double}から
+$\Hom^*(L,B_L)$は零次と四次に各一次元なので、
+式\eqref{eq:lift-geometric-triangle}から
+$\chi(L,K)=\chi(L,A_0)+2$である。
+一方$V(L)=N_0$であり、定理\ref{thm:replace-one}の証明の
+$R\Hom_{\Y_H}(A_j,i_*N_0)$の計算と随伴から
+$\chi(A_0,L)=1,\ \chi(A_1,L)=-1$である。
+ここでは旧比較での相対持ち上げも$A_j$と書いた。
+系\ref{cor:proper-right}の双対性により
+\[
+     \chi(L,Z)=2\chi(L,K)-\chi(L,A_0)-\chi(L,A_1)=2 .
+\]
+よって一次も消える。
+\end{proof}

@@ -1,0 +1,212 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.40
+\subsection{高さの持ち上げの変更と商の射の増大}
+\label{subsec:outer-monodromy}
+
+定理\ref{thm:star-markings}の高さ零の十個の球面と高さ一の旧ループを固定する。
+旧ループの持ち上げを一つだけ変更し、その冪を全指標に共通に用いる。
+以下、超平面切断を$H_*$、旧鏡の中心を$Y=Y_H$、
+鏡の十分正な線束を$H$と書く。
+二次切断は$H_*$の二重化に近い基点で扱う。
+他の基点へは対の移送で全てを共役する。
+
+\begin{theorem}[全ての高さの差で消滅を破る持ち上げ]\label{thm:outer-monodromy}
+定理\ref{thm:star-mixed}の設定で、選んだ高さ一の移送を$T_D$とする。
+旧対を一定に保つ二次切断のループの移送$P$があり、
+\[
+          T(l)=P^l T_D,\qquad K_{I,k}(l)=T(l)^k K_{I,0}
+                          \qquad(l\in\Z)
+\]
+は全て式\eqref{eq:pair-loops}と式\eqref{eq:star-markings}の同じ旧側の指定を保つ。
+このとき次が成り立つ。
+\begin{enumerate}
+\item $a=(I,0),\ b=(L,n),\ 1\le n\le7$の各組で、補正後の球面対象の
+重み一のEuler数は、補正を下記のように選ぶと、
+$l$の非定数多項式$p_{ILn}(l)$となる。その次数は高々$n$である。
+$p=p_{ILn}(l),\ c_n=\chi_Y(H^n)$と置くと、補正前の商の射は
+\begin{equation}\label{eq:outer-monodromy-growth}
+     \sum_{r>0}\dim Q^r_{ab}(l)+\sum_{r>3}\dim Q^r_{ba}(l)
+                      \ \ge\ \max\{0,-p,p-c_n\}
+\end{equation}
+を満たす。有限個の整数を除き、定理\ref{thm:star-mixed}の第一条件は
+七百組の全てで同時に破れる。
+\item $I=L,\ n=1$では$p_{II1}$の傾きは零でなく、
+この一組だけでも第一、第二条件がともに成り立つ整数$l$は高々一つである。
+さらに、補正前の商の射の重み一の部分を$Q^r_{ab,1}(l)$等とすると
+\begin{equation}\label{eq:outer-monodromy-bound}
+   |p_{II1}(l)|\ \le\
+       \sum_{r>0}\dim Q^r_{ab,1}(l)
+          +\sum_{r\ge3}\dim Q^r_{ba,1}(l).
+\end{equation}
+\end{enumerate}
+特に$P$を十分高い共通冪で置き換えれば、
+全ての$l\ne0$で七百組の第一条件が同時に破れる。
+\end{theorem}
+
+\begin{proof}
+\paragraph{外側の消滅類の稠密性.}
+第\ref{subsec:double-transport}項の分岐二重被覆の交叉空間
+$V=H_3(\bar X;\Q)^-$と、内側の領域$W$から二枚の差で来る
+$O\subset V$を使う。$W$は旧生成球面を内部に含むように取る。
+定理\ref{thm:double-orbit}の証明のうち、曲線のpencilから
+式\eqref{eq:double-pl}と共役を得る部分は任意の滑らかな五次と$H_*$に使える。
+実際、そこで必要なのは$H_*$上の二次式の完全線型系、
+命題\ref{prop:double-space}の計算と節点の局所模型であり、
+実球面を用いた式\eqref{eq:double-equator}は使わない。
+従って$W$を点ごとに固定する有限個のループで、
+$O^\perp$を張る消滅類$\delta_j$に関する変換
+\[
+                  v\longmapsto v\pm(v\cdot\delta_j)\delta_j
+\]
+と、それらを互いに共役にする移送を取れる。
+共役に使う移送も同じ形の横断小円の移送の積である。
+基点を替える必要があれば、補題\ref{lem:pair-loops}の証明のように
+$W$を避ける近い切断の道で往復する。内側のシートを固定して運べるので
+$O$も保たれる。これらの移送は旧包含と各重みの旧制限に恒等に作用する。
+
+上の有限個の横断小円の作用で生成した群を$\Gamma$とする。
+張る類の一つを$\delta_0$と書く。その軌道は$O^\perp$にZariski稠密である。
+実際、軌道の閉包は各生成元の任意の整数冪で保たれるので、
+その式で整数を任意の有理数に替えた変換でも保たれる。
+特に閉包に線型部分空間$B$が入り、生成元の方向$d$が
+$B$に直交しなければ、$B+\Q d$も入る。
+$x\in B$で$x\cdot d\ne0$のとき$x+\Q d$が入り、
+そのような$x$は$B$に稠密だからである。
+初めに$\Q\delta_0$が入ることを確認する。
+命題\ref{prop:double-space}により$O^\perp$の形式の階数は$32$で、
+張る類の変換は互いに共役だから、$\delta_0$と非直交な$\delta_j$がある。
+まず$\delta_0+\Q\delta_j$が入り、その一般点を$\delta_0$方向に動かせば
+二次元の平面全体が入る。次に各$\delta_j$について、
+$\delta_0$を符号を除いて$\delta_j$へ運ぶ共役の語を順にたどる。
+ここでは変換と恒等との差の像が消滅類の張る直線であることを使えばよい。
+変換がその時のベクトルを動かすたびに
+上の方法でその方向を$B$に加えられる。従って閉包は全ての$\delta_j$の
+線型包を含む。
+
+\paragraph{旧部分との交叉の計算.}
+$L_{\mathrm{sg}}=K_0(\Dsg(Y_H))\otimes\Q$と置き、
+その形式を$(\, ,\,)=\chi_{\mathrm{sg}}$とする。
+補題\ref{lem:old-sg-integral}、定理\ref{thm:tube-hyperplane}と
+命題\ref{prop:double-space}により、
+$\sigma_1$、$\Phi_{H_*}$、二枚の差の合成は同型
+\[
+               e:L_{\mathrm{sg}}\xrightarrow{\sim}O\cap O^\perp
+\]
+を与える。$R$を$H$倍による$L_{\mathrm{sg}}$上の作用、
+$f_I=[\mathcal O_{E_I}(E_I)]$とする。
+$\sigma_1$の定義と射影公式から$R$は$\operatorname{ch}(H)$倍に対応し、
+正次数の類は冪零なので冪単である。
+また補題\ref{lem:tube-endpoint-pairing}より$(f_I,f_I)=2$である。
+
+$m_I=m_{K_{I,0}}$とし、$T_D$に対応する$V$上の作用を$A$と書く。
+球面の向きは式\eqref{eq:tube-cocore}のgradingの規約で取る。
+移送で向きを運び、共通のgradingを奇数だけずらす場合は
+ホモロジーの作用にも負号を掛ける。すると$A$は交叉形式を保ち、
+$A^j m_I$は全ての$j\in\Z$で$T_D^jK_{I,0}$の二枚の差を与える。
+この向きでは式\eqref{eq:double-euler}の符号は共通の$\epsilon_3$である。
+任意の$x\in L_{\mathrm{sg}}$について
+\begin{equation}\label{eq:outer-monodromy-tube}
+               A^j m_I\cdot e(x)=4\epsilon_3(x,R^j f_I).
+\end{equation}
+実際、線型性により$x=[F]$としてよい。$i:Y_H\hookrightarrow\Y_H$とし、
+$B_F=Li^*i_*F$を取る。
+そのChern指標を旧生成球面の像のChern指標の有理結合で書くと、
+同じ結合で二枚の差を取ったものが$e(x)$である。
+旧perfect対象から各重みの旧制限へのEuler数は、成分に支持を分けた
+Riemann--Rochにより第一変数のChern指標だけで決まる。
+従ってこの結合を$B_F$で計算してよい。任意の$N\in D^b\coh(Y_H)$について
+\[
+        \chi_Y(B_F,N)=\chi_{\Y_H}(i_*F,i_*N)=\chi_{\mathrm{sg}}(F,N)
+\]
+である。ここで随伴と命題\ref{prop:tube-singular-euler}を使った。
+式\eqref{eq:pair-loops}と式\eqref{eq:star-markings}により
+$T_D^jK_{I,0}$の旧制限の類は特異圏で重み零、一の順に
+$-R^j f_I,R^j f_I$である。従って旧対象を第一変数に取った
+$\chi_0-\chi_1$は$-2(x,R^jf_I)$であり、一方
+$\epsilon_3 e(x)\cdot A^j m_I/2$である。これで式を得る。
+
+\paragraph{一つの横断小円の選択.}
+$\delta\in\Gamma\delta_0$に対して共役した小円の向きを選び、
+移送$P$の作用を$1+D_\delta$、$D_\delta v=(v\cdot\delta)\delta$とする。
+旧領域で恒等な同位を使うため共通のshiftはない。
+$D_\delta^2=0$なので
+\[
+             m_I\cdot\big((1+lD_\delta)A\big)^n m_L
+\]
+は次数高々$n$の多項式で、その一次係数は
+\begin{equation}\label{eq:outer-monodromy-linear}
+    \sum_{j=0}^{n-1}
+       (A^{-j}m_I\cdot\delta)(A^{n-j}m_L\cdot\delta)
+\end{equation}
+となる。これを$O^\perp$上の二次式と見て$\delta=e(x)$に制限すると、
+式\eqref{eq:outer-monodromy-tube}により
+\[
+             16\sum_{j=0}^{n-1}(x,R^{-j}f_I)(x,R^{-j}R^nf_L)
+\]
+を得る。これは零多項式ではない。実際、非退化性より
+$(x,f_I)(x,R^nf_L)$は非零の二次式である。
+形式で$L_{\mathrm{sg}}$とその双対を同定すると、上の和はこの二次式に
+$\sum_{j=0}^{n-1}(\operatorname{Sym}^2 R^{-1})^j$を作用させたものである。
+この作用素の固有値は全て$n$なので可逆である。
+従って七百個の式\eqref{eq:outer-monodromy-linear}の積も零多項式でない。
+稠密性によりその積が零にならない一つの実際の消滅類$\delta$を取れる。
+
+\paragraph{補正とEuler数.}
+$P$の旧ループは定値なので、合成と反復についても
+式\eqref{eq:pair-loops}により両重みの旧制限は$l$に依存しない。
+特に式\eqref{eq:star-markings}が保たれる。
+定理\ref{thm:replace-one}の補正では、各添字ごとに旧制限を同定して
+各重みで$l$に依存しない屋根を使う。従って補正前後の類の差は、
+重みを付けた旧対象の$l$に依存しない整数結合である。
+旧対象との各重みのEuler対も一定である。旧対象からは旧制限で計算でき、
+逆向きは旧対象上の重み零のtraceによる双対性を使える。
+よって補正後の重み一のEuler数$p_{ILn}(l)$は、定数を除き
+\[
+           -\frac{\epsilon_3}{4}\,
+                       m_I\cdot\big((1+lD_\delta)A\big)^n m_L
+\]
+に等しい。実際、式\eqref{eq:double-euler}で$X$上の交叉数は
+$P$が$X$のHamiltonian同位で与えられることから一定である。
+特に$n=1$での傾きは
+$-\epsilon_3(m_I\cdot\delta)(Am_L\cdot\delta)/4$である。
+
+定理\ref{thm:star-mixed}の証明により、補正後の前向きの射のうち
+次数零以外の総次元は、三次元双対性を使って
+式\eqref{eq:outer-monodromy-growth}の左辺に等しい。
+また全Euler数は$c_n$なので、二つの重みのEuler数は$c_n-p,p$である。
+一方が負なら、その絶対値以上の次元の奇数次数の射が必要であり、
+式\eqref{eq:outer-monodromy-growth}を得る。
+従って第一条件には$0\le p_{ILn}(l)\le\chi_Y(H^n)$が必要である。
+各多項式は非定数なので、この範囲に入る整数は有限個に限られる。
+全ての組でその有限集合の和集合を取り、非零元の絶対値より大きい正整数を
+共通の冪指数に取ることもできる。
+
+\paragraph{同じ指標での隣接対.}
+$I=L,\ n=1$とする。補正後の旧制限では、
+異なる重みは共通の既約成分を持たない純三次元層である。
+従って旧制限間の次数零の重み一の射は零である。
+第二条件が成り立てば旧制限への単射性から、
+補正後の次数零の重み一の射も零となる。
+第一条件も合わせると$p_{II1}(l)=0$を得るので、傾きから一意性が従う。
+
+最後に両条件を仮定せず、定理\ref{thm:star-mixed}の証明を重み別に使う。
+ここで弱い三次元双対性は重みを保って取れる。
+実際、補正前の有限個の球面と旧生成球面上で対角双加群の双対同型を
+二元群で平均する。コホモロジーの対は合成と各球面の次数三の
+traceで与えられ、自己射の重みが零なので平均で変わらない。
+従って平均後も同型であり、有限coneと直和因子へ延ばせる。
+商での同型には補正の重み零の射を使う。
+補正後の次数零の重み一の射は全て旧制限の核に入るので
+$(Q^3_{ba,1}(l))^\vee$である。正次数は前向きの商の射に同型であり、
+負次数は逆向きの三次より上の商の射に双対である。よって
+\[
+     p_{II1}(l)=
+       \sum_{r>0}(-1)^r\dim Q^r_{ab,1}(l)
+         -\sum_{r\ge3}(-1)^r\dim Q^r_{ba,1}(l).
+\]
+両和は有限で、式\eqref{eq:outer-monodromy-bound}が従う。
+\end{proof}
+
+従って、高さを上げる旧ループとその全ての冪の特異圏上の作用を
+固定しても、消滅を検査する商の射の総次元は上から抑えられない。
+消滅を満たす持ち上げの存在はここでは決めていない。
