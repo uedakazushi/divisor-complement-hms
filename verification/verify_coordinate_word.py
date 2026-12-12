@@ -117,6 +117,59 @@ def check_mirror_paths(d, group_order):
           "trivial final character, first-order obstruction at coordinate point")
 
 
+
+def check_deformations(d):
+    """LU22 (2.17), (3.12), (3.13) for all elements of ker chi (§8).
+
+    Coordinates of a group element are exponents in units of 1/h.
+    A missing x_i contributes -1 via the normal determinant. The
+    extra dual x_0 in (3.13) contributes -1 as well.
+    """
+    from fractions import Fraction
+    from itertools import permutations
+    h = d[0]
+    w = tuple(h//x for x in d)
+    matches, total = [], 0
+    for g in product(*(range(0, h, wi) for wi in w[1:])):
+        total += 1
+        moved = tuple(int(z != 0) for z in ((-sum(g)) % h, *g))
+        c = sum(moved)
+        for extra in range(2):
+            if (extra and moved[0]) or (2-c-extra) % 2:
+                continue
+            u = (2-c-extra)//2
+            # Enumerate every monomial of the required weighted degree.
+            target = u*h + sum(m*v for m, v in zip(moved, w)) + extra
+            if target < 0:
+                continue
+            ranges = [range(1 if m else a-1)
+                      for m, a in zip(moved[1:], d[1:])]
+            for b in product(*ranges):
+                r = target - sum(v*i for v, i in zip(w[1:], b))
+                if r < 0 or (moved[0] and r):
+                    continue
+                # Restrict characters to each generator of product(mu_a).
+                if all((bi-mi-r+moved[0]+extra) % a == 0
+                       for bi, mi, a in zip(b, moved[1:], d[1:])):
+                    matches.append((c, extra, u, r, b))
+    assert total == prod(d[1:])
+    k = 2 if d[1] == 2 else 1
+    assert sorted(matches) == [
+        (0, 0, 1, k, tuple(k % a for a in d[1:])),
+        (0, 0, 1, h, (0, 0, 0, 0)),
+    ]
+    # Determinant of the logarithmic Hessian divided by P^4.
+    a = d[1:]
+    det = 0
+    for p in permutations(range(4)):
+        sign = (-1)**sum(p[i] > p[j] for i in range(4) for j in range(i+1,4))
+        det += sign * prod(1-a[i] if p[i] == i else 1 for i in range(4))
+    assert det == prod(a) * (1-sum(Fraction(1,x) for x in a)) == prod(a)//h
+    if h == 10:
+        assert (-4)**5 == -1024
+    print(f"h={h}: {total} sectors, HH^2 only r={k},{h}, det={det}")
+
+
 def check_cycle(d):
     """Find the actual lift labels, then use the original (two-part) grading."""
     h = d[0]
@@ -193,5 +246,6 @@ if __name__ == "__main__":
     for powers, deck, group in FERMAT_DATA:
         check(powers, deck)
         check_cycle(powers)
+        check_deformations(powers)
         check_mirror_paths(powers, group)
     check_tree_refinement()

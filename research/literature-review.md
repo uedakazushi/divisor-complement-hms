@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.20
+2026-12-12 / v0.21
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -563,7 +563,8 @@ Taro Fujisawa, [Polarizations on limiting mixed Hodge structures, arXiv:1305.481
 ### 有限群商の平滑化と消滅球面
 
 - [Futaki–Ueda, 0912.0316v2](https://arxiv.org/abs/0912.0316v2) Theorem 1.1 と §3 のdistinguished basisを使う。各因子は隣接矢の次数が一で長さ二の積が零となる有向代数。主稿命題8.4でshiftした外積単純加群を通じて道代数への導来Morita比較を行う。
-- [Lekili–Ueda, 2406.15915v2](https://arxiv.org/abs/2406.15915v2) Conjecture 3.2、Theorem 4.1（[刊行版](https://doi.org/10.5802/crmath.791) Theorem 6）、Proposition 4.4 および [1806.04345](https://arxiv.org/abs/1806.04345) §§1.4, 4、(6.14)–(6.19)、Theorem 6.11 と §8 を使用。追加重みは一。六次・十次を旧論文Theorem 1.7の直接の例とはしていない。新論文の定理文は全ての非Calabi–Yau型Brieskorn–Phamを含む一方、arXiv版Proposition 4.3直前には指数が二より大きいという制限がある。十次の中心には定理文を外部入力とし、ここで同文献の証明の全てを再検証したとはしない。
+- [Lekili–Ueda, 2406.15915v2](https://arxiv.org/abs/2406.15915v2) Conjecture 3.2、Theorem 4.1（[刊行版](https://doi.org/10.5802/crmath.791) Theorem 6）、Proposition 4.4 および [1806.04345](https://arxiv.org/abs/1806.04345) §§1.4, 4、(6.14)–(6.19)、Theorem 6.11 と §8 を使用。追加重みは一。六次・十次を旧論文Theorem 1.7の直接の例とはしていない。新論文の定理文は全ての非Calabi–Yau型Brieskorn–Phamを含む一方、arXiv版Proposition 4.3直前には指数が二より大きいという制限がある。命題8.4の最初の経路では定理文を外部入力とし、命題8.6では十次についてこの引用を置き換えた。
+- 命題8.6で [Lekili–Ueda, 1806.04345](https://arxiv.org/abs/1806.04345) Theorem 1.6、(2.17)、(3.12)–(3.13)、Definition 3.3、Theorem 4.1、Corollary 6.4 を使用。tilting対象にはFutaki–Ueda Theorem 1.2 の最大次数群の例外列を使う。十次のwrapped側で [Yin Li, 2104.10050v5](https://arxiv.org/abs/2104.10050v5) §2.1 (16)–(24) のハンドル表示を使う。条件は全指数が一より大きく、逆数和が一と異なること。二乗の変数を最後にしてFutaki–Ueda §§2–3 の二枝のmatching pathと比較し、Lekili–Ueda Theorem 6.11の(6.50)をこの基底で使った。
 - [Baranovsky–Pecharich, 0907.3717](https://arxiv.org/abs/0907.3717) Theorem 3.1 を固定点を除いた共通のトーリック粗空間上で使用。補題8.3では非分岐の中心に同じ細分を要求しない。補題8.2の障害と代数化にはLieblichの定理を被覆スキームで使い、商での線型化は別に示す。
 
 ## 9. 確認範囲と、残している照合事項

@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.20}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.21}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.20}
+\date{2026年12月12日\quad 研究草稿 v0.21}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -73,7 +73,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.20）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.21）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -86,7 +86,8 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 とくに局所的な正則性、標点を付けた極限、行列式線の同定は本稿で加えた
 議論であり、独立の精査を要する。二つの基底変更の一致は主張しない。
 第\ref{sec:compact-stack}節の延長も上記の比較に依存する。
-十次で用いる指数二を含む外部定理の範囲は命題\ref{prop:weighted-central}に明記した。
+十次の指数二については命題\ref{prop:weighted-central}で引用範囲を記し、
+命題\ref{prop:stack-selection}で変形分類による別証を与えた。
 依存関係・検証範囲は\path{research/verification.md}に記す。
 \end{quote}
 
@@ -254,6 +255,10 @@ Futaki--Ueda\cite{FU11}による有向部分の計算を使い、
 250個、324個の実際の消滅球面から全空間の生成を導く。
 定理\ref{thm:weighted-comparison}では特殊fiberで群作用を保ち、
 一般fiberでトーリック解消との同値へ移る。
+命題\ref{prop:stack-selection}は\cite[Theorem~1.6]{LU22}をこの二例で具体化し、
+次数二と十分高い偶数次数のHochschild群で中心を同定する。
+十次では二乗の変数を最後に取り、\cite[\S2.1]{LiBP}のcocoreを使って
+wrapped側の比較も得る。
 
 \subsection{四次元で現れる限界と整数情報}
 
@@ -419,7 +424,7 @@ Geom. Topol. \textbf{24} (2020), 747--884, Remark~1.26, \S6.
 \bibitem{LU22} Y.~Lekili and K.~Ueda,
 \emph{Homological mirror symmetry for Milnor fibers via moduli of $A_\infty$-structures},
 J. Topol. \textbf{15} (2022), 1058--1106.
-Theorems~1.7, 4.1, 6.11, (4.11), \S8.
+Theorems~1.6--1.7, 4.1, 6.11, (3.12)--(3.13), (4.11), \S8.
 \url{https://arxiv.org/abs/1806.04345}.
 \bibitem{LU26} Y.~Lekili and K.~Ueda,
 \emph{Rabinowitz Fukaya categories as cluster categories},
@@ -430,6 +435,10 @@ Theorem~6 (arXiv:2406.15915v2, Theorem~4.1).
 \emph{Homological mirror symmetry for Brieskorn--Pham singularities},
 Selecta Math. (N.S.) \textbf{17} (2011), 435--452.
 Theorem~1.1, \S3. \url{https://arxiv.org/abs/0912.0316v2}.
+\bibitem{LiBP} Y.~Li,
+\emph{Nonexistence of exact Lagrangian tori in affine conic bundles over $\C^n$},
+arXiv:2104.10050v5, \S2.1, (16)--(24).
+\url{https://arxiv.org/abs/2104.10050v5}.
 \bibitem{BP10} V.~Baranovsky and J.~Pecharich,
 \emph{On equivalences of derived and singular categories},
 Cent. Eur. J. Math. \textbf{8} (2010), 1--14.
