@@ -399,6 +399,99 @@ def test_families():
           f"{arrows} strict arrows in upper posets")
 
 
+def test_transport():
+    """零面積の二入力成分と正付値の一入力成分が共存する bar 輸送。"""
+    from collections import defaultdict
+    from functools import lru_cache
+
+    bound = 3  # Q[q]/q^4
+
+    def c(word):
+        # 懸垂後次数零。c_1(x)=qy, c_1(y)=qx, c_2(x,y)=y, c_2(y,x)=-x.
+        for i, a in enumerate(word):
+            yield 1, word[:i]+(1-a,)+word[i+1:], 1
+            if i+1 < len(word) and word[i+1] != a:
+                yield 0, word[:i]+word[i+1:], 1-2*a
+
+    @lru_cache(None)
+    def transport(word, t):
+        out = defaultdict(Fraction)
+        layer = {(0, word): Fraction(1)}
+        for j in range(len(word)+bound+1):
+            nxt = defaultdict(Fraction)
+            for (e, x), v in layer.items():
+                out[e, x] += v
+                for de, y, s in c(x):
+                    if e+de <= bound:
+                        assert (bound-e-de, len(y)) < (bound-e, len(x))
+                        nxt[e+de, y] -= t*v*s/(j+1)
+            layer = nxt
+        assert not layer
+        return {k: v for k, v in out.items() if v}
+
+    assert transport((0, 1), 1)[0, (1,)] == -1
+    assert transport((0,), 1)[0, (0,)] == 1
+    count = 0
+    for n in range(6):
+        for word in product(range(2), repeat=n):
+            delta = defaultdict(Fraction)
+            inv = defaultdict(Fraction)
+            for (e, y), a in transport(word, 1).items():
+                for i in range(len(y)+1):
+                    delta[e, y[:i], y[i:]] += a
+                for (f, z), b in transport(y, -1).items():
+                    if e+f <= bound:
+                        inv[e+f, z] += a*b
+            inv[0, word] -= 1
+            assert not any(inv.values())
+            for i in range(n+1):
+                for (e, left), a in transport(word[:i], 1).items():
+                    for (f, right), b in transport(word[i:], 1).items():
+                        if e+f <= bound:
+                            delta[e+f, left, right] -= a*b
+            assert not any(delta.values())
+            count += 1
+    print(f"bar transport: inverse and coproduct on {count} words modulo q^4")
+
+
+def test_local_generators():
+    """§9.16の有限集合での模型。固定部分と移動部分を一度に比較する。"""
+    # 各点を含む二点の組を台とした移動（互換）と、二点の生成組。
+    # 同じ二点を使う三つのラベルが別の解を表す。対応の合流を許さない。
+    from itertools import combinations, permutations
+    points = range(7)
+    pairs = tuple(frozenset(x) for x in combinations(points, 2))
+    supports = [(p, b) for p in pairs for b in range(3)]
+
+    def move(x, u):
+        p, b = x
+        if len(u & p) == 1:
+            # 互換前後の向きで逆の置換を使う
+            return (p ^ u, (b + (1 if min(u) in p else -1)) % 3)
+        return x
+
+    count = 0
+    for u in pairs:
+        assert {move(x, u) for x in supports} == set(supports)
+        assert all(move(move(x, u), u) == x for x in supports)
+        for x, y in permutations(supports, 2):
+            forbidden = u | x[0] | y[0]
+            available = [p for p in pairs if p.isdisjoint(forbidden)]
+            if len(forbidden) == 6:
+                # 余点が一つのとき、固定部分を二点とする被覆条件は失敗。
+                assert not available
+                continue
+            p = available[0]
+            assert move((p, 0), u) == (p, 0)
+            assert all(p.isdisjoint(move(z, u)[0]) for z in (x, y))
+            count += 1
+    # 余点不足の除外数を組合せでも照合する。
+    missing = len(pairs)*comb(5, 2)*comb(3, 2)*3**2
+    assert count+missing == len(pairs)*len(supports)*(len(supports)-1)
+    assert not set.intersection(*({p for p in pairs if p.isdisjoint(u)} for u in pairs))
+    print(f"local moves: {count} ordered tests of fixed tuples and label transport")
+
+
 def test_novikov():
     # §9.10. q^r stands for T^(lambda*r).  Compare coefficients relative
     # to q^r, including negative and nonintegral r, over the rationals.
@@ -453,4 +546,6 @@ if __name__ == "__main__":
     test_formal_coordinate()
     test_two_coefficients()
     test_families()
+    test_transport()
+    test_local_generators()
     test_novikov()

@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.26}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.27}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.26}
+\date{2026年12月12日\quad 研究草稿 v0.27}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -61,6 +61,7 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 非分岐の基底変更で滑らかな射影的な一般鏡へ延長する。
 四例で生成圏の一次Hochschildコホモロジーの消滅を用い、
 全ての許容有限族を普遍Novikov体上の一つの圏で同時に実現する。
+非横断な有限族は各対象を別々にHamiltonian同位で動かして比較できる。
 相対圏との比較に必要な変数変換はこの体の付値を保つ自己同型に延びる。
 また滑らかな対の変形に沿い、有限個のcompact exact braneの
 小相対圏どうしを全次数で、因子変数を保って比較する。
@@ -87,7 +88,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.26）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.27）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -105,7 +106,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 命題\ref{prop:stack-selection}で変形分類による別証を与えた。
 第\ref{sec:compact-global}節は有限族での結論を使う体上の構成である。
 付値環上で全対象に一斉に摂動を選ぶことは扱わない。
-同節末の変数変換の一意性は有限族の形式模型での主張である。
+同節の変数変換の一意性は有限族の形式模型での主張である。
 第\ref{sec:compact-two}節の座標公式は幾何的な演算を入力とする。
 四例での変数変換の二次係数の値は未計算である。
 依存関係・検証範囲は\path{research/verification.md}に記す。
@@ -297,6 +298,11 @@ wrapped側の比較も得る。
 定理\ref{thm:global-absolute}では全ての台の本質像を同じ生成圏の中で取り、
 定理\ref{thm:global-extension}で四例のコンパクトHMSを得る。
 同じ許容族を実現する別の模型にも生成を移せる。
+定理\ref{thm:global-hamiltonian}では、局所的なHamiltonian同位の台を
+避ける生成系を選んで、同じ大域圏の中で押し出しを比較する。
+系\ref{cor:global-moved}により、非横断な有限族の高次積も
+各対象を別々に動かした一つの有限族から計算できる。
+命題\ref{prop:global-choices}で出発球面族の選択によらないことも示す。
 さらに定理\ref{thm:formal-coordinate-rigidity}では、有限長の半線型自己同型の
 冪単部分を使い、比較に現れる基底変更の一意性を一次係数に帰着させる。
 命題\ref{prop:formal-coordinate-bound}は生成で使った導来traceの下界を
