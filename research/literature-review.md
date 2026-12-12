@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.10
+2026-12-12 / v0.11
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -513,6 +513,13 @@ directed代数を $A$ と比較した後には、quotient bimoduleと境界切�
 - [Bondal–Orlov](https://arxiv.org/abs/alg-geom/9712029v1) Theorem 3.1 と GHHPS Lemma 4.8, Theorem 4.9 のsmooth Fanoにおけるdg自己同値の記述を、[相対模型第22節](sections/relative-cup-recognition.tex) ではcounitのconeに適用する。反標準類の数値決定と開鏡の巡回作用による軌道選択は本例での議論である。
 - [Keller §4.6(b),(c)](https://webusers.imj-prg.fr/~bernhard.keller/publ/dih.pdf) のgraph bimodule判定にGorenstein双対を使う。特異中心のperfect圏がcoherent圏を生成するとは仮定しない。[Bondal–Van den Bergh](https://arxiv.org/abs/math/0204218) Theorems 2.1.2, 3.1.1 は準連接導来圏のcompact生成に使う。
 - [Sheridan v2](https://arxiv.org/abs/1709.07874v2) Remark 1.26、(6–3)、Lemma 6.4、Corollary 6.5 と [Perutz–Sheridan v2](https://arxiv.org/abs/2203.15482v2) §9.4 を照合した。smooth divisorの巻数一と相対一次類について前者はsketch、後者はAssumption 5.2の証明を省略している。[主稿第3節](../papers/sections/compact-smoothing.tex) は一次比較を入力とする。一般fiberの生成は [Ganatra–Sheridan v1](https://arxiv.org/abs/2511.04498v1) Remark 1.1、Definition 1.2、Theorem 1.12 の連結・整数grading・small relative Novikov圏のsmooth full subcategoryの範囲である。
+
+### 五次・二重八次の一変数族
+
+- [Lekili–Ueda v5](https://arxiv.org/abs/1806.04345v5) Theorem 1.7(i),(ii)、Theorem 4.1 と (4.11) 直前、Theorem 6.11、§8 を確認した。普遍族の生成対象、総自己射代数、中心の $(1,0)$ と消滅球面の比較を用いる。二重八次では §8 の方程式は平方完成後のものである。個々の球面と特定の剰余体の指標捻りを一対一対応させる記述は使わない。
+- [Baranovsky–Pecharich v2](https://arxiv.org/abs/0907.3717v2) Theorem 3.1 はトーリックな相対積の上の対象から押し出した核を与える。論文IIの射影的crepant細分と反標準束の降下を使用。[Ben-Zvi–Francis–Nadler v5](https://arxiv.org/abs/0805.0157v5) Corollary 3.22、Theorem 4.7 によりperfect stackの準連接圏を相対tensorで基底変更し、Koszul解像によって導来積と通常の積の一致を確認する。特殊fiberの有界連接性は閉埋込みへの直像で調べる。
+- [Perutz–Sheridan v2](https://arxiv.org/abs/2203.15482v2) Definition 1.1 の $n+1$ 枚の条件を、単一因子に対して定義のまま適用することはできない。主稿命題4.8は Lemma 3.4 の含有曲線の正値性を比例する面積類で置き換え、§§3–7 の証明を使用する。特に Definitions 5.4–5.5、Lemmas 5.9, 5.11–5.16、Definition 6.2、Proposition 7.1、Lemmas 7.22–7.32 の摂動・球面木・忘却写像を照合した。追加因子を保つ f-regular な一標点模型である。任意の予指定摂動での一致は主張しない。
+- 同論文 §9.4 の注記が挙げる [Sheridan](https://arxiv.org/abs/1709.07874v2) Lemma 4.9 は nice または amb-nice の場合であり、Remark 4.10 に単一の滑らかな因子に必要な変更がある。円筒端を導入する (6–3) は別の比較である。[GHHPS v2](https://arxiv.org/abs/2406.05272v2) Proposition 6.11 の証明も Corollary 6.4 により他の因子との交叉を利用する。単一因子で同じ排除を仮定できない。主稿・論文I・IIIの非分岐結論の解析的入力をこの点に合わせた。既知のBatyrev対の定理の適用範囲を変更するものではない。
 
 ### 大域化の達成基準
 

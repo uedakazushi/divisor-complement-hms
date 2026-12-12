@@ -1,6 +1,6 @@
 # 研究ノートの入口
 
-2026-12-12 / v0.10
+2026-12-12 / v0.11
 
 最初に [研究方針](../00_research_plan.md) を読む。本書は現行の数学的資料と証明の所在を示す。再開に旧bundleや過去の会話は必要ない。研究の主目的・優先課題は研究方針、実際に確認した範囲は [検証状態](verification.md) を正本とする。
 
@@ -8,7 +8,7 @@
 
 | 現行原稿 | 内容と再開箇所 |
 | --- | --- |
-| [divisor-complement-hms.tex](../papers/divisor-complement-hms.tex)（主稿） | 第3節の一変数平滑化への延長判定、全次元のlog退化・Betti復元・socle、CY4の全正multidegreeの整数復元、有限標数の圏の非同値、高次Bockstein。`sec:all-dimensional-log`、`thm:cy4-general-integral-reconstruction`、`subsec:cy4-finite-characteristic` が入口。 |
+| [divisor-complement-hms.tex](../papers/divisor-complement-hms.tex)（主稿） | 第3節の一変数平滑化への延長判定、第4節の五次・二重八次の全空間比較、全次元のlog退化・Betti復元・socle、CY4の全正multidegreeの整数復元、有限標数の圏の非同値、高次Bockstein。`sec:all-dimensional-log`、`thm:cy4-general-integral-reconstruction`、`subsec:cy4-finite-characteristic` が入口。 |
 | [fermat-mirror-models.tex](../papers/fermat-mirror-models.tex)（幾何模型・論文II） | 四つの滑らかな重み付きFermat CY3、八種類の座標境界、有限商とKummer変更、fan・SNC中心・整数モノドロミーと全次元の等号剛性。`sec:BP`、`sec:DM`、`sec:octic-nine-flops`、`thm:mr-extremal-support` と証明書付録へ進む。 |
 | [hochschild-polarization.tex](../papers/hochschild-polarization.tex)（論文I） | 一般のstrict CY3に対するHochschild環・BV構造、整数・有理・実係数の偏極復元、複素係数での情報消失、有限Borel/Thom模型、変形障害。序論と「Calabi–Yau類の指定を要しないBV不変量」の節から必要部分へ進む。 |
 | [integral-mirror.tex](../papers/integral-mirror.tex)（論文III） | 五次鏡の整数生成・分岐変形・全Hom、ordinary HHとConnes作用、整数負巡回群、文字格子、高次作用、相対HMS・自然鏡座標。未解決の係数を扱う入口は `v20:sec-finite-windows`、`v21:sec-finite-bar-model`、`v21:sec-character-coherence`。 |
@@ -55,6 +55,14 @@ $$
 3. 一次の相対KSと巻数一のclosed–openの同定を選んだモデルで検証する。ここまで揃えば定理3.5が全次数の一致とsmall relative Novikov圏の生成を与える。変数変換の係数とVSHS・整数markingの同定は別に残る。
 
 商を取らない五座標超平面の和では、五次式の変形126方向から座標と定数倍の21方向を除いた105方向が残る。系3.4の次元障害を、変更後の中心やstackへ流用しない。
+
+### 五次・二重八次の平滑化で残る一値
+
+[主稿第4節](../papers/sections/compact-fermat.tex) の定理4.1では消滅球面を選んだ段階で中心の同値を固定する。球面の総自己射代数は次数0,3に集中する。B側の生成対象は普遍族からaffineな基底変更で持ち込み、トーリックの相対核を使って解消に移す。二重八次の平方完成後の係数は $(u_2,u_8)=(1,256t)$。全空間の生成があると、定理3.9により、制限Yoneda加群から作る有界連接複体のperfect性を特殊fiberで確認できる。特殊fiberだけでの生成に置き換えると [命題3.11](../papers/sections/compact-generation-example.tex) の問題が生じる。
+
+具体的な次の計算は系4.7の $\ell M'(0)k$。中心の $\mathcal O,L(h,1),L(w_i,\chi_i)$ の像を、球面の有限coneと直和因子に表す。これらは先の局所模型の六thimbleとは別の対象である。四つの純冪を $x_i$ で、積の項を $x_1$ で分解し、得られる五つのテンソルの和 $k$ に合成の一次補正を作用させる。$\ell$ は $x_0^h$ の係数を取る。補正は境界上の二項の基底変更で変わるが、この評価では消える。零なら高次の極大小行列式を調べる。余核が自由のままと決める根拠はない。
+
+幾何的な別経路は命題4.8の一標点模型を用いる。円板の内部でほしいのは可動な概複素構造であり、因子近傍で一律に固定して球面木の横断性を仮定しない。円筒端を用いる族で、因子上でのbreakingの排除、巻数一の法線capの係数、符号付きgluingを同じデータで示す必要がある。論文I・IIIの周期からの座標公式は一次比較に依存するので、この不足を補う前提には使えない。
 
 ### 局所操作と標識付き変形
 

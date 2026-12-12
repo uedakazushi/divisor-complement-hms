@@ -1,6 +1,6 @@
 # divisor-complement-hms
 
-2026-12-12 / v0.10
+2026-12-12 / v0.11
 
 **最初に [研究方針：00_research_plan.md](00_research_plan.md) を読む。** 現在の目標、主張の確実性、優先する次の課題をそこにまとめる。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本リポジトリのmainを、因子補空間HMSと圏論的復元に関する現行資料の正本とする。
 
@@ -10,7 +10,9 @@
 
 [Lekili–Ueda](https://arxiv.org/abs/2111.06541)とHacking–Keatingの二次元構成、既知のtoric／cluster相対HMSとdescent、Batyrev型compact HMS、Ganatra–SheridanのVSHSを入力として区別する。既に得た不変量の成果は独立した論文として保持し、鏡の構成と相互に検証する。
 
-- **平滑化後のコンパクトHMSへの延長判定。** [主稿第3節](papers/sections/compact-smoothing.tex) では射影的Gorenstein中心の $\operatorname{Coh}\to\operatorname{Perf}$ へのHochschild制限を証明し、包含を保つ中心のHMSのもとで $\dim HH^2(\operatorname{Perf}(Y_0))=b_2(X)$ を得た。$b_2(X)=1$ では一次非自明な射影平滑化、有限生成族のbrane実現、相対一次類など定理3.5・系3.6の仮定から、変数変換後の一般fiberと全small relative Novikov圏の分裂閉包の同値が従う。中心の同値と幾何入力は未構成。別定義の絶対Fukaya圏との比較は含まない。
+- **平滑化後のコンパクトHMSへの延長判定。** [主稿第3節](papers/sections/compact-smoothing.tex) では射影的Gorenstein中心の $\operatorname{Coh}\to\operatorname{Perf}$ へのHochschild制限を証明し、包含を保つ中心のHMSのもとで $\dim HH^2(\operatorname{Perf}(Y_0))=b_2(X)$ を得た。$b_2(X)=1$ では一次非自明な射影平滑化、有限生成族のbrane実現、相対一次類など定理3.5・系3.6の仮定から、変数変換後の一般fiberと全small relative Novikov圏の分裂閉包の同値が従う。一般の最大退化からの幾何的構成は未完成。別定義の絶対Fukaya圏との比較は含まない。
+- **五次・二重八次で何が残るか。** [定理4.1](papers/sections/compact-fermat.tex) は既知のMilnor fiber HMSと論文IIの解消を使い、256個・343個の消滅球面から小相対圏全体の分裂閉包を $\mathbb C[[q]]$ 上で比較する。変数変換 $t=\psi(q)$ が恒等的に零である可能性をまだ排除していない。これが非零なら分岐を許して平滑化後の同値を得る。命題4.8は交点数一の寄与を一標点の計数に移す。円筒端を用いる巻数一の比較は未証明で、論文I・IIIの非分岐結論もこの入力に依存する。
+- **六対象による判定。** 合成行列は五次で $5\times8$、二重八次で $6\times13$。余核が $\mathbb C[[q]]/(\psi)$ となるので、一般点で全射なら平滑化へ進める。[検算](verification/verify_fermat_smoothing.py) はB側の全極大小行列式を確認する。相対Floer積自体の計算は残る。[命題3.11](papers/sections/compact-generation-example.tex) は特殊fiberでの生成だけでは足りない理由を示す別のSNC例である。
 - **五次の中心の選別。** 通常のスキームとして五つの座標超平面を合わせただけでは一次変形が少なくとも105方向あり、滑らかな五次と超平面切断に必要な1方向と矛盾する。有限群商・半安定化後の中心は対象外である。
 - **三次元相対HMSの最初の部品。** $Y=\operatorname{Bl}_C\mathbb P^3$、$C=\{x_0=0,x_1+x_2+x_3=0\}$、$D$ は四座標平面のstrict transformの和。境界の整数格子から $H^2(D;\mathbb Z)\simeq\mathbb Z(0)\oplus\mathbb Z(-1)^2$ の分裂を確認し、Hacking–KeatingのTheorems 2.22, 2.52による境界HMSを適用できる。入力となる開部分 $U=Y\setminus D\simeq\{uv=1+x+y\}\subset\mathbb A^2\times\mathbb G_m^2$ の開鏡は既知で、$M=\{(a,b,c,t)\in\mathbb A^3\times\mathbb G_m:abc=1+t\}\simeq\mathbb A^3\setminus\{abc=1\}$。[Gammage, arXiv:2105.12863v2](https://arxiv.org/abs/2105.12863v2), Theorem 1.2のstable polarizationのもとで $\mathcal W(M)\simeq\operatorname{Coh}(U)$ を得る。
 - **先行研究から絞った相対構成。** 既知のtoric／clusterの相対HMSには、全境界pushforwardとstop removalまで含むものがある。候補 $W=a+b+c+(abc-1)^{-1}$ も、$T_M=\{ab\ne0\}$ 上で $z=(abc-1)^{-1}$ とすると標準toric LG多項式 $a+b+z+(ab)^{-1}+(abz)^{-1}$ に一致する。残る課題は $T_M\subset M$ の部分コンパクト化と指定した四成分境界を比較し、境界鏡の幾何実現・cup–$i_*$・全strata・指定 $X\setminus H$ の同定を証明すること。この対を直ちに扱う完成定理は今回の調査では確認できなかったが、新規性の確定とはしない。[先行研究調査](research/literature-review.md) に定理・仮定・版・適用限界をまとめる。
@@ -77,10 +79,11 @@ Python 3.10以降と `sympy==1.14.0` を用いる。assertを有効にした通�
 python3 -m pip install -r verification/requirements.txt
 python3 verification/run_checks.py --suite new_math
 python3 verification/run_checks.py --suite relative_model
+python3 verification/run_checks.py --suite smoothing
 python3 verification/run_checks.py --suite restart
 python3 verification/run_checks.py --suite all
 ```
 
-`new_math` はCY4の厳密多項式・一般偏極復元・有限標数の3本、`restart` は整数巡回・文字格子などの8本、`relative_model` は境界格子・Orlov生成元・切断変形・PBW比較・巡回対称性の5本、`all` は既存67本・CY4の3本・相対模型の5本の計75本である。suite間には重複がある。実行入口はソースと必要な証明書を `build/verification/<suite>/` へ写し、そこで結果と終了コードを生成する。登録数と実際に確認した成功件数は区別し、現在の実行成否は [検証状態](research/verification.md) に記す。
+`new_math` はCY4の厳密多項式・一般偏極復元・有限標数の3本、`restart` は整数巡回・文字格子などの8本、`relative_model` は境界格子・Orlov生成元・切断変形・PBW比較・巡回対称性の5本、`smoothing` は六対象の検算1本、`all` は計76本である。suite間には重複がある。実行入口はソースと必要な証明書を `build/verification/<suite>/` へ写し、そこで結果と終了コードを生成する。登録数と実際に確認した成功件数は区別し、現在の実行成否は [検証状態](research/verification.md) に記す。
 
 現行資料だけから再開できる構成とし、旧bundleや過去の会話を取得する必要はない。保存・hub更新・並行作業の扱いは [AGENTS.md](AGENTS.md) に従う。
