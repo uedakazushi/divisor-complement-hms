@@ -1,0 +1,243 @@
+% !TeX root = ../relative-threefold-model.tex
+% 2026-12-12 / v0.10
+\section{停止付き圏からの境界切断とcupの復元}
+\label{sec:cup-recognition}
+
+圏は$\C$上の整数次数付き、前三角化・冪等完備化したdg圏または
+$A_\infty$圏とする。関手・随伴・商はこの増強のもとで取る。
+$V$は引き続き直線を吹き上げた$\PP^3$である。
+ここでの要点は、停止付き圏の同値を仮定した後に
+section classの30係数、capによる射の像、六対象の標識を個別の入力とせずに済むことである。
+
+\begin{theorem}[相対関手の認識]
+\label{thm:cup-recognition}
+$\Phi:\mathcal B\to\mathcal C$とその右随伴$R$について以下を仮定する。
+\begin{enumerate}
+\item $\mathcal C\simeq\Perf(V)$で、$\mathcal B$はsmoothかつ
+逆双対化bimoduleが$\mathcal B_\Delta[-2]$に同型である。
+\item $\mathsf W=\operatorname{Cone}(\Phi R\to\mathrm{Id}_{\mathcal C})$が自己同値である。
+\item $Q:\mathcal C\to\mathcal C/\operatorname{thick}(\operatorname{im}\Phi)$の
+商は定理\ref{thm:torus-characters}の$\mathcal W(M)$と同値である。
+$\mathcal C$上に三乗が恒等と同型な自己同値があり、核を保ち、
+商上で$\sigma$と同じ$HH^0$上の作用を誘導する。
+\end{enumerate}
+このとき$\Perf(V)$との同値を$V$の自己同型で調整すると、
+$i:D\hookrightarrow V$を指定境界$s_1=uyz(ev-y-z)$の埋込みとして
+以下が成り立つ。
+\begin{enumerate}
+\item $\mathrm{Id}\to\mathsf W$は$\OO_V\to\OO_V(-K_V)$の切断$s_1$による乗法に
+同型で、$Q$は$U$への制限と同定できる。線束の同型を固定しなければ切断には定数倍の自由度がある。
+\item $\operatorname{thick}(R\mathcal C)\simeq\Perf(D)$であり、このもとで
+$R$は$i^!$、この部分圏上の$\Phi$は$i_*$となる。
+\item この同値を延長する関手
+$\mathcal J:\mathcal B\to D^b_{\mathrm{coh}}(D)$があり、
+$i_*\mathcal J\simeq\Phi$である。$\mathcal J$の全忠実性・本質的全射性はここでは仮定も結論もしない。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\paragraph{双対性とtwist.}
+$\mathcal C$がproperなので、$\RHom_{\mathcal B}(Y,RX)=\RHom_{\mathcal C}(\Phi Y,X)$
+は$\C$上perfectである。よって$RX$はlocally perfectな対象である。
+\cite[Example 2.12, (2.13)]{BD16}に逆双対化bimoduleの仮定を入れると
+\begin{equation}
+ \RHom_{\mathcal B}(Y,RX)^\vee\simeq \RHom_{\mathcal B}(RX,Y)[2].
+ \label{eq:cap-proper-duality}
+\end{equation}
+従って$RX,RY$間のEuler形式は対称である。
+$\mathcal B$全体のproper性も、$RX$が球面であることも要らない。
+
+$\alpha:\mathrm{Id}\to\mathsf W$を三角の第二射とする。
+$\operatorname{thick}(\Phi R\mathcal C)=\operatorname{thick}(\Phi\mathcal B)$である。
+実際、随伴の三角恒等式で$\Phi Y$は$\Phi R\Phi Y$の直和因子である。
+従って$Q$は全ての$\alpha_X$を可逆にする局所化である。
+$V$は滑らかなFanoなのでBondal--Orlov\cite[Theorem 3.1]{BO97}の
+dg版\cite[Lemma 4.8, Theorem 4.9]{GHHPS24}を適用し、
+$\mathsf W(X)=f^*X\otimes\OO_V(L)[k]$と書ける。
+商は非零なので、生成線束の少なくとも一つ$T$について$QT\ne0$である。
+$T\to\mathsf W^n T$への$\alpha$の反復は全て商で同型、従って非零である。
+二線束間の$\Ext^{nk}$が全ての$n>0$で非零だから$k=0$である。
+関手の核の規約は定理\ref{thm:section-m4}と同じである。
+次数零の$\alpha$は対角の構造層からグラフ上の線束への非零の層射となる。
+グラフは整なのでその真の閉部分集合に支持された非零部分層はなく、
+従って$f=\mathrm{id}$である。こうして$\alpha$はある非零切断$s$の乗法になる。
+
+\paragraph{反標準類の決定.}
+$L=aH+bF$と置く。射影束公式から
+\[
+ P(p,q)=\chi(\OO_V(pH+qF))=(p+1)(p+2)(p+3q+3)/6.
+\]
+実際$p\ge0$で$\sum_{j=0}^p(p-j+1)(q+j+1)$を計算し、
+Euler標数の多項式性で全整数に延長する。
+差が$pH+qF$である二線束$X,Y$について、随伴と三角から
+\[
+ \chi_{\mathcal B}(RX,RY)
+ =\chi_{\mathcal C}(\Phi RX,Y)=P(p,q)-P(p-a,q-b).
+\]
+右辺と$(-p,-q)$での値の差は
+$(-a^2-2ab+4a+3b)p+a(3-a)q$で、恒等的に零である。
+従って$(a,b)=(0,0),(3,1)$の二択となる。
+前者なら$s$は非零定数、商は$\mathcal C$自身でproperとなるが、
+$\C[U]$は無限次元であり開鏡はproperでない。よって$L=-K_V$である。
+
+\paragraph{商と巡回作用.}
+$D_s=Z(s)$とする。$U_s$への制限が上の局所化であることを確認する。
+任意のperfect $X,Y$に対して
+\[
+ \Hom_{U_s}(X|_{U_s},Y|_{U_s}[k])
+ =\varinjlim_n\Hom_V(X,Y(nL)[k])
+\]
+である。有限affine被覆上で切断の分母を払い、
+$X^\vee\otimes Y$のČech計算とfiltered colimitを交換すればよい。
+制限は$\alpha$を反転する。逆に上の極限の射を商で分母$s^n$を反転して読むと、
+自然性により合成と両立する。この対応は商からの制限の逆である。
+実際、制限して戻す操作は元の射上恒等で、従ってVerdier商のroof上も恒等である。
+全次数での同型と、affineな$U_s$上で$\OO$が生成することから
+冪等完備化後の同値が従う。
+
+従って$HH^0$を取ると$\C[U_s]\simeq\C[U]$である。
+仮定の三巡回自己同値も同じFanoの定理で幾何的になる。
+実際、自己同型は$E,F$を固定し、Picard群はtorsion freeなので、
+三乗が恒等なら線束とshiftは消える。この自己同型は商の核を保つから
+点のskyscraperを試すと$D_s$の台を保つ。
+定理\ref{thm:open-recognition}により$D_s$は被約である。
+商での作用は制限によるので、定理\ref{thm:torus-characters}と
+系\ref{cor:three-cycle-units}から$s$は指定された$s_1$の軌道に入る。
+ここで座標を調整する。以後$D_s=D$とする。
+
+\paragraph{cap像の高次積.}
+$A=\End_V(T_V)$を固定し、$B_R=\RHom_{\mathcal B}(RT_V,RT_V)$と書く。
+随伴により$\RHom_{\mathcal B}(RX,RY)$は$\RHom_V(\Phi RX,Y)$であり、
+$R$の射への作用はcounitによる前合成である。従ってbimodule三角は
+\[
+ \RHom_V(\mathsf W X,Y)\longrightarrow\RHom_V(X,Y)
+ \longrightarrow\RHom_{\mathcal B}(RX,RY).
+\]
+第一項は$\RHom_V(X,Y\otimes K_V)$であり、第一射は$s$の乗法である。
+$X=Y=T_V$での三角は定理\ref{thm:section-m4}と同じ第一射を持つ。
+ここでは各Homのcohomologyだけでなく、関手の核の射を用いた。
+
+従って$H^*B_R=A\oplus A^\vee[-2]$である。六idempotentを保った
+strictly unital minimal模型では次数零部分が$A$であり、$R$からの
+$A_\infty$写像は次数から線形項だけとなる。商は単一次数なので
+誘導bimoduleの高次作用も消える。これで系\ref{cor:boundary-uniqueness}の
+仮定が揃い、$A\to B_R$と$A\to B_s$は標識を保って同定される。
+命題\ref{prop:boundary-dg}と生成元でのMorita同値から
+$\operatorname{thick}(R\mathcal C)\simeq\Perf(D)$を得る。
+この同値での$R$は$Li^*$である。実際、両関手は生成元とその自己射代数の
+同じ写像からのスカラー拡大となる。
+さらに境界側で$-\otimes N[-1]$、$N=\OO_D(D)$を合成して$R$を$i^!$にする。
+随伴の一意性によりこの部分圏上の$\Phi$は$i_*$となる。
+
+\paragraph{全対象での関手.}
+上の同値の逆を$J_0:\Perf(D)\to\mathcal B$とする。
+$Y\in\mathcal B$に対し$P\mapsto\RHom_{\mathcal B}(J_0P,Y)$を考える。
+これは$\Perf(D)$上の右加群なので、準連接導来圏の対象$\mathcal JY$を定める。
+ここでは命題\ref{prop:boundary-dg}のcompact generatorによる非有界Morita同値
+\cite[Theorems 2.1.2, 3.1.1]{BvdB03}を用いる。
+$P=i^!X$を代入し、式\eqref{eq:cap-proper-duality}と随伴、
+三次元Serre双対を順に使うと
+\begin{align*}
+ \RHom_D(i^!X,\mathcal JY)
+ &\simeq \RHom_{\mathcal B}(RX,Y)
+ \simeq \RHom_V(\Phi Y,X)^\vee[-2]\\
+ &\simeq \RHom_V(X,\Phi Y\otimes K_V)[1].
+\end{align*}
+左辺は$\RHom_V(X,i_*\mathcal JY\otimes K_V)[1]$でもある。
+$X$に自然なので$i_*\mathcal JY\simeq\Phi Y$を得る。
+閉埋込みのpushforwardは有界coherent性を反映するので$\mathcal JY\in D^b_{\mathrm{coh}}(D)$である。
+$J_0$上で元の同値に戻ることはYonedaから従う。
+\end{proof}
+
+\begin{corollary}[全忠実性と反復cotwist]
+\label{cor:cotwist-criterion}
+定理\ref{thm:cup-recognition}の仮定のもとで
+$\mathsf M=\operatorname{Cone}(\mathrm{Id}_{\mathcal B}\to R\Phi)[-1]$とする。
+$\mathcal J$が全忠実であることは、split生成族の任意の二対象$Y,Z$と
+各整数$k$について
+\begin{equation}
+ H^k\RHom_{\mathcal B}(Y,\mathsf M^n Z)=0\qquad(n\gg_{Y,Z,k}0)
+ \label{eq:cotwist-vanishing}
+\end{equation}
+と同値である。
+\end{corollary}
+\begin{proof}
+まず$\mathcal J$は第一変数が$J_0P$のHomには定義により全忠実である。
+第二変数が$RX$のHomでも同様である。
+実際、式\eqref{eq:cap-proper-duality}の完全対は合成とtraceで与えられる
+（$Y$についての自然性で恒等射に評価する）。
+よって$Y\to RX[k]$の非零射は$RX[k]\to Y[2]$との合成で検出される。
+合成は$J_0$像の間の射なので$\mathcal J$で消えず、単射を得る。
+次元の一致は両側の随伴と$i_*\mathcal J\simeq\Phi$から従う。
+
+従って$Z\to R\Phi Z$に$\mathcal J$を作用させた射は、
+$i_*\dashv i^!$のunitに標的の同型を合成したものである。
+実際、$i^!X$へのHomにより、この射は
+$\Hom_V(\Phi Z,X)\simeq\Hom_D(\mathcal JZ,i^!X)$を表現するので、
+随伴転置はYonedaにより同型である。
+従って$\mathcal J\mathsf M Z$は
+$\mathcal JZ\to i^! i_*\mathcal JZ$のfiberとなる。
+層$B$に対して$i^!i_*B$は次数0に$B$、次数1に$B\otimes N$を持ち、
+unitは次数0で同型である。これは局所的に因子方程式の二項解像で分かる。
+よってfiberは次数2に集中する。切断三角で帰納すると
+$\mathcal JZ\in D^{\ge d}$なら$\mathcal J\mathsf M^n Z\in D^{\ge d+2n}$である。
+自己交叉複体の関手的分裂は使っていない。
+
+$\RHom_{\mathcal B}(Y,Z)\to\RHom_D(\mathcal JY,\mathcal JZ)$のconeを$C(Y,Z)$とする。
+$C(Y,R\Phi Z)=0$ゆえ$C(Y,\mathsf M^n Z)\to C(Y,Z)$は同型である。
+一方$\mathcal JY$は上に有界なので
+$\RHom_D(\mathcal JY,\mathcal J\mathsf M^n Z)$は各固定次数でやがて消える。
+従って式\eqref{eq:cotwist-vanishing}なら生成族上で$C=0$、
+二変数の完全性により全ての対象で$C=0$となる。逆も同じ有界性から従う。
+\end{proof}
+
+\begin{corollary}[文字による切断の直線の検出]
+\label{cor:chart-marking}
+定理\ref{thm:cup-recognition}の座標を系\ref{cor:three-cycle-units}のように取る。
+このとき定理\ref{thm:torus-characters}の像はちょうど$U\setminus E$である。
+$\OO\to\OO(F)$、$\OO\to\OO(H)$の非零射のうち、
+このchartの全点で消えないものは、それぞれ
+\[
+ [u],\qquad [eu],[L_1],[L_2],[L_3]
+\]
+の直線に限る。前者と後者の長さ三の軌道の積が切断の直線を与える。
+\end{corollary}
+\begin{proof}
+$x=L_2/L_1,\ t=L_3/L_1,\ p=eu/L_1,\ q=v/u$なら$pq=1+x+t$である。
+$q$は定数倍を除いて固定されるので、$j^*q$が単元なら指数は$(k,k,k)$である。
+$x,t$の指数とともに張る格子の行列式は3の倍数となり、$q$のchartではあり得ない。
+従って像は$p\ne0$である。
+このchartのトーラス座標は$X_i=L_i/(eu)$であり、
+$1/p,x/p,t/p$に等しい。$u$または$eu$で割ると二つの射空間は
+$\langle1,\sum X_i\rangle$、$\langle1,X_1,X_2,X_3\rangle$となる。
+トーラス上で零点を持たないLaurent多項式は単元だから主張を得る。
+なお各射の点での非消滅は、$K_\xi$への前合成でも検査できる。
+二線束をその点の近傍で自明化すると、中心指標でのscalarが作用し、
+非零の閉点支持複体への各線束からの全次数Homは零でないからである。
+\end{proof}
+
+\paragraph{幾何的適用に必要な条件.}
+有限型Weinsteinの実四次元fiberで、通常の整数grading、spin、exactの
+全wrapped圏を用いるとき、\cite[Theorems 1.1, 1.4]{CDRGG22}で
+cocoreが生成し、open--closedが単位に当たる。
+従って\cite[Theorems 1.2, 1.3, Corollary 12.1]{Gan13}のsmooth性と弱いCY双対を得る。
+これはfiberの入力であり、停止付き全空間のCY性を要請しない。
+stopがswappableでstop removalを満たすならSylvan
+\cite[Definition 1.1, Theorem 1.3, \S4.1]{Syl19}によりOrlov関手は球面的で、
+上の右随伴とtwistの条件を満たす。正のwrap-onceは$\mathsf W^{-1}$であり、
+同文献のmonodromyを$\mathsf P$とすれば$\mathsf M=\mathsf P^{-1}[-2]$である。
+このgradingで式\eqref{eq:cotwist-vanishing}は
+$HW^{k-2n}(Y,\mathsf P^{-n}Z)$の消滅となる。
+Liouville LG模型のWeinstein fiberに対する商は
+\cite[Theorems 1.13, 1.20, Example 1.23]{GPS23}で与えられる。
+固定した定義関数でのarclike対象の負のpushoff上では
+\cite[Theorem A.3, Proposition A.29]{GHHPS24}が右随伴を境界への交叉として記述する。
+
+従って実際の模型で要るのは、同じstop・cupとgradingのもとでこれらの定理を適用し、
+停止付き圏を$\Perf(V)$と同定し、商を座標巡回作用とともに
+定理\ref{thm:torus-characters}の開模型に移すことである。
+三乗が恒等の作用は商だけでなく停止付き圏に持ち上がっていなければならない。
+これらは本稿の有限経路のtransportだけからは従わない。
+式\eqref{eq:cotwist-vanishing}を実証すること、さらに$\mathcal J$の像が
+$D^b_{\mathrm{coh}}(D)$をsplit生成することも未解決である。
+後者では$\Perf(D)$を含むことだけでは足りない。

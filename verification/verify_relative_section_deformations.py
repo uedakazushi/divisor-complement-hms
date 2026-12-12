@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact Cox computations for section-to-Hochschild tangent images.
+"""Exact checks for the boundary orbits, cup recognition, and tangent images.
 
 The proof of the Hochschild kernel formula and the smooth K3 calculation
 is in research/sections/relative-section-deformations.tex.  This script
@@ -44,6 +44,37 @@ def main():
     shifted = general.subs(z, z-e*(b*u+c*v)-f*y)
     assert sp.expand(shifted - (z*v + a*e*u**2 + d*y*u)) == 0
     print("Two anticanonical forms, 180 chart tests, open equation and shear: verified")
+    # The third orbit has the same open equation but fails transversality.
+    quadric = y*z - e**2*u*(u+v)
+    assert set(sp.Poly(e*u*v*quadric, *variables).monoms()) <= {
+        sp.Poly(m, *variables).monoms()[0] for m in basis
+    }
+    assert quadric.subs({e: 1, u: 1}) == y*z-1-v
+    jac = sp.Matrix([u, quadric.subs({e: 1, v: 1})]).jacobian([u, y, z])
+    assert jac.subs({u: 0, y: 0, z: 0}) == sp.Matrix([[1, 0, 0], [-1, 0, 0]])
+    assert [(i, j) for i, j in combinations(range(3), 2)
+            if abs(sp.Matrix([[i, 1], [j, 1]]).det()) == 1] == [(0, 1), (1, 2)]
+
+    # Liouville periods, the integral cyclic representation, and the other chart.
+    radius, r = sp.symbols("radius r", positive=True)
+    period = radius**2 + (r*sp.diff(1/(r**2-1), r)/2).subs(r, radius**3)
+    assert sp.rem(sp.fraction(sp.together(period))[0], radius**6-radius**2-1, radius) == 0
+    cyc = sp.Matrix([[0,0,1],[1,0,0],[0,1,0]])
+    lattice = sp.Matrix([[-1,-1],[1,0],[0,1]])
+    action = sp.Matrix([[-1,-1],[1,0]])
+    assert cyc*lattice == lattice*action
+    assert action.charpoly().all_coeffs() == [1,1,1]
+    assert lattice.row_join(sp.ones(3,1)).det() == 3
+
+    # Euler antisymmetrization determines the line bundle in the twist.
+    P, Q, h, k, i = sp.symbols("P Q h k i", integer=True)
+    def chi(p, q):
+        return (p+1)*(p+2)*(p+3*q+3)/6
+    assert sp.expand(sp.summation((P-i+1)*(Q+i+1), (i, 0, P))-chi(P,Q)) == 0
+    diff = sp.expand(chi(P,Q)-chi(P-h,Q-k)-chi(-P,-Q)+chi(-P-h,-Q-k))
+    assert sp.expand(diff-((-h*h-2*h*k+4*h+3*k)*P+h*(3-h)*Q)) == 0
+    assert set(sp.solve([diff.coeff(P),diff.coeff(Q)], (h,k))) == {(0,0),(3,1)}
+    print("Third orbit, period, cyclic lattice and twist Euler identities: verified")
     # Each pair is a coefficient and a differentiated variable.
     derivations = [
         (e, e),

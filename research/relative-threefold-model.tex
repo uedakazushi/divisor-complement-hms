@@ -7,7 +7,7 @@
 \usepackage{fancyhdr}
 \setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small 最初の三次元相対鏡模型}\fancyhead[R]{\small 研究ノート v0.9}
+\fancyhead[L]{\small 最初の三次元相対鏡模型}\fancyhead[R]{\small 研究ノート v0.10}
 \fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
@@ -28,7 +28,7 @@
 \newcommand{\diag}{\operatorname{diag}}\newcommand{\disc}{\operatorname{disc}}
 \title{最初の三次元相対鏡模型\\exact Lefschetz構造・相対dg模型・directed積の有限判定}
 \author{}
-\date{2026年12月12日\quad 研究ノート v0.9}
+\date{2026年12月12日\quad 研究ノート v0.10}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -50,7 +50,11 @@ $0\oplus\mathbb U\oplus\left(\begin{smallmatrix}0&3\\3&4\end{smallmatrix}\right)
 
 B側では、境界の最初の本質的な高次積$m_4$の不変類を30次元の反標準切断空間に同定する。
 固定したambient代数と双対bimoduleのもとでは、Seidelの既知の一意性定理が適用できる。
-開部分を固定した被約SNC反標準境界を二軌道に分類し、例外因子の射で区別する。
+開部分を固定した反標準境界は三軌道であり、そのうち二軌道がSNCである。
+compact exactトーラスの文字で開鏡の単元格子への非自明な三巡回作用を検出する。
+停止付き圏の同値とtwist・商の条件のもとで指定境界の切断を復元し、
+cap像の生成する圏と$\Perf(D)$を同定する。さらに全fiber圏から
+$\Coh(D)$へのcupと両立する関手を与え、その全忠実性を反復cotwistの消滅に帰着する。
 六線束の模型を二つのconeとKoszul複体により四対象と二対象へ変換し、
 曲線blowupにおけるdg gluing、境界pushforwardの補正三角、第一正規jetと全strataの制限を記述する。
 切断族の圏的Kodaira--Spencer写像の核はscalarとambient自己同型の方向であり、
@@ -62,8 +66,8 @@ $C_3$作用の固定点traceが両係数$c_a,c_b$の消滅を強制する。
 この条件付き剛性は証明したが、実際のFloer模型への適用に必要な
 同じ経路でのtoric生成元のweight付き同定、交叉数を記録する平坦模型、
 対称なcompact coreへの幾何的な特殊化の三入力は未証明である。
-境界section classの同定、HK境界鏡とのWeinstein比較、Floer生成、
-cup--pushforwardおよび複数部品の貼り合わせは未完成である。
+実際のstopへの適用、境界全体の同値、HK境界鏡とのWeinstein比較、
+複数部品の貼り合わせと平滑化は未完成である。
 \end{abstract}
 \tableofcontents
 
@@ -144,6 +148,16 @@ cyclic構造、平滑化のnearby cyclesの比較を含まない。
 定理\ref{thm:open-recognition}は開部分の単元による射から境界を分類する。
 既知のopen HMSに加えてどの射を追跡すべきかを系\ref{cor:open-arrow-test}が明示する。
 これは本模型の代数幾何的判定であり、初出性は未確認である。
+
+\paragraph{開鏡からの相対関手の復元.}
+定理\ref{thm:torus-characters}はAbouzaid--Sylvanの開鏡上で、
+explicitなexactトーラスから単元の整数表現を決める。
+定理\ref{thm:cup-recognition}はBondal--Orlovとそのdg版
+\cite{BO97,GHHPS24}による自己同値の記述をcounitのconeに適用する。
+Sylvanの球面関手\cite{Syl19}、Ganatraの双対性\cite{Gan13}と
+GPSのstop removal\cite{GPS23}は末尾で仮定を照合する既知入力である。
+本例ではEuler対称性から反標準類が決まり、さらに巡回作用で切断の軌道まで決まる。
+この認識定理の実際の停止付き圏への適用と、全fiber圏の同値は区別する。
 
 \paragraph{directed Floer比較への条件付き適用.}
 Hanlon--Hicks\cite[Corollary D, Remark 1.1]{HanlonHicks22}のtoric HMSは既知入力だが、
@@ -869,6 +883,8 @@ $0\to\OO_V\to\OO_V(D_\tau)\to i_{\tau*}\OO_{D_\tau}(D_\tau)\to0$
 \input{sections/relative-section-deformations}
 \input{sections/relative-floer-comparison}
 \input{sections/relative-cyclic-symmetry}
+\input{sections/relative-torus-characters}
+\input{sections/relative-cup-recognition}
 
 \section{相対HMSへ残る比較}
 \label{sec:remaining}
@@ -879,7 +895,7 @@ complete transport、六つの実際のexact vanishing spheresとthimbles、
 対称模型では正実thimbleを既知のopen HMSの生成元と認識し、
 $C_3$固定点による四つのtraceとPBW剛性を得た。
 次の中心課題は、この幾何に第\ref{sec:floer-comparison}節の有限な代数判定を適用し、
-さらに境界restrictionのsection classを比較することである。
+さらに定理\ref{thm:cup-recognition}の停止付き圏と商の仮定を検証することである。
 
 \paragraph{directed積の二係数と三つの幾何入力.}
 定理\ref{thm:directed-two-parameter}は、指定された正weightを持つ
@@ -901,17 +917,13 @@ $c_a=c_b=0$となり、対象を保つdirected $A_\infty$同値を得る。
 （注意\ref{rem:divisor-symmetry-incompatibility}）。
 formalな代数比較の多項式性から、幾何的な特殊化を自動的に推論しない。
 
-\paragraph{boundary section classの比較.}
-ambient代数を$A$へ同定した後も、Fukaya側のnoncommutative divisor構造と
-quotient bimodule $P[1]=A^\vee[-2]$の標識を構成する必要がある。
-これらが得られれば、定理\ref{thm:section-m4}と系\ref{cor:boundary-uniqueness}により、
-境界の全高次構造の比較は30次元空間内のsection classの一致へ帰着する。
-別の判定として系\ref{cor:open-arrow-test}の局所化とstop removalを比較し、
-$e_1$の非可逆性で軌道を、四射の可逆性で切断の直線を検査できる。
-指定境界の標的は$euvyz-uy^2z-uyz^2$である。
-$c_a,c_b$はambientの積の補正であり、このsection classを表す二係数ではない。
-ambient係数の消滅は上記三入力を仮定した結論であり、
-境界のsection classそのもののFloer側での同定は未実行である。
+\paragraph{境界とcup.}
+定理\ref{thm:cup-recognition}の仮定を幾何的に満たせば、quotient bimoduleとsectionは
+随伴から定まり、射の可逆性や30個の係数を個別に仮定する必要がない。
+系\ref{cor:chart-marking}は切断の直線の検査を与える。
+この認識は固定標識での全体scalarを決めない。
+実際のfiberのcocoreを取り、系\ref{cor:cotwist-criterion}の消滅を確かめ、
+像が特異境界のcoherent圏を生成するかを調べる必要がある。
 
 \paragraph{曲線blowupからの関手的な比較.}
 定理\ref{thm:orlov-six-generators}は、$\PP^3$由来の四対象と
@@ -1020,6 +1032,24 @@ Definition--Theorem 6.3, Lemmas 6.5, 6.11, \S13.1.
 \emph{Monodromy of monomially admissible Fukaya--Seidel categories mirror to toric varieties},
 \href{https://arxiv.org/abs/1809.06001v2}{arXiv:1809.06001v2},
 \S4.4, Conjecture 4.12, Proposition 4.17.
+\bibitem{BO97} A. Bondal and D. Orlov,
+\emph{Reconstruction of a variety from the derived category and groups of autoequivalences},
+\href{https://arxiv.org/abs/alg-geom/9712029v1}{arXiv:alg-geom/9712029v1}, Theorem 3.1.
+\bibitem{BD16} C. Brav and T. Dyckerhoff, \emph{Relative Calabi--Yau structures},
+\href{https://arxiv.org/abs/1606.00619v1}{arXiv:1606.00619v1}, Example 2.12.
+\bibitem{Gan13} S. Ganatra, \emph{Symplectic cohomology and duality for the wrapped Fukaya category},
+\href{https://arxiv.org/abs/1304.7312v1}{arXiv:1304.7312v1}, Theorems 1.2, 1.3, Corollary 12.1.
+\bibitem{CDRGG22} B. Chantraine, G. Dimitroglou Rizell, P. Ghiggini and R. Golovko,
+\emph{Geometric generation of the wrapped Fukaya category of Weinstein manifolds and sectors},
+\href{https://arxiv.org/abs/1712.09126v4}{arXiv:1712.09126v4}, Theorems 1.1, 1.4, Remark 1.3.
+\bibitem{Syl19} Z. Sylvan, \emph{Orlov and Viterbo functors in partially wrapped Fukaya categories},
+\href{https://arxiv.org/abs/1908.02317v1}{arXiv:1908.02317v1}, Theorem 1.3, \S4.1.
+\bibitem{GPS23} S. Ganatra, J. Pardon and V. Shende,
+\emph{Sectorial descent for wrapped Fukaya categories},
+\href{https://arxiv.org/abs/1809.03427v4}{arXiv:1809.03427v4}, Theorem 1.20, Example 1.23.
+\bibitem{GHHPS24} S. Ganatra, A. Hanlon, J. Hicks, D. Pomerleano and N. Sheridan,
+\emph{Homological mirror symmetry for Batyrev mirror pairs},
+\href{https://arxiv.org/abs/2406.05272v2}{arXiv:2406.05272v2}, Theorems 4.9, A.3.
 \bibitem{AS21} M. Abouzaid and Z. Sylvan,
 \emph{Homological mirror symmetry for local SYZ singularities},
 \href{https://arxiv.org/abs/2107.05068}{arXiv:2107.05068}, Theorem 1.2.
