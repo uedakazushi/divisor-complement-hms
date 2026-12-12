@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.11}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.12}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.11}
+\date{2026年12月12日\quad 研究草稿 v0.12}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -40,7 +40,7 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 三次元で$b_2(X)=1$のとき、中心の同値と有限線束族のbrane実現、相対一次類の比較を
 仮定して、一次非自明な平滑化の一般fiberへのHMS延長判定を与える。
 五次と二重八次では、消滅球面から小相対圏全体を離散付値環上で比較し、
-平滑化への到達をこの有限部分圏の変形の非定数性に帰着する。
+一標点の円板と巻数一のcapを比較して平滑化パラメータの一次非零性を導く。
 六対象の次数零の合成の余核は、形式変数変換の生成するイデアルを決める。
 
 一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
@@ -58,12 +58,13 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.11）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.12）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
 一般定理とその帰結の初出性は追加の文献照合を要する。
-既知のFloer理論の入力を再証明したものではない。
+第\ref{sec:compact-neck}節は新たな解析的証明案である。
+通常のFloer接着を使い、符号および混合データの整合性は引き続き精査を要する。
 依存関係・検証範囲は\path{research/verification.md}に記す。
 \end{quote}
 
@@ -173,7 +174,12 @@ Ben-Zvi--Francis--Nadler\cite{BFN}の導来基底変更で族全体に移す。
 定理\ref{thm:fermat-relative-disk}の非分岐結論に必要な解析的入力は
 注意\ref{rem:fermat-first-order-gap}に明示した。
 命題\ref{prop:fermat-one-mark}では面積と因子類の比例を使い、
-標点を一つに減らす段階を扱う。円筒端での比較が残る。
+標点を一つに減らす。第\ref{sec:compact-neck}節では有限長での面積評価により
+因子上の軌道への分裂を排除し、compactな境界条件の二重化によって
+wrapped写像への制限を比較する。定理\ref{thm:compact-two-families}で
+二例の小相対圏の分裂閉包について非分岐の延長を得る。
+既知のcompact HMSとの関係で、ここでの課題は指定したSNC中心上の同値を
+その解消族に沿って延長することである。
 命題\ref{prop:fermat-six-products}は、平滑化への到達と分岐次数を
 五次では$5\times8$、二重八次では$6\times13$の合成行列で判定する。
 
@@ -230,6 +236,7 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-smoothing}
 \input{sections/compact-generation-example}
 \input{sections/compact-fermat}
+\input{sections/compact-neck}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
@@ -323,6 +330,14 @@ arXiv版Corollary~3.22, Theorem~4.7.
 \emph{The cyclic open--closed map and variations of Hodge structures},
 arXiv:2511.04498v1 (2025), Remark~1.1, Definition~1.2, Theorems~1.12, 1.17.
 \url{https://arxiv.org/abs/2511.04498v1}.
+\bibitem{GP21neck} S.~Ganatra and D.~Pomerleano,
+\emph{A Log PSS morphism with applications to Lagrangian embeddings},
+arXiv:1611.06849v3 (2021), \S4.
+\url{https://arxiv.org/abs/1611.06849v3}.
+\bibitem{Rabah} M.~Rabah,
+\emph{The Relative Fukaya Category as a Closed-Open Deformation},
+arXiv:2607.03234v2 (2026), Definition~2.1, Theorem~1.2.
+\url{https://arxiv.org/abs/2607.03234v2}.
 \bibitem{GP20} S.~Ganatra and D.~Pomerleano,
 \emph{Symplectic cohomology rings of affine varieties in the topological limit},
 Geom. Funct. Anal. \textbf{30} (2020), 334--456.

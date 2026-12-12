@@ -1,6 +1,6 @@
 # divisor-complement-hms
 
-2026-12-12 / v0.11
+2026-12-12 / v0.12
 
 **最初に [研究方針：00_research_plan.md](00_research_plan.md) を読む。** 現在の目標、主張の確実性、優先する次の課題をそこにまとめる。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本リポジトリのmainを、因子補空間HMSと圏論的復元に関する現行資料の正本とする。
 
@@ -11,7 +11,7 @@
 [Lekili–Ueda](https://arxiv.org/abs/2111.06541)とHacking–Keatingの二次元構成、既知のtoric／cluster相対HMSとdescent、Batyrev型compact HMS、Ganatra–SheridanのVSHSを入力として区別する。既に得た不変量の成果は独立した論文として保持し、鏡の構成と相互に検証する。
 
 - **平滑化後のコンパクトHMSへの延長判定。** [主稿第3節](papers/sections/compact-smoothing.tex) では射影的Gorenstein中心の $\operatorname{Coh}\to\operatorname{Perf}$ へのHochschild制限を証明し、包含を保つ中心のHMSのもとで $\dim HH^2(\operatorname{Perf}(Y_0))=b_2(X)$ を得た。$b_2(X)=1$ では一次非自明な射影平滑化、有限生成族のbrane実現、相対一次類など定理3.5・系3.6の仮定から、変数変換後の一般fiberと全small relative Novikov圏の分裂閉包の同値が従う。一般の最大退化からの幾何的構成は未完成。別定義の絶対Fukaya圏との比較は含まない。
-- **五次・二重八次で何が残るか。** [定理4.1](papers/sections/compact-fermat.tex) は既知のMilnor fiber HMSと論文IIの解消を使い、256個・343個の消滅球面から小相対圏全体の分裂閉包を $\mathbb C[[q]]$ 上で比較する。変数変換 $t=\psi(q)$ が恒等的に零である可能性をまだ排除していない。これが非零なら分岐を許して平滑化後の同値を得る。命題4.8は交点数一の寄与を一標点の計数に移す。円筒端を用いる巻数一の比較は未証明で、論文I・IIIの非分岐結論もこの入力に依存する。
+- **五次・二重八次の平滑化。** [定理4.1](papers/sections/compact-fermat.tex) は既知のMilnor fiber HMSと論文IIの解消を使い、256個・343個の消滅球面から小相対圏全体の分裂閉包を $\mathbb C[[q]]$ 上で比較する。[第5節・定理5.6](papers/sections/compact-neck.tex) に、相対一次類の非零性から $\psi'(0)\ne0$ と $t=\psi(T^\lambda)$ での滑らかなfiberへの同値を導く証明案を記した。有限長の円筒で因子上の軌道への分裂を排除し、compactな境界条件に制限してwrapped写像と比較する。新しい解析部分は接着と向き、混合データの整合を含め精査中。二例の中心の同値を局所貼り合わせから構成する課題は残る。
 - **六対象による判定。** 合成行列は五次で $5\times8$、二重八次で $6\times13$。余核が $\mathbb C[[q]]/(\psi)$ となるので、一般点で全射なら平滑化へ進める。[検算](verification/verify_fermat_smoothing.py) はB側の全極大小行列式を確認する。相対Floer積自体の計算は残る。[命題3.11](papers/sections/compact-generation-example.tex) は特殊fiberでの生成だけでは足りない理由を示す別のSNC例である。
 - **五次の中心の選別。** 通常のスキームとして五つの座標超平面を合わせただけでは一次変形が少なくとも105方向あり、滑らかな五次と超平面切断に必要な1方向と矛盾する。有限群商・半安定化後の中心は対象外である。
 - **三次元相対HMSの最初の部品。** $Y=\operatorname{Bl}_C\mathbb P^3$、$C=\{x_0=0,x_1+x_2+x_3=0\}$、$D$ は四座標平面のstrict transformの和。境界の整数格子から $H^2(D;\mathbb Z)\simeq\mathbb Z(0)\oplus\mathbb Z(-1)^2$ の分裂を確認し、Hacking–KeatingのTheorems 2.22, 2.52による境界HMSを適用できる。入力となる開部分 $U=Y\setminus D\simeq\{uv=1+x+y\}\subset\mathbb A^2\times\mathbb G_m^2$ の開鏡は既知で、$M=\{(a,b,c,t)\in\mathbb A^3\times\mathbb G_m:abc=1+t\}\simeq\mathbb A^3\setminus\{abc=1\}$。[Gammage, arXiv:2105.12863v2](https://arxiv.org/abs/2105.12863v2), Theorem 1.2のstable polarizationのもとで $\mathcal W(M)\simeq\operatorname{Coh}(U)$ を得る。
@@ -39,7 +39,7 @@
 
 | ファイル | 役割 |
 | --- | --- |
-| [papers/divisor-complement-hms.tex](papers/divisor-complement-hms.tex) | **本文のある主たる公表用原稿。不変量と一変数平滑化への延長判定。** 全次元のlog退化・Betti数・socle、CY4の全正multidegreeの整数復元、標数三の圏の非同値、高次Bocksteinを保持する。三次元相対HMSの完成稿ではない。 |
+| [papers/divisor-complement-hms.tex](papers/divisor-complement-hms.tex) | **本文のある主たる公表用原稿。不変量と一変数平滑化への延長判定、二例の非分岐延長の証明案。** 全次元のlog退化・Betti数・socle、CY4の全正multidegreeの整数復元、標数三の圏の非同値、高次Bocksteinを保持する。三次元相対HMSの完成稿ではない。 |
 | [papers/hochschild-polarization.tex](papers/hochschild-polarization.tex) | 論文I。CY3のHochschild環・BV構造と、整数・有理・実係数での偏極復元、複素係数で失われる情報。 |
 | [papers/fermat-mirror-models.tex](papers/fermat-mirror-models.tex) | 論文II。具体的なFermat鏡の幾何、fan、基底変更、整数モノドロミーと全次元の等号剛性。五次の既存模型を相対HMSと貼り合わせの試験に使う。 |
 | [papers/integral-mirror.tex](papers/integral-mirror.tex) | 論文III。整数五次鏡、ordinary Hochschild／Connes、高次mixed作用、文字格子、整数巡回群と残る比較問題。 |

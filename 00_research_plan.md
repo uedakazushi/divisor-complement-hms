@@ -1,6 +1,6 @@
 # 因子補空間のHMS・圏論的復元・整数構造
 
-2026-12-12 / v0.11
+2026-12-12 / v0.12
 
 ## 研究固有の目標
 
@@ -10,12 +10,12 @@
 | --- | --- | --- |
 | 局所の一般定理 | toric対と境界内の曲線のblow-upから得る幾何的なクラスについて、指定境界の鏡、cup–pushforward、stop removal–restriction、全surface/curve/point strataを比較する。正種数の中心にはdg ambient圏を許す。 | 任意種数の横断的な曲線blow-upに対するB側の補正三角・全strata restrictionを証明。最初の例では六thimbleのtorus内配置と、double-star経路のFloer代数がPBW型であれば無補正となる剛性を証明。停止付き圏と商等を仮定した境界・cup復元判定を得た。相対HMSは未証明。 |
 | 研究の中心 | 最大NC CY3中心 $Y_0$ から実際のWeinstein空間 $M(Y_0)$ を貼り、指定された $X\setminus H$ と同定する。wrapped/coherentとcompact/perfectの同値を証明する。 | 局所相対関手、実際のsector cover、補空間同定が未完成。 |
-| 平滑化と族 | 相対Fukaya変形とlog smoothing $\mathcal Y/R$ のKodaira–Spencer類・障害・高次変形を比較し、基底変更と生成のもとで $\mathcal F(X;\Lambda)\simeq\operatorname{Perf}(\mathcal Y_\eta)$ へ延長する。 | 五次・二重八次の指定SNC模型で小相対圏の分裂閉包を $\mathbb C[[q]]$ 上で比較（定理4.1）。平滑化への到達は未証明。六対象の合成行列の全射性または巻数一の比較が残る。 |
+| 平滑化と族 | 相対Fukaya変形とlog smoothing $\mathcal Y/R$ のKodaira–Spencer類・障害・高次変形を比較し、基底変更と生成のもとで $\mathcal F(X;\Lambda)\simeq\operatorname{Perf}(\mathcal Y_\eta)$ へ延長する。 | 五次・二重八次の指定SNC模型で小相対圏の分裂閉包を $\mathbb C[[q]]$ 上で比較（定理4.1）。第5節に巻数一の比較と非分岐延長の証明案。接着・符号とデータの整合を精査中。一般の貼り合わせと別定義の絶対圏への比較は未完成。 |
 | Hodge理論 | cyclic realizationの接続とpairingを比較し、整数markingとlog nearby cyclesを加えてミラーの周期・monodromy・LMHS・mirror map・Yukawa結合を記述する。 | 未構成。compact relative VSHSの既知一般定理と、NC貼り合わせ・整数・極限への拡張を区別する。 |
 
 [Lekili–Ueda](https://arxiv.org/abs/2111.06541)と[Hacking–Keating](https://arxiv.org/abs/2503.05680)の二次元の構成が出発点である。元の因子補空間HMSの目標を中心に保ち、局所の数値的一致から実際の関手・空間・変形・整数構造の比較へ進む。大域目標を既証明の成果として扱わない。正値性、曲線中心、交叉、法束、log構造など、幾何的に検査できる条件で適用クラスを定める。双対複体が $S^3$ であるだけで鏡や平滑化を決めず、各境界にはHK25 §2のmaximal NC CY surfaceを使い、Kulikovのd-semistabilityは一律に課さない。
 
-**当面は、五次・二重八次で平滑化への到達を証明し、指定された射影的非toric境界への相対HMSの実装を進める。** toric／clusterの全境界HMS、GPSとGRのdescent、Batyrev型compact HMS、Ganatra–SheridanのVSHS比較は既知入力である。五次は構成の検証例であり、一般係数や高Picard数だけで既存定理を越えたとしない。目標の精密化、切断の変形と幾何的moduliの区別、Hodge実現に必要なデータは [研究ノート](research/notes.md#研究全体の目標と達成基準) に置く。
+**当面は、五次・二重八次での非分岐延長の証明案を精査し、指定された射影的非toric境界への相対HMSの実装を進める。** toric／clusterの全境界HMS、GPSとGRのdescent、Batyrev型compact HMS、Ganatra–SheridanのVSHS比較は既知入力である。五次は構成の検証例であり、一般係数や高Picard数だけで既存定理を越えたとしない。目標の精密化、切断の変形と幾何的moduliの区別、Hodge実現に必要なデータは [研究ノート](research/notes.md#研究全体の目標と達成基準) に置く。
 
 最初の対象は $V=\operatorname{Bl}_C\mathbb P^3$、$C=\{x_0=0,\ x_1+x_2+x_3=0\}$、$D$ を四座標平面のstrict transformの和とする対である。$U=V\setminus D\simeq\{uv=1+x+y\}\subset\mathbb A^2\times\mathbb G_m^2$ の開鏡は既知で、$M=X_{2,1}\simeq\mathbb A^3\setminus\{abc=1\}$、$\mathcal W(M)\simeq\operatorname{Coh}(U)$。Gammage, arXiv:2105.12863v2, Theorem 1.2は [2026年の訂正文](https://doi.org/10.1112/blms.70463) と組で使用する。Abouzaid–Sylvan, arXiv:2107.05068, Theorem 1.2も独立した入力であり、grading・Liouville構造・境界関手の同定は別に照合する。
 
@@ -31,7 +31,7 @@ B側では $s_\tau=uyz(ev-\tau(y+z))$ の境界pencil、六直線束のfull stro
 
 **コンパクトHMSへの延長。** [主稿第3節](papers/sections/compact-smoothing.tex) でGorenstein中心におけるHochschild制限、包含を保つ中心の同値のもとでの変形次元 $b_2(X)$、有限線束族による射影平滑化の一次検出を証明した。$b_2(X)=1$ なら定理3.5の幾何入力のもとで高次変形の差を変数変換で除け、一般fiberのsmooth性からsmall relative圏での生成が従う。系3.6により自己Extの次数1,2が零で両fiberを生成する別の族も使える。通常の五座標超平面の和は105方向のため除外。[命題3.11の反例](papers/sections/compact-generation-example.tex) では六線束の生成が一般fiberで失われる。最大退化でなく、中心の $\dim HH^2\ge98$ なので定理の適用範囲外である。
 
-**五次と二重八次の到達点。** [主稿第4節](papers/sections/compact-fermat.tex) は論文IIの五成分・四成分の最大退化と既知のMilnor fiber HMSを使う。商と解消を同時に導来基底変更し、256個・343個の消滅球面から $\mathbb C[[q]]$ 上で小相対圏全体を $t=\psi(q)$ の引き戻しと比較した。$\psi=0$ も許す。命題4.6で六対象の合成の余核は $\mathbb C[[q]]/(\psi)$ となる。分岐を許しても $\psi\ne0$ なら一般fiberの同値に進める。命題4.8で相対一次類を一標点の円板計数に移した。巻数一のclosed–open像との比較を加えれば非分岐となる。論文I・IIIでもこの解析的入力に依存する結論の範囲を明示した。
+**五次と二重八次の到達点。** [主稿第4節](papers/sections/compact-fermat.tex) は論文IIの五成分・四成分の最大退化と既知のMilnor fiber HMSを使う。商と解消を同時に導来基底変更し、256個・343個の消滅球面から $\mathbb C[[q]]$ 上で小相対圏全体を $t=\psi(q)$ の引き戻しと比較した。$\psi=0$ も許す。命題4.6で六対象の合成の余核は $\mathbb C[[q]]/(\psi)$ となる。分岐を許しても $\psi\ne0$ なら一般fiberの同値に進める。命題4.8で相対一次類を一標点の円板計数に移した。[主稿第5節](papers/sections/compact-neck.tex) では有限長のStokes評価、巻数一のcapと円板の接着、有限傾斜の入力とwrapped写像の比較から $\psi'(0)\ne0$ を導く証明案を得た。定理5.6の左辺はbounding cochain付き小相対圏の分裂閉包である。論文I・IIIの周期座標の規格化は別に照合する。
 
 先行研究の版・定理・仮定・比較は [先行研究調査](research/literature-review.md)、具体的な幾何と証明は [研究ノート](research/notes.md#三次元の相対hmsと貼り合わせ) を正本とする。Hlavinka Theorem 4.16はcluster modelの境界全体のpushforwardとstop removalまで扱うが、そのquasi-affine模型に射影的な $V$ はそのまま入らない。Koževnikovのvery affine完全交叉、Bai–Haneyの条件付きintrinsic HMSも、指定した単一の滑らかな豊富因子補空間との同定を自動的には与えない。今回の対を直接扱う完成定理は調査では確認できなかったが、初出性を確定したとはしない。 Sheridan–Smith／GHHPSのrelative HMSの旧基礎条件はGanatra–Sheridan, arXiv:2511.04498とその前提文献により解消されている。MPCS・embeddedness等の幾何的条件と採用するrelative圏の範囲を保ち、古い条件付き表示を現在の未解決事項として残さない。
 
@@ -77,7 +77,7 @@ Brieskorn–Pham型のstack HMSと、五次・二重八次などの具体的な�
 
 ## 優先課題と具体的な着手方法
 
-1. **平滑化パラメータの非零性。** 主稿命題4.8の一標点円板の類と、巻数一のcapのclosed–open像を比較する。特に円筒端のHamiltonianの因子上の軌道でのbreaking、球面木の次元、境界向きとgluingを扱う。別経路は系4.7の $\ell M'(0)k$ を相対Floer模型で計算すること。非分岐性を使わず進める場合は極大小行列式の一つを任意の有限次数で非零と示せばよい。B側多項式の $t$ 微分だけでは決まらない。
+1. **非分岐延長の精査と適用範囲。** 主稿命題5.3の一標点円板からのパラメータ付き接着を零入力を含めて点検し、命題5.5では向きの線の順序と、二種類の開弦データを用いた混合円板の面ごとの整合を確認する。系4.7の $\ell M'(0)k$ の直接計算は独立した検査で、B側の $t$ 微分だけでは値を決められない。一般化では同じ比例面積と有限個のcompact braneを備えた中心について、どの仮定が二例固有なのかを分離する。
 2. **同じdouble-star経路に対する三Floer入力。** [相対三次元模型ノート](research/relative-threefold-model.tex) の `thm:cyclic-directed-rigidity`, `sec:remaining` から始める。固定被覆の分岐transposition $(01),(01),(02),(02),(03),(03)$ を持つ経路を共通に選び、(i) toric六対象の順序・grading・Cox重みを同定し、(ii) 二因子への交叉で重み付けた平坦なminimal模型を作り、(iii) $q_a=q_b=1$ を対称なcompact coreへ移送する。二因子保存模型と対称模型のbrane比較も(iii)に含む。これができれば四つのtrace $(2,1,2,1)$ が二係数を消すため、個別のpolygon countだけに依存せずdirected代数を $A$ に同定できる。正実thimbleのopen image $\mathcal O_U$ を基準点とし、Hanlonのadapted divisionへの有限metric証明書を使って(i)を進める。標準toric primitiveの非exact性は未解消。指定stopと作用付き商を比較して定理22.1を適用する。fiberのcocore対で系22.2の消滅を検査し、像の生成、HK境界鏡、全strataの自然性へ進む。
 3. **B側で得た曲線操作とKS公式の鏡側実現。** `thm:blowup-section-compatibility` の補正三角とfirst normal jet、全strata restrictionをWeinstein surgeryの比較目標にする。最初の例では `thm:orlov-six-generators` の二cone・Koszul複体・cross RHomを実際のthimble図式へ対応させる。`thm:section-ks-kernel` により固定markingの30方向と非標識の族の像21/19/18次元を区別できたので、鏡側でそのKS像を実現する。全derived変形の同値やcyclic pairingは別に構成する。正種数中心には曲線のdg圏を保持し、CY構造・normal data・整数marking・log平滑化方向を局所段階から指定する。
 4. **実際の五次模型の部品と貼り合わせ。** 論文IIの五次節とfan証明書から、五つの三次元成分・十個の二重曲面・十個の三重曲線・五つの四重点を持つ $\partial\Delta^4$ の図式を抽出する。各成分の境界鏡を整合させ、sectorial descentで貼り、得られたWeinstein多様体を五次超曲面の滑らかな超平面補空間と同定する。座標平面内の四曲線に沿うweighted graph模型との同定は未証明であり、既存の幾何模型の検証と分けて扱う。

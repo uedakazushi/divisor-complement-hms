@@ -1,6 +1,6 @@
 # 現行資料の検証状態
 
-2026-12-12 / v0.11
+2026-12-12 / v0.12
 
 本書は現行の主張について、何がどの方法で確認されたかを示す。作業履歴や過去の成功ログの集積ではない。数学の方針は [研究方針](../00_research_plan.md)、証明の入口は [研究ノート](notes.md)、計算の再現方法は [verification/README.md](../verification/README.md) を参照する。
 
@@ -14,14 +14,16 @@
 | 全検算 | `all` 76/76が終了コード0。別途、二つの分割証明書を含む `geometry` 22/22と `smoothing` 1/1も成功。 | 数学的証明全体、相対Floer積の決定。 |
 | 相対模型の厳密計算 | 現行 `relative_model` 5/5が終了コード0。既存4入口に巡回対称性・PBW不変量・固定被覆・二因子保存幾何・adapted metricの有限式を追加して全5入口を実行。 | Floer多角形のcount、解析的完備性・Floer traceの形式検証、一般証明を有限計算だけで証明したこと。 |
 | 形式証明器 | 未実施。 | Python・SymPyのassert成功を形式証明として扱わない。 |
-| LuaLaTeX組版 | 主稿35頁、論文I 111頁、論文III 125頁を再組版。六原稿のlatexmk確認に成功。主稿の最終ログに警告なし。 | 論文I・IIIに旧書体命令とサイズ代用、論文IIIにしおり用文字列の警告が残る。既存三原稿の強制再生成、全頁の目視点検、VS Code UI操作は含まない。 |
+| LuaLaTeX組版 | 主稿44頁を再組版。論文I 111頁、論文III 125頁。六原稿のlatexmk確認に成功。主稿の最終ログに警告なし。 | 論文I・IIIに旧書体命令とサイズ代用、論文IIIにしおり用文字列の警告が残る。既存三原稿の強制再生成、全頁の目視点検、VS Code UI操作は含まない。 |
 | 保存の確認 | 本文の正本は本repoのmain。研究一覧の要約はresearch-hubのmain。 | mainのハッシュをそれぞれリモートと照合する。 |
 
 ## 平滑化と相対関手の検証範囲
 
 [主稿第3節](../papers/sections/compact-smoothing.tex) はKellerの反対側の全忠実性をGorenstein双対から導く点、連続した線束の隣接射の基底変更、arity zeroの消滅、相対KSからの帰納、一般fiberの生成を別担当と論理点検した。SheridanとPerutz–Sheridanの幾何的比較で証明が略されている箇所は定理3.5の入力とした。命題3.8と定理3.9で、A側の一次非零性を仮定せず、全空間の生成から全小相対圏への比較を得る部分を追加点検した。制限Yoneda加群が有界連接であることを射影空間の対角から、perfect性を特殊fiberとproper性から別々に確認した。[命題3.11](../papers/sections/compact-generation-example.tex) は射影束の変形と二重被覆による生成性の反例で、最大退化ではない。
 
-[主稿第4節](../papers/sections/compact-fermat.tex) では、論文IIの指定SNC中心に対して、既知のMilnor fiber HMS、導来基底変更、消滅球面の総代数、全空間での生成、変数変換と有限次数の判定を点検した。命題4.8で一標点模型に移す際の比例する面積類と f-regular な摂動条件は別担当とも照合した。論文I・IIIで相対KSの非零性を使う幾何的結論の仮定を明記した。円筒端を伴う比較と $\psi\ne0$、別定義の絶対圏、最大退化からの一般のWeinstein貼り合わせは未証明。
+[主稿第4節](../papers/sections/compact-fermat.tex) では、論文IIの指定SNC中心に対して、既知のMilnor fiber HMS、導来基底変更、消滅球面の総代数、全空間での生成、変数変換と有限次数の判定を点検した。命題4.8で一標点模型に移す際の比例する面積類と f-regular な摂動条件は別担当とも照合した。論文I・IIIで相対KSの非零性を使う幾何的結論の仮定を明記した。別定義の絶対圏との比較、最大退化からの一般のWeinstein貼り合わせは未証明。
+
+[主稿第5節](../papers/sections/compact-neck.tex) は解析的証明案。補題5.1の境界向き、meridianの周期、capの曲率の符号、命題5.3の単純球面による実次元の補正 $2+2-6=-2$、補題5.4の作用不等式を点検した。別担当の点検で自励的なchordの横断性には端点変分が必要と分かり、命題5.5に補った。非コンパクトな対象の定数自己chordの退化を避けるため、添字0と1で殻の外の開弦Hamiltonianを分けた。定理5.6で非分岐性から生成とNovikov基底変更への論理を確認した。有限の計算で検証した定理ではない。特にパラメータ付き接着の全ての角、行列式線の符号の移送と混合データの整合は精査を要する。
 
 [六対象の検算](../verification/verify_fermat_smoothing.py) は重み付き整数指数を全列挙し、群の125元・128元による指標判定を行う。五次で合成は $5\times8$、中心階数4、極大小行列式56個中4個、二重八次では $6\times13$、中心階数5、1716個中20個が非零。非零なものは全て $\pm t$。関係の一つの評価は両方 $-1$。これは多項式の $t$ についての微分である。相対圏での $\ell M'(0)k$ の値を与えていない。
 
@@ -214,4 +216,4 @@ $74k-45\equiv3^{e-1}\pmod{3^e}$ は任意の $e\ge1$ に対して解を持ち、
 
 ## 組版・参照の確認
 
-リポジトリ直下で `latexmk -norc -r .latexmkrc papers/divisor-complement-hms.tex papers/hochschild-polarization.tex papers/integral-mirror.tex` と全原稿の `latexmk -norc -r .latexmkrc` を実行した。PDFとSyncTeX、主稿の命題3.8・定理3.9・命題3.11と第4節の番号をauxで確認し、変更したMarkdownのローカルファイル参照を検査した。外部URLの網羅的な死活確認は含まない。
+リポジトリ直下で `latexmk -norc -r .latexmkrc papers/divisor-complement-hms.tex papers/hochschild-polarization.tex papers/integral-mirror.tex` と全原稿の `latexmk -norc -r .latexmkrc` を実行した。PDFとSyncTeX、主稿の命題3.8・定理3.9・命題3.11と第4節の番号をauxで確認した。第5節の追加後には全原稿のコマンドを再実行し、補題5.1から定理5.6までの番号、PDFとSyncTeXを照合した。変更したMarkdownのローカルファイル参照を検査した。外部URLの網羅的な死活確認は含まない。

@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.11
+2026-12-12 / v0.12
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -520,6 +520,12 @@ directed代数を $A$ と比較した後には、quotient bimoduleと境界切�
 - [Baranovsky–Pecharich v2](https://arxiv.org/abs/0907.3717v2) Theorem 3.1 はトーリックな相対積の上の対象から押し出した核を与える。論文IIの射影的crepant細分と反標準束の降下を使用。[Ben-Zvi–Francis–Nadler v5](https://arxiv.org/abs/0805.0157v5) Corollary 3.22、Theorem 4.7 によりperfect stackの準連接圏を相対tensorで基底変更し、Koszul解像によって導来積と通常の積の一致を確認する。特殊fiberの有界連接性は閉埋込みへの直像で調べる。
 - [Perutz–Sheridan v2](https://arxiv.org/abs/2203.15482v2) Definition 1.1 の $n+1$ 枚の条件を、単一因子に対して定義のまま適用することはできない。主稿命題4.8は Lemma 3.4 の含有曲線の正値性を比例する面積類で置き換え、§§3–7 の証明を使用する。特に Definitions 5.4–5.5、Lemmas 5.9, 5.11–5.16、Definition 6.2、Proposition 7.1、Lemmas 7.22–7.32 の摂動・球面木・忘却写像を照合した。追加因子を保つ f-regular な一標点模型である。任意の予指定摂動での一致は主張しない。
 - 同論文 §9.4 の注記が挙げる [Sheridan](https://arxiv.org/abs/1709.07874v2) Lemma 4.9 は nice または amb-nice の場合であり、Remark 4.10 に単一の滑らかな因子に必要な変更がある。円筒端を導入する (6–3) は別の比較である。[GHHPS v2](https://arxiv.org/abs/2406.05272v2) Proposition 6.11 の証明も Corollary 6.4 により他の因子との交叉を利用する。単一因子で同じ排除を仮定できない。主稿・論文I・IIIの非分岐結論の解析的入力をこの点に合わせた。既知のBatyrev対の定理の適用範囲を変更するものではない。
+
+### 一標点と巻数一の比較
+
+- [Ganatra–Pomerleano 1611.06849v3](https://arxiv.org/abs/1611.06849v3) Lemma 4.14 と (4.38)–(4.45) は因子側の面積評価と球面の境界項を扱う。Lemmas 4.24–4.25、Remark 4.26 で基本cycleに対して法線方向を忘れ、補正なしに定義できる。[1811.03609v2](https://arxiv.org/abs/1811.03609v2) §2.2、Lemmas 2.10, 2.15–2.18、Corollary 2.19、(3.39)–(3.49)、Theorem 4.30、Theorem 5.30の証明 (5.38) を使用する。主稿補題5.1では円板を接着したまま有限長で評価する。
+- [Ganatra 1304.7312v1](https://arxiv.org/abs/1304.7312v1) §§3.2–3.3、Remark 4.1、Definitions 4.6–4.13、Lemma 4.4、§5.4、Appendix B.3 と Sheridan Appendix B.3, B.6 を照合した。式(4.8)のHamiltonianの引き戻しを採用し、解と境界条件はLiouville流の逆像を用いる。主稿命題5.5の有限個のcompact対象での二重化および式(3.43)の次数符号の移送は別に記述した。
+- [Rabah 2607.03234v2](https://arxiv.org/abs/2607.03234v2) Theorem 1.2 は Definition 2.1 の正単調性を仮定する。今回の $c_1(X)=0$、正の面積類には適用できない。主稿第5節の目標は一次の非零性で、全変形の同型をこの文献から導いていない。
 
 ### 大域化の達成基準
 
