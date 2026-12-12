@@ -15,8 +15,8 @@
 | 相対模型の厳密計算 | 現行 `relative_model` 4/4が終了コード0。境界格子・Cox代数に加え、Koszulの三chartの収縮、Cox微分作用のrank、五つの正重みのbar複体、198三入力のPBW結合則を厳密計算。 | Floer多角形のcount、解析的完備性、一般KS核・変形分類を有限計算だけで証明したこと。 |
 | 形式証明器 | 未実施。 | Python・SymPyのassert成功を形式証明として扱わない。 |
 | LuaLaTeX組版 | v0.7相対模型50頁・主稿20頁をLuaLaTeX・latexmkで組版。終了コード0、PDF・SyncTeX生成、最終ログに未解決参照・引用・欠落文字・overfull・LaTeX警告なし。新節と序論・文献の選択頁を表示点検。 | 変更していない三独立稿・旧来のTeX研究ノートを再組版したとはしない。 |
-| GitHub mainへの反映 | 研究目標・方針・README・ノート入口・主稿の導入を [5813a89](https://github.com/uedakazushi/divisor-complement-hms/commit/5813a89a2430006b7d8daefc37172382021de1a0) に保存し、remote treeとローカル内容の一致を確認。四つの追加節と検算の保存は統合確認後に行う。 | 未反映のローカル生成を保存済みと扱わない。 |
-| research-hubの更新 | 研究目標と四つの新しい到達点は対象repoの保存後に反映する。現在のhubには既存のv0.6の到達点がある。 | 対象repo保存とhub更新を同一の操作と扱わない。 |
+| GitHub mainへの反映 | 研究目標を先に保存した上で、v0.7の原稿・ノート・方針・再現資産16ファイルを [7021940](https://github.com/uedakazushi/divisor-complement-hms/commit/7021940d4c92daaabed6fc0f371b4e9c7fbe6e8a) に保存。mainをfetchし、全16ファイルのbyte一致、ローカルindexとremote treeの一致、作業treeのclean状態を確認した。 | ローカル生成だけを保存の証拠としない。PDF・中間生成物はGitで追跡しない。 |
+| research-hubの更新 | 対象repo保存後に [aaa781f](https://github.com/uedakazushi/research-hub/commit/aaa781f391abc9150215898bf49d90ed8a634f5a) で目標・四つの到達点・確実性・残る三入力と二係数・再開先を更新。保存直前の最新READMEに対して該当行と版だけを変更し、mainのREADME全内容を再取得して一致を確認した。 | 対象repo保存とhub更新を同一の操作と扱わない。他研究の並行変更を上書きしない。 |
 
 ## 三次元の相対HMSへの再開
 
