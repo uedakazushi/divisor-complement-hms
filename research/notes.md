@@ -1,6 +1,6 @@
 # 研究ノートの入口
 
-2026-12-12 / v0.5
+2026-12-12 / v0.6
 
 最初に [研究方針](../00_research_plan.md) を読む。本書は現行の数学的資料と証明の所在を示す。再開に旧bundleや過去の会話は必要ない。研究の主目的・優先課題は研究方針、実際に確認した範囲は [検証状態](verification.md) を正本とする。
 
@@ -12,7 +12,7 @@
 | [fermat-mirror-models.tex](../papers/fermat-mirror-models.tex)（幾何模型・論文II） | 四つの滑らかな重み付きFermat CY3、八種類の座標境界、有限商とKummer変更、fan・SNC中心・整数モノドロミーと全次元の等号剛性。`sec:BP`、`sec:DM`、`sec:octic-nine-flops`、`thm:mr-extremal-support` と証明書付録へ進む。 |
 | [hochschild-polarization.tex](../papers/hochschild-polarization.tex)（論文I） | 一般のstrict CY3に対するHochschild環・BV構造、整数・有理・実係数の偏極復元、複素係数での情報消失、有限Borel/Thom模型、変形障害。序論と「Calabi–Yau類の指定を要しないBV不変量」の節から必要部分へ進む。 |
 | [integral-mirror.tex](../papers/integral-mirror.tex)（論文III） | 五次鏡の整数生成・分岐変形・全Hom、ordinary HHとConnes作用、整数負巡回群、文字格子、高次作用、相対HMS・自然鏡座標。未解決の係数を扱う入口は `v20:sec-finite-windows`、`v21:sec-finite-bar-model`、`v21:sec-character-coherence`。 |
-| [relative-threefold-model.tex](relative-threefold-model.tex) | 主目標の証明。`thm:primitive`, `thm:fiber-homology`, `thm:relative-comparison`, `cor:vanishing-relation`, `prop:boundary-dg`。 |
+| [relative-threefold-model.tex](relative-threefold-model.tex) | 主目標の証明。K3開fiber・相対MHSから、`sec:vanishing-lattice` の積分消滅格子、`thm:exact-transport` と `prop:compact-lefschetz-core` のexact幾何、`prop:cox-quiver`・`thm:section-m4`・`cor:boundary-uniqueness` の境界代数へ進む。残る比較は `sec:remaining`。 |
 | [research-notes.tex](research-notes.tex) | 論文を使うための辞書、反例・障害、位相的K理論の適用限界、整数模型、未構成の比較関手、算術データだけからは決まらない高次作用の実現例。論文IIIと重なる完全証明は論文を参照する。 |
 
 四つの論文と二つの研究ノートは、本文と文献を持つ独立した日本語LuaLaTeX原稿である。論文I・II・IIIは上表の現行ファイルを指し、全次元の主稿とは分担している。定理の識別子は参照の安定性のため固定している。
@@ -313,7 +313,7 @@ $$
 
 の根である。これは $t^3\mp t-1=0$ と $z=3t\pm1/t$ から消去して得られる。各判別式は $-23^3,-31^3$、二式のresultantは $1255616\ne0$ なので臨界値も相異なる。
 
-臨界点数六はOrlovのblowup公式による $\operatorname{rank}K_0(V)=4+2=6$ と整合する。有限臨界点の計算を出発点として、[相対模型の証明ノート](relative-threefold-model.tex) で境界の同時解消と有限の追加topological bifurcationの不存在を証明した。**指定Liouville構造のadmissibility、Fukaya–Seidel圏の生成、相対HMSは未証明である。**
+臨界点数六はOrlovのblowup公式による $\operatorname{rank}K_0(V)=4+2=6$ と整合する。有限臨界点の計算を出発点として、[相対模型の証明ノート](relative-threefold-model.tex) で境界の同時解消と有限の追加topological bifurcationの不存在を証明した。さらに、標準の代数的Stein構造とdeformation同値なcomplete finite-type convex構造、完全なexact平行移動、六つのcompact exact球面とthimble、それらを保持するcompact exact convex Lefschetz coreを構成した。**全空間のcompletionと指定open-HMS stopの比較、Fukaya–Seidel圏の生成、相対HMSは未証明である。**
 
 トーリック相対HMSにはGammage–Jeffs Proposition 3.4.1およびGHHPS §4.2 Theorem 4.14があり、cup–$i_*$だけでなく法束に対応するmonodromyも比較できる。一方、Hanlon–Hicks Theorem B/5.1のLagrangian correspondenceの主張は $K_0$ 上で、完全なfunctorialityは同論文Remark 5.2では追加の期待される構成に依存する。この差を混同しない。$V$ 単独のトーリックHMSを非トーリック境界 $D$ の相対HMSへ自動的に延長しない。$C^\circ\simeq\mathbb P^1\setminus\{3\text{点}\}$ はsubtorusではなく、binomial中心の定理を直接引用するだけでは足りない。
 
@@ -325,15 +325,37 @@ $$
 | --- | --- |
 | 正則fiber | 四次曲面 $(abc-d^3)(a+b+c-sd)+d^4=0$ の $3A_2+3A_3$ 解消K3から19成分SNC境界を除く。`prop:k3-boundary` |
 | 境界格子 | rank18、signature $(1,17)$、判別群 $\mathbb Z/9$、$q=4/9$。$IV^*$ のtorsion specializationで原始性を証明。`prop:lattice`, `thm:primitive` |
-| 整数homology | 全正則値で $H_1(F_s)=\mathbb Z$, $H_2(F_s)=\mathbb Z^7$。torus fiberは $\mathbb Z^3,\mathbb Z^8$。`thm:fiber-homology` |
+| 基本群と整数homology | 全正則値で $\pi_1(F_s)=\pi_1(M)=\mathbb Z$, $H_2(F_s)=\mathbb Z^7$。torus fiberの基本群は $\mathbb Z^3$、$H_2=\mathbb Z^8$。包含は二つのmeridianを殺す。`thm:fiber-homology`, `sec:vanishing-lattice` |
 | 楕円構造 | $Y^2+z(s-z)XY+z^2(z+1)Y=X^3$。通常は $IV^*+I_9+I_3+4I_1$、$s=-1$は $IV^*+I_9+IV+3I_1$。`prop:elliptic` |
 | Hodge構造 | $H^2(F_s)$ のweight2は $H^2(S_s)/L_\mathbb Q$、Hodge数 $(1,2,1)$、weight4は $\mathbb Q(-2)^3$。拡大のsplitを主張しない。`cor:hodge` |
 | 相対群 | $H^*(M,F_s;\mathbb Z)\simeq H^*(T,F_s\cap T;\mathbb Z)$、MHS・monodromy整合。`thm:relative-comparison` |
-| 消滅サイクル | 六つでrank5の原始部分群を生成、ただ一つの原始整数関係。係数・個々のcycle・Floer積は未計算。`cor:vanishing-relation` |
-| HKとの比較 | HK §2.3.4のhandlebodyの整数chain計算で $H_1(F_D)=\mathbb Z,H_2(F_D)=\mathbb Z^7$。Weinstein同定は未証明。`prop:hk-homology` |
-| B側 | 境界pencil $s_\tau=uyz(ev-\tau(y+z))$、六直線束のtilting代数、境界Koszul dg模型。$H^*(B_\tau)=A\ltimes A^\vee[-2]$のみではhigher productsは決まらない。`sec:pencil`, `sec:dg` |
+| 積分消滅格子 | $K=\ker(H_2(F_s)\to H_2(M))\simeq\langle0\rangle\oplus U\oplus N$、$N=\left(\begin{smallmatrix}0&3\\3&4\end{smallmatrix}\right)$。格子の $U$ は双曲平面。実際の包含が $K_T\to K$ の整数等長同型を与える。非退化商の判別群は $\mathbb Z/9$、形式は $-4/9$。`thm:vanishing-isometry` |
+| 消滅サイクルとmonodromy | 六つでrank5の原始部分群を生成し、原始整数関係は一つ。六座標へのpullback形式は $\langle0\rangle^{\oplus2}\oplus U\oplus N$ と整数合同。$H_2(F_s)$ のmonodromy不変部分はrank3のrim-torus群、$K$ではそのradical。実際の順序付き交叉行列・関係係数・Floer積は未同定。`sec:vanishing-lattice` |
+| 境界の数値的比較 | $\ker(K_0(V)\to K_0(\operatorname{Perf}D))=\mathbb Z[\mathcal O_p]$、六線束基底の原始点関係は $(-1,1,2,-2,-1,1)$。rank5のrestriction像の負のEuler格子は $K$ と抽象的に等長。順序付きvanishing basisの同定は含まない。`prop:boundary-kzero` |
+| 完全なexact transport | 正係数ample境界からcomplete finite-type convex構造を構成し、標準の代数的Stein構造とのdeformationを与える。正則値の有限経路に沿う平行移動は完全かつexactで、六つのcompact exact $S^2$ とthimble $D^3$ を得る。`thm:exact-transport` |
+| compact exact Lefschetz core | 六thimbleとtransport traceの全体を含むcompact集合を固定し、その外のcofinal endのみを積にして切り取る。convex Lefschetz completionの存在まで得るが、指定open-HMS模型の全completion・stopとの比較は含まない。`prop:compact-lefschetz-core` |
+| HKとの比較 | HK §2.3.4のhandlebodyから $\pi_1(F_D)=\mathbb Z,H_2(F_D)=\mathbb Z^7$。Weinstein同定は未証明。`prop:hk-homology`, `sec:vanishing-lattice` |
+| B側の通常代数 | 境界pencil $s_\tau=uyz(ev-\tau(y+z))$、六直線束のtilting代数 $A$ は16矢・14関係・84次元。境界Koszul dg模型 $B_\tau$ のcohomologyは $A\ltimes A^\vee[-2]$。`sec:pencil`, `sec:dg`, `prop:cox-quiver` |
+| 非零の $m_4$ と非形式性 | 一つのdual入力を持つ $m_4$ のbar類は $\theta_{s_\tau}=s_\tau\in\operatorname{Ext}^3_{A^e}(A^\vee,A)\simeq H^0(-K_V)=\mathbb C^{30}$。非零切断ではこの類を消せず、境界代数は非formal。`thm:section-m4`, `thm:nonformal-boundary` |
+| 境界高次構造の一意性 | 固定した $A,P=A^\vee[-3]$ 上の $\mathbb Z$-graded、uncurved、strictly unitalなnoncommutative divisorはsection classで標識を保つ同型まで決まる。Seidelの既知定理の仮定を確認した適用である。`cor:boundary-uniqueness` |
 
-自然なtorus inclusionには小さなholomorphic diskが入り、標準toric primitiveの積分が $2\pi\log\varepsilon+O(\varepsilon^2)$ となるため、smoothな $M$ のprimitiveとのexact inclusionにはならない。新しいsector embeddingやdeformationを排除する主張ではない。次はrelative ample boundaryに適合するexact Lefschetz completionの比較と、HKのhandlebodyとのWeinstein同定を扱う。
+自然なtorus inclusionには小さなholomorphic diskが入り、標準toric primitiveの積分が $2\pi\log\varepsilon+O(\varepsilon^2)$ となるため、smoothな $M$ のprimitiveとのexact inclusionにはならない。新しいsector embeddingやdeformationを排除する主張ではない。標準の代数的Stein classにおける完全なtransportとcompact coreの存在は上記で解決したが、自然なtorus inclusionにはこのprimitiveの障害が残るため、そのままstop removalを適用できない。全空間のcompletionと指定stop・polarizationの比較、HKのhandlebodyとのWeinstein同定、生成は引き続き必要である。
+
+境界の高次積については、graded Ext代数に加えて何を同定すべきかが明確になった。$P=A^\vee[-3]$、$I=P[1]=A^\vee[-2]$ を固定すると、bimodule三角 $P\xrightarrow{\theta_s}A\to B_s$ の類は切断 $s$ であり、一つの $I$ 入力を持つ $m_4$ のbar類がこれを表す。Cox次数
+
+$$
+\deg u=\deg v=F,\qquad \deg e=H-F,\qquad \deg y=\deg z=H
+$$
+
+において、指定境界 $\tau=1$ の比較標的は
+
+$$
+\theta_D=euvyz-uy^2z-uyz^2\in H^0(V,3H+F).
+$$
+
+Seidelの一意性を使うには、Fukaya側のdirected代数と $A$ の同定、quotientと $P[1]$ の同定、およびnoncommutative divisor構造を先に構成する。この条件のもとでsection classが一致すれば、全高次積の各構造定数を列挙せずに境界の $A_\infty$ 構造を比較できる。従って次は六thimbleの順序・gradingを固定し、$m_2$ の16矢・14関係と、上記三つのCox単項式係数を持つsection classをFloer側で求める。全境界圏の生成、cup–$i_*$、stop removal–restriction、全strataの自然性はこの代数的判定とは別の課題である。
+
+ここでの一意性は固定した $A,P$ の標識を保つ同型についてのもので、canonicalな同型・cyclic pairing・Calabi–Yau類の比較や、非標識の圏のmoduliを主張しない。quotientの標識だけを忘れるとその自己同型は $\mathbb C^\times$ であり、section classはscalar倍までになる。異なる $\tau$ の $s_\tau$ は比例しない一方、全ての $\tau\ne0$ の幾何学的な対は $e$ のscaleで同型となる。この同型は $A$ に非自明に作用するので、固定した $A$ の比較と矛盾しない。
 
 DHKOP, arXiv:2307.15607v2, §5.2/B.33は同じtoric Laurent polynomialとK3格子鏡対称性を扱う。B.33の判別形式は今回と一致する。§5.2の直交分解表示とB.33の形式には符号の不整合があるため、当該直交分解は使用しない。研究ノートの直接計算と一次資料比較を参照する。今回の開模型に関する主張の初出性は未確認である。
 
@@ -373,7 +395,7 @@ $$
 
 ### 一次資料と適用範囲
 
-版、定理番号、仮定、訂正、既知部分と今回の残存課題の比較は [先行研究調査](literature-review.md) を正本とする。HK25 の境界、Gammage＋訂正文とASの開鏡、Gammage–Jeffs/GHHPSのtoric相対関手、Hlavinkaのcluster全境界、GPS/GR/GSのdescentを区別した。先行性の確定や全証明の独立再検証とはしない。
+版、定理番号、仮定、訂正、既知部分と今回の残存課題の比較は [先行研究調査](literature-review.md) を正本とする。HK25 の境界、Gammage＋訂正文とASの開鏡、Gammage–Jeffs/GHHPSのtoric相対関手、Hlavinkaのcluster全境界、GPS/GR/GSのdescentを区別した。積分格子にはNikulin、compact convex Lefschetz構造にはMcLean、標識付き高次構造の一意性にはSeidelの一次資料を用い、具体的な仮定の照合は相対模型ノートの各証明に置く。先行性の確定や全証明の独立再検証とはしない。
 
 正種数中心の障害に使うOrlovのblowup公式は同調査§7、幾何的gluingとhybrid LGは§5、大域HMSの既知範囲は§6、未証明の具体的な相対比較目標は§8を参照する。
 

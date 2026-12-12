@@ -1,6 +1,6 @@
 # divisor-complement-hms
 
-2026-12-12 / v0.5
+2026-12-12 / v0.6
 
 **最初に [研究方針：00_research_plan.md](00_research_plan.md) を読む。** 現在の目標、主張の確実性、優先する次の課題をそこにまとめる。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本リポジトリのmainを、因子補空間HMSと圏論的復元に関する現行資料の正本とする。
 
@@ -10,8 +10,9 @@
 
 - **三次元相対HMSの最初の部品。** $Y=\operatorname{Bl}_C\mathbb P^3$、$C=\{x_0=0,x_1+x_2+x_3=0\}$、$D$ は四座標平面のstrict transformの和。境界の整数格子から $H^2(D;\mathbb Z)\simeq\mathbb Z(0)\oplus\mathbb Z(-1)^2$ の分裂を確認し、Hacking–KeatingのTheorems 2.22, 2.52による境界HMSを適用できる。入力となる開部分 $U=Y\setminus D\simeq\{uv=1+x+y\}\subset\mathbb A^2\times\mathbb G_m^2$ の開鏡は既知で、$M=\{(a,b,c,t)\in\mathbb A^3\times\mathbb G_m:abc=1+t\}\simeq\mathbb A^3\setminus\{abc=1\}$。[Gammage, arXiv:2105.12863v2](https://arxiv.org/abs/2105.12863v2), Theorem 1.2のstable polarizationのもとで $\mathcal W(M)\simeq\operatorname{Coh}(U)$ を得る。
 - **先行研究から絞った相対構成。** 既知のtoric／clusterの相対HMSには、全境界pushforwardとstop removalまで含むものがある。候補 $W=a+b+c+(abc-1)^{-1}$ も、$T_M=\{ab\ne0\}$ 上で $z=(abc-1)^{-1}$ とすると標準toric LG多項式 $a+b+z+(ab)^{-1}+(abz)^{-1}$ に一致する。残る課題は $T_M\subset M$ の部分コンパクト化と指定した四成分境界を比較し、境界鏡の幾何実現・cup–$i_*$・全strata・指定 $X\setminus H$ の同定を証明すること。この対を直ちに扱う完成定理は今回の調査では確認できなかったが、新規性の確定とはしない。[先行研究調査](research/literature-review.md) に定理・仮定・版・適用限界をまとめる。
-- **正則fiberと相対比較を具体化。** $F_s$をK3から19本の有理曲線を除く模型として記述し、境界格子の原始性、$H_1=\mathbb Z$, $H_2=\mathbb Z^7$を証明した。HK境界鏡のhandlebodyからも同じ整数ホモロジーを得る。torus fiberは $H_1=\mathbb Z^3$, $H_2=\mathbb Z^8$だが、相対整数コホモロジー・MHS・monodromyは包含で不変。有限の追加位相分岐を排除し、六消滅サイクルのrank5・一つの原始関係を導いた。
-- **B側の境界変形と比較代数。** $s_\tau=uyz(ev-\tau(y+z))$ はtoric五成分境界を指定四成分境界へ移す。六つの直線束のfull strong collection、84次元endomorphism代数、境界のperfect圏のKoszul dg模型を明示した。相対HMS、Weinstein比較、Floer higher productsは未完成。[相対模型の証明ノート](research/relative-threefold-model.tex) が再開先である。K3コンパクト化の格子鏡対称性はDHKOPの既知成果と区別する。
+- **正則fiberと積分消滅格子。** $F_s$をK3から19本の有理曲線を除く模型として記述し、境界格子の原始性、$\pi_1(F_s)=\mathbb Z$, $H_2(F_s)=\mathbb Z^7$を証明した。HK境界鏡も同じ基本群・整数ホモロジーを持つ。torus fiberとの相対整数MHSは不変であり、実際の包含が消滅格子の等長同型 $K_T\simeq K\simeq\langle0\rangle\oplus U\oplus\left(\begin{smallmatrix}0&3\\3&4\end{smallmatrix}\right)$ を与える（格子の $U$ は双曲平面）。六消滅サイクルはrank5・原始関係一つ。B側では境界restrictionの核が六線束基底の点関係 $(-1,1,2,-2,-1,1)$ で生成され、その像の負のEuler格子が $K$ と抽象的に一致する。順序付きvanishing basisやHMS関手の同定は未証明である。
+- **完全なexact transportと六つの球面。** 相対SNC解消と正係数ample境界から、標準の代数的Stein構造とdeformation同値なcomplete finite-type convex構造を構成した。正則値の有限経路に沿うexact平行移動は完全であり、六つの実際のcompact exact Lagrangian球面・thimbleを得る。選んだthimble全体を保持するcompact exact convex Lefschetz coreも構成した。全空間のcompletionと指定stopの比較、HKのWeinstein同定、Floer生成は未完成である。
+- **B側の比較代数と境界の非形式性。** $s_\tau=uyz(ev-\tau(y+z))$ はtoric五成分境界を指定四成分境界へ移す。六直線束のfull strong collectionから16矢・14関係・84次元の代数 $A$ を得る。境界Koszul dg模型の一つのdual入力を持つ $m_4$ のbar類は $s_\tau\in\operatorname{Ext}^3_{A^e}(A^\vee,A)\simeq H^0(-K_V)=\mathbb C^{30}$ で、非零切断では非formalである。Seidelの一意性定理により、固定した $A,P=A^\vee[-3]$ 上の全高次構造はsection classで標識を保つ同型まで決まる。canonicalなCY構造や標識を忘れた圏の分類は含まない。[相対模型の証明ノート](research/relative-threefold-model.tex) が再開先であり、既知のK3格子鏡対称性はDHKOPの成果と区別する。
 - **引用の訂正と最新結果。** Gammageのopen HMSは [2026 Corrigendum](https://doi.org/10.1112/blms.70463) と組で使用し、Abouzaid–Sylvan Theorem 1.2も独立入力とする。Gammage–Leは旧§5を削除したv5を参照する。 Sheridan–Smith／GHHPSのrelative HMSの旧基礎条件はGanatra–Sheridan, arXiv:2511.04498とその前提文献による解消を反映する。2026年のHlavinka、Hu–Shende、Koževnikov、Bai–Haney、Abouzaid–Groman–Varolgunesのpreprintを含め、既知定理・追加仮定・予想・進行中の構想を区別する。
 - **五次模型への接続。** 既存稿の五つの三次元成分・十個の二重曲面・十個の三重曲線・五つの四重点を持つ鏡中心を、具体的な貼り合わせの試験例にする。weighted graphによる曲線中心blowupとの同定は未証明である。その相対図式を完成させ、BP型を越える対象へ広げることを次の優先課題とする。
 
@@ -32,12 +33,12 @@
 | [papers/integral-mirror.tex](papers/integral-mirror.tex) | 論文III。整数五次鏡、ordinary Hochschild／Connes、高次mixed作用、文字格子、整数巡回群と残る比較問題。 |
 | [research/literature-review.md](research/literature-review.md) | 三次元の相対HMS・gluingについての一次資料調査。定理・版・適用範囲と、今回の幾何に残る比較。 |
 | [research/notes.md](research/notes.md) | 記法、主張の所在、現行の未知量をまとめたノートの入口。「三次元の相対HMSと貼り合わせ」が主目標の再開先。 |
-| [research/relative-threefold-model.tex](research/relative-threefold-model.tex) | 主目標の証明ノート。K3開fiber・原始整数格子・相対MHS・HKのhomology・境界pencil・tilting/dg模型。 |
+| [research/relative-threefold-model.tex](research/relative-threefold-model.tex) | 主目標の証明ノート。K3開fiber・積分消滅格子と境界Euler形式・相対MHS・HKのhomology・完全なexact transportとcompact Lefschetz core・Cox quiver・境界section classと非形式性。 |
 | [research/research-notes.tex](research/research-notes.tex) | 論文外の有用な計算・反例・障害・未構成の比較を保持する研究ノート。 |
 | [research/verification.md](research/verification.md) | 一次資料・証明点検・実行・組版・保存の実際の確認範囲。 |
 | [verification/README.md](verification/README.md) | 検算コード、必要な証明書、依存関係、再現手順。 |
 
-既知の開鏡とopen HMSを起点に、指定境界を伴う三次元相対HMSの構成を最優先とする。境界の既知HMSの適用、相対構造と関手の比較、大域的な貼り合わせを区別する。整数HMS、複素wrapped圏による偏極の識別、五次鏡のactualな係数 $c_5$ などの独立した未解決課題も保持する。詳細な着手方法は研究方針と研究ノート・各原稿に置く。
+既知の開鏡とopen HMSを起点に、指定境界を伴う三次元相対HMSの構成を最優先とする。直近の課題は、六thimbleのdirected Floer代数を $A$ と同定し、Fukaya側のnoncommutative divisorとquotientを構成して、そのsection classを $euvyz-uy^2z-uyz^2$ と比較することである。この入力が揃えば標識付き一意性を使えるが、生成・cup関手・指定stop・全strataの貼り合わせは別に証明する必要がある。整数HMS、複素wrapped圏による偏極の識別、五次鏡のactualな係数 $c_5$ などの独立した未解決課題も保持する。詳細な着手方法は研究方針と研究ノート・各原稿に置く。
 
 ## LuaLaTeXによる組版
 

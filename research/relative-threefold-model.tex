@@ -7,7 +7,7 @@
 \usepackage{fancyhdr}
 \setlength{\emergencystretch}{3em}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small 最初の三次元相対鏡模型}\fancyhead[R]{\small 研究ノート v0.5}
+\fancyhead[L]{\small 最初の三次元相対鏡模型}\fancyhead[R]{\small 研究ノート v0.6}
 \fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
@@ -26,9 +26,9 @@
 \newcommand{\Ext}{\operatorname{Ext}}\newcommand{\RHom}{\operatorname{RHom}}
 \newcommand{\rank}{\operatorname{rank}}\newcommand{\divi}{\operatorname{div}}
 \newcommand{\diag}{\operatorname{diag}}\newcommand{\disc}{\operatorname{disc}}
-\title{最初の三次元相対鏡模型\\K3開ファイバー・整数境界格子・境界変形のdg模型}
+\title{最初の三次元相対鏡模型\\exact Lefschetz構造・消滅格子・境界の高次積}
 \author{}
-\date{2026年12月12日\quad 研究ノート v0.5}
+\date{2026年12月12日\quad 研究ノート v0.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -41,10 +41,18 @@ $W=a+b+c+(abc-1)^{-1}$を具体的に調べる。
 整数ホモロジー$H_1=\Z$, $H_2=\Z^7$を求める。
 トーラスchartのファイバーでは$H_1=\Z^3$, $H_2=\Z^8$となる。
 境界の同時解消により有限の位相的分岐値を六つのMorse臨界値に限定する。
-さらに、toric五成分境界から指定四成分境界への明示的なpencilと、
-境界のperfect圏を表すKoszul dg代数を与える。
+通常のalgebraic Stein deformation class内でcompleteなexact parallel transportを構成し、
+六つのexact vanishing spheresとthimblesを保つcompact convex Lefschetz模型を与える。
+消滅格子は整数で$0\oplus\mathbb U\oplus
+\left(\begin{smallmatrix}0&3\\3&4\end{smallmatrix}\right)$となり、
+torus chartからの包含がこの格子を保つ。
+toric境界から指定境界へのpencilに対し、境界のKoszul dg代数の
+最初の本質的な高次積$m_4$が反標準切断の30次元空間の元を記録することを示す。
+固定したambient代数と双対bimoduleのもとでは、Seidelの一意性定理により
+この切断類が全$A_\infty$構造を同型まで決める。
 これらは相対HMSのための幾何・代数の比較資料であり、
-Weinstein同定、Fukaya--Seidel圏の生成、cup--pushforward比較の証明は含まない。
+HK境界鏡とのWeinstein同定、Fukaya--Seidel圏の生成、
+Floer側の切断類およびcup--pushforward比較の証明は含まない。
 \end{abstract}
 \tableofcontents
 
@@ -516,6 +524,8 @@ Gysin列から$H^2(M;\Q)=\Q(-2)^2$, $H^3(M;\Q)=\Q(-3)$。
 この記述も重み別であり、拡大のsplitを主張しない。
 \end{remark}
 
+\input{sections/relative-vanishing-lattice}
+
 \section{自然な包含に対するLiouville比較の障害}
 \label{sec:liouville-obstacle}
 \begin{proposition}
@@ -544,12 +554,16 @@ $\int_{\gamma_\varepsilon}\lambda
 \end{proof}
 この命題は適切なtruncation・deformation・別のsector embeddingの不存在や、
 Fukaya--Seidel圏の非同値を主張しない。
-位相的局所自明性に加え、fiberwise exhaustionとconvex endの構成が必要である。
+位相的局所自明性に加えて必要となるfiberwise exhaustionとconvex endは、
+次節で正係数ample境界から構成する。
 例えばFukaya--Seidel--Smith\cite[Lemma 2, Remark 18]{FSS08}の
 ample pencilの仮定は、horizontal boundaryを持つ今回のgraph compactificationでは
 そのままでは確認されていない。
-境界が正係数のrelative ample divisorを支えることを用いる方向はあるが、
-得られるcompact exact Lefschetz coreと既知open HMSのLiouville模型との比較を未完成として残す。
+ここではample-pencil定理を直接適用せず、平行移動の評価とendでのcutoffを証明する。
+得られるcompact模型の全空間のcompletionと、指定されたopen HMSの
+stop・stable polarizationを含む模型との比較は別途残る。
+
+\input{sections/relative-exact-geometry}
 
 \section{Hacking--Keating境界鏡の整数ホモロジー}
 \label{sec:hk-homology}
@@ -764,13 +778,15 @@ Koszulの長完全列より式\eqref{eq:boundary-ext}の各群を得る。
 二つの次数二元の積は次数四が零なので消える。
 \end{proof}
 
-\begin{remark}[higher productsを残す必要]
+\begin{remark}[graded代数と高次積の区別]
 式\eqref{eq:boundary-ext}のgraded代数だけでは$D_0$と$D_1$を区別できない。
 式\eqref{eq:boundary-dg}の微分には$s_\tau$が残っているため、
 両者のdg代数の同一性やformalityを結論してはならない。
 minimal $A_\infty$模型では次数から奇数番目の$m_k$は零であり、
 $m_2$以外に最初に可能なのは$m_4$である。
-$m_4$の非零性や値、その後の全higher productsは本書では計算していない。
+第\ref{sec:boundary-algebra}節では、$m_4$のone-dual部分のbar類を
+$s_\tau$に同定し、nonformalityと全高次積の同型までの一意性を証明する。
+個々のminimal modelの全structure constantsを列挙する主張ではない。
 また本模型は$\Perf(D_\tau)$の模型であり、特異境界の
 $\Coh(D_\tau)=D^b_{\mathrm{coh}}(D_\tau)$全体をperfect modulesだけで置換しない。
 \end{remark}
@@ -791,26 +807,38 @@ $0\to\OO_V\to\OO_V(D_\tau)\to i_{\tau*}\OO_{D_\tau}(D_\tau)\to0$
 \end{proof}
 これはB側の恒等式であり、$W$のsymplectic monodromyとの同定を含まない。
 
+\input{sections/relative-boundary-algebra}
+
 \section{相対HMSへ残る比較}
 \label{sec:remaining}
-今回の幾何計算により$W$の有限基底方向の位相的挙動と、
-比較対象のB側dg代数が具体化した。
-次の目標は$F_s$に適合するexact/Liouville構造を選び、
-Hacking--Keatingの境界鏡$F_D$とのWeinstein比較を与えることである。
-$F_D$との整数ホモロジーの一致はその整合性検査であり、
-Weinstein同型の十分条件ではない。
-判別形式について比較したのは$S_s$の境界格子と元の$V$の反標準K3の格子であり、
-$F_D$側の交叉格子を別途計算して同定したとは主張しない。
+complete transport、六つの実際のexact vanishing spheresとthimbles、
+それらを保持するcompact convex Lefschetz模型は
+定理\ref{thm:exact-transport}と命題\ref{prop:compact-lefschetz-core}で構成した。
+次の計算対象は、この六つのthimbleのdirected Floer代数と、
+境界restrictionが定めるbimoduleの切断類である。
+まずdistinguished pathsとgradingを固定し、式\eqref{eq:hom-matrix}のHom次元と、
+命題\ref{prop:cox-quiver}の16矢印・14関係に対応する合成を求める。
+ambient代数$A$およびquotient bimodule $A^\vee[-3]$が同定できれば、
+定理\ref{thm:section-m4}・系\ref{cor:boundary-uniqueness}により、
+境界の全高次積の比較は30次元空間内の切断類の比較に帰着する。
+指定境界に対する標的は$euvyz-uy^2z-uyz^2$である。
+これは明示的な条件付き帰着であり、Floer側の類を計算したものではない。
 
-さらに$W$をstopped/sectorial模型として扱うには、
-平行移動・collar・grading・無限遠でのFloer曲線の制御を確認する。
-六つのMorse臨界点と位相的局所自明性だけで、
-六つのthimbleのFukaya--Seidel生成や$\mathcal W(M,\mathfrak f_D)\simeq\Coh(V)$
-を証明したことにはならない。
-生成元を選べた段階で式\eqref{eq:hom-matrix}のHomと合成を比較し、
-境界側では式\eqref{eq:boundary-dg}のhigher productsを保持して
-cup--$i_*$および命題\ref{prop:twist}の対応を調べる。
-全strataの自然性と、複数部品の実際のsectorial貼り合わせはさらに必要である。
+整数格子の一致もこの比較の必要な整合性検査となる。
+定理\ref{thm:vanishing-isometry}は$T\subset M$に沿う実際の消滅格子の同型を与え、
+命題\ref{prop:boundary-kzero}は境界へ制限される$K_0$像との抽象的等長同型を与える。
+後者は個々のvanishing sphereと直線束の対応、幾何的な原始関係の係数、
+HK鏡とのWeinstein同定を含まない。
+
+完成すべき残りの幾何は、compact模型の全空間のcompletionと既知open HMSの
+指定模型の比較、stop・stable polarization・gradingの対応、
+HK境界鏡とのWeinstein比較である。
+Fukaya--Seidel生成と無限遠のFloer曲線の制御、cup--$i_*$と
+命題\ref{prop:twist}のmonodromy対応も別途必要となる。
+この段階で$\mathcal W(M,\mathfrak f_D)\simeq\Coh(V)$や
+特異境界の$\Coh(D)$全体との比較を証明済みとしてはならない。
+全surface/curve/point strataの自然性と、複数部品の実際のsectorial貼り合わせは、
+この一部品の相対比較を完成させた後の目標である。
 
 \section{検算と再生成}
 \label{sec:verification}
@@ -818,7 +846,12 @@ cup--$i_*$および命題\ref{prop:twist}の対応を調べる。
 \path{verification/verify_relative_threefold_model.py}は、
 境界のGram行列・Schur complement・判別形式、
 Weierstrass判別式と六つの臨界値の消去、
-六直線束のHom次元を有理数・整数・多項式の厳密演算で検算する。
+六直線束のHom次元、rim residue行列の原始全射性、
+Euler格子のunimodular変換、point classのChern characterを
+有理数・整数・多項式の厳密演算で検算する。
+さらに有限非巡回quiverの全164 pathを列挙し、14関係での商が
+Coxの84単項式に一致すること、反標準次数の単項式が30個であることを確認する。
+解析的完備性と高次積の類の同定は本文の論証による。
 これはFloer曲線の計算や形式証明器による検証ではない。
 repo直下から
 \begin{verbatim}
@@ -828,6 +861,28 @@ latexmk -norc -r .latexmkrc research/relative-threefold-model.tex
 を実行する。PDFとSyncTeXは\path{build/}に生成しGitでは追跡しない。
 
 \begin{thebibliography}{99}
+\bibitem{Nikulin80} V. V. Nikulin,
+\emph{Integral symmetric bilinear forms and some of their applications},
+Math. USSR Izv. \textbf{14} (1980), 103--167,
+\href{https://doi.org/10.1070/IM1980v014n01ABEH001060}{doi:10.1070/IM1980v014n01ABEH001060},
+Proposition 1.6.1, Corollaries 1.6.2, 1.9.4, Theorem 1.14.2.
+\bibitem{HuybrechtsDraft} D. Huybrechts,
+\emph{Lectures on K3 surfaces}, author draft,
+\url{https://www.math.uni-bonn.de/people/huybrech/K3Global.pdf},
+Chapter 7, proof of Proposition 5.5 (draft pp.~137--138).
+\bibitem{McLean09} M. McLean,
+\emph{Lefschetz fibrations and symplectic homology},
+Geom. Topol. \textbf{13} (2009), 1877--1944,
+\href{https://doi.org/10.2140/gt.2009.13.1877}{doi:10.2140/gt.2009.13.1877},
+Definitions 2.12, 2.14, Theorem 2.15, proof of Lemma 8.6, Step 1.
+\bibitem{Seidel17} P. Seidel,
+\emph{Fukaya $A_\infty$-structures associated to Lefschetz fibrations. II},
+\href{https://arxiv.org/abs/1404.1352v6}{arXiv:1404.1352v6}, 2017-06-01,
+Definition 2.9, Lemmas 2.12, 2.14, \S2(h).
+\bibitem{Ma26} S. Ma,
+\emph{Reconstruction of Fano manifolds from the orthogonal to an exceptional coherent sheaf},
+\href{https://arxiv.org/abs/2610.21904v2}{arXiv:2610.21904v2}, 2026-10-21,
+Corollary 2.2, Lemmas 3.1, 3.2.
 \bibitem{AS21} M. Abouzaid and Z. Sylvan,
 \emph{Homological mirror symmetry for local SYZ singularities},
 \href{https://arxiv.org/abs/2107.05068}{arXiv:2107.05068}, Theorem 1.2.

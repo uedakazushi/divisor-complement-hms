@@ -1,0 +1,277 @@
+% !TeX root = ../relative-threefold-model.tex
+\section{完全な平行移動とcompact exact Lefschetz模型}
+\label{sec:exact-geometry}
+位相的な局所自明性に加え、ここでは$W$に適合するcomplete Stein構造を構成する。
+本節のfinite typeは、exhaustionのcritical setがcompact集合に含まれ、
+十分高い全levelがcontact型となるという意味で用いる。
+全fiberについて同時にMorse exhaustionを選ぶことは要求しない。
+固定fiberのWeinstein模型が必要なら、内部でcompact支持のMorse摂動を行える。
+規約は$d^c\phi=-d\phi\circ J$とし、$dd^c\phi$が正となる符号を用いる。
+
+\begin{lemma}[正係数ample境界を持つcompactification]
+\label{lem:positive-boundary-compactification}
+$M$のsmooth projective compactification $X$と射$f:X\to\PP^1$を、
+$f|_M=W$、$\mathcal D=X\setminus M$がSNCであり、
+有限基底上では$\mathcal D$の全strataが$f$のsubmersionとなるように選べる。
+さらに$\mathcal D$は正係数のeffective ample divisor
+$A_{\mathrm{bd}}=\sum_i m_i\mathcal D_i$, $m_i>0$を支える。
+\end{lemma}
+\begin{proof}
+$t=(abc-1)^{-1}$を導入すると、$M$は
+$t(abc-1)=1$によって$\A^4$へ閉埋込みされる。
+その射影閉包は
+\[
+ Z:\quad t(abc-d^3)=d^4\quad\subset\PP^4_{[a:b:c:t:d]}
+\]
+であり、$M=Z\cap\{d\ne0\}$、$\{d=0\}$はample Cartier divisorである。
+有理写像$(a+b+c+t)/d$のgraphを取り、有限基底では
+命題\ref{prop:no-finite-infinity}の相対blowupを施す。
+これは式\eqref{eq:quartic}の族と一致する。
+中心の閉包を用いてprojectiveに延長し、必要なgraphの解消と、
+残る境界の解消を無限遠上で行う。
+標数零の解消を、既にsmoothでrelative SNCとなった有限基底上を保って行えば、
+求める$X,f,\mathcal D$を得る。全ての変更の中心は$M$の外にある。
+
+正係数ample境界の存在は、この境界に沿うblowup列で確認できる。
+ある段階で$A_{\mathrm{old}}$が正係数ample境界であり、
+$b:X_{\mathrm{new}}\to X_{\mathrm{old}}$が境界支持のidealのblowupなら、
+例外Cartier divisor $E$について$\OO(-E)$は$b$-relatively ampleである。
+従って$N\gg0$に対し$Nb^*A_{\mathrm{old}}-E$はampleとなる。
+$E$の各成分は$b^*A_{\mathrm{old}}$に正係数で現れるので、
+$N$をさらに大きくすれば全境界成分の係数が正になる。
+$Z$のhyperplane divisorから始めてこれを反復すればよい。
+\end{proof}
+
+$A_{\mathrm{bd}}$のpositive Hermitian metricと標準切断$\sigma$を選び、
+\begin{equation}
+ \phi=-\log\|\sigma\|^2,\qquad
+ \omega_0=dd^c\phi,\qquad
+ \psi=e^\phi,\qquad \lambda=d^c\psi
+ \label{eq:exponential-stein}
+\end{equation}
+と置く。metricを定数倍して$\phi\ge0$としてよい。
+$\omega_0$は$X$上のsmooth Kähler formへ延びる。
+SNC座標では
+\begin{equation}
+ \phi=-\sum_i m_i\log|z_i|^2+h,
+ \qquad h\text{ はsmooth}
+ \label{eq:log-boundary-potential}
+\end{equation}
+となる。従って$\phi$はproperかつstrictly pshで、境界近傍では$d\phi\ne0$。
+critical setはcompactに含まれ、必要ならmetricのcompact支持の小摂動によって
+$\phi$をMorseにできる。この段階で$W$や複素構造は変更しない。
+
+\begin{theorem}[canonical Stein class内の完全な平行移動]
+\label{thm:exact-transport}
+式\eqref{eq:exponential-stein}の構造は次を満たす。
+\begin{enumerate}
+ \item $(M,\lambda)$はcomplete finite-type Liouville多様体であり、
+ 通常の閉埋込み$M\hookrightarrow\C^4$のEuclidean Stein構造と
+ complete finite-type Stein deformationで結ばれる。
+ \item 各正則fiberの誘導Liouville構造もcomplete finite typeである。
+ 有限基底のcompact集合上ではfiberwise critical setを一様compact集合に収められる。
+ \item $\C\setminus\Sigma$内の任意の有限長の区分的$C^1$ pathに沿う
+ $W$のsymplectic parallel transportは、全fiber上で定義される。
+ その写像はexact symplectomorphismである。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+まず$g_0=\omega_0(-,J-)$、$Z_0=\nabla_{g_0}\phi$と置く。
+\[
+ \omega=dd^c\psi=e^\phi(\omega_0+d\phi\wedge d^c\phi)
+\]
+であり、$d^c\phi(Z_0)=0$と$\iota_{Z_0}\omega_0=d^c\phi$から、
+$\lambda$のLiouville場は
+\begin{equation}
+ Z_\psi=\frac{Z_0}{1+|Z_0|_{g_0}^2},\qquad
+ d\phi(Z_\psi)=\frac{|Z_0|_{g_0}^2}{1+|Z_0|_{g_0}^2}\le1
+ \label{eq:complete-liouville-field}
+\end{equation}
+となる。$\phi$のpropernessにより、このflowは有限の正時間に無限遠へ逃げない。
+十分大きい$\phi$のlevelでは$d\phi(Z_\psi)>0$なのでfinite typeである。
+
+有限基底のcompact集合$K$を固定する。
+境界近傍ではrelative SNC座標を$(s,z_1,z_2)$、$f=s$と取れ、
+式\eqref{eq:log-boundary-potential}の$z_i$はfiber方向の座標である。
+従ってfiberwise微分にも$-m_i/z_i$という項が現れ、境界近傍で消えない。
+有限atlasとpropernessから、$K$上のfiberwise critical setは一つのcompact集合に入る。
+正則fiberには式\eqref{eq:complete-liouville-field}をそのまま適用できる。
+$\phi|_{F_s}$はproperなので、fiberwise Liouville場もcompleteである。
+ここでは$\phi|_{F_s}$のcritical pointsが全て非退化とは主張していない。
+
+次にparallel transportを調べる。境界近傍で
+$\mathcal V=\ker df$とし、$\omega_0$-horizontal liftを$h_0$と書く。
+$g_0$はcompactification上でsmoothかつ正定値であり、$f$はこの近傍でsubmersionなので、
+単位長のbase vectorのlift $h_0$は$K$上で一様有界である。
+\[
+ Z_v=\nabla_{g_0|\mathcal V}(\phi|_{F_s}),\quad
+ a_v=|Z_v|_{g_0}^2,\quad
+ q=d\phi(h_0),\quad p=d^c\phi(h_0)
+\]
+と置く。このbase vectorの$\omega$-horizontal liftは
+\begin{equation}
+ h=h_0-\frac{qZ_v+pJZ_v}{1+a_v},\qquad
+ d\phi(h)=\frac{q}{1+a_v},\qquad
+ d^c\phi(h)=\frac{p}{1+a_v}
+ \label{eq:horizontal-rank-one-correction}
+\end{equation}
+である。実際、vertical vector $v$に対し
+$\omega_0(Z_v,v)=d^c\phi(v)$、$\omega_0(JZ_v,v)=-d\phi(v)$、
+$d\phi(Z_v)=d^c\phi(JZ_v)=a_v$であり、残る二つの組合せは零なので、
+$\omega(h,v)=0$を直接確認できる。
+
+式\eqref{eq:log-boundary-potential}と$g_0$の一様な正定値性から、
+境界に十分近いところで、正定数$c,C$を用いて
+\[
+ a_v\ge c\sum_i|z_i|^{-2}-C,\qquad
+ |q|+|p|\le C\left(1+\sum_i|z_i|^{-1}\right)|df(h)|
+\]
+と評価できる。従って
+\begin{equation}
+ |d\phi(h)|\le C_K|df(h)|
+ \label{eq:horizontal-exhaustion-bound}
+\end{equation}
+が成り立つ。境界でのこの評価は、$K$が内部critical valuesを含んでも有効である。
+$K\subset\C\setminus\Sigma$なら、残るcompact部分でも同じ形の評価を取れる。
+有限長path $\gamma$のhorizontal lift $x(t)$について
+\[
+ \phi(x(t))\le\phi(x(0))+C_K\operatorname{length}(\gamma)
+\]
+となり、$\phi$のpropernessとODEの延長定理から全path上で存在する。
+逆向きのpathにも適用できるので、全fiberのdiffeomorphismである。
+Cartan公式をfiberに制限すると
+\[
+ \frac{d}{dt}P_t^*\lambda=d\bigl(P_t^*(\lambda(h))\bigr)
+\]
+となり、parallel transportのexact性を得る。
+
+最後に通常のalgebraic Stein構造と比較する。
+$t=(abc-1)^{-1}$、$\rho=|a|^2+|b|^2+|c|^2+|t|^2$とし、
+$\phi_{\mathrm{FS}}=\log(1+\rho)$と置く。
+これは$Z$の$\OO(1)$のFubini--Study metricと切断$d$による
+$-\log\|d\|^2$である。共通compactification $X$上では
+\[
+ \phi_{\mathrm{FS}}=-\sum_i n_i\log|z_i|^2+h_{\mathrm{FS}},\qquad n_i>0
+\]
+となる。境界で曲率が退化することはあるが、$M$上ではstrictly positiveである。
+\begin{equation}
+ \phi_u=(1-u)\phi+u\phi_{\mathrm{FS}},\qquad
+ \psi_u=e^{\phi_u},\qquad 0\le u\le1
+ \label{eq:canonical-stein-deformation}
+\end{equation}
+を取ると、全境界係数は$\min(m_i,n_i)>0$以上であり、
+critical setsは$u$について一様compactに入る。
+また$(u,x)\mapsto\phi_u(x)$はproperである。
+式\eqref{eq:complete-liouville-field}を$g_u=dd^c\phi_u(-,J-)$に対して適用すれば、
+全ての$\psi_u$のcompletenessを得る。
+従ってこれはcomplete finite-type Stein deformationであり、
+$u=1$では$\psi_1=1+\rho$となる。
+この正係数log模型の比較は\cite[Example 2.8, Lemma 2.9]{McLean09}の議論とも整合する。
+途中のcritical pointsのMorse性は必要なく、必要ならcompact領域でgenericな摂動を行う。
+\end{proof}
+
+\begin{corollary}[実際のexact vanishing spheres]
+\label{cor:exact-vanishing-spheres}
+六つの臨界値へのdistinguished vanishing pathsを選ぶと、
+基点fiber内に六つのcompact exact Lagrangian $2$-sphereと、
+それらを境界とするexact thimbleを構成できる。
+これらのホモロジー類は、系\ref{cor:vanishing-relation}のrank五の原始部分群を生成し、
+ただ一つの原始整数関係を持つ。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:critical}のholomorphic Morse局所模型における小さなvanishing sphereを、
+定理\ref{thm:exact-transport}の完全な平行移動で基点へ運ぶ。
+局所模型を含む有限pathでのtransport traceはcompactであり、
+境界へ逃げないことは式\eqref{eq:horizontal-exhaustion-bound}から従う。
+局所sphereとthimbleはLagrangianで、parallel transportもこの性質を保つ。
+$H^1(S^2)=H^1(D^3)=0$なので双方ともexactである。
+その位相的なvanishing cyclesは既存のLefschetz記述と同じである。
+\end{proof}
+
+\begin{proposition}[有限disk上のcompact convex Lefschetz模型]
+\label{prop:compact-lefschetz-core}
+全臨界値と選んだvanishing pathsを含むclosed disk $\Delta$に対し、
+$W^{-1}(\Delta)$のfiberの無限遠でprimitiveを変更することにより、
+同じ六臨界点と選んだvanishing cyclesを持つcompact convex exact Lefschetz模型
+$E\to\Delta$を構成できる。
+変更は、選んだ六つのthimbleとtransport traceの全体の近傍を保つ。
+各fiberでsymplectic formは変わらず、primitiveの差はexactである。
+\end{proposition}
+\begin{proof}
+$\Delta$は正則基点$s_0$を中心とする十分大きい円板に取り直してよい。
+$F=F_{s_0}$とし、選んだ六つのthimbleとtransport traceのcompactな和集合を
+$\mathcal T$と書く。
+$R_0$を、$\Delta$上の内部critical pointsを含むcompact領域の外で
+式\eqref{eq:horizontal-exhaustion-bound}が成立するように取る。
+$s_0$からのradial pathsの長さの最大値を$L_\Delta$とし、
+\begin{equation}
+ R>\max\bigl(R_0,\max_{\mathcal T}\phi+1\bigr)+C_\Delta L_\Delta
+ \label{eq:end-cutoff-threshold}
+\end{equation}
+を選ぶ。
+$F$の$\{\phi>R\}$からradial transportを行うと、
+全経路で$\phi>\max(R_0,\max_{\mathcal T}\phi+1)$を保つので、
+内部critical pointsにも$\mathcal T$にも到達しない。
+従って一様なendのtrivialization
+\[
+ \Omega\simeq\Delta\times\{x\in F:\phi(x)>R\}
+\]
+を得る。同じ評価を逆向きのradial pathに適用すると、
+各fiberの十分遠い部分が一様に$\Omega$へ含まれることも分かる。
+全空間からthimblesを除いたものの大域trivializationは用いていない。
+
+radial exact transportによって、このend上のprimitiveは
+\[
+ \lambda=\lambda_F+\kappa+d\mathcal R
+\]
+と書ける。ここで$\lambda_F=\lambda|_F$をpullbackし、
+$\kappa$はfiberに制限すると零になるsemibasic formである。
+$\mathcal R$はCartan公式のprimitiveをradial pathに沿って積分してsmoothに選べる。
+$F$上のcutoff $\chi$を、$\phi=R$の近くでは$1$、十分遠くでは$0$となるよう選び、
+\begin{equation}
+ \Theta=\lambda_F+\chi\kappa+d(\chi\mathcal R)
+ \label{eq:lefschetz-primitive-cutoff}
+\end{equation}
+を$\Omega$上で定め、外では$\Theta=\lambda$とする。
+$\chi=1$のところで両者は一致するため、これはsmoothである。
+各fiberでは$d\Theta=d\lambda_F$であり、primitiveの差も
+$d((\chi-1)\mathcal R)$となる。内側では零として延長すればglobalなexact差である。
+その原始関数がcompact支持であるとは主張しない。
+無限遠では$\Theta=\lambda_F$なので、primitiveとconnectionはproductとなる。
+式\eqref{eq:end-cutoff-threshold}により変更領域は$\mathcal T$と交わらず、
+選んだ全transport tracesの近傍でconnectionは変わらない。
+従って、基点fiberのsphereだけでなく、選んだvanishing cyclesのtransport自体を保つ。
+
+$\operatorname{supp}\chi$を含む十分大きいregular sublevel
+$F^c=\{\phi|_F\le R'\}$を選び、product endで対応する境界を切る。
+残る$E\to\Delta$はcompactかつproperである。
+実際、一様end評価により、切られずに残る部分は$\phi$の一つのsublevelに含まれる。
+horizontal boundaryの近傍は
+$\Delta\times\operatorname{neigh}(\partial F^c)$となり、
+$\Theta$と$d\Theta$は第2因子からのpullbackである。
+内部の六Morse点の近傍では元のKähler formを保っている。
+従って\cite[Definitions 2.12, 2.14]{McLean09}の条件を満たす。
+このcutoffは同文献Lemma 8.6の証明Step 1の構成を、
+本節で別に証明した完備性を入力として行ったものである。
+
+\cite[Theorem 2.15]{McLean09}により、十分大きいbase primitiveを加えると
+cornersを丸めたLiouville domainとなり、同文献Definition 2.16のcompletionを取れる。
+baseからの2-formを加えてもvertical vectorとのpairingは変わらないので、
+上述のparallel transportとvanishing cyclesは保たれる。
+各完成fiberはproduct endで$(F,\lambda_F)$のendを持ち、
+元の正則fiberとsymplectic formを共有し、primitiveの差はexactである。
+\end{proof}
+
+\begin{remark}[ここで完了した比較と残る比較]
+\label{rem:exact-core-scope}
+定理\ref{thm:exact-transport}は、元の$W$に適合するcomplete Stein構造を
+通常のalgebraic Stein deformation class内に構成している。
+命題\ref{prop:compact-lefschetz-core}は、無限遠でconnectionを変更した
+compact exact Lefschetz模型を与える。
+しかし、その全空間のcompletionを、既知open HMSで採用された
+特定のLiouville模型とstop・grading・境界関手を含めて同定したとは主張しない。
+本節のgraph compactificationが\cite[Definition 8.4]{McLean09}の
+ample-pencil条件を満たすことを確認せず、Lemma 8.6全体をblack boxとして適用することもしない。
+全ambientのconvex deformationの比較、HK境界鏡とのWeinstein同定、
+Floer生成と積、cup--pushforwardの整合は引き続き別の課題である。
+\end{remark}

@@ -1,0 +1,532 @@
+% !TeX root = ../relative-threefold-model.tex
+% 2026-12-12 / v0.6
+\section{基本群・整数消滅格子・境界Euler形式}
+\label{sec:vanishing-lattice}
+
+正則値$s\notin\Sigma$を固定し、$F_{T,s}=F_s\cap T$と書く。
+本節の交叉形式は、複素向き付けを持つ開四次元多様体の
+\emph{compactな整数2-cycle}の交叉形式である。
+境界格子$L$をPoincar\'e双対によって$H_2(S_s;\Z)$の部分格子ともみなし、
+\[
+ Q=L^\perp,\qquad
+ K=\ker\bigl(H_2(F_s;\Z)\longrightarrow H_2(M;\Z)\bigr),\qquad
+ K_T=\ker\bigl(H_2(F_{T,s};\Z)\longrightarrow H_2(T;\Z)\bigr)
+\]
+と置く。ここで$Q$は四次曲面$Q_s$とは別の記号である。
+階数$r$の自由群上の零形式を$\langle0\rangle^{\oplus r}$と書き、
+\begin{equation}
+ \mathbb U=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ N=\begin{pmatrix}0&3\\3&4\end{pmatrix}
+ \label{eq:vanishing-basic-lattices}
+\end{equation}
+とする。以下で示す中心的な結論は、包含が整数等長同型
+$K_T\xrightarrow{\sim}K$を誘導し、その共通の抽象的な格子が
+$\langle0\rangle\oplus \mathbb U\oplus N$となることである。
+六つの消滅サイクルの\emph{順序付き}交叉行列の決定とは区別する。
+
+\subsection{トーラスchartの族と基本群}
+
+\begin{proposition}[開ファイバーと全空間の基本群]
+\label{prop:fundamental-groups}
+包含による同型と群の記述
+\[
+ \pi_1(F_s)\xrightarrow{\sim}\pi_1(M)\simeq\Z,
+ \qquad
+ \pi_1(F_{T,s})\xrightarrow{\sim}\pi_1(T)\simeq\Z^3
+\]
+がある。$T\simeq\Gm^3$の座標を$(a,b,z)$とすると、
+$\pi_1(F_{T,s})\to\pi_1(F_s)$は$a,b$の座標loopを零にし、
+$z$の座標loopを生成元へ送る。
+\end{proposition}
+\begin{proof}
+まず、命題\ref{prop:no-finite-infinity}の相対解消に
+$C_a,C_b$を加えた境界$B_T$も、有限基底の全体でrelative SNCである。
+命題\ref{prop:k3-boundary}と補題\ref{lem:divisors}の局所座標は
+parameter $s$を保ち、$C_a$は$E_{a\ell,1}$、$C_b$は$E_{b\ell,1}$の
+節点でない部分に一様に横断する。
+例えば$C_a$は$A_3$の座標で$x=-w^3,y=-w$と表されるので、
+相対解消後の交点の位置と横断性は$s$によらない。
+二曲線の唯一の相互交点はaffine部分のsection $(0,0,s+1)$である。
+そこでは$dW=(1,1,1)$であり、接方向$(0,1,-1),(1,0,-1)$は独立である。
+$s=-1$でも同じで、境界に加えていない第三の曲線$C_c$は影響しない。
+従って$B_T$の全strataは有限基底へsubmersionである。
+
+六つの臨界点では$a=b=c\ne0$なので、全て$T$に属する。
+proper pairに対する命題\ref{prop:no-finite-infinity}の議論と
+系\ref{cor:vanishing-relation}のMorse cell記述を$B_T$にも適用すると、
+$T$は$F_{T,s}$に六つの実3-cellを付けたhomotopy typeを持つ。
+$M$についても同じ記述が既に得られている。
+実3-cellの付加は基本群を変えないので、二つの包含による同型を得る。
+
+残る$\pi_1(M)$を直接計算する。
+$T=M\setminus(\{a=0\}\cup\{b=0\})$であり、
+滑らかな複素多様体から因子を除く包含は基本群の全射を誘導する。
+その核は因子の既約成分のmeridianで正規生成される。
+実際、全空間でloopを潰すdiskを因子の滑らかな部分に横断的にし、
+実余次元4の成分間交叉を避ければ、有限個の交点の周囲の小diskを除くことで
+この正規生成の記述を得る。
+$a$のmeridianは$b=1,c=0$を固定して取れ、$z=-1$は一定だから、
+$\pi_1(T)=\Z^3$の$a$座標の生成元そのものである。
+$b$のmeridianも$a=1,c=0$で取れる。
+従って$\pi_1(M)=\Z^3/\langle a,b\rangle\simeq\Z$である。
+大域的unit $z:M\to\Gm$は残るloopにwinding number 1を与えるので、
+この生成元は無限位数を持つ。包含写像の記述も従う。
+\end{proof}
+
+\begin{remark}[HK模型の基本群]
+命題\ref{prop:hk-homology}で用いるHKのhandle presentationからも
+$\pi_1(F_D)\simeq\Z$が得られる。
+同命題のsection $L_0$に沿って基点とedge pathを取ると、
+四faceのattaching wordは四面体のbase graphの基本群を潰す。
+残るtorusの境界loopを$x_{ij}$と書けば、annulusの同定は
+$x_{ji}=x_{ij}^{-1}$であり、各頂点における三つのloopは可換で積が1である。
+三つのinternal blowupは$x_{01}=x_{02}=x_{03}=1$を課す。
+すると$x_{13}=x_{12}^{-1}$、$x_{23}=x_{12}$となり、最後の頂点の関係は自動的に満たされる。
+これで一生成元・無関係式のpresentationを得る。
+ここでもHK構成のsectionとfaceのattaching wordを入力としており、
+基本群の一致から$F_s$と$F_D$のWeinstein同定を結論しない。
+\end{remark}
+
+\subsection{開ファイバーの交叉形式}
+
+\begin{proposition}[全整数交叉形式]
+\label{prop:full-fiber-form}
+$Q=L^\perp$はsignature $(2,2)$、判別群$\Z/9$、判別形式$-4/9$を持ち、
+\[
+ Q\simeq \mathbb U\oplus N.
+\]
+開ファイバーの交叉形式には整数等長同型
+\[
+ H_2(F_s;\Z)\simeq\langle0\rangle^{\oplus3}\oplus \mathbb U\oplus N,
+ \qquad
+ H_2(F_{T,s};\Z)\simeq\langle0\rangle^{\oplus4}\oplus \mathbb U\oplus N
+\]
+がある。これらは分裂を選んだ抽象的な等長同型であり、自然な基底の指定ではない。
+\end{proposition}
+\begin{proof}
+定理\ref{thm:fiber-homology}で用いたcompact pairの双対性は完全列
+\begin{equation}
+ 0\longrightarrow H^1(B;\Z)\longrightarrow H_2(F_s;\Z)
+ \xrightarrow{j_*}Q\longrightarrow0
+ \label{eq:open-intersection-extension}
+\end{equation}
+を与える。開部分のcompact cycleの交叉は$S_s$内の交叉に一致する。
+従って$H_2(F_s)$の形式は$Q$の形式のpullbackである。
+命題\ref{prop:lattice}により$L$は非退化なので$Q$も非退化であり、
+radicalは正確に
+\[
+ R:=\ker j_*=H^1(B;\Z)\simeq\Z^3
+\]
+である。$Q$は自由群なので式\eqref{eq:open-intersection-extension}は
+加法群として分裂し、$R$がradicalであるため任意の分裂が形式の直交分裂を与える。
+$B_T$の成分も同じ$L$を生成するから、同じ議論により
+$H_2(F_{T,s})$の非退化商は$Q$、radicalは
+$R_T=H^1(B_T;\Z)\simeq\Z^4$となる。
+
+K3格子はsignature $(3,19)$のeven unimodular latticeである。
+定理\ref{thm:primitive}の原始性と
+\cite[Proposition 1.6.1, Corollary 1.6.2]{Nikulin80}から、
+直交補$Q$の判別形式は$L$の判別形式の符号を変えたものになる。
+従って$Q$のsignatureは$(2,2)$、判別群は$\Z/9$、判別形式は$-4/9$である。
+一方、式\eqref{eq:vanishing-basic-lattices}の$N$について
+\[
+ N^{-1}=\begin{pmatrix}-4/9&1/3\\1/3&0\end{pmatrix}.
+\]
+その第一列は位数9の双対格子の元を与え、平方は$-4/9$である。
+従って$\mathbb U\oplus N$も同じsignatureと判別形式を持つ。
+\cite[Corollary 1.9.4]{Nikulin80}により両者は同じgenusに属する。
+判別群の最小生成元数は1、格子のrankは$4>1+2$、
+2-primary判別群は零なので、
+\cite[Theorem 1.14.2]{Nikulin80}の不定値even latticeのgenus一意性の仮定を満たす。
+これにより$Q\simeq \mathbb U\oplus N$を得る。
+ここでは$S_s$のPicard rankが18であるという追加仮定は用いていない。
+\end{proof}
+
+\subsection{境界のrim torusと整数留数}
+
+$R$から$H_2(M)$への写像を求めるため、まず整数コホモロジーの基底を固定する。
+$q=abc-1$、$z=q^{-1}$と置くと、$T$上の二形式
+\begin{align}
+ \omega_a&=\frac{d\log a\wedge d\log z}{(2\pi i)^2}
+ =-\frac{c\,da\wedge db+b\,da\wedge dc}{(2\pi i)^2q},\notag\\
+ \omega_b&=\frac{d\log b\wedge d\log z}{(2\pi i)^2}
+ =-\frac{c\,db\wedge da+a\,db\wedge dc}{(2\pi i)^2q}
+ \label{eq:ambient-integral-forms}
+\end{align}
+は$M$全体へ正則な閉形式として延長する。
+$\{abc=1\}\subset\A^3$のGysin列のresidue同型
+\[
+ H^2(M;\Z)\xrightarrow{\sim}H^1(\{abc=1\};\Z)
+\]
+は、これらを符号を除き$a,b$のwinding classesへ送る。
+従って$[\omega_a],[\omega_b]$は$H^2(M;\Z)$の整数基底である。
+以下の$H_2(M;\Z)\simeq\Z^2$の座標は、この二つの基底に対する評価で定める。
+$T$の座標2-torusを$e_{ab},e_{az},e_{bz}$と書けば、
+$H_2(T)\to H_2(M)$は$e_{ab}$を零にし、$e_{az},e_{bz}$をこの順の基底へ送る。
+
+\begin{lemma}[rim torusの留数写像]
+\label{lem:rim-residues}
+$R=\operatorname{rad}H_2(F_s;\Z)$には、境界の節点の小torusから得られる
+整数基底$r_1,r_2,r_3$があり、包含が誘導する写像は
+\begin{equation}
+ R\longrightarrow H_2(M;\Z),\qquad
+ \begin{pmatrix}
+ 0&-1&-1\\
+ -1&2&-1
+ \end{pmatrix}
+ \label{eq:rim-matrix}
+\end{equation}
+で表される。特にこれは全射であり、その核は
+\[
+ \Z\rho,\qquad \rho=3r_1+r_2-r_3
+\]
+である。$\rho$は$R$の原始元である。
+\end{lemma}
+\begin{proof}
+境界グラフの六つのchainを
+\[
+ \begin{gathered}
+ L_a\longrightarrow E_{ab,1}\longrightarrow E_{ab,2}\longrightarrow L_b,
+ \qquad
+ L_a\longrightarrow E_{ac,1}\longrightarrow E_{ac,2}\longrightarrow L_c,\\
+ L_b\longrightarrow E_{bc,1}\longrightarrow E_{bc,2}\longrightarrow L_c,\\
+ L_i\longrightarrow E_{i\ell,1}\longrightarrow E_{i\ell,2}
+ \longrightarrow E_{i\ell,3}\longrightarrow L_\ell
+ \quad(i=a,b,c)
+ \end{gathered}
+\]
+の向きに向き付ける。ここで$a,b$はaffine座標、すなわち射影座標では
+$a/d,b/d$を意味する。19成分に沿う三つの有理関数のvaluationは次の通りである。
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+成分$P$&$\operatorname{ord}_P(a)$&$\operatorname{ord}_P(b)$&$\operatorname{ord}_P(z)$\\
+\midrule
+$L_a$&2&$-1$&$-1$\\
+$L_b$&$-1$&2&$-1$\\
+$L_c$&$-1$&$-1$&$-1$\\
+$L_\ell$&$-1$&$-1$&3\\
+$E_{ab,1}$&1&0&$-1$\\
+$E_{ab,2}$&0&1&$-1$\\
+$E_{ac,1}$&1&$-1$&$-1$\\
+$E_{ac,2}$&0&$-1$&$-1$\\
+$E_{bc,1}$&$-1$&1&$-1$\\
+$E_{bc,2}$&$-1$&0&$-1$\\
+$E_{a\ell,1}$&2&$-1$&0\\
+$E_{a\ell,2}$&1&$-1$&1\\
+$E_{a\ell,3}$&0&$-1$&2\\
+$E_{b\ell,1}$&$-1$&2&0\\
+$E_{b\ell,2}$&$-1$&1&1\\
+$E_{b\ell,3}$&$-1$&0&2\\
+$E_{c\ell,1}$&$-1$&$-1$&0\\
+$E_{c\ell,2}$&$-1$&$-1$&1\\
+$E_{c\ell,3}$&$-1$&$-1$&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+$a,b$の列は式\eqref{eq:a-divisor}とその対称な式から$h=B$を引いて得られ、
+$z$の列は式\eqref{eq:z-divisor}である。
+
+向き付けられたedge $P\to P'$に対応する節点の局所方程式を$uv=0$とし、
+$u=0$を$P$、$v=0$を$P'$とする。
+小torus $|u|=\epsilon,|v|=\epsilon'$を
+$(\arg u,\arg v)$の順に向き付ける。
+節点近傍では各関数は$u,v$の冪と正則unitの積であり、unitの対数は局所的に取れる。
+従ってこのtorus上での評価は
+\begin{align*}
+ \int_{T_{PP'}}\omega_a
+ &=\operatorname{ord}_P(a)\operatorname{ord}_{P'}(z)
+   -\operatorname{ord}_{P'}(a)\operatorname{ord}_P(z),\\
+ \int_{T_{PP'}}\omega_b
+ &=\operatorname{ord}_P(b)\operatorname{ord}_{P'}(z)
+   -\operatorname{ord}_{P'}(b)\operatorname{ord}_P(z)
+\end{align*}
+となる。$C_a,C_b$が境界と会う点は節点でないので、この局所計算には現れない。
+
+ここで整数基底の選択を明確にする。
+式\eqref{eq:open-intersection-extension}の$H^1(B)$は、
+全成分が有理曲線であるため双対グラフの$H^1$に一致する。
+そのedge-cochain presentationは
+\[
+ R\simeq
+ \Z^{\{\text{21節点}\}}\big/
+ \operatorname{im}\bigl(\delta:\Z^{\{\text{19成分}\}}
+                         \longrightarrow\Z^{\{\text{21節点}\}}\bigr).
+\]
+この同型はedge-cochainを上記の小torusへ送る。
+実際、compact pairの双対性のconnecting mapを節点の局所積座標で取ると
+二つのnormal circleの積を与える。
+一成分から節点の小diskを除いた曲面上のnormal circle bundleは
+補空間内の3-chainであり、その境界が対応するincidence relationになる。
+これがgraph cochainのcoboundaryを幾何的に実現する。
+
+次の三edgeを除いたグラフはspanning treeである：
+\[
+ E_{bc,2}\longrightarrow L_c,\qquad
+ E_{b\ell,3}\longrightarrow L_\ell,\qquad
+ E_{c\ell,3}\longrightarrow L_\ell.
+\]
+tree上のcochainは頂点cochainのcoboundaryで一意に消去できるので、
+除いた三edgeのcochainの類は$H^1$の整数基底になる。
+対応する小torusを順に$r_1,r_2,r_3$とする。
+valuation表を評価式へ代入すると式\eqref{eq:rim-matrix}を得る。
+同表の評価は各頂点のincidence relationも零に送る。
+最初の二列の行列式は$-1$だから写像は整数上全射である。
+二つの方程式を解くと核は$(3,1,-1)$で生成され、
+その係数の最大公約数が1なので原始性も従う。
+\end{proof}
+
+\subsection{消滅格子とmonodromy}
+
+\begin{theorem}[部分コンパクト化に対する整数消滅格子の不変性]
+\label{thm:vanishing-isometry}
+包含$F_{T,s}\hookrightarrow F_s$は整数格子の等長同型
+\[
+ K_T\xrightarrow{\sim}K
+\]
+を誘導する。また
+\begin{equation}
+ 0\longrightarrow\Z\rho\longrightarrow K\longrightarrow Q\longrightarrow0,
+ \qquad
+ K\simeq\langle0\rangle\oplus \mathbb U\oplus N
+ \label{eq:vanishing-lattice-form}
+\end{equation}
+であり、$\operatorname{rad}K=\Z\rho$である。
+従って$K$のsignatureは$(2,2,1)$、非退化商の判別群は$\Z/9$、
+判別形式は$-4/9$である。
+任意のdistinguished systemの六つの消滅サイクルへのpullback交叉形式は、
+整数合同の意味で$\langle0\rangle^{\oplus2}\oplus \mathbb U\oplus N$となる。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:residue}の第二の完全列を整数上双対化する。
+関係する群は定理\ref{thm:fiber-homology}により自由であり、
+universal coefficient theoremに余分なExt項はない。
+これにより、包含に関して可換な二つの完全列
+\[
+\begin{array}{ccccccccc}
+0&\longrightarrow&\Z t_{ab}&\longrightarrow&H_2(F_{T,s})
+ &\longrightarrow&H_2(F_s)&\longrightarrow&0\\
+ &&\big\downarrow&&\big\downarrow&&\big\downarrow&&\\
+0&\longrightarrow&\Z e_{ab}&\longrightarrow&H_2(T)
+ &\longrightarrow&H_2(M)&\longrightarrow&0
+\end{array}
+\]
+を得る。上段の$t_{ab}$は$C_a\cap C_b$の小torusである。
+この交点では$(a,b)$がfiberの局所座標となり、
+$t_{ab}$は$a,b$のwinding classesのcup積に1と評価される。
+したがって$t_{ab}$は上段の核の原始生成元である。
+一方、交点近傍で$z$は$-1$に近いunitなので、そのwindingは零である。
+従って$t_{ab}$の$T$内での像は$e_{ab}$であり、左の縦写像は同型である。
+snake lemmaから中央と右の縦写像の核の間の同型$K_T\xrightarrow{\sim}K$を得る。
+開向き付け四次元多様体の包含はcompact cycleの交叉を保つので、これは等長同型である。
+
+次に、式\eqref{eq:open-intersection-extension}の任意の$q_0\in Q$のlift
+$x\in H_2(F_s)$を取る。
+補題\ref{lem:rim-residues}により、$x$の$H_2(M)$内の像を打ち消す$r\in R$が存在する。
+すると$x+r\in K$であり、その$Q$内の像は$q_0$のままである。
+従って$K\to Q$は全射で、その核は
+$K\cap R=\ker(R\to H_2(M))=\Z\rho$である。
+形式は$Q$からのpullbackなのでradicalは$\Z\rho$に等しく、
+$Q$の自由性によって式\eqref{eq:vanishing-lattice-form}を得る。
+
+最後に、系\ref{cor:vanishing-relation}は六つの消滅サイクルからの全射
+$\Z^6\to K$が原始rank1の核を持つことを示す。
+$K$が自由なのでこの全射は加法群として分裂し、pullback形式は
+$\langle0\rangle\oplus K\simeq\langle0\rangle^{\oplus2}\oplus \mathbb U\oplus N$となる。
+この分裂はdistinguished basisを保存するとは限らない。
+\end{proof}
+
+\begin{corollary}[大域monodromyの不変部分]
+\label{cor:monodromy-invariants}
+正則値集合$\C\setminus\Sigma$のmonodromyについて
+\[
+ H_2(F_s;\Z)^{\mathrm{mon}}=R,\qquad
+ K^{\mathrm{mon}}=\Z\rho,\qquad
+ H_2(F_{T,s};\Z)^{\mathrm{mon}}=R_T
+\]
+が成り立つ。さらに$Q$上のmonodromyは判別群$Q^*/Q$に自明に作用する。
+\end{corollary}
+\begin{proof}
+有限の各臨界値を回る局所monodromyは、消滅サイクル$\delta_i$に関する
+Picard--Lefschetz反射
+\begin{equation}
+ T_i(x)=x+(x,\delta_i)\delta_i,\qquad (\delta_i,\delta_i)=-2
+ \label{eq:open-picard-lefschetz}
+\end{equation}
+である。局所複素Morse模型とこの符号については
+\cite[Chapter 7, proof of Proposition 5.5, pp.~137--138]{HuybrechtsDraft}を参照する。
+開ファイバーでも、境界を含むproper pairは臨界点の小近傍の外で
+臨界値を越えて滑らかであり、局所monodromyをvanishing regionに支持させられる。
+従って同じ局所excisionによる公式が任意のcompact cycleに適用される。
+
+$R$は形式のradicalなので全ての$T_i$に固定される。
+逆に$x$が全$T_i$に固定されれば、$\delta_i^2=-2$より$\delta_i\ne0$であり、
+自由群上の式\eqref{eq:open-picard-lefschetz}から$(x,\delta_i)=0$が従う。
+六つの$\delta_i$は$K$を生成し、定理\ref{thm:vanishing-isometry}によって
+$K\to Q$は全射である。従って$x$の$Q$内の像は$Q$全体に直交し、零である。
+ゆえに$x\in R$であり、不変部分の第一の等式を得る。
+第二の等式は$K\cap R=\Z\rho$、第三の等式は$K_T\simeq K$と
+$H_2(F_{T,s})/R_T\simeq Q$から同じ議論で従う。
+
+$\delta_i$の$Q$内の像も平方$-2$の原始元である。
+実際、非自明な整数倍であれば平方$-2$がその整数の平方で割り切れることになり、矛盾する。
+$y\in Q^*$に対して反射による差は$(y,\delta_i)\delta_i\in Q$なので、
+各反射は$Q^*/Q$に自明に作用する。
+局所monodromyが大域monodromy群を生成することから最後の主張を得る。
+この議論はmonodromy像が判別形式の安定化群全体に等しいとは主張しない。
+\end{proof}
+
+\subsection{境界のEuler格子と原始restriction関係}
+\label{subsec:boundary-euler}
+
+ここではB側の$V,D$に戻り、$H,F$は式\eqref{eq:projective-bundle}の因子類を表す。
+命題\ref{prop:tilting}の六つの線束の$K$類を
+\[
+ \varepsilon_i=[L_{i+1}]\quad(0\le i\le5),\qquad
+ (L_1,\ldots,L_6)=
+ (\OO,\OO(F),\OO(H),\OO(H+F),\OO(2H),\OO(2H+F))
+\]
+と書く。したがって$\varepsilon_1,\ldots,\varepsilon_4$は
+六座標の\emph{中央の四つ}の標準基底である。
+$S=(\chi_V(L_i,L_j))$は式\eqref{eq:hom-matrix}の上三角行列である。
+
+\begin{proposition}[境界restrictionの核とEuler格子]
+\label{prop:boundary-kzero}
+$i:D\hookrightarrow V$に対するrestrictionの核は
+\[
+ \ker\bigl(i^*:K_0(V)\longrightarrow K_0(\Perf D)\bigr)
+ =\Z[\OO_p]\qquad(p\in V\setminus D)
+\]
+であり、この点の類は六線束の順序で原始ベクトル
+\begin{equation}
+ v=(-1,1,2,-2,-1,1)
+ \label{eq:boundary-point-relation}
+\end{equation}
+となる。restrictionの像$I_D$はrank5の自由群であり、その負のEuler形式について
+\[
+ (I_D,-\chi_D)\simeq\langle0\rangle\oplus \mathbb U\oplus N\simeq K
+\]
+という抽象的な整数等長同型がある。
+六線束上へpullbackした負のEuler形式は
+$G=-(S+S^{\mathsf T})\simeq\langle0\rangle^{\oplus2}\oplus \mathbb U\oplus N$である。
+\end{proposition}
+\begin{proof}
+まず、$D$がanticanonical Cartier divisorであることから、
+任意の二線束$L_i,L_j$について
+\[
+ \chi_D(i^*L_i,i^*L_j)
+ =\chi_V(L_i,L_j)-\chi_V(L_i,L_j\otimes K_V)
+ =\chi_V(L_i,L_j)+\chi_V(L_j,L_i)
+\]
+となる。最後の等式は三次元のSerre双対性による。
+消滅球面の平方$-2$に合わせて負符号を取れば、
+\[
+ G=-\begin{pmatrix}
+ 2&2&4&7&10&16\\
+ 2&2&1&4&4&10\\
+ 4&1&2&2&4&7\\
+ 7&4&2&2&1&4\\
+ 10&4&4&1&2&2\\
+ 16&10&7&4&2&2
+ \end{pmatrix}.
+\]
+この整数行列のradicalの基底は
+\[
+ k_0=(1,-4,2,4,-3,0),\qquad
+ k_5=(0,-3,4,2,-4,1)
+\]
+である。実際$Gk_0=Gk_5=0$であり、
+$(k_0,k_5,\varepsilon_1,\varepsilon_2,\varepsilon_3,\varepsilon_4)$は
+行列式$\pm1$の整数基底となる。
+この基底で残るblockは
+\[
+ G_4=-\begin{pmatrix}
+ 2&1&4&4\\
+ 1&2&2&4\\
+ 4&2&2&1\\
+ 4&4&1&2
+ \end{pmatrix}.
+\]
+さらに
+\begin{equation}
+ P=\begin{pmatrix}
+ -2&0&3&3\\
+ 1&-1&-2&-5\\
+ 0&-1&-1&-5\\
+ 1&1&0&4
+ \end{pmatrix},\qquad
+ \det P=1,\qquad
+ P^{\mathsf T}G_4P=
+ \begin{pmatrix}
+ 0&1&0&0\\
+ 1&0&0&0\\
+ 0&0&0&3\\
+ 0&0&3&4
+ \end{pmatrix}
+ \label{eq:boundary-euler-congruence}
+\end{equation}
+である。これらは整数行列の乗法で直接確認でき、$G$の合同形とradicalを証明する。
+
+restrictionの実際の核を求める。
+一つのfiber divisor $F$と二つの一般の$H$ divisorの完全交叉を、
+$D$の外の一点$p$となるように選ぶことができる。
+そのKoszul分解を$\OO(2H+F)$でtwistすると
+\begin{align*}
+ [\OO_p]={}&-[\OO]+[\OO(F)]+2[\OO(H)]-2[\OO(H+F)]\\
+            &-[\OO(2H)]+[\OO(2H+F)]
+\end{align*}
+を得る。これは式\eqref{eq:boundary-point-relation}であり、
+$v=k_5-k_0$は原始元である。
+$p\notin D$なので、そのderived restrictionは零となる。
+
+この元以外に核がないことを示す。
+命題\ref{prop:tilting}により$K_0(V)$は上の六線束の類で自由に生成される。
+射影束公式から
+\[
+ H^{\mathrm{even}}(V;\Q)
+ =\Q[H,F]/(F^2,H^3-H^2F),\qquad \int_VH^2F=1
+\]
+である。六線束のChern characterはこの六次元空間の基底になる。
+これを直接見るには、$e^{kH}$と$e^{kH+F}-e^{kH}=Fe^{kH}$
+($k=0,1,2$)を使えばよい。
+$F$を零とした商では$1,k,k^2/2$の三つの評価行が独立であり、
+$F$の倍数の部分でも$F,HF,H^2F$に対して同じ行列を得る。
+従って$\operatorname{ch}:K_0(V)\otimes\Q\to H^{\mathrm{even}}(V;\Q)$は同型である。
+
+$i^*\alpha=0$なら、各滑らかな成分$D_j$へのrestrictionも零であり、
+そのChern characterも零である。
+$H^0(V)$は成分上のrankで検出される。
+$H^2(V)$は、任意の$\mathbb F_1$成分上で
+$H,F$がそれぞれ$h,h-e$へ制限されることから検出される。
+$H^4(V)$の基底$H^2,HF$の、四成分上でのdegreeは
+\[
+ (1,1,1,1),\qquad(0,1,1,1)
+\]
+であり、これらは独立である。
+実際、$\PP^2$成分の類は$F$、他の三成分の類は$H$で、
+$H^3=H^2F=1$、$F^2=0$からこの数値を得る。
+従って$\operatorname{ch}(\alpha)$の次数$0,2,4$の成分は全て零となり、
+核の有理化は点の類が張る$H^6(V;\Q)$の直線に含まれる。
+点の類$v$が実際に核に属し、かつ$K_0(V)\simeq\Z^6$で原始的なので、
+整数上の核も正確に$\Z v$である。
+この議論では特異な$D$のChern characterの単射性を用いておらず、
+各滑らかな成分へのpullbackとChern characterの自然性だけを用いた。
+
+以上より$I_D\simeq\Z^6/\Z v$である。
+$v=k_5-k_0$は$G$の二次元radicalの原始元なので、
+この商の負のEuler形式は$\langle0\rangle\oplus \mathbb U\oplus N$となる。
+そのradicalは$k_0$の像、同値に$k_5$の像で生成される。
+定理\ref{thm:vanishing-isometry}と合わせて最後の等長同型を得る。
+\end{proof}
+
+\begin{remark}[数値的一致と順序付きHMS比較]
+命題\ref{prop:boundary-kzero}は、restrictionの像と消滅格子の
+\emph{抽象的な整数等長型}が一致することを示す。
+六線束を特定のdistinguished vanishing cyclesに対応させる関手や、
+その順序での交叉行列を構成したわけではない。
+そのような対応が構成されれば、B側の原始関係
+$(-1,1,2,-2,-1,1)$は、向きと基底の規約を合わせたA側の関係式を制約する。
+現段階では、その対応を仮定せずにこの係数を幾何的な消滅サイクルの関係式とはしない。
+Seifert形式、Floer積、higher productsおよびHMS関手の構成は、
+ここで証明した基本群・交叉形式・monodromy不変部分とは別に残る。
+\end{remark}

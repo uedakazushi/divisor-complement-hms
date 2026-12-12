@@ -1,0 +1,363 @@
+% !TeX root = ../relative-threefold-model.tex
+\section{境界代数の非形式性と相対比較の判定}
+\label{sec:boundary-algebra}
+
+前節のgraded代数だけでは見えなかった境界切断を、高次積の不変類として回収する。
+用いる一般的枠組みはSeidelのnoncommutative divisorであり、
+そのsection classと一意性は既知である\cite[\S2f, Lemma 2.12]{Seidel17}。
+本節では、この枠組みの仮定を本例で全て確認し、classの30個のCox座標を固定する。
+同様のsection--bimodule比較は、exceptional objectの直交圏についても
+研究されている\cite[Corollary 2.2, Lemma 3.1]{Ma26}。
+ここでの証明は全$\Perf(V)$のtilting模型を使い、その直交圏の結果には依存しない。
+
+\subsection{比較する通常代数のquiver表示}
+
+命題\ref{prop:tilting}の六束を、ここでは頂点$0,\ldots,5$に順に対応させる。
+したがって頂点$i$の束は$L_{i+1}$である。
+道の積は通過順に左から右へ記し、$xy$は$y\circ x$を意味する。
+以下を六対象の線型圏の表示として用い、その直和のendomorphism代数を$A$とする。
+
+\begin{proposition}[Cox quiver]
+\label{prop:cox-quiver}
+$A$は次の16本の矢印を持つquiverと14本の関係で表示される。
+\[
+\begin{array}{c|c|c}
+\text{矢印}&\text{始点・終点}&\text{添字}\\ \hline
+u_i,v_i&i\longrightarrow i+1&i=0,2,4\\
+e_i&i\longrightarrow i+1&i=1,3\\
+y_i,z_i&i\longrightarrow i+2&i=0,1,2,3
+\end{array}
+\]
+各矢印は同名のCox単項式による射である。関係は
+\begin{align}
+x_i t_{i+1}&=t_i x_{i+2},
+ &&i=0,2,\quad x\in\{u,v\},\ t\in\{y,z\},
+ \label{eq:quiver-mixed}\\
+u_i e_{i+1}v_{i+2}&=v_i e_{i+1}u_{i+2},
+ &&i=0,2,
+ \label{eq:quiver-cubic}\\
+e_1t_2&=t_1e_3,
+ &&t\in\{y,z\},
+ \label{eq:quiver-e}\\
+y_i z_{i+2}&=z_i y_{i+2},
+ &&i=0,1.
+ \label{eq:quiver-yz}
+\end{align}
+これらの関係による商のHom次元は式\eqref{eq:hom-matrix}であり、
+全次元は84である。
+\end{proposition}
+
+\begin{proof}
+全ての関係はCox環の可換性から成立する。
+関係が十分であることを、単項式ごとのnormal formで示す。
+頂点$i=2k+\epsilon$、$j=2k'+\epsilon'$について、
+$\epsilon,\epsilon'\in\{0,1\}$とする。
+対応するHom空間の単項式を
+\[
+ e^q u^\alpha v^\beta y^\gamma z^\delta
+\]
+と書くと、その次数条件は
+\[
+ q+\gamma+\delta=k'-k,\qquad
+ \alpha+\beta-q=\epsilon'-\epsilon.
+\]
+式\eqref{eq:quiver-mixed}, \eqref{eq:quiver-e}を用いて、
+長さ二の矢印$y,z$を全て道の左側へ移せる。
+式\eqref{eq:quiver-yz}でそれらを$y$、$z$の順に並べる。
+残る長さ一の矢印は、始点の偶奇に応じて$u$または$v$と$e$が交互に現れる。
+式\eqref{eq:quiver-cubic}は隣り合う二つの$u,v$を、その間の$e$を保って交換する。
+従って$u$が先、$v$が後という順に並べられる。
+これらの交換に必要な添字は、頂点$0,\ldots,5$内で可能なものを
+式\eqref{eq:quiver-mixed}--\eqref{eq:quiver-yz}が全て含んでいる。
+
+こうして得られる道は、始点と五つの指数だけで一意に決まる。
+逆に上の次数条件を満たす非負整数指数には、この道が存在する。
+実際、最初に$\gamma+\delta$本の長さ二の矢印を進み、
+その後に$q$本の$e$と$\alpha+\beta$本の$u,v$を交互に置く。
+後半の長さは$2q+\epsilon'-\epsilon$であり、始点・終点の偶奇と一致する。
+指数が非負であるという条件は、必要な交互の道が存在する条件でもある。
+道は常に頂点番号を増やすため、終点$j$を越える中間頂点はない。
+
+従って任意の道はCox単項式に対応する一意のnormal formへ移り、
+異なるnormal formの像は異なる単項式なので線型独立である。
+これにより表示の全射性と単射性を得る。
+各Homの単項式数は命題\ref{prop:tilting}で求めたものと一致する。
+\end{proof}
+
+\subsection{反標準切断と最初の高次積}
+
+以下、$A^e=A\otimes A^{\mathrm{op}}$、$P=A^\vee[-3]$と置く。
+cohomological shiftを用いるため、$P$の唯一のcohomologyは次数3にあり、
+$I:=P[1]=A^\vee[-2]$は次数2にある。
+非零切断$s\in H^0(V,K_V^{-1})$について$D_s=(s=0)$とし、
+命題\ref{prop:boundary-dg}と同じKoszul模型を$B_s$と書く。
+
+\begin{theorem}[切断と$m_4$の不変類]
+\label{thm:section-m4}
+自然な同型
+\begin{equation}
+\Ext^3_{A^e}(A^\vee,A)
+ =\Hom_{D(A^e)}(P,A)
+ \simeq H^0(V,K_V^{-1})\simeq\C^{30}
+\label{eq:boundary-section-space}
+\end{equation}
+がある。
+Koszul模型が与える三角
+\begin{equation}
+ P\xrightarrow{\theta_s}A\longrightarrow B_s\longrightarrow P[1]
+\label{eq:boundary-section-triangle}
+\end{equation}
+の第一矢印は、式\eqref{eq:boundary-section-space}で$s$に対応する。
+
+さらに$H^*(B_s)=A\oplus I$上のstrictly unital minimal $A_\infty$模型を取ると、
+一つの$I$入力と三つの$A$入力を持つ$m_4$の成分が、
+二側bar模型でこの$\theta_s$を表す。
+これはgauge不変のclassの同定であり、個々の入力における構造定数の指定ではない。
+\end{theorem}
+
+\begin{proof}
+対角埋込みを$\Delta:V\hookrightarrow V\times V$とする。
+$T_V^\vee\boxtimes T_V$は積空間のtilting bundleである。
+strong性はKünneth、full性は二つの射影束公式の逐次適用から従う。
+双対化はfull collectionを逆順のfull collectionに移すので、
+第一因子の双対によって生成性は失われない。
+このtilting Morita同値を$\Phi$と書き、左右の$A$作用の規約をこれに合わせると
+\[
+ \Phi(\Delta_*\OO_V)=A,\qquad
+ \Phi(\Delta_*K_V)
+ =R\Gamma(V,\mathcal End(T_V)\otimes K_V)=A^\vee[-3]=P.
+\]
+最後の同定は三次元Serre双対とtrace pairingによる。
+従って
+\[
+ \Hom_{D(A^e)}(P,A)
+ =\Hom_{D(V\times V)}(\Delta_*K_V,\Delta_*\OO_V)
+ =\Hom_V(K_V,\OO_V).
+\]
+最後の等号は次数零のsheafのHomを計算しており、
+closed immersionのpushforwardのfull faithfulnessによる。
+
+$V$は整なので、非零切断$s$はnonzerodivisorである。
+三角$K_V\xrightarrow{s}\OO_V\to i_*\OO_{D_s}\to K_V[1]$を
+$\Delta_*$と$\Phi$で送れば式\eqref{eq:boundary-section-triangle}を得る。
+その第三項は
+$R\Gamma(V,\mathcal End(T_V)\otimes i_*\OO_{D_s})=B_s$であり、
+第一矢印のclassが$s$に対応することもこの構成から従う。
+coneとbar differentialの符号は、この第一矢印に合わせて固定する。
+別のcone規約では$m_4$との表示に全体符号が付くが、
+非零性・比例・pencilの相対係数は変わらない。
+
+次にminimal模型$E=A\oplus I$を、六idempotentの
+$R=\C^6$上で取る。
+全入力が$A$の場合、$m_k$の出力次数は$2-k$なので$k\ge3$では零である。
+したがって$A$はstrictなsubalgebraである。
+一つの$I$入力と$k-1$個の$A$入力の場合、出力次数は$4-k$となる。
+可能なのは、$k=2$で$I$に値を取る通常の左右作用と、
+$k=4$で$A$に値を取る成分だけである。
+特にquotient $E/A=I$のbimodule構造には高次作用がない。
+
+$A$-bimoduleとしてのextensionのclassは
+\[
+ \Hom_{D(A^e)}(I,A[1])
+ =\Ext^3_{A^e}(A^\vee,A)
+\]
+に入る。その二側bar表示でのoff-diagonal higher actionは、
+上の次数計算によって
+\[
+ m_4(a_3,\ldots,a_{r+1},q,a_r,\ldots,a_1),
+ \qquad q\in I,\quad a_j\in A,\quad 0\le r\le3
+\]
+だけである。
+ちょうど一つの$I$入力を持つ$A_\infty$方程式は、
+これらの成分がbar cocycleをなすことを意味する。
+これは\cite[(2.55)--(2.57)]{Seidel17}のsection classの表示であり、
+式\eqref{eq:boundary-section-triangle}の$\theta_s$と一致する。
+
+最後に$\dim H^0(-K_V)=30$を求める。
+$-K_V=3H+F$と射影束表示から
+\[
+ h^0(V,3H+F)
+ =\sum_{q=0}^{3}(4-q)(q+2)=8+9+8+5=30.
+\]
+\end{proof}
+
+\begin{theorem}[境界模型の非形式性]
+\label{thm:nonformal-boundary}
+全ての非零切断$s\in H^0(V,K_V^{-1})$について、
+$B_s$は$\Z$-graded dg代数として非formalである。
+minimal模型の最初の消せない高次積は$m_4$である。
+この非形式性は、$A$やquotientの標識を忘れても成立する。
+\end{theorem}
+
+\begin{proof}
+cohomologyの次数は0と2だけなので、奇数番目の$m_k$は零である。
+一つの$I$入力を持つ$m_4$成分を変える最初のgauge成分は$f_3$であり、
+その値は$A$に入る。
+この変化は二側bar複体でcoboundaryを加えることに相当する。
+定理\ref{thm:section-m4}のclassは$s\ne0$なので零ではなく、
+$m_4$を消すgaugeは存在しない。
+
+標識を忘れたformalityも排除する。
+formal trivial extensionへの$A_\infty$ quasi-isomorphismがあれば、
+minimal模型間ではそのlinear termはgraded algebra isomorphismとなる。
+$A$だけを入力とする$f_k$は次数$1-k$なので$k\ge2$では零であり、
+$A$への制限は通常の代数自己同型$g$である。
+$g$は双対bimoduleへの作用とともにformal trivial extensionの
+graded algebra自己同型へ延長できる。
+これで正規化すると$A$への制限をidentityにできる。
+残るquotient上のbimodule自己同型はextension classに可逆な変換を施すだけであり、
+非零classを零にはしない。
+一方、formal trivial extensionのclassは零なので矛盾する。
+\end{proof}
+
+\subsection{全高次構造の一意性と標識}
+
+\begin{lemma}[全tensor次数での負次数消滅]
+\label{lem:section-negative-vanishing}
+$P$はinvertible bimoduleであり、全ての$r\ge1$について
+\begin{equation}
+ R\Hom_{A^e}(P^{\otimes_A^{\mathbb L}r},A)
+ \simeq R\Hom_{V\times V}(\Delta_*K_V^r,\Delta_*\OO_V).
+\label{eq:section-tensor-powers}
+\end{equation}
+従って左辺の負次数cohomologyは全て零である。
+\end{lemma}
+
+\begin{proof}
+$P$に対応するfunctorは$-\otimes K_V$なのでinvertibleである。
+積空間のkernelのconvolutionは、tilting Moritaでbimoduleのderived tensor productに対応する。
+これはkernelが定めるfunctorをtilting generatorに作用させ、
+functorの合成を取ることで確認できる。
+従って$P^{\otimes_A^{\mathbb L}r}$は$\Delta_*K_V^r$に対応し、
+式\eqref{eq:section-tensor-powers}を得る。
+右辺のsourceとtargetは次数零のcoherent sheafなので、負次数のExtは零である。
+\end{proof}
+
+\begin{corollary}[境界の全高次構造を比較する判定]
+\label{cor:boundary-uniqueness}
+$A$とquotient bimodule $P[1]$を固定する。
+この上の$\Z$-graded、uncurved、strictly unitalなnoncommutative divisorは、
+section class
+\[
+ [\theta]\in\Hom_{D(A^e)}(P,A)\simeq H^0(-K_V)
+\]
+により、その標識を保つ$A_\infty$同型まで決まる。
+全てのclassが実現され、零classはformal trivial extension、
+非零class $s$は$B_s$に対応する。
+\end{corollary}
+
+\begin{proof}
+\cite[Definition 2.9]{Seidel17}のnoncommutative divisorは、
+$A\oplus P[1]$上の$A_\infty$構造で、$A$の構造とquotientのbimodule構造を保つものである。
+同型は$A$にidentityを与え、quotientにもidentityを誘導する。
+同論文Lemma 2.12の仮定は、全ての$r\ge1$について
+$R\Hom_{A^e}(P^{\otimes r},A)$の負次数cohomologyが消えることであり、
+補題\ref{lem:section-negative-vanishing}がこれを与える。
+$\Z$-gradingを保持し、基礎体は$\C$である。
+六idempotentのsemisimple ring $R=\C^6$への同定理の拡張は
+同論文\S2hに明記されている。
+従ってsection classによる一意性を適用できる。
+非零classの実現はKoszul模型、零classの実現はtrivial extensionによる。
+\end{proof}
+
+この系は同型の標準性や、cyclic pairing・Calabi--Yau classを保存する同型の一意性を主張しない。
+また抽象的な圏の同値類を$\A^{30}$で分類するものでもない。
+分類するのは、固定した$A,P$上のnoncommutative divisorである。
+
+\begin{remark}[Fukaya側への条件付き適用]
+\label{rem:section-floer-criterion}
+Fukaya側で、通常代数$A$に同定されたambient代数、
+quotient $P[1]$の同定、およびnoncommutative divisor構造が構成されたとする。
+そのsection classが$\theta_s$に一致すれば、
+系\ref{cor:boundary-uniqueness}は境界の全$A_\infty$構造の比較を与える。
+従って全higher productsの個別列挙を、比較の前提にする必要はない。
+ただし本書では、Fukaya側のこれらの入力、生成、cup関手の同定を構成していない。
+対象となる部分圏の比較を、全境界Fukaya圏の比較へ置き換えるには別に生成を要する。
+\end{remark}
+
+\subsection{Cox座標でのsection classとpencil}
+
+$H^0(-K_V)$の単項式基底を
+\begin{equation}
+ e^q u^i v^{q+1-i}y^jz^{3-q-j},
+ \qquad
+ 0\le q\le3,\quad0\le i\le q+1,\quad0\le j\le3-q
+\label{eq:cox-section-basis}
+\end{equation}
+と取る。Cox次数条件は、$e,y,z$の指数の和が3、
+$u,v$の指数の和が$e$の指数より1大きいことである。
+従って式\eqref{eq:cox-section-basis}は全ての単項式を重複なく列挙し、30個ある。
+
+式\eqref{eq:boundary-pencil}の
+\[
+ s_\tau=euvyz-\tau(uy^2z+uyz^2)
+\]
+について、一dual入力の$m_4$の不変類は
+\[
+ euvyz:\ 1,\qquad uy^2z:\ -\tau,\qquad uyz^2:\ -\tau
+\]
+という三座標を持ち、他の座標は零である。
+これは式\eqref{eq:boundary-section-space}を通したclassの座標であり、
+特定の四つの矢印に対する$m_4$の値を三つ列挙したものではない。
+
+\begin{proposition}[標識を保つpencilの識別]
+\label{prop:marked-boundary-pencil}
+$\tau\ne\sigma$なら、$B_{s_\tau}$と$B_{s_\sigma}$の間に、
+$A$上でidentityを誘導するquasi-isomorphismは存在しない。
+quotientの標識を忘れても、この主張は成り立つ。
+\end{proposition}
+
+\begin{proof}
+$P$はinvertibleなので
+\[
+ \End_{D(A^e)}(P)
+ \simeq\End_{D(A^e)}(A)
+ \simeq\Hom_{V\times V}(\Delta_*\OO_V,\Delta_*\OO_V)
+ =H^0(V,\OO_V)=\C.
+\]
+従ってquotientの標識変更はsection classを非零scalar倍するだけである。
+一方、$s_\tau,s_\sigma$の$euvyz$の係数はともに1なので、
+これらが比例すれば比例定数は1、その後の二係数から$\tau=\sigma$となる。
+\end{proof}
+
+$\tau\ne0$で$(V,D_\tau)$が全て同型であることと、この命題は矛盾しない。
+幾何学的な同型はCox変数$e$をscaleし、$A$にも自己同型を誘導する。
+命題は固定した$A$を保つ比較を扱っている。
+
+\begin{proposition}[多項式的なnoncommutative pencil]
+\label{prop:polynomial-nc-pencil}
+二つの切断$\sigma_0=euvyz$、$\sigma_1=uy^2z+uyz^2$から、
+section pair $(\theta_{\sigma_0},\theta_{\sigma_1})$を持つnoncommutative pencilを構成できる。
+その各arityのminimal operationは二つのsection係数に多項式的であり、
+固定した$A,P$とsection pairの下で同型まで一意である。
+\end{proposition}
+
+\begin{proof}
+零切断のKoszul--Čech複体を
+$C=C_{\OO}\oplus C_K[1]$と書く。
+各直和成分からcohomologyへの$R$-線型contractionを取り、
+homotopy $h$が直和を保ち、次数零の$A$をcohomology代表として固定するように選ぶ。
+$R$はsemisimpleなので、複体の線型な分裂によりこの選択ができる。
+切断$s$による摂動$\delta_s$は$C_K[1]$から$C_{\OO}$へだけ写すため
+\[
+ (\delta_s h)^2=(h\delta_s)^2=0.
+\]
+従ってhomological perturbationで現れる逆行列級数は有限である。
+cohomology上の新しい微分は、次数0と2の間に次数1の写像がないため零のままである。
+積のhomotopy transferでは、固定arityごとの木は有限個であり、
+各辺と端点の写像も$s$に多項式的なので、得られるoperationは多項式的となる。
+
+$C_{\OO}$にweight 0、$C_K[1]$にweight $-1$を与える。
+積と未摂動のcontractionはweightを保ち、$\delta_s$一回はweightを1増やすとともに
+section係数に次数1を持つ。
+従って転送されたoperationの係数次数は、入力のdual数から出力のdual数を引いた数となる。
+これが\cite[Definition 2.13]{Seidel17}のnoncommutative pencilのweight条件である。
+$s=\lambda_0\sigma_0+\lambda_1\sigma_1$を代入すれば所望のpencilを得る。
+補題\ref{lem:section-negative-vanishing}と
+\cite[Lemma 2.14]{Seidel17}から、その標識を保つ一意性が従う。
+\end{proof}
+
+この構成はcontractionの存在と各arityの多項式依存を証明する。
+contractionと全ての木の構造定数をCox基底で計算したという主張ではない。
+また、ここでの零切断のformal模型は、
+非零切断$s_{\tau=0}=euvyz$が定めるトーリック境界の模型とは異なる。

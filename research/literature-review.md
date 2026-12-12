@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.5
+2026-12-12 / v0.6
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -126,11 +126,24 @@ Andrew Hanlon and Jeff Hicks, **Aspects of functoriality in homological mirror s
 - Theorem B / Theorem 5.1：toric divisor の Lagrangian correspondence と $K_0$ 上の対応。完全な derived pushforward functor は Introduction と Remark 5.2 で expected functoriality を仮定する。
 - Proposition 6.8、Corollary 6.17：toric strata/blowdown に関する stop removal。本例の ambient inclusion $T\subset M$ への適用は自動ではない。
 
-### Seidel
+### Seidel：非可換因子・pencilと部分コンパクト化
+
+Paul Seidel, **Fukaya $A_\infty$-structures associated to Lefschetz fibrations. II**, [arXiv:1404.1352v6](https://arxiv.org/abs/1404.1352v6), 2017-06-01, [PDF](https://arxiv.org/pdf/1404.1352)。Definition 2.9は、固定した $A$ と可逆bimodule $P$ に対する $B=A\oplus P[1]$ の非可換因子構造と、三角 $P\xrightarrow{\theta}A\to B$ の切断類を定める。式(2.55)–(2.59)、Lemma 2.12、Lemma 2.14、§2(h)を原文で確認した。
+
+- Lemma 2.12の一意性仮定は **全ての $r\ge1$** に対する $H^{<0}\operatorname{RHom}_{A^e}(P^{\otimes_A r},A)=0$ である。一階のExtだけでは足りない。
+- 本例では $P=A^\vee[-3]$ がFourier–Mukai kernel $\Delta_*K_V$ に対応し、全tensor冪は $\Delta_*K_V^r$ に対応する。二つのsheaf間の負Ext消滅により全仮定を満たす。切断類は $H^0(-K_V)=\mathbb C^{30}$、Koszul模型の類はその反標準切断である。
+- §2(h)の有限直積の半単純基底環への拡張を用い、六objectの $\mathbb Z$-graded代数として扱う。2-periodic化して負Ext条件を省略しない。Remark 2.11のcyclic symmetryは別条件であり、canonicalなCalabi–Yau enhancementまで一意と主張しない。
+- Lemma 2.14は二つの切断類が非可換pencilを同型まで決める。本例では共通Čech–Koszul模型の有限homological perturbationによりpencil構造を構成した上で用いる。
+
+これは本研究のhigher-product比較の既知基盤である。今回具体化したのは16矢印・14関係の $A$、30個のCox単項式、$m_4$ のone-dual bar類としての $s_\tau$、nonformalityと固定marking下の一意性。Floer側のdirected代数と切断類は未計算であり、この文献から相対HMSが完成したとはしない。
 
 Paul Seidel, **Fukaya $A_\infty$-structures associated to Lefschetz fibrations. II 1/2**, [arXiv:1504.06317v2](https://arxiv.org/html/1504.06317v2), 2015-11-11; *Adv. Theor. Math. Phys.* **20** (2016), no. 4, 883–944, DOI [10.4310/ATMP.2016.v20.n4.a5](https://doi.org/10.4310/ATMP.2016.v20.n4.a5)。
 
 Question 1.1、Remark 5.3 は fiberwise compactification の formal deformation の自明性が一般原理でないことを明示する。Theorem 1.2 / 4.1、Corollary 4.2 は anticanonical Lefschetz pencil と GW 不変量から選ぶ bulk term のもとで formal deformation を自明化する。本文は主結果の完全証明を別途とする。この論文だけで $T\subset M$、bulk 未指定、parameter 1 での実際の圏、boundary functor の整合性まで得ることはできない。後続完全証明と本例への適用は未照合。
+
+### 反標準切断の圏論的記述との関係
+
+Songtao Ma, **Reconstruction of Fano manifolds from the orthogonal to an exceptional coherent sheaf**, [arXiv:2610.21904v2](https://arxiv.org/abs/2610.21904v2), 2026-10-21, [PDF](https://arxiv.org/pdf/2610.21904)。Corollary 2.2、Lemmas 3.1, 3.2で、反標準切断をSerre functorからidentityへの自然変換として捉える記述と、その積との整合を確認した。主定理はvery ample反標準束を持つFano多様体のexceptional coherent sheafの直交からの復元であり、今回の特異境界のHMSを述べるものではない。反標準切断の圏論的解釈自体を今回の新規性としない。本例のExt同定はproduct tiltingと対角kernelから本文中で直接証明する。
 
 ### AAK
 
@@ -154,9 +167,15 @@ James Pascaleff and Dmitry Tonkonog, **The wall-crossing formula and Lagrangian 
 
 Kenji Fukaya, Paul Seidel and Ivan Smith, **Exact Lagrangian submanifolds in simply-connected cotangent bundles**, *Invent. Math.* **172** (2008), 1–27, DOI [10.1007/s00222-007-0092-8](https://doi.org/10.1007/s00222-007-0092-8), [一次PDF](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/fusesm.pdf)。§1a / Lemma 2はample line bundleのpencilで、分母の零因子がSNC、分子の零因子が境界近傍でsmooth reducedかつ全strataに横断する仮定からparallel transportの完備性を得る。Remark 18は接続をinfinityでtrivialに変更し、compact exact Lefschetz模型へ移す工程を明記する。
 
-Mark McLean, **Lefschetz fibrations and symplectic homology**, *Geom. Topol.* **13** (2009), 1877–1944, DOI [10.2140/gt.2009.13.1877](https://doi.org/10.2140/gt.2009.13.1877), [出版社PDF](https://msp.org/gt/2009/13-4/gt-v13-n4-p02-p.pdf), [arXiv:0709.1639v4](https://arxiv.org/abs/0709.1639v4)。Theorem 1.3はsubfibration、monodromy support、holomorphic no-escapeを仮定する。Theorem 8.5とLemma 8.6はalgebraic Lefschetz条件から接続・convex deformationを比較する。
+Mark McLean, **Lefschetz fibrations and symplectic homology**, *Geom. Topol.* **13** (2009), 1877–1944, DOI [10.2140/gt.2009.13.1877](https://doi.org/10.2140/gt.2009.13.1877), [出版社PDF](https://msp.org/gt/2009/13-4/gt-v13-n4-p02-p.pdf), [arXiv:0709.1639v4](https://arxiv.org/abs/0709.1639v4)。Definition 2.12のhorizontal collar、Definition 2.14、Theorem 2.15の大きなbase formによるconvex性、Lemma 8.6の証明Step 1を一次資料で確認した。本例ではpositive ample boundaryから $\psi=e^\phi$ とcomplete transportの評価を直接構成し、Step 1のprimitive cutoffを**cofinalなend上だけ**で再現する。変更しないcoreは全六thimbleを含み、それらのconnectionを保つ。Theorem 8.5のample-pencil仮定をgraph compactificationに未確認のまま適用しない。
 
-今回のproper relative SNC graph compactificationは、直ちに上記のample pencil仮定を満たすものではない。さらに $(0,1,s)\in F_s$ の小さなholomorphic diskは、境界が $F_s\cap T$ にあり中心が追加divisorに入るので、自然な包含についてTheorem 1.3のno-escapeをそのまま使えない。標準toric primitiveもsmoothな $M$ のprimitiveにexactには延びない。位相的な有限分岐値の制御、exact convex Lefschetz core、既知open HMSのLiouville構造との比較を区別する。
+$(0,1,s)\in F_s$ の小さなholomorphic diskは、境界が $F_s\cap T$ にあり中心が追加divisorに入るので、自然な包含についてTheorem 1.3のno-escapeをそのまま使えない。標準toric primitiveもsmoothな $M$ のprimitiveにexactには延びない。通常のalgebraic Stein class内のcomplete transportとcompact convex Lefschetz模型は構成済みだが、その全空間completionと指定open-HMS stop・polarizationの比較、HK鏡とのWeinstein同定は別途残る。Lemma 8.6の全statementを引用してこれらを一括して解決済みとはしない。
+
+### 消滅格子の整数同定
+
+V. V. Nikulin, **Integral symmetric bilinear forms and some of their applications**, *Math. USSR Izv.* **14** (1980), 103–167, DOI [10.1070/IM1980v014n01ABEH001060](https://doi.org/10.1070/IM1980v014n01ABEH001060), [原典PDF](https://www.mathnet.ru/php/getFT.phtml?jrnid=im&option_lang=eng&paperid=1677&what=fullteng)。Proposition 1.6.1 / Corollary 1.6.2で原始直交補の判別形式の符号反転、Corollary 1.9.4でsignatureと判別形式によるgenus、Theorem 1.14.2でindefinite latticeのgenus内一意性を確認した。本例の直交補はsignature $(2,2)$、判別群 $\mathbb Z/9$、形式 $-4/9$。rank4が各奇素数でlength+2を超え、2-primary群は零なので一意性を適用でき、$\mathbb U\oplus\left(\begin{smallmatrix}0&3\\3&4\end{smallmatrix}\right)$ に同定する。
+
+Daniel Huybrechts, **Lectures on K3 surfaces**, [著者draft](https://www.math.uni-bonn.de/people/huybrech/K3Global.pdf), Chapter 7, Proposition 5.5の証明（draft pp.137–138）で、局所Picard–Lefschetz反射と消滅球面の平方 $-2$ の符号を確認した。draftの頁を出版版の頁と扱わない。Rim torusの整数全射、torus chartからの消滅格子の実際の等長同型、境界restrictionの $K_0$ 像との比較は、本研究ノートで個別に証明している。抽象格子の一致からWeinstein同型を推論しない。
 
 ## 3. 相対HMSと境界関手
 
@@ -413,7 +432,7 @@ $$i^!=Li^*(-)\otimes\det N_{Z/V}[-c],\qquad
 
 したがって、単に「境界関手が対応する」と書くのでなく、採用する adjoint と grading を指定する。全境界の cup–$i_*$ の規約と、Hlavinka の個別 strata の shifted end functor はそのまま同じではない。
 
-**現在は $T_M=\{ab\ne0\}\subset M$ の追加部分の位相・相対群を計算済みである。** 正則fiberの整数homologyは変わり、相対MHSは包含で不変となる。詳細な証明は相対模型ノートを参照する。六つの有限臨界点が同じであることから部分コンパクト化による Fukaya–Seidel 圏の不変性は従わない。Seidel の bulk deformation、toric stop removal、AS の局所 sector 比較のどれが本例に適合するかを、境界関手を含めて判定する。
+**現在は相対MHS・整数消滅格子の不変性に加え、complete transportと六thimbleを保持するcompact convex Lefschetz模型、B側の切断類による高次積の一意性まで証明した。** 次は六thimbleのdirected代数を $A$ に同定し、Floer側の非可換因子の切断類を $s_1=euvyz-uy^2z-uyz^2$ と比較する。Seidel Lemma 2.12はこの条件が揃った後の全高次積の同定に使う。生成・stop・HK境界鏡・cup関手の比較は別途必要であり、六臨界点や格子の一致だけからFukaya–Seidel圏の不変性を結論しない。
 
 ### 大域化の達成基準
 
