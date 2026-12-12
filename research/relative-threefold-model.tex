@@ -1,0 +1,870 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\input{../papers/sections/japanese-fonts}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 最初の三次元相対鏡模型}\fancyhead[R]{\small 研究ノート v0.5}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}\newcommand{\PP}{\mathbb P}\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\OO}{\mathcal O}\newcommand{\Perf}{\operatorname{Perf}}
+\newcommand{\Coh}{\operatorname{Coh}}\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ext}{\operatorname{Ext}}\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\rank}{\operatorname{rank}}\newcommand{\divi}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}\newcommand{\disc}{\operatorname{disc}}
+\title{最初の三次元相対鏡模型\\K3開ファイバー・整数境界格子・境界変形のdg模型}
+\author{}
+\date{2026年12月12日\quad 研究ノート v0.5}
+\begin{document}
+\maketitle
+\begin{abstract}
+直線を吹き上げた$\PP^3$と四成分反標準境界の相対HMSを構成するため、
+既知の開鏡$M=\A^3\setminus\{abc=1\}$上の候補
+$W=a+b+c+(abc-1)^{-1}$を具体的に調べる。
+各正則ファイバーを、四次曲面の$3A_2+3A_3$解消で得られるK3から
+19本の有理曲線を除いたものとして記述する。
+境界格子の原始性を楕円曲面のMordell--Weil torsionから証明し、
+整数ホモロジー$H_1=\Z$, $H_2=\Z^7$を求める。
+トーラスchartのファイバーでは$H_1=\Z^3$, $H_2=\Z^8$となる。
+境界の同時解消により有限の位相的分岐値を六つのMorse臨界値に限定する。
+さらに、toric五成分境界から指定四成分境界への明示的なpencilと、
+境界のperfect圏を表すKoszul dg代数を与える。
+これらは相対HMSのための幾何・代数の比較資料であり、
+Weinstein同定、Fukaya--Seidel圏の生成、cup--pushforward比較の証明は含まない。
+\end{abstract}
+\tableofcontents
+
+\section{対象・先行結果・証明の範囲}
+\label{sec:scope}
+基礎体は$\C$とする。研究対象を
+\[
+ V=\operatorname{Bl}_C\PP^3,
+ \qquad C=\{x_0=0,\ x_1+x_2+x_3=0\},
+ \qquad D=\sum_{i=0}^3\widetilde{\{x_i=0\}}
+\]
+と固定する。$D$はSNC反標準因子で、成分は$\PP^2$一つと
+$\mathbb F_1$三つ、双対複体は四面体の境界である。
+$U=V\setminus D\simeq\{uv=1+x+y\}\subset\A^2\times\Gm^2$の
+開鏡は既知であり、Gammageの定理と訂正文\cite{Gam21,GamCorr26}、
+Abouzaid--Sylvan\cite{AS21}がopen HMSの入力を与える。
+Argüz\cite[\S5, (5.2), $d=1$]{Arguz22}のmirror algebraにも同じ方程式が現れる。
+本書では
+\begin{equation}
+ M=\{(a,b,c)\in\A^3:abc\ne1\},\qquad
+ W=a+b+c+\frac1{abc-1},\qquad F_s=W^{-1}(s)
+ \label{eq:model}
+\end{equation}
+を用いる。$W$と指定境界$D$の\emph{相対}HMSは未証明である。
+
+$T=\{ab\ne0\}\subset M$上で$z=(abc-1)^{-1}$と置くと
+\begin{equation}
+ c=\frac{z+1}{abz},\qquad
+ W|_T=a+b+z+\frac1{ab}+\frac1{abz}.
+ \label{eq:toric}
+\end{equation}
+これはMori--Mukai 2.33の既知のtoric LG多項式である。
+Doran, Harder, Katzarkov, Ovcharenko, Przyjalkowski
+\cite[\S5.2, Appendix B.33]{DHKOP25}の多項式
+$x+y+z+x/z+1/(xy)$とは$x=(ab)^{-1},y=a$で一致する。
+従ってK3コンパクト化の存在とDolgachev--Nikulin型の格子比較を
+新規な結果と主張しない。本書で明示するのは、
+この特定の\emph{開}ファイバーの19成分境界、
+整数ホモロジー、トーラスchartとの相違、および相対比較用の代数模型である。
+これらの計算自体の初出性も未確定である。
+
+\begin{remark}[格子表示の採用範囲]
+\cite[Appendix B.33]{DHKOP25}の判別形式は本書の計算と一致する。
+同文献v2の\S5.2には
+$E_8(-1)^{\oplus2}\oplus\left(\begin{smallmatrix}0&3\\3&4\end{smallmatrix}\right)$
+という表示もあるが、この表示の判別形式とAppendix B.33の表示は
+そのままでは一致しない。第\ref{sec:lattice}節で直接計算した形式を用い、
+この直交分解を引用して結論を補強することはしない。
+\end{remark}
+
+Hacking--Keating\cite[Theorems 2.22, 2.52]{HK25}は$D$の境界鏡を与える。
+$H^2(D;\Z)$のsplit性と適用仮定の証明は現行の
+\path{research/notes.md}「境界の整数split MHS」にある。
+本書の計算からそのWeinstein鏡と$F_s$の同定を推論することはしない。
+
+\section{四次曲面コンパクト化と境界}
+\label{sec:compactification}
+\begin{lemma}[六つの臨界点と臨界値]
+\label{lem:critical}
+$W$の臨界点は六つで、全てMorseである。臨界値集合は
+\[
+ \Sigma=\{s:P_+(s)P_-(s)=0\},\qquad
+ P_\pm(s)=s^3+s^2\mp18s-(27\pm16)
+\]
+であり、六つの値は相異なる。
+\end{lemma}
+\begin{proof}
+$q=abc-1$と置けば$\partial_aW=1-bc/q^2$および対称な二式を得る。
+従って臨界点では$a=b=c=t\ne0$、$(t^3-1)^2=t^2$。
+$\epsilon=\pm1$に対して$t^3-\epsilon t-1=0$、臨界値は$s=3t+\epsilon/t$となる。
+二つの$t$の三次式の判別式は$-23,-31$で共通根はない。
+Hessianの固有値は
+\[
+ \frac{t}{(t^3-1)^2}\quad\text{(重複度2)},\qquad
+ \frac{2t(2t^3+1)}{(t^3-1)^3}.
+\]
+最後の式が零なら$t^3=-1/2$, $t^2=9/4$が必要となり矛盾する。
+臨界値の消去は
+\[
+ \operatorname{Res}_t(t^3-\epsilon t-1,st-3t^2-\epsilon)=P_\epsilon(s)
+\]
+を与える。$P_+,P_-$の判別式は$-23^3,-31^3$、相互のresultantは
+$1255616$なので、六つの臨界値も相異なる。
+\end{proof}
+
+\begin{proposition}[19成分の境界を持つK3]
+\label{prop:k3-boundary}
+$s\notin\Sigma$とする。$\ell=a+b+c-sd$と置いた四次曲面
+\begin{equation}
+ Q_s:\quad (abc-d^3)\ell+d^4=0\quad\subset\PP^3_{[a:b:c:d]}
+ \label{eq:quartic}
+\end{equation}
+は無限遠に$3A_2+3A_3$だけを持つ正規曲面である。
+最小解消$\pi:S_s\to Q_s$はK3であり、$F_s=S_s\setminus B$。
+ここで$B$は19本の$(-2)$曲線からなるreduced SNC因子で、21節点を持つ。
+双対グラフは四直線の$K_4$の三辺を各二頂点、残る三辺を各三頂点で細分したもの。
+さらに
+\[
+ B=\pi^*\{d=0\},\quad B^2=4,\quad
+ b_1(\Delta(B))=3,\quad e(B)=17,\quad e(F_s)=7.
+\]
+\end{proposition}
+\begin{proof}
+$d=1$では式\eqref{eq:quartic}から$abc\ne1$が従い、開部分は正確に$F_s$となる。
+$d=0$では四直線$L_a,L_b,L_c,L_\ell$が現れ、三重点はない。
+$L_a\cap L_b$の$c=1$ chartでは$\ell$がunitであり、
+式は$ab=d^3(1-d/\ell)$となる。
+$s$を保つ局所解析座標$w=d(1-d/\ell)^{1/3}$を取れば$ab=w^3$。
+従って座標三直線相互の三交点は$A_2$である。
+$L_a\cap L_\ell$の$b=1$ chartでは、
+$x=ac-d^3$, $y=-\ell$, $w=d$が局所座標となり、式は$xy=w^4$。
+残る三交点は$A_3$である。
+境界の他の点は偏微分から滑らかで、正則値のaffine部分も滑らかである。
+可約hypersurfaceなら成分間の交叉曲線が特異となるから、孤立特異点しかない
+$Q_s$は既約・被約であり、Serreの条件から正規である。
+
+quarticの随伴とhypersurface完全列から$\omega_{Q_s}=\OO$、$H^1(\OO_{Q_s})=0$。
+$A_n$はrational double pointで最小解消はcrepantなので$S_s$はK3である。
+局所式$xy=w^n$の最小解消は
+\begin{equation}
+ x=u^{i+1}v^i,\quad y=u^{n-i-1}v^{n-i},\quad w=uv,
+ \qquad 0\le i\le n-1
+ \label{eq:an-chart}
+\end{equation}
+で与えられる。この式から$w$の全exceptional成分での重複度は1。
+従ってhyperplane pullbackはreducedな境界$B$そのものである。
+四本のstrict transformと$3\cdot2+3\cdot3$本のexceptionalから19成分、
+細分後の辺数は$3\cdot3+3\cdot4=21$となる。
+hyperplane classを$h$と書く。$h\cdot L_i=1$、$h\cdot E=0$で、
+グラフのvalencyはそれぞれ3、2なので、$h=B$との交叉から各平方は$-2$。
+また$h^2=4$、$e(B)=19\cdot2-21=17$、$e(S_s)=24$から結論を得る。
+\end{proof}
+
+各$A_2$ chainを$E_{ij,1},E_{ij,2}$、各$A_3$ chainを
+$E_{i\ell,1},E_{i\ell,2},E_{i\ell,3}$と書き、番号は$L_i$側から付ける。
+\begin{lemma}[追加される曲線と因子関係]
+\label{lem:divisors}
+$C_i$を$Q_s$上の直線
+\[
+ C_a=\{a=0,\ b+c=(s+1)d\}
+\]
+およびその対称な二本のstrict transformとする。
+$C_a$は$E_{a\ell,1}$の節点でない一点に横断的に交わり、
+$C_a^2=-2$である。$C_a,C_b$はaffine部分の$(0,0,s+1)$で横断的に交わる。
+Picard群において
+\begin{align}
+ h={}&3L_a+C_a+2E_{ab,1}+E_{ab,2}+2E_{ac,1}+E_{ac,2}\notag\\
+ &\hspace{15mm}+3E_{a\ell,1}+2E_{a\ell,2}+E_{a\ell,3},\label{eq:a-divisor}\\
+ h={}&4L_\ell+\sum_{i=a,b,c}(E_{i\ell,1}+2E_{i\ell,2}+3E_{i\ell,3}).
+ \label{eq:ell-divisor}
+\end{align}
+従って三つの$[C_i]$は全て$B$の成分の整数spanに属する。
+また$B_T=B\cup C_a\cup C_b$は21成分24節点のSNC因子で、
+$F_s\cap T=S_s\setminus B_T$となる。
+\end{lemma}
+\begin{proof}
+$A_3$座標では$C_a$は$x=-w^3,y=-w$である。
+式\eqref{eq:an-chart}の$n=4,i=2$では$v=-1$となり、
+該当exceptionalに一度だけ横断する。
+$a=0$のplane sectionは$3L_a+C_a$であり、
+式\eqref{eq:an-chart}による各座標のvaluationを加えれば
+式\eqref{eq:a-divisor}を得る。同様に$\ell=0$のplane sectionから
+式\eqref{eq:ell-divisor}を得る。
+式\eqref{eq:a-divisor}を$C_a$と交叉すれば$1=C_a^2+3$。
+affine交点では$dW=(1,1,1)$で、両曲線の接方向
+$(0,1,-1),(1,0,-1)$は独立である。
+二本を加えることで成分数が2、節点数が3増え、主張を得る。
+$s=-1$でも二本は横断する。三本全てを加えた場合の三重点は本書の$B_T$に関係しない。
+\end{proof}
+
+\section{境界格子と楕円fibration}
+\label{sec:lattice}
+\begin{proposition}[整数境界格子]
+\label{prop:lattice}
+$B$の成分が生成する$L\subset H^2(S_s;\Z)$はrank18、signature $(1,17)$であり、
+\[
+ \det L=-9,\qquad L^*/L\simeq\Z/9,\qquad q_L(1)=4/9\pmod{2\Z}.
+\]
+$L_a$を除く18成分は整数基底である。
+\end{proposition}
+\begin{proof}
+$h=B$と式\eqref{eq:ell-divisor}の差から一つの実際の因子関係を得る。
+四直線での係数は$(-1,-1,-1,3)$、六つの$A_2$ exceptionalでは全て$-1$、
+各$A_3$ chainでは$(0,1,2)$である。
+交叉行列の15本のexceptional blockを消去したSchur complementは
+\begin{equation}
+ \frac1{12}
+ \begin{pmatrix}1&4&4&3\\4&1&4&3\\4&4&1&3\\3&3&3&3\end{pmatrix}.
+ \label{eq:schur}
+\end{equation}
+固有値は$1,-1/4,-1/4,0$。exceptional blockは負定値だから
+元の行列はrank18、signature $(1,17,0)$である。
+上の実際の関係によりclass spanのrankも18となり、関係はこれ一つである。
+$L_a$の係数は$-1$なので残り18成分は整数基底。
+exceptional blockの行列式は$-3^3 4^3=-1728$、
+式\eqref{eq:schur}の対応する三次小行列式は$1/192$だから$\det L=-9$。
+
+判別形式も整数証明書で求められる。基底の順序を
+\[
+ \begin{gathered}
+ L_b,L_c,L_\ell,E_{ab,1},E_{ab,2},E_{ac,1},E_{ac,2},E_{bc,1},E_{bc,2},\\
+ E_{a\ell,1},E_{a\ell,2},E_{a\ell,3},E_{b\ell,1},E_{b\ell,2},E_{b\ell,3},
+ E_{c\ell,1},E_{c\ell,2},E_{c\ell,3}
+ \end{gathered}
+\]
+とし、Gram行列を$G$と書く。ベクトル
+\[
+ v=(-24,-12,36,-14,-19,-4,-8,-20,-16,9,18,27,-9,6,21,0,12,24)^t
+\]
+は$Gv=9e_4$を満たす。従って$v/9$は位数9の双対格子の元で、その平方は
+$-14/9\equiv4/9\pmod{2\Z}$。判別群の位数も9なので主張を得る。
+\end{proof}
+
+\begin{proposition}[楕円fibration]
+\label{prop:elliptic}
+unit $z=(abc-1)^{-1}=s-a-b-c$は$S_s\to\PP^1$に延長し、sectionを持つ楕円fibrationとなる。
+特異fiberは$s\ne-1$で$IV^*+I_9+I_3+4I_1$、
+$s=-1$で$IV^*+I_9+IV+3I_1$である。
+Weierstrass模型と判別式は
+\begin{align}
+ Y^2+z(s-z)XY+z^2(z+1)Y&=X^3,\label{eq:weierstrass}\\
+ \Delta&=z^8(z+1)^3R_s(z),\quad R_s(z)=z(s-z)^3-27(z+1),\label{eq:delta}\\
+ \disc_zR_s&=-3^9P_+(s)P_-(s).\label{eq:ell-disc}
+\end{align}
+\end{proposition}
+\begin{proof}
+式\eqref{eq:ell-divisor}から
+\begin{align}
+ \divi(z)&=Z-P,\notag\\
+ Z&=3L_\ell+\sum_i(E_{i\ell,2}+2E_{i\ell,3}),\notag\\
+ P&=L_a+L_b+L_c+\sum_{ij=ab,ac,bc}(E_{ij,1}+E_{ij,2}).
+ \label{eq:z-divisor}
+\end{align}
+零・極因子の支持は交わらないので、$z$は射に延長する。
+$Z$の配置・重複度は$IV^*$、$P$は$I_9$である。
+各$E_{i\ell,1}$は$Z$と交叉数1を持ち、sectionとなる。
+有限非零$z$でのfiberは
+\[
+ a+b+c=(s-z)d,\qquad abc=\frac{z+1}{z}d^3
+\]
+という平面三次曲線である。
+$p=s-z,q=(z+1)/z$としてaffine座標$x=-ab,y=a^2b$を取れば
+$y^2+pxy+qy=x^3$となる。$X=z^2x,Y=z^3y$で式\eqref{eq:weierstrass}を得る。
+$a_1=z(s-z),a_3=z^2(z+1)$のTate形の判別式
+$a_3^3(a_1^3-27a_3)$が式\eqref{eq:delta}を与える。
+式\eqref{eq:ell-disc}は四次多項式の判別式の直接計算である。
+
+$z=-1$では$C_a+C_b+C_c$が現れる。$s\ne-1$では三角形の$I_3$、
+$s=-1$では三線が異なる接線で共点となる$IV$である。
+それ以外の有限非零点の三次曲線の特異点は
+$a=b=c=(s-z)/3$に限られ、存在条件は$R_s=0$。
+二変数表示$ab(p-a-b)-q$のHessianの行列式は$p^2/3\ne0$なのでordinary nodeである。
+無限遠三点は滑らかで、唯一のordinary nodeを持つ三次曲線は既約であり、型は$I_1$となる。
+$s\notin\Sigma$では式\eqref{eq:ell-disc}より根は相異なる。
+$s=-1$では$R_{-1}=-(z+1)(z^3+2z^2+z+27)$であり、
+$z=-1$は既に$IV$に含まれ、残る$I_1$は三つ。
+これで全reducible fiberを尽くし、Euler数もそれぞれ$8+9+3+4=24$、$8+9+4+3=24$となる。
+\end{proof}
+
+\begin{theorem}[原始性]
+\label{thm:primitive}
+任意の$s\notin\Sigma$に対し、$L$は$H^2(S_s;\Z)$の原始部分格子である。
+楕円fibrationのMordell--Weil torsionは$\Z/3$である。
+\end{theorem}
+\begin{proof}
+sectionの一つをzero sectionとする。命題\ref{prop:elliptic}は全reducible fiberを
+記述しているので、full trivial latticeは
+\[
+ T_0\simeq U\oplus A_8(-1)\oplus E_6(-1)\oplus A_2(-1),
+ \qquad |\det T_0|=81.
+\]
+zero section、fiber、$0,\infty$の成分は$B$のspanに入る。
+$-1$の三成分も補題\ref{lem:divisors}より$L$に入る。
+従って$T_0\subset L$、両者のrankは18で、$[L:T_0]=\sqrt{81/9}=3$。
+Schütt--Shioda\cite[Corollary 7.2]{SS10}により、
+$\NS(S_s)$内のsaturation $T_0^{\mathrm{sat}}$について
+$T_0^{\mathrm{sat}}/T_0\simeq\mathrm{MW}_{\mathrm{tors}}$である。
+標数零でのadditive fiberへのtorsion specialization
+\cite[Lemmas 7.3, 7.8]{SS10}は
+$\mathrm{MW}_{\mathrm{tors}}\hookrightarrow G(IV^*)\simeq\Z/3$を与える。
+$T_0\subset L\subset T_0^{\mathrm{sat}}$とindex3を合わせれば$L=T_0^{\mathrm{sat}}$。
+従って$L$は$\NS(S_s)$内で原始であり、K3の$\NS$が整数$H^2$内で原始であることから結論を得る。
+\end{proof}
+
+\begin{remark}[反標準K3の格子との比較]
+元の三次元多様体の交叉数は
+$H^3=1,H^2E=0,HE^2=-1,E^3=-2$なので、
+反標準K3への$H,E$の制限のGram行列は
+\[
+ N=\begin{pmatrix}4&1\\1&-2\end{pmatrix}
+ \simeq\begin{pmatrix}0&3\\3&4\end{pmatrix}.
+\]
+後者の基底は$(H-E,H)$である。$N$の判別群は$\Z/9$、
+生成元の平方は$-4/9$で、$q_L=-q_N$となる。
+生成元を二倍すればそれぞれ$16/9,2/9$となり、
+\cite[Appendix B.33]{DHKOP25}と一致する。
+$4/9$と$-4/9$は$\Z/9$上で同型でない。実際、同型なら
+$u^2\equiv-1\pmod9$を満たすunitが必要だが、その平方は$1,4,7$のみである。
+従って第\ref{sec:scope}節で述べた\S5.2の格子表示は採用しない。
+ここでは$\rho(S_s)=18$を主張しない。特殊値でPicard数が増えても
+定理\ref{thm:primitive}と以下の開ファイバーの計算は成り立つ。
+\end{remark}
+
+\section{整数ホモロジーと混合Hodge構造}
+\label{sec:homology}
+\begin{theorem}[ファイバーの整数ホモロジー]
+\label{thm:fiber-homology}
+任意の正則値$s$について
+\[
+ \begin{array}{c|ccc}
+ &H_0(-;\Z)&H_1(-;\Z)&H_2(-;\Z)\\\hline
+ F_s&\Z&\Z&\Z^7\\
+ F_s\cap T&\Z&\Z^3&\Z^8
+ \end{array}
+\]
+であり、高次ホモロジーは零である。
+\end{theorem}
+\begin{proof}
+compact pairの双対性から$H_k(S_s,F_s;\Z)\simeq H^{4-k}(B;\Z)$を得る。
+長完全列の一部は
+\[
+ H_2(S_s;\Z)\longrightarrow\Z^{19}
+ \longrightarrow H_1(F_s;\Z)\longrightarrow0
+\]
+で、最初の写像は19成分との交叉写像である。
+K3格子のunimodularityと$L$の原始性から$H_2(S_s;\Z)\to L^*$は全射。
+成分群$\Z^{19}\to L$の核は一つの原始関係だから、双対列の余核は$\Z$である。
+また$H^1(B;\Z)=\Z^3$、$H_3(S_s;\Z)=0$より
+\[
+ 0\longrightarrow\Z^3\longrightarrow H_2(F_s;\Z)
+ \longrightarrow\ker\bigl(H_2(S_s;\Z)\to\Z^{19}\bigr)\longrightarrow0.
+\]
+右端はrank $22-18=4$の自由群なので$H_2(F_s)=\Z^7$。
+$H_4(S_s)\to H_4(S_s,F_s)=H^0(B)$は連結境界上の定数1への同型であり、
+同じ列から$H_4(F_s)=H_3(F_s)=0$となる。
+
+$B_T$の21成分は同じ原始格子$L$を生成する。
+そのグラフの第一Betti数は$24-21+1=4$なので、同じ議論が
+$H_1(F_s\cap T)=\Z^{21-18}$、$H_2(F_s\cap T)=\Z^{4+(22-18)}$を与える。
+\end{proof}
+
+\begin{corollary}[Hodgeの重み別記述]
+\label{cor:hodge}
+$H^1(F_s;\Q)=\Q(-1)$であり、
+\begin{align*}
+ \operatorname{Gr}^W_2H^2(F_s;\Q)&=H^2(S_s;\Q)/L_\Q,\\
+ \operatorname{Gr}^W_3H^2(F_s;\Q)&=0,\qquad
+ \operatorname{Gr}^W_4H^2(F_s;\Q)=\Q(-2)^3.
+\end{align*}
+weight2部分のHodge数は$(h^{2,0},h^{1,1},h^{0,2})=(1,2,1)$である。
+さらに
+$E_c(F_s;u,v)=3+u^2+v^2+uv+u^2v^2$。
+\end{corollary}
+\begin{proof}
+SNC補空間のGysinスペクトル系列で、$H^1$は成分群の一つの関係に
+Tate twist $(-1)$を施したものとなる。
+$H^2$のweight2は成分類のGysin像による商、weight3は各有理成分の$H^1$から来るので零、
+weight4は双対グラフのcycle空間にtwist $(-2)$を施したものである。
+$L$はrank18の$(1,1)$類なのでK3のHodge数から主張の数値を得る。
+$E_c(S_s)=1+u^2+v^2+20uv+u^2v^2$と
+$E_c(B)=19(1+uv)-21$の差が最後の式である。
+\end{proof}
+この系はassociated gradedの記述であり、混合Hodge構造の拡大の分裂は主張しない。
+
+\section{族の位相と相対コホモロジー比較}
+\label{sec:relative-topology}
+\begin{proposition}[有限の追加分岐値の排除]
+\label{prop:no-finite-infinity}
+$W:M\to\A^1$は$\A^1\setminus\Sigma$上で$C^\infty$局所自明なfiber bundleである。
+有限基底上での位相変化は、六つの内部Morse臨界点だけで生じる。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:quartic}を$\PP^3\times\A^1_s$内のprojective族として取る。
+無限遠の六つの特異点は互いに交わらないsectionであり、
+命題\ref{prop:k3-boundary}の局所式は$s$を保つ座標で一様である。
+各$A_2$は特異sectionの一回の相対blowupで、各$A_3$は一回後に残る
+$A_1$ sectionのblowupで解消する。
+これらはprojective操作であり、開部分$M$には変更を加えない。
+解消後の境界はrelative SNCで、全strataが基底へsubmersionとなる。
+正則値上で得られるproper smooth pairに対し、
+境界の全strataに接するhorizontal vector fieldを局所積座標で取り、
+partition of unityで貼る。propernessにより有限長の基底path上でflowは完備である。
+それは境界とその補集合を保つので、pairのEhresmannの議論が結論を与える。
+\end{proof}
+
+\begin{theorem}[相対整数コホモロジーの不変性]
+\label{thm:relative-comparison}
+包含$T\hookrightarrow M$は任意の正則値$s$について
+\begin{equation}
+ H^k(M,F_s;\Z)\xrightarrow{\ \sim\ }
+ H^k(T,F_s\cap T;\Z)
+ \label{eq:relative-iso}
+\end{equation}
+を誘導する。これは整数mixed Hodge構造と正則値集合上のmonodromyに整合する。
+\end{theorem}
+\begin{proof}
+$A=\{a=0\}$と$B'=\{b=0\}$を順番に除く。
+$w=b+c-1$を用いれば
+$(A,A\cap F_s)\simeq(\A^1_b\times\A^1_w,\A^1_b\times\{s\})$で、
+相対コホモロジーは零である。$F_s$は$A$と横断するので相対Gysin列
+\begin{align*}
+ \cdots\to H^{k-2}(A,A\cap F_s)(-1)&\to H^k(M,F_s)\\
+ &\to H^k(M\setminus A,F_s\setminus A)
+ \to H^{k-1}(A,A\cap F_s)(-1)\to\cdots
+\end{align*}
+の中央のrestrictionは同型になる。
+次に$(B'\setminus A,(B'\setminus A)\cap F_s)$は
+$(\mathbb G_{m,a}\times\A^1_w,\mathbb G_{m,a}\times\{s\})$に同型だから同じ議論を適用できる。
+全ての写像は代数的でありmixed Hodge構造に整合する。
+同じ構成は正則値の小開集合上で自然に行えるので局所系としても可換である。
+\end{proof}
+
+\begin{corollary}[六つの消滅サイクルの原始関係]
+\label{cor:vanishing-relation}
+$M$は正則fiberに六つの実3-cellを付けたhomotopy typeを持つ。
+消滅サイクルの境界写像について整数完全列
+\begin{equation}
+ 0\longrightarrow\Z\longrightarrow\Z^6
+ \xrightarrow{\partial}\Z^7\longrightarrow\Z^2\longrightarrow0
+ \label{eq:vanishing-sequence}
+\end{equation}
+を得る。従って六つの消滅サイクルはrank5の原始部分群を生成し、
+ただ一つの原始整数関係を持つ。
+\end{corollary}
+\begin{proof}
+六臨界値を含む閉円板の外は、命題\ref{prop:no-finite-infinity}の
+境界に接する完全な平行移動により径方向にretractできる。
+円板内で正則基点から臨界値への互いに交わらないvanishing pathsを選ぶ。
+経路の外ではfiber bundleの自明化、端点では複素三変数のMorse局所模型を用いると、
+fiberに六つの実3-cellを付ける通常の位相的Lefschetz記述を得る。
+一方、$\{abc=1\}\simeq\Gm^2$を$\A^3$から除くGysin列より
+\[
+ H^0(M)=\Z,\quad H^1(M)=\Z,\quad H^2(M)=\Z^2,\quad H^3(M)=\Z
+\]
+で他は零、torsionはない。組$(M,F_s)$のホモロジー列と
+定理\ref{thm:fiber-homology}が式\eqref{eq:vanishing-sequence}を与える。
+両端の余核が自由なので、関係と像の原始性も従う。
+\end{proof}
+この系は個々のサイクル、関係の係数、Floer積を決定していない。
+
+\begin{proposition}[補われる二直線のresidue]
+\label{prop:residue}
+整数コホモロジーに完全列
+\begin{align*}
+ 0&\to H^1(F_s)\to H^1(F_s\cap T)\to\Z^2\to0,\\
+ 0&\to H^2(F_s)\to H^2(F_s\cap T)\to\Z\to0
+\end{align*}
+がある。最初のresidueは$a,b$のwinding classesで、最後のresidueは
+$[d\log a/(2\pi i)]\smile[d\log b/(2\pi i)]$でsplitできる。
+\end{proposition}
+\begin{proof}
+$E_s=(C_a\cup C_b)\cap F_s$は二本のaffine lineが一点で横断する曲線である。
+supports付き双対性から$H^2_{E_s}(F_s)=\Z^2$、$H^3_{E_s}(F_s)=\Z$で、他は零。
+交点では$(a,b)$がfiberの座標になるため、各windingの留数は成分ごとに1、
+二つの積のdouble residueも1である。localization列から結論を得る。
+\end{proof}
+ここで得たsplitは加法的なもので、全cup環のsplitを意味しない。
+
+\begin{remark}[相対群のHodge構造]
+$H^k(M,F_s)=0$ ($k\ne3$)、$H^3(M,F_s;\Z)=\Z^6$である。
+Gysin列から$H^2(M;\Q)=\Q(-2)^2$, $H^3(M;\Q)=\Q(-3)$。
+系\ref{cor:hodge}と組の長完全列のstrictnessから
+\begin{align*}
+ \operatorname{Gr}^W_2H^3(M,F_s)&=H^2(S_s;\Q)/L_\Q,\\
+ \operatorname{Gr}^W_4H^3(M,F_s)&=\Q(-2),\qquad
+ \operatorname{Gr}^W_6H^3(M,F_s)=\Q(-3).
+\end{align*}
+定理\ref{thm:relative-comparison}はトーラス模型にもこの同じMHSを与える。
+この記述も重み別であり、拡大のsplitを主張しない。
+\end{remark}
+
+\section{自然な包含に対するLiouville比較の障害}
+\label{sec:liouville-obstacle}
+\begin{proposition}
+\label{prop:liouville-obstacle}
+$T$に標準のtoric primitive
+\[
+ \lambda_T=\log|a|\,d\arg a+\log|b|\,d\arg b+\log|z|\,d\arg z
+\]
+を取る。自然な包含$T\hookrightarrow M$は、このprimitiveと
+$M$上のsmooth primitiveの間でexact Liouville inclusionにはならない。
+また$F_s$には、境界が$F_s\cap T$にあり内部が追加因子と交わる小さなholomorphic diskがある。
+\end{proposition}
+\begin{proof}
+$(0,1,s)\in F_s$では$\partial_cW=1$なので、陰関数定理により
+$u(w)=(w,1,c_s(w))$, $c_s(0)=s$というholomorphic diskがある。
+$|w|=\varepsilon$の像を$\gamma_\varepsilon$とすれば、
+$z=(wc_s(w)-1)^{-1}=-1+O(w)$だから
+\[
+ \int_{\gamma_\varepsilon}\lambda_T
+ =2\pi\log\varepsilon+O(\varepsilon^2)\longrightarrow-\infty.
+\]
+一方、$M$上のsmooth 1-form $\lambda$ではStokesにより
+$\int_{\gamma_\varepsilon}\lambda
+=\int_{|w|\le\varepsilon}u^*d\lambda=O(\varepsilon^2)$。
+差がexactなら両積分は一致すべきなので矛盾する。
+\end{proof}
+この命題は適切なtruncation・deformation・別のsector embeddingの不存在や、
+Fukaya--Seidel圏の非同値を主張しない。
+位相的局所自明性に加え、fiberwise exhaustionとconvex endの構成が必要である。
+例えばFukaya--Seidel--Smith\cite[Lemma 2, Remark 18]{FSS08}の
+ample pencilの仮定は、horizontal boundaryを持つ今回のgraph compactificationでは
+そのままでは確認されていない。
+境界が正係数のrelative ample divisorを支えることを用いる方向はあるが、
+得られるcompact exact Lefschetz coreと既知open HMSのLiouville模型との比較を未完成として残す。
+
+\section{Hacking--Keating境界鏡の整数ホモロジー}
+\label{sec:hk-homology}
+\begin{proposition}
+\label{prop:hk-homology}
+指定境界$D$に対する\cite[\S2.3.4]{HK25}のWeinstein鏡$F_D$は
+$H_0(F_D;\Z)=\Z$, $H_1(F_D;\Z)=\Z$, $H_2(F_D;\Z)=\Z^7$を持ち、
+高次ホモロジーは零である。
+\end{proposition}
+\begin{proof}
+四成分のtoric modelは全て$\PP^2$であり、$D_1,D_2,D_3$には
+それぞれ$D_i\cap D_0$上のinternal blowupが一つある。
+\cite[\S2.3.4, (1)--(4)]{HK25}のhandlebodyは四つの$T^2$から出発し、
+六二重曲線についてannulus handle（1-handleと2-handle）、
+四三重点について2-handle、三internal blowupについて2-handleを付ける。
+従ってcell groupsは
+\[
+ C_0=\Z^4,\quad C_1=\Z^8\oplus\Z^6,\quad
+ C_2=\Z^4\oplus\Z^6\oplus\Z^4\oplus\Z^3.
+\]
+$d_1$は六つのedgeに関する四面体graphのincidenceでrank3。
+四つのtorusの2-cellの境界はcommutatorなのでabelianizationでは零となる。
+annulusの2-cellは両端の境界circleを同一視する。
+\cite[Lemma 2.19]{HK25}の$z\mapsto z^{-1}$による同定と
+\S2.3.4 (2)の相対向きに従い、これを$x_{ij}=-x_{ji}$と表す。
+各$\PP^2$ fanの三rayの和が零という関係は
+\begin{align*}
+ x_{01}+x_{02}+x_{03}&=0,& -x_{01}+x_{12}+x_{13}&=0,\\
+ -x_{02}-x_{12}+x_{23}&=0,& -x_{03}-x_{13}-x_{23}&=0.
+\end{align*}
+この整数presentationの商は自由rank3である。
+さらに三つのinternal blowupの2-handleが$x_{01},x_{02},x_{03}$を零にする。
+第一の関係によりその一つは従属であり、残る商は
+$x_{12}$で自由に生成され、$x_{13}=-x_{12},x_{23}=x_{12}$となる。
+
+base graphの三つのcycleは四faceの境界で原始的に消える。
+faceのattaching wordに余分なfiber windingがないのは、
+\cite[\S2.3.4 (3), (4)]{HK25}のsection $L_0$に沿って
+基点とedge pathを選べ、faceのcoreとともに$L_0\simeq S^2$が閉じるためである。
+以上から$d_2$のlocal-torus部分はrank7、face部分はrank3で、全体のrankは10。
+整数presentationにtorsionはなく、$H_1=\Z$、
+$H_2=\ker d_2\simeq\Z^{17-10}$となる。2次元CW模型なので高次は零である。
+\end{proof}
+これはHKの明示的構成を入力とする整数chain計算である。
+定理\ref{thm:fiber-homology}との一致から$F_s\simeq F_D$の
+Weinstein同型やhomotopy同値までは結論しない。
+
+\section{toric境界から指定境界へのpencil}
+\label{sec:pencil}
+次にB側の変更そのものを一つの式で表す。
+$y_0=x_0$, $y_1=x_1+x_2+x_3$, $y_2=x_2$, $y_3=x_3$とすれば、
+吹き上げ中心は$\{y_0=y_1=0\}$である。
+中心を通る平面のpencilは射$p:V\to\PP^1$に延長し、
+quotientの規約で
+\begin{equation}
+ V\simeq\PP_{\PP^1}(\OO^{\oplus2}\oplus\OO(1)),
+ \quad H=\OO_p(1),\quad F=p^*\OO_{\PP^1}(1),
+ \quad E=H-F,\quad -K_V=3H+F
+ \label{eq:projective-bundle}
+\end{equation}
+となる。Cox座標を$u,v,e,y,z$とし、次数を
+\[
+ \deg u=\deg v=F,\quad \deg e=H-F,
+ \quad\deg y=\deg z=H
+\]
+と取る。吹き下げは$[y_0:y_1:y_2:y_3]=[eu:ev:y:z]$である。
+この節のCox座標$z$は、K3上の楕円基底座標$z$と別の座標である。
+
+\begin{proposition}[境界の明示的な変形]
+\label{prop:boundary-pencil}
+$\tau\in\A^1$に対して
+\begin{equation}
+ s_\tau=u y z\bigl(ev-\tau(y+z)\bigr),\qquad
+ D_\tau=\{s_\tau=0\}\subset V
+ \label{eq:boundary-pencil}
+\end{equation}
+と置く。これは$|-K_V|$内のflatな因子族である。
+$D_0$は$V$の五成分toric境界、$\tau\ne0$では$(V,D_\tau)\simeq(V,D)$。
+動く成分$\{ev=\tau(y+z)\}$の全空間は、
+$\tau=0$の一つの点でordinary double pointを持ち、
+その局所方程式は$ev=\tau h$である。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:boundary-pencil}の次数は$F+H+H+H=3H+F$である。
+各$s_\tau$は非零切断なのでrelative effective Cartier divisorを定め、
+その各fiberもCartierであることから基底上flatである。
+$\tau=0$では$u,v,e,y,z$の積となり、五つのtoric因子の和に一致する。
+$\tau=1$では元の四座標平面のstrict transformがそれぞれ
+$u=0$, $ev-y-z=0$, $y=0$, $z=0$となる。
+$\tau\ne0$に対する$e$の定数倍によるtoric自己同型で$\tau=1$に移せる。
+動く平面は中心と一点で交わるため、そのstrict transformは$\mathbb F_1$である。
+特殊fiberでは$\{v=0\}\simeq\PP^2$と例外因子
+$\{e=0\}\simeq\PP^1\times\PP^1$に分かれる。
+
+その交叉は中心のコピーである。$h=y+z$の制限はこの$\PP^1$上で
+ただ一つの単純零点を持ち、その点では$yz\ne0$である。
+その近傍で$e,v,h$を局所座標とすれば全空間の式は$ev-\tau h=0$。
+四変数で非退化な二次形式なのでordinary double pointである。
+それ以外の交叉点では$h$がunitとなり、通常のnormal crossingの平滑化となる。
+ここで記述したのは動く一成分の全空間であり、
+固定された他成分との交叉を含む全境界族の特異点がこの一点だけとは主張しない。
+\end{proof}
+
+\begin{corollary}[開部分の変化]
+\label{cor:open-pencil}
+$U_\tau=V\setminus D_\tau$は
+\[
+ U_\tau\simeq
+ \{(e,v,x)\in\A^2\times\Gm:ev-\tau(x+1)\ne0\}
+\]
+と表される。$U_0\simeq\Gm^3$であり、$\tau\ne0$なら
+$U_\tau\simeq\{e'v=1+x+y'\}\subset\A^2\times\Gm^2$である。
+\end{corollary}
+\begin{proof}
+$u,y,z$は非零なのでCoxの二つの作用で$u=z=1$とし、$x=y\ne0$と置く。
+$y'=\bigl(ev-\tau(x+1)\bigr)/\tau$、$e'=e/\tau$が非零$\tau$での同型を与える。
+$\tau=0$では$e,v,x$が全て非零である。
+\end{proof}
+
+従って比較対象は、固定ambient $V$内の具体的な境界変形である。
+ただし補空間の族はproperではなく、$\tau=0$を通る位相的自明性や
+exact symplectic deformationをこの式から主張しない。
+局所式$ev=\tau h$のsurgeryと鏡側の部分コンパクト化の対応が、
+今後比較すべき具体的な箇所となる。
+
+\section{境界のperfect圏を表すdg代数}
+\label{sec:dg}
+ここではFukaya側と比較するため、B側の生成元と構造を固定する。
+
+\begin{proposition}[六つの直線束によるtilting]
+\label{prop:tilting}
+式\eqref{eq:projective-bundle}の記法で
+\[
+ (L_1,\ldots,L_6)=
+ (\OO,\OO(F),\OO(H),\OO(H+F),\OO(2H),\OO(2H+F))
+\]
+は$V$のfull strong exceptional collectionである。
+$T_V=\bigoplus_{i=1}^6L_i$, $A=\End_V(T_V)$と置くと、
+\begin{equation}
+ \bigl(\dim\Hom_V(L_i,L_j)\bigr)_{i,j}=
+ \begin{pmatrix}
+ 1&2&4&7&10&16\\
+ 0&1&1&4&4&10\\
+ 0&0&1&2&4&7\\
+ 0&0&0&1&1&4\\
+ 0&0&0&0&1&2\\
+ 0&0&0&0&0&1
+ \end{pmatrix},\qquad \dim A=84.
+ \label{eq:hom-matrix}
+\end{equation}
+$A$の各Hom空間はCox環の対応する次数の成分、合成は多項式の積である。
+\end{proposition}
+\begin{proof}
+$k\ge0$について
+\[
+ p_*\OO(kH)=\operatorname{Sym}^k(\OO^{\oplus2}\oplus\OO(1))
+ =\bigoplus_{q=0}^k\OO(q)^{\oplus(k-q+1)},\qquad
+ R^{>0}p_*\OO(kH)=0.
+\]
+$k=-1,-2$では$R^rp_*\OO(kH)=0$ ($r\ge0$)である。
+二つの直線束の差の$F$係数は$\delta=-1,0,1$だから、
+$k\ge0$のとき$q+\delta\ge-1$であり、$\PP^1$上の$H^1$は消滅する。
+順序を逆にしたHomは$k=-1,-2$または$(k,\delta)=(0,-1)$に帰着して消滅する。
+これでstrong性とexceptional性を得る。
+full性はOrlovの射影束公式\cite[Theorem 2.6]{Orlov93}と
+$\PP^1$の$(\OO,\OO(1))$のfull性から従う。
+Hom次元は
+$\sum_{q=0}^k(k-q+1)\max(q+\delta+1,0)$であり、
+式\eqref{eq:hom-matrix}となる。
+\end{proof}
+
+\begin{proposition}[boundary Koszul模型]
+\label{prop:boundary-dg}
+$i_\tau:D_\tau\hookrightarrow V$, $T_\tau=i_\tau^*T_V$と置く。
+$T_\tau$は$\Perf(D_\tau)$のclassical generatorである。
+そのdg endomorphism代数$B_\tau=\RHom_{D_\tau}(T_\tau,T_\tau)$は
+\begin{equation}
+ R\Gamma\left(V,\mathcal End(T_V)\otimes
+       (\OO_V\oplus K_V[1],\ d\epsilon=s_\tau,\ \epsilon^2=0)\right)
+ \label{eq:boundary-dg}
+\end{equation}
+で表される。ここで局所記号$\epsilon$は$K_V$の次数$-1$の生成元である。
+コホモロジー代数は全ての$\tau$について
+\begin{equation}
+ H^0(B_\tau)=A,\quad H^2(B_\tau)=A^\vee,
+ \quad H^j(B_\tau)=0\ (j\ne0,2),
+ \qquad H^*(B_\tau)=A\ltimes A^\vee[-2]
+ \label{eq:boundary-ext}
+\end{equation}
+となる。最後の右辺は標準の双対bimoduleによるgraded trivial extensionである。
+\end{proposition}
+\begin{proof}
+まず$T_V$は$D_{\mathrm{qc}}(V)$のcompact generatorでもある。
+$Q\in D_{\mathrm{qc}}(D_\tau)$が全ての$T_\tau[j]$に右直交するなら、随伴により
+$R\Hom_V(T_V,i_{\tau*}Q)=0$なので$i_{\tau*}Q=0$、従って$Q=0$である。
+$T_\tau$はvector bundleだからcompactである。
+compact objectとperfect complexの一致およびcompact generation
+\cite[Theorems 2.1.2, 3.1.1]{BvdB03}から、$T_\tau$は$\Perf(D_\tau)$を生成する。
+
+$s_\tau$はnonzerodivisorなのでKoszul dg代数
+$(\OO_V\oplus K_V[1],d\epsilon=s_\tau)$は$i_{\tau*}\OO_{D_\tau}$のresolutionである。
+$T_V$は局所自由だから、これに$\mathcal End(T_V)$をtensorして
+乗法付きのČech resolutionで大域切断を取ると式\eqref{eq:boundary-dg}を得る。
+tilting性から$H^{>0}(V,\mathcal End(T_V))=0$。
+三次元のSerre双対とtrace pairingから
+\[
+ H^j(V,\mathcal End(T_V)\otimes K_V)
+ =\begin{cases}A^\vee&j=3,\\0&j\ne3.\end{cases}
+\]
+Koszulの長完全列より式\eqref{eq:boundary-ext}の各群を得る。
+次数零の積は$A$の合成、次数二への左右の作用はtrace双対である。
+二つの次数二元の積は次数四が零なので消える。
+\end{proof}
+
+\begin{remark}[higher productsを残す必要]
+式\eqref{eq:boundary-ext}のgraded代数だけでは$D_0$と$D_1$を区別できない。
+式\eqref{eq:boundary-dg}の微分には$s_\tau$が残っているため、
+両者のdg代数の同一性やformalityを結論してはならない。
+minimal $A_\infty$模型では次数から奇数番目の$m_k$は零であり、
+$m_2$以外に最初に可能なのは$m_4$である。
+$m_4$の非零性や値、その後の全higher productsは本書では計算していない。
+また本模型は$\Perf(D_\tau)$の模型であり、特異境界の
+$\Coh(D_\tau)=D^b_{\mathrm{coh}}(D_\tau)$全体をperfect modulesだけで置換しない。
+\end{remark}
+
+\begin{proposition}[比較すべきboundary twist]
+\label{prop:twist}
+$E'\in\Perf(V)$について、自然な三角
+\[
+ i_{\tau*}i_\tau^!E'\longrightarrow E'\longrightarrow E'(D_\tau)
+\]
+がある。従ってcounitのconeは$-\otimes\OO_V(3H+F)$である。
+\end{proposition}
+\begin{proof}
+Cartier埋込みに対して
+$i_\tau^!E'=i_\tau^*E'\otimes\OO_{D_\tau}(D_\tau)[-1]$である。
+$0\to\OO_V\to\OO_V(D_\tau)\to i_{\tau*}\OO_{D_\tau}(D_\tau)\to0$
+を$E'$とtensorして三角を回転すればよい。
+\end{proof}
+これはB側の恒等式であり、$W$のsymplectic monodromyとの同定を含まない。
+
+\section{相対HMSへ残る比較}
+\label{sec:remaining}
+今回の幾何計算により$W$の有限基底方向の位相的挙動と、
+比較対象のB側dg代数が具体化した。
+次の目標は$F_s$に適合するexact/Liouville構造を選び、
+Hacking--Keatingの境界鏡$F_D$とのWeinstein比較を与えることである。
+$F_D$との整数ホモロジーの一致はその整合性検査であり、
+Weinstein同型の十分条件ではない。
+判別形式について比較したのは$S_s$の境界格子と元の$V$の反標準K3の格子であり、
+$F_D$側の交叉格子を別途計算して同定したとは主張しない。
+
+さらに$W$をstopped/sectorial模型として扱うには、
+平行移動・collar・grading・無限遠でのFloer曲線の制御を確認する。
+六つのMorse臨界点と位相的局所自明性だけで、
+六つのthimbleのFukaya--Seidel生成や$\mathcal W(M,\mathfrak f_D)\simeq\Coh(V)$
+を証明したことにはならない。
+生成元を選べた段階で式\eqref{eq:hom-matrix}のHomと合成を比較し、
+境界側では式\eqref{eq:boundary-dg}のhigher productsを保持して
+cup--$i_*$および命題\ref{prop:twist}の対応を調べる。
+全strataの自然性と、複数部品の実際のsectorial貼り合わせはさらに必要である。
+
+\section{検算と再生成}
+\label{sec:verification}
+一般の主張は本文の証明と明記した既知入力に依存する。
+\path{verification/verify_relative_threefold_model.py}は、
+境界のGram行列・Schur complement・判別形式、
+Weierstrass判別式と六つの臨界値の消去、
+六直線束のHom次元を有理数・整数・多項式の厳密演算で検算する。
+これはFloer曲線の計算や形式証明器による検証ではない。
+repo直下から
+\begin{verbatim}
+python3 verification/run_checks.py --suite relative_model
+latexmk -norc -r .latexmkrc research/relative-threefold-model.tex
+\end{verbatim}
+を実行する。PDFとSyncTeXは\path{build/}に生成しGitでは追跡しない。
+
+\begin{thebibliography}{99}
+\bibitem{AS21} M. Abouzaid and Z. Sylvan,
+\emph{Homological mirror symmetry for local SYZ singularities},
+\href{https://arxiv.org/abs/2107.05068}{arXiv:2107.05068}, Theorem 1.2.
+\bibitem{Arguz22} H. Argüz,
+\emph{Equations of mirrors to log Calabi--Yau pairs via the heart of canonical wall structures},
+Math. Proc. Cambridge Philos. Soc. \textbf{175} (2023), 381--421,
+\href{https://arxiv.org/abs/2109.08664v3}{arXiv:2109.08664v3}.
+\bibitem{Gam21} B. Gammage,
+\emph{Local mirror symmetry via SYZ},
+\href{https://arxiv.org/abs/2105.12863v2}{arXiv:2105.12863v2}, Theorem 1.2.
+\bibitem{GamCorr26} B. Gammage,
+Corrigendum, \href{https://doi.org/10.1112/blms.70463}{doi:10.1112/blms.70463}, 2026.
+\bibitem{HK25} P. Hacking and A. Keating,
+\emph{Homological mirror symmetry for projective K3 surfaces},
+\href{https://arxiv.org/abs/2503.05680}{arXiv:2503.05680}, \S2.
+\bibitem{DHKOP25} C. Doran, A. Harder, L. Katzarkov, M. Ovcharenko and V. Przyjalkowski,
+\emph{Modularity of Landau--Ginzburg models},
+Proc. Steklov Inst. Math. \textbf{328} (2025), 157--295,
+\href{https://doi.org/10.1134/S008154382501002X}{doi:10.1134/S008154382501002X};
+\href{https://arxiv.org/html/2307.15607v2}{arXiv:2307.15607v2}, \S5.2, Appendix B.33.
+\bibitem{SS10} M. Schütt and T. Shioda,
+\emph{Elliptic surfaces},
+\href{https://arxiv.org/abs/0907.0298v3}{arXiv:0907.0298v3},
+Corollary 7.2, Lemmas 7.3, 7.8.
+\bibitem{FSS08} K. Fukaya, P. Seidel and I. Smith,
+\emph{Exact Lagrangian submanifolds in simply-connected cotangent bundles},
+Invent. Math. \textbf{172} (2008), 1--27,
+\href{https://doi.org/10.1007/s00222-007-0092-8}{doi:10.1007/s00222-007-0092-8},
+Lemma 2, Remark 18.
+\bibitem{Orlov93} D. Orlov,
+\emph{Projective bundles, monoidal transformations, and derived categories of coherent sheaves},
+Russian Acad. Sci. Izv. Math. \textbf{41} (1993), 133--141,
+\href{https://doi.org/10.1070/IM1993v041n01ABEH002182}{doi:10.1070/IM1993v041n01ABEH002182}, Theorem 2.6.
+\bibitem{BvdB03} A. Bondal and M. Van den Bergh,
+\emph{Generators and representability of functors in commutative and noncommutative geometry},
+Mosc. Math. J. \textbf{3} (2003), 1--36,
+\href{https://arxiv.org/abs/math/0204218}{arXiv:math/0204218},
+Theorems 2.1.2, 3.1.1, 3.1.7.
+\end{thebibliography}
+\end{document}

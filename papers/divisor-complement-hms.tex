@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.4}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.5}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.4}
+\date{2026年12月12日\quad 研究草稿 v0.5}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -53,7 +53,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.4）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.5）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -85,6 +85,10 @@ log Calabi--Yau三次元対の相対HMSと、その境界関手を保つ貼り�
 Ganatra--Sheridan \cite[Introduction]{GaSh25}とその前提文献による解消を考慮する。
 一次資料の版・定理・適用限界は\path{research/literature-review.md}に整理する。
 具体的な三次元の鏡模型は別稿\cite{CompanionII}に保持する。
+最初の相対三次元模型については、研究ノート\cite{RelativeModel}で
+正則fiberのK3コンパクト化、原始境界格子と整数ホモロジー、
+相対MHSのtorus-to-open比較、境界pencilとKoszul dg模型を具体化する。
+これは幾何的・関手的な相対HMSの証明とは区別し、本稿の独立した不変量の証明の入力には用いない。
 
 本稿の独立した役割は、こうしたHMS構成を検証するために、
 圏が保持するコンパクト化・偏極の情報を調べることである。
@@ -275,5 +279,9 @@ Publ. Math. IH\'ES \textbf{40} (1971), 5--57,
 \emph{五次鏡の整数生成と相対HMS：分岐変形・高次巡回作用・自然座標},
 本研究の論文III, 2026年12月12日, 再開稿 v0.1.
 \path{papers/integral-mirror.tex}.
+\bibitem{RelativeModel}
+\emph{最初の三次元相対鏡模型：K3開ファイバー・整数境界格子・境界変形のdg模型},
+本研究の研究ノート, 2026年12月12日, v0.5.
+\path{research/relative-threefold-model.tex}.
 \end{thebibliography}
 \end{document}

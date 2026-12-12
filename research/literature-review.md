@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.4
+2026-12-12 / v0.5
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -93,6 +93,20 @@ Hülya Argüz, **Equations of mirrors to log Calabi–Yau pairs via the heart of
 
 Example 5.1, (5.1)–(5.2) は $\mathbb P^3$ の一つの座標平面内の degree $d$ 曲線の blowup。Theorem 6.3 は指定された curve parameters を制限した Gross–Siebert mirror と AAK mirror の比較。§6 の compactification は $\mathbb P^1\times V_{\rm toric}$ の $0\times H$ に沿う blowup であり、同じ open conic bundle から任意の compactification の圏を同定する結論ではない。Example 5.2 後の CCGK potential 比較は二直線 blowup の例なので、本例の番号と混同しない。HTML の動的な日付表示より arXiv version date を優先する。
 
+### Doran–Harder–Katzarkov–Ovcharenko–Przyjalkowski：K3格子鏡対称性
+
+Charles Doran, Andrew Harder, Ludmil Katzarkov, Mikhail Ovcharenko and Victor Przyjalkowski, **Modularity of Landau–Ginzburg models**, [arXiv:2307.15607v2](https://arxiv.org/html/2307.15607v2), 2025-05-30, final version; *Proceedings of the Steklov Institute of Mathematics* **328** (2025), 157–295, DOI [10.1134/S008154382501002X](https://doi.org/10.1134/S008154382501002X)。v2のHTML本文の §5.2, Proposition 5.2, Appendix B.33を確認した。著者ページの252頁PDFはv1であり、現行v2と区別する。
+
+- §5.2のMori–Mukai 2.33は直線を吹き上げた $\mathbb P^3$。標準多項式 $x+y+z+x/z+1/(xy)$ は $x=(ab)^{-1},y=a$ で今回の $W|_T$ と一致する。
+- B.33は別のquartic compactification、解消曲線の交叉行列、rank18の格子と判別形式を明示する。K3コンパクト化とDolgachev–Nikulin型格子鏡対称性を本研究の新規成果としない。今回の19本の境界とopen fiberの整数homology・relative comparisonの証明は [相対模型ノート](relative-threefold-model.tex) に置く。
+- **採用する格子表示。** B.33の $q_{L_{\mathcal S}}=16/9$, $q_{U\oplus\operatorname{Pic}(V)}=2/9$ は、今回の $4/9,-4/9$ と生成元の二倍で一致する。一方、v2 §5.2の表示 $E_8(-1)^{\oplus2}\oplus\left(\begin{smallmatrix}0&3\\3&4\end{smallmatrix}\right)$ の判別形式は後者側に属し、B.33の格子とは一致しない。B.33の掲載交叉行列も独立に確認した。右下の符号変更で形式の差は解消するが、著者の意図した訂正は未確認であるため、当該直交分解を入力に用いない。これは全体の格子鏡対称性の反例を主張するものではない。
+
+### 整数境界格子・dg模型の既知入力
+
+Matthias Schütt and Tetsuji Shioda, **Elliptic surfaces**, [arXiv:0907.0298v3](https://arxiv.org/pdf/0907.0298), 2010-07-09。Corollary 7.2の $\mathrm{MW}_{\mathrm{tors}}=T^{\mathrm{sat}}/T$、Lemma 7.3の $IV^*$ component group $\mathbb Z/3$、Lemma 7.8の標数零torsion specializationの単射を原文で確認した。本例ではfull trivial latticeの判別式81、境界格子の判別式9からindex3を得て、原始性を証明する。Smith形だけから原始性を推論しない。
+
+Dmitri Orlov, **Projective bundles, monoidal transformations, and derived categories of coherent sheaves**, *Russian Acad. Sci. Izv. Math.* **41** (1993), 133–141, [著者PDF](https://homepage.mi-ras.ru/~orlov/papers/1992_Izv_Math.pdf), Theorem 2.6。Alexei Bondal and Michel Van den Bergh, **Generators and representability of functors in commutative and noncommutative geometry**, *Mosc. Math. J.* **3** (2003), 1–36, [arXiv:math/0204218v2](https://arxiv.org/pdf/math/0204218), Theorems 2.1.2, 3.1.1, 3.1.7。射影束のfullness、compact/perfectの一致、dg Morita模型に用いる。六直線束のstrong性とCox Hom、境界Koszul微分は本例で直接計算する。これらの標準構成を新規一般定理としない。
+
 ### CCGK
 
 Tom Coates, Alessio Corti, Sergey Galkin and Alexander Kasprzyk, **Quantum periods for 3-dimensional Fano manifolds**, [arXiv:1303.3288v3](https://arxiv.org/abs/1303.3288), 2015-04-02; *Geom. Topol.* **20** (2016), 103–256; [PDF](https://arxiv.org/pdf/1303.3288)。§50, arXiv PDF pp. 56–57：Mori–Mukai 2–33 は直線 blowup、toric weight matrix と period を記載する。Introduction footnote 3 は period mirror と HMS の強さを区別する。
@@ -135,6 +149,14 @@ Kentaro Hori and Cumrun Vafa, **Mirror Symmetry**, [arXiv:hep-th/0002222v3](http
 David Nadler, **Wall-crossing for toric mutations**, [arXiv:1806.01381v2](https://arxiv.org/abs/1806.01381), 2018-06-06; *Proceedings of the Gökova Geometry-Topology Conferences 2018/2019* (2020), 67–89; [PDF](https://arxiv.org/pdf/1806.01381)。Theorem 1.5、Corollary 1.6 は product potential の local schober と mutation。同形の $\{\prod z_i\neq\epsilon\}$ が現れても、本例の theta-sum potential の FS invariance を主張する結果ではない。
 
 James Pascaleff and Dmitry Tonkonog, **The wall-crossing formula and Lagrangian mutations**, [arXiv:1711.03209](https://arxiv.org/abs/1711.03209); *Adv. Math.* **361** (2020), 106850; [PDF](https://arxiv.org/pdf/1711.03209)。Theorem 1.1 は monotone manifold の divisor complement に埋め込まれた Liouville domain、grading 等の条件、非零 HF を持つ exact Lagrangians の disk potentials の比較。Theorems 1.2 / 4.20 は del Pezzo mutation、§5 は高次元例。ambient partial compactification の一般的 FS equivalence ではない。
+
+### Exact Lefschetz構造と部分コンパクト化の条件
+
+Kenji Fukaya, Paul Seidel and Ivan Smith, **Exact Lagrangian submanifolds in simply-connected cotangent bundles**, *Invent. Math.* **172** (2008), 1–27, DOI [10.1007/s00222-007-0092-8](https://doi.org/10.1007/s00222-007-0092-8), [一次PDF](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/fusesm.pdf)。§1a / Lemma 2はample line bundleのpencilで、分母の零因子がSNC、分子の零因子が境界近傍でsmooth reducedかつ全strataに横断する仮定からparallel transportの完備性を得る。Remark 18は接続をinfinityでtrivialに変更し、compact exact Lefschetz模型へ移す工程を明記する。
+
+Mark McLean, **Lefschetz fibrations and symplectic homology**, *Geom. Topol.* **13** (2009), 1877–1944, DOI [10.2140/gt.2009.13.1877](https://doi.org/10.2140/gt.2009.13.1877), [出版社PDF](https://msp.org/gt/2009/13-4/gt-v13-n4-p02-p.pdf), [arXiv:0709.1639v4](https://arxiv.org/abs/0709.1639v4)。Theorem 1.3はsubfibration、monodromy support、holomorphic no-escapeを仮定する。Theorem 8.5とLemma 8.6はalgebraic Lefschetz条件から接続・convex deformationを比較する。
+
+今回のproper relative SNC graph compactificationは、直ちに上記のample pencil仮定を満たすものではない。さらに $(0,1,s)\in F_s$ の小さなholomorphic diskは、境界が $F_s\cap T$ にあり中心が追加divisorに入るので、自然な包含についてTheorem 1.3のno-escapeをそのまま使えない。標準toric primitiveもsmoothな $M$ のprimitiveにexactには延びない。位相的な有限分岐値の制御、exact convex Lefschetz core、既知open HMSのLiouville構造との比較を区別する。
 
 ## 3. 相対HMSと境界関手
 
@@ -391,7 +413,7 @@ $$i^!=Li^*(-)\otimes\det N_{Z/V}[-c],\qquad
 
 したがって、単に「境界関手が対応する」と書くのでなく、採用する adjoint と grading を指定する。全境界の cup–$i_*$ の規約と、Hlavinka の個別 strata の shifted end functor はそのまま同じではない。
 
-**最初の計算対象は $T_M=\{ab\ne0\}\subset M$ の追加部分である。** 各 fiber には二本の交わる $\mathbb A^1$ が加わり、compact-support Euler 数の差は1。六つの有限臨界点が同じであることから部分コンパクト化による Fukaya–Seidel 圏の不変性は従わない。Seidel の bulk deformation、toric stop removal、AS の局所 sector 比較のどれが本例に適合するかを、境界関手を含めて判定する。
+**現在は $T_M=\{ab\ne0\}\subset M$ の追加部分の位相・相対群を計算済みである。** 正則fiberの整数homologyは変わり、相対MHSは包含で不変となる。詳細な証明は相対模型ノートを参照する。六つの有限臨界点が同じであることから部分コンパクト化による Fukaya–Seidel 圏の不変性は従わない。Seidel の bulk deformation、toric stop removal、AS の局所 sector 比較のどれが本例に適合するかを、境界関手を含めて判定する。
 
 ### 大域化の達成基準
 

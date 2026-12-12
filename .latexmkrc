@@ -1,7 +1,7 @@
 # Run latexmk from the repository root.  Main documents live directly in papers/;
 # put fragments in papers/sections/.  No filename edit is needed after renaming
 # paper-template.tex to <repository-name>.tex.
-@default_files = ('papers/*.tex', 'research/research-notes.tex');
+@default_files = ('papers/*.tex', 'research/research-notes.tex', 'research/relative-threefold-model.tex');
 
 # Resolve \input and bibliography paths from each main document's directory.
 $do_cd = 1;

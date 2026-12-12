@@ -1,6 +1,6 @@
 # 研究ノートの入口
 
-2026-12-12 / v0.4
+2026-12-12 / v0.5
 
 最初に [研究方針](../00_research_plan.md) を読む。本書は現行の数学的資料と証明の所在を示す。再開に旧bundleや過去の会話は必要ない。研究の主目的・優先課題は研究方針、実際に確認した範囲は [検証状態](verification.md) を正本とする。
 
@@ -12,9 +12,10 @@
 | [fermat-mirror-models.tex](../papers/fermat-mirror-models.tex)（幾何模型・論文II） | 四つの滑らかな重み付きFermat CY3、八種類の座標境界、有限商とKummer変更、fan・SNC中心・整数モノドロミーと全次元の等号剛性。`sec:BP`、`sec:DM`、`sec:octic-nine-flops`、`thm:mr-extremal-support` と証明書付録へ進む。 |
 | [hochschild-polarization.tex](../papers/hochschild-polarization.tex)（論文I） | 一般のstrict CY3に対するHochschild環・BV構造、整数・有理・実係数の偏極復元、複素係数での情報消失、有限Borel/Thom模型、変形障害。序論と「Calabi–Yau類の指定を要しないBV不変量」の節から必要部分へ進む。 |
 | [integral-mirror.tex](../papers/integral-mirror.tex)（論文III） | 五次鏡の整数生成・分岐変形・全Hom、ordinary HHとConnes作用、整数負巡回群、文字格子、高次作用、相対HMS・自然鏡座標。未解決の係数を扱う入口は `v20:sec-finite-windows`、`v21:sec-finite-bar-model`、`v21:sec-character-coherence`。 |
+| [relative-threefold-model.tex](relative-threefold-model.tex) | 主目標の証明。`thm:primitive`, `thm:fiber-homology`, `thm:relative-comparison`, `cor:vanishing-relation`, `prop:boundary-dg`。 |
 | [research-notes.tex](research-notes.tex) | 論文を使うための辞書、反例・障害、位相的K理論の適用限界、整数模型、未構成の比較関手、算術データだけからは決まらない高次作用の実現例。論文IIIと重なる完全証明は論文を参照する。 |
 
-四つの論文と一つの研究ノートは、本文と文献を持つ独立した日本語LuaLaTeX原稿である。論文I・II・IIIは上表の現行ファイルを指し、全次元の主稿とは分担している。定理の識別子は参照の安定性のため固定している。
+四つの論文と二つの研究ノートは、本文と文献を持つ独立した日本語LuaLaTeX原稿である。論文I・II・IIIは上表の現行ファイルを指し、全次元の主稿とは分担している。定理の識別子は参照の安定性のため固定している。
 
 ## 主張の状態を読む際の注意
 
@@ -312,9 +313,29 @@ $$
 
 の根である。これは $t^3\mp t-1=0$ と $z=3t\pm1/t$ から消去して得られる。各判別式は $-23^3,-31^3$、二式のresultantは $1255616\ne0$ なので臨界値も相異なる。
 
-臨界点数六はOrlovのblowup公式による $\operatorname{rank}K_0(V)=4+2=6$ と整合する。**有限臨界点と臨界値の計算だけでは、無限遠の挙動、LGのtameness、Fukaya–Seidel圏の生成、相対HMSを証明していない。** 次に調べる対象は $W$ の適切なsectorial/LG完成と、その境界fiber・vanishing cyclesである。
+臨界点数六はOrlovのblowup公式による $\operatorname{rank}K_0(V)=4+2=6$ と整合する。有限臨界点の計算を出発点として、[相対模型の証明ノート](relative-threefold-model.tex) で境界の同時解消と有限の追加topological bifurcationの不存在を証明した。**指定Liouville構造のadmissibility、Fukaya–Seidel圏の生成、相対HMSは未証明である。**
 
 トーリック相対HMSにはGammage–Jeffs Proposition 3.4.1およびGHHPS §4.2 Theorem 4.14があり、cup–$i_*$だけでなく法束に対応するmonodromyも比較できる。一方、Hanlon–Hicks Theorem B/5.1のLagrangian correspondenceの主張は $K_0$ 上で、完全なfunctorialityは同論文Remark 5.2では追加の期待される構成に依存する。この差を混同しない。$V$ 単独のトーリックHMSを非トーリック境界 $D$ の相対HMSへ自動的に延長しない。$C^\circ\simeq\mathbb P^1\setminus\{3\text{点}\}$ はsubtorusではなく、binomial中心の定理を直接引用するだけでは足りない。
+
+### 明示的fiberと相対比較の到達点
+
+完全な証明と既知入力は [relative-threefold-model.tex](relative-threefold-model.tex) に置く。ここには再開に必要な結論と参照をまとめる。
+
+| 対象 | 結論・証明箇所 |
+| --- | --- |
+| 正則fiber | 四次曲面 $(abc-d^3)(a+b+c-sd)+d^4=0$ の $3A_2+3A_3$ 解消K3から19成分SNC境界を除く。`prop:k3-boundary` |
+| 境界格子 | rank18、signature $(1,17)$、判別群 $\mathbb Z/9$、$q=4/9$。$IV^*$ のtorsion specializationで原始性を証明。`prop:lattice`, `thm:primitive` |
+| 整数homology | 全正則値で $H_1(F_s)=\mathbb Z$, $H_2(F_s)=\mathbb Z^7$。torus fiberは $\mathbb Z^3,\mathbb Z^8$。`thm:fiber-homology` |
+| 楕円構造 | $Y^2+z(s-z)XY+z^2(z+1)Y=X^3$。通常は $IV^*+I_9+I_3+4I_1$、$s=-1$は $IV^*+I_9+IV+3I_1$。`prop:elliptic` |
+| Hodge構造 | $H^2(F_s)$ のweight2は $H^2(S_s)/L_\mathbb Q$、Hodge数 $(1,2,1)$、weight4は $\mathbb Q(-2)^3$。拡大のsplitを主張しない。`cor:hodge` |
+| 相対群 | $H^*(M,F_s;\mathbb Z)\simeq H^*(T,F_s\cap T;\mathbb Z)$、MHS・monodromy整合。`thm:relative-comparison` |
+| 消滅サイクル | 六つでrank5の原始部分群を生成、ただ一つの原始整数関係。係数・個々のcycle・Floer積は未計算。`cor:vanishing-relation` |
+| HKとの比較 | HK §2.3.4のhandlebodyの整数chain計算で $H_1(F_D)=\mathbb Z,H_2(F_D)=\mathbb Z^7$。Weinstein同定は未証明。`prop:hk-homology` |
+| B側 | 境界pencil $s_\tau=uyz(ev-\tau(y+z))$、六直線束のtilting代数、境界Koszul dg模型。$H^*(B_\tau)=A\ltimes A^\vee[-2]$のみではhigher productsは決まらない。`sec:pencil`, `sec:dg` |
+
+自然なtorus inclusionには小さなholomorphic diskが入り、標準toric primitiveの積分が $2\pi\log\varepsilon+O(\varepsilon^2)$ となるため、smoothな $M$ のprimitiveとのexact inclusionにはならない。新しいsector embeddingやdeformationを排除する主張ではない。次はrelative ample boundaryに適合するexact Lefschetz completionの比較と、HKのhandlebodyとのWeinstein同定を扱う。
+
+DHKOP, arXiv:2307.15607v2, §5.2/B.33は同じtoric Laurent polynomialとK3格子鏡対称性を扱う。B.33の判別形式は今回と一致する。§5.2の直交分解表示とB.33の形式には符号の不整合があるため、当該直交分解は使用しない。研究ノートの直接計算と一次資料比較を参照する。今回の開模型に関する主張の初出性は未確認である。
 
 ### 一般化の障害と五次模型
 

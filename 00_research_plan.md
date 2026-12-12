@@ -1,6 +1,6 @@
 # 因子補空間のHMS・圏論的復元・整数構造
 
-2026-12-12 / v0.4
+2026-12-12 / v0.5
 
 ## 研究固有の目標
 
@@ -11,6 +11,8 @@
 最初の対象は $V=\operatorname{Bl}_C\mathbb P^3$、$C=\{x_0=0,\ x_1+x_2+x_3=0\}$、$D$ を四座標平面のstrict transformの和とする対である。$U=V\setminus D\simeq\{uv=1+x+y\}\subset\mathbb A^2\times\mathbb G_m^2$ の開鏡は既知で、$M=X_{2,1}\simeq\mathbb A^3\setminus\{abc=1\}$、$\mathcal W(M)\simeq\operatorname{Coh}(U)$。Gammage, arXiv:2105.12863v2, Theorem 1.2は [2026年の訂正文](https://doi.org/10.1112/blms.70463) と組で使用する。Abouzaid–Sylvan, arXiv:2107.05068, Theorem 1.2も独立した入力であり、grading・Liouville構造・境界関手の同定は別に照合する。
 
 [Argüz, arXiv:2109.08664v3](https://arxiv.org/abs/2109.08664v3), §5, equation (5.2)の $d=1$・曲線パラメータ1への特殊化も同じ開鏡を与える。theta和 $W=a+b+c+(abc-1)^{-1}$ は、$T_M=\{ab\ne0\}$ 上で $z=(abc-1)^{-1}$ とすると $a+b+z+(ab)^{-1}+(abz)^{-1}$ となり、既知の線blowupのtoric LG多項式そのものである。**対象となる相対問題は、このトーラス模型から $M$ への部分コンパクト化と、非トーリックな四成分境界 $D$ の比較である。** ファイバーには交わる二本の $\mathbb A^1$ が加わるため、単なる座標変換として扱わない。
+
+正則ファイバーの具体的な幾何は [相対三次元模型ノート](research/relative-threefold-model.tex) に証明をまとめた。$F_s$ は $3A_2+3A_3$ を持つ四次曲面のK3解消から19本の有理曲線を除いたもので、境界のrank18格子は整数 $H^2$ に原始的、判別群は $\mathbb Z/9$。全正則値で $H_1(F_s;\mathbb Z)=\mathbb Z$, $H_2(F_s;\mathbb Z)=\mathbb Z^7$、HK境界鏡にも同じ整数ホモロジーを得た。$T_M$ のfiberではそれぞれ $\mathbb Z^3,\mathbb Z^8$ となるが、相対整数コホモロジー・MHS・monodromyは包含で同型となる。境界の同時解消で有限の追加topological bifurcationを排除し、六つの消滅サイクルのrank5・一つの原始関係を証明した。B側は $s_\tau=uyz(ev-\tau(y+z))$ でtoric境界から指定境界へ移り、六直線束とboundary Koszul dg模型を固定した。K3の格子鏡対称性はDHKOPの既知結果と比較し、新規発見としない。**Weinstein同定、exact Lefschetz completionの比較、higher productsと相対HMSは未完成である。**
 
 先行研究の版・定理・仮定・比較は [先行研究調査](research/literature-review.md)、具体的な幾何と証明は [研究ノート](research/notes.md#三次元の相対hmsと貼り合わせ) を正本とする。Hlavinka Theorem 4.16はcluster modelの境界全体のpushforwardとstop removalまで扱うが、そのquasi-affine模型に射影的な $V$ はそのまま入らない。Koževnikovのvery affine完全交叉、Bai–Haneyの条件付きintrinsic HMSも、指定した単一の滑らかな豊富因子補空間との同定を自動的には与えない。今回の対を直接扱う完成定理は調査では確認できなかったが、初出性を確定したとはしない。 Sheridan–Smith／GHHPSのrelative HMSの旧基礎条件はGanatra–Sheridan, arXiv:2511.04498とその前提文献により解消されている。MPCS・embeddedness等の幾何的条件と採用するrelative圏の範囲を保ち、古い条件付き表示を現在の未解決事項として残さない。
 
@@ -29,6 +31,9 @@ Brieskorn–Pham型のstack HMSと、五次・二重八次などの具体的な�
 | 最初のlog CY3対と境界 | $Y=\operatorname{Bl}_C\mathbb P^3$、$C=\{x_0=0,x_1+x_2+x_3=0\}$、$D$ は四座標平面のstrict transform。$K_Y+D=0$、境界の双対複体は四面体の境界。整数Picard格子による計算で $H^2(D;\mathbb Z)\simeq\mathbb Z(0)\oplus\mathbb Z(-1)^2$ の分裂を確認。研究ノート「三次元の相対HMSと貼り合わせ」。 |
 | 既知の開鏡とopen HMS | $U=X_{1,2}$ に対して $M=X_{2,1}\simeq\mathbb A^3\setminus\{abc=1\}$。Gammage, arXiv:2105.12863v2, Theorem 1.2と2026 Corrigendumのstable polarizationのもとで $\mathcal W(M)\simeq\operatorname{Coh}(U)$。Argüz, arXiv:2109.08664v3, §5, equation (5.2)も同じ開鏡を与える。方程式とopen HMSは既知成果。 |
 | 境界の既知HMSと残る相対比較 | Hacking–KeatingのTheorems 2.22, 2.52を境界 $D$ に適用できる。toric／clusterの全境界相対HMSとcategorical descentは既知。今回の対について未構成なのは、既知の $M$ 上で指定境界に対応するstopまたはLG完成、cup–$i_*$対応、境界鏡との幾何的同定、全strataの互換、三次元の貼り合わせ。$W=a+b+c+(abc-1)^{-1}$ はLGポテンシャル候補であり、この相対比較は未証明、新規性も未確認。 |
+| 正則fiberと整数境界格子 | `relative-threefold-model.tex` の `prop:k3-boundary`, `thm:primitive`, `thm:fiber-homology`。K3から19成分除去、原始rank18格子、$H_1=\mathbb Z,H_2=\mathbb Z^7$。`prop:hk-homology`でHK構成の同じ整数ホモロジーを確認。Weinstein同定は未証明。 |
+| 相対群・vanishing topology | 同ノート `prop:no-finite-infinity`, `thm:relative-comparison`, `cor:vanishing-relation`。有限の追加位相分岐なし、torus-to-M相対整数MHS同型、六消滅サイクルのrank5・一つの原始関係。Floer生成を含まない。 |
+| 境界pencilとdg模型 | 同ノート `prop:boundary-pencil`, `prop:tilting`, `prop:boundary-dg`。toric五成分から非toric四成分へのpencil、局所node、84次元tilting代数と境界のKoszul dg模型。graded Ext代数は $A\ltimes A^\vee[-2]$、higher productsは未計算。 |
 | 全次元のlog退化 | 滑らかな連結射影 $X$、$K_X\simeq\mathcal O_X$、滑らかな豊富因子、$n\ge2$。任意可換係数環。主稿 `thm:all-dim-log-degeneration`。associated graded環を記述し、全cup分裂は主張しない。 |
 | 次元・全Betti数の復元 | 標数零の次数付きHH cup環から次元と $X,D$ の全Betti数を回収。socleは原始中間コホモロジーのベクトル空間。主稿 `thm:all-dim-betti-reconstruction`、`thm:all-dim-socle`、`cor:all-dim-intrinsic-dimension`。 |
 | 整数による識別 | $H_1(X;\mathbb Z)=0$ なら $\operatorname{Tors}SH^2=\mathbb Z/\operatorname{div}[D]$。CY4の $H=aA+bB+C$ では $\operatorname{Tors}SH^6=(\mathbb Z/2)^2\oplus\mathbb Z/(8(12ab+2a+2b+1))$。主稿 `cor:all-dim-integral-divisibility`、`prop:cy4-integral-sh-six`。整数HHへの比較は別途必要。 |
@@ -42,7 +47,7 @@ Brieskorn–Pham型のstack HMSと、五次・二重八次などの具体的な�
 
 ## 優先課題と具体的な着手方法
 
-1. **既知の相対定理から指定コンパクト化への比較。** 上の $V,D,M,W$ を固定し、[先行研究調査](research/literature-review.md) の適用表から始める。$T_M$ 上のtoric LGのHMSは既知入力とし、追加される二つのdivisorがLiouville構造・fiber・stop・関手に与える影響を調べる。第一の達成基準は、HK25の境界鏡 $F_D$ を $M$ のLiouville hypersurfaceとして実現し、$\mathcal W(M,\mathfrak f_D)\simeq\operatorname{Coh}(V)$、cup–$i_*$、stop removal–open restriction、全surface/curve/point strataの自然性を証明すること。Hlavinkaのquasi-affine模型による局所被覆が使えるかを先に判定し、法束・grading・adjointの規約を固定する。六つの有限Morse臨界点は確認済みだが、無限遠と生成は未確認。部分コンパクト化でFS圏が不変という一般原理を仮定しない。
+1. **明示的fiberと境界関手の相対比較。** まず [相対三次元模型ノート](research/relative-threefold-model.tex) の `sec:remaining` から再開する。四次曲面のrelative SNC解消を基に、正係数のrelative ample境界とuniform Stein exhaustionを選び、compact exact Lefschetz coreと既知open HMSのLiouville模型との比較を完成させる。自然なtorus inclusionは標準primitiveに対してexactでないため、そのままstop removalを適用しない。次にHKのhandlebodyと $F_s$ のWeinstein比較、六つのvanishing cyclesの原始関係とintersection/Floer algebraを計算する。B側の六直線束・Cox乗法・$B_\tau$のKoszul dg模型を比較標的とし、graded Extの一致だけでhigher productsを省略しない。達成基準は $\mathcal W(M,\mathfrak f_D)\simeq\operatorname{Coh}(V)$、cup–$i_*$、stop removal–open restriction、全surface/curve/point strataの自然性である。位相的な無限遠制御は証明済み、symplectic admissibilityと生成は未完という状態を保つ。
 2. **実際の五次模型の部品と貼り合わせ。** 論文IIの五次節とfan証明書から、五つの三次元成分・十個の二重曲面・十個の三重曲線・五つの四重点を持つ $\partial\Delta^4$ の図式を抽出する。各成分の境界鏡を整合させ、sectorial descentで貼り、得られたWeinstein多様体を五次超曲面の滑らかな超平面補空間と同定する。座標平面内の四曲線に沿うweighted graph模型との同定は未証明であり、既存の幾何模型の検証と分けて扱う。
 3. **Brieskorn–Pham型を越える三次元HMS。** 上の相対構成が扱える曲線中心・boundary修正・貼り合わせを定め、BP型の既知のstack HMSだけに依存しないクラスへ広げる。compact生成、有限群への同変性、grading、normal bundleと高重交叉の整合を確認する。五次・二重八次の模型と最小モノドロミーの剛性は比較に使うが、十次の指定局所模型のcrepant解消射の不存在を全大域Kulikov模型の不存在へ拡張しない。
 4. **独立した不変量論文の公表準備。** 全次元復元・CY4整数復元・有限標数非同値の有効な証明と検算を保持し、先行性を照合する。GPのprimitive unitと係数変更、Ganatra/CDRGGの任意標数・spin・gradingの適用は確認済み。非原始境界の退化はGP既知、射影超曲面の超平面補集合のスペクトル分裂はBlakey既知という比較を維持する。複素wrapped圏による $L_k,M_k$ の識別、整数closed–open比較、この補空間の圏論的混合Hodge実現は独立した未解決課題として残す。Hodge側の $(4,1)$ 型 $56k-1,84k-29$ や、最初のcup積が両者で同じであるという障害を保存し、同じrank検査を繰り返さない。
@@ -56,12 +61,13 @@ Brieskorn–Pham型のstack HMSと、五次・二重八次などの具体的な�
 | `papers/hochschild-polarization.tex` | 論文I：CY3のHH・BV・偏極・曲率変形。 |
 | `papers/fermat-mirror-models.tex` | 論文II：具体的鏡中心・有限商・Kummer・モノドロミー。五次の既存模型を相対HMSと貼り合わせの試験に使う。 |
 | `papers/integral-mirror.tex` | 論文III：整数五次鏡・高次巡回・相対変形と自然座標。 |
+| `research/relative-threefold-model.tex` | 主目標の証明ノート。K3開fiber・整数格子・相対MHS・HKのhomology・境界pencil・tilting/dg模型・残る比較。 |
 | `research/research-notes.tex` | 論文外の有効な計算・反例・障害・着想と辞書。 |
 | `research/literature-review.md` | 三次元の相対HMS・境界・貼り合わせの一次資料、版・定理・適用範囲と残る具体的な比較。 |
 | `research/notes.md` | 現在の証明と課題の索引。「三次元の相対HMSと貼り合わせ」が主目標の再開先。 |
-| `verification/` | 数学的Pythonソース71本（70実行入口＋共用モジュール）、driver、六つのfan証明書。 |
+| `verification/` | 数学的Pythonソース72本（71実行入口＋共用モジュール）、driver、六つのfan証明書。 |
 
-全五原稿をLuaLaTeX・latexmkで組版する。リポジトリ直下で `latexmk -norc -r .latexmkrc`。LuaTeX-jaとHarano AjiまたはNotoを要し、PDF・SyncTeXは `build/` に出る。Python 3.10以降と `verification/requirements.txt` の依存を用い、`python3 verification/run_checks.py --suite all` で全計算を再実行する。詳細はREADME・検証記録を参照する。依存の導入以外に旧資料・外部サービスは不要。pushとhub更新にはGitHub書込認証が必要。
+四論文・二研究ノートの全六原稿をLuaLaTeX・latexmkで組版する。リポジトリ直下で `latexmk -norc -r .latexmkrc`。LuaTeX-jaとHarano AjiまたはNotoを要し、PDF・SyncTeXは `build/` に出る。Python 3.10以降と `verification/requirements.txt` の依存を用い、`python3 verification/run_checks.py --suite all` で全計算を再実行する。詳細はREADME・検証記録を参照する。依存の導入以外に旧資料・外部サービスは不要。pushとhub更新にはGitHub書込認証が必要。
 
 ## 共通原則と保存許可
 
