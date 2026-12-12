@@ -1,0 +1,93 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.42
+\subsection{高さ零の四十五個の交叉数}
+\label{subsec:shear-initial}
+
+定理\ref{thm:deck-height}の実現を一つ固定する。
+ここからは高さ零の十本の持ち上げのそれぞれに、定理\ref{thm:shear-arithmetic}の
+ループを別々に左から合成することを許す。これらは境界格子上の作用、
+旧包含と旧制限を保つので、補題\ref{lem:shear-correction}により
+$v_I=v_{I,0}$は$\Gamma_2$の元で移される。
+$\Gamma_2$が全ての許されるループの像であるとは仮定しない。
+\[
+     B_{IJ}=v_I\cdot v_J,\qquad
+     \chi_1(K'_{I,0},K'_{J,0})=-\tfrac{\epsilon_3}{4} B_{IJ}
+\]
+と置く。この項の$B$は整数交代行列である。
+各$v_I$は$V_\Z$に入り、その$R$への交叉による汎関数は
+式\eqref{eq:outer-monodromy-tube}から
+\begin{equation}\label{eq:shear-level}
+                 v_I\cdot e(x)=4\epsilon_3(x,f_I)
+\end{equation}
+であり、これらのループでは変化しない。
+
+
+\begin{proposition}[高さ零での二の冪の調整]\label{prop:shear-initial}
+任意の上記の選択と任意の整数交代行列$D=(D_{IJ})$に対し、
+さらにループを合成して$B$を$B+64D$に替え、
+かつ新しい十個の$v_I$の像を$V/O$で一次独立にできる。
+\end{proposition}
+\begin{proof}
+\paragraph{根基を使う整数変換.}
+$r\in M\cap R,\ x\in M$に対して
+\[
+ S_{x,r}(v)=(v\cdot r)x+(v\cdot x)r,\qquad
+                             1+4S_{x,r}\in\Gamma_2
+\]
+である。実際、$x\in\Delta_3$のときは式\eqref{eq:shear-square}と同じく
+\[
+    U_x=T_{x+2r}^2T_x^{-2}=1+4S_{x,r}+8(T_r-1)\in\Gamma_2
+\]
+である。$x,y\in\Delta_3$を$x\cdot y=1$となるように選ぶと
+$x+y=T_y x\in\Delta_3$なので、
+$U_xU_yU_{x+y}^{-1}=T_r^{-8}$もこの群に入る。
+従って任意の$x\in\Delta_3$で$U_x T_r^{-8}=1+4S_{x,r}$を得る。
+二つの変換を合成すると
+$S_{x,r}S_{y,r}(v)=(v\cdot r)(y\cdot x)r$から
+余分な因子は$T_r^{16(y\cdot x)}$である。
+これは式\eqref{eq:shear-square}で除ける。
+$S_{x,r}^2=0$なので負号も許され、$\Delta_3$が$M$を生成するので主張を得る。
+
+\paragraph{四つの指定.}
+第\ref{subsec:point-heights}項の階数四の飽和部分格子$P$を使う。
+同項の証明より$P$と$L/F_2$の対は単模で、
+$L/F_2=\Z^5/\Z\mathbf1$における$f_{\{i,j\}}$は
+第$i,j$単位ベクトルの和である。ここで$L$は旧特異圏の整数格子を表す。
+四つの添字の集合を$\mathcal J=\{12,13,14,25\}$とすると、
+対応する四元はこの商の整数基底になる。実際、第五単位ベクトルを
+他の四つの和の負で置き換えた行列の行列式は絶対値一である。
+従って式\eqref{eq:shear-level}と補題\ref{lem:shear-integral}により
+$r_j\in\tfrac12 e(P)\subset M\cap R$を選んで
+$v_i\cdot r_j=2\delta_{ij}$（$i,j\in\mathcal J$）とできる。
+また各$f_I$の像が原始的なので、各$I$について
+$v_I\cdot s_I=2$となる$s_I\in\tfrac12 e(P)$を取れる。
+
+\paragraph{残る六条件と十対の基底.}
+$\bar M=M/(M\cap R)$の整数線型な切断$\ell:\bar M\to M$を選ぶ。
+次の写像を使う。
+\[
+      L_0(x)=\ell(x)-\sum_{j\in\mathcal J}\tfrac12(v_j\cdot\ell(x))\,r_j.
+\]
+各$v_j$は二枚の差の整数結合なので、反不変な整数類との交叉は偶数である。
+よって$L_0$は整数係数で、$v_i\cdot L_0(x)=0$（$i\in\mathcal J$）であり、
+$L_0(x)\cdot L_0(y)=x\cdot y$である。
+補題\ref{lem:shear-integral}により$\bar M$は階数三十二の単模交代格子である。
+従って残る六つの汎関数$v_I\cdot L_0(-)$の共通核に
+十対のシンプレクティック基底$u_I,w_I$を取れる。
+実際、各汎関数を格子の元との交叉で書く。初めの非零の元を原始化し、
+単模性で交叉一の相手を選べば一対を整数直交因子として分離できる。
+次の元の残りへの射影に対して繰り返せば、高々六対しか使わない。
+
+$u_I\cdot w_J=\delta_{IJ}$として
+\[
+       d_I=u_I+\sum_{J<I}D_{JI}w_J,\qquad x_I'=L_0(d_I)
+\]
+と置く。すると$d_I\cdot d_J=D_{IJ}$であり、全ての$v_I$と全ての
+$x_J'$は直交する。従って高さ零でそれぞれ$1+4S_{x_I',s_I}$を施すと
+\[
+      v_I\longmapsto v_I+8 x_I',\qquad
+      B_{IJ}\longmapsto B_{IJ}+64D_{IJ}.
+\]
+変更後の十元の$L_0(w_J)$との交叉行列は$8$倍の単位行列である。
+$L_0(w_J)\in O^\perp$なので$O$を法とする一次独立性も従う。
+\end{proof}

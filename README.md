@@ -1,6 +1,6 @@
 # divisor-complement-hms
 
-2026-12-12 / v0.41
+2026-12-12 / v0.42
 
 **最初に [研究方針：00_research_plan.md](00_research_plan.md) を読む。** 現在の目標、主張の確実性、優先する次の課題をそこにまとめる。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本リポジトリのmainを、因子補空間HMSと圏論的復元に関する現行資料の正本とする。
 
@@ -43,6 +43,7 @@
 - **完成円板からの混合射。** [定理28.5](papers/sections/compact-outer-complex.tex) は商の両向きの最高次数を、完成円板から三項複体への射の両端の次数で表す。[定理28.7](papers/sections/compact-outer-test.tex) で700組の条件を210組での零次への集中と90組での次数 $-2$ 以下の消滅に帰着した。[定理28.9](papers/sections/compact-outer-height.tex) では二次切断の交叉数と高さの移送の必要条件を得た。[定理28.10](papers/sections/compact-outer-monodromy.tex) は全700組が同時に失敗する持ち上げを与える。
 - **全ての高さでの交叉の実現。** [定理29.5](papers/sections/compact-deck-group.tex) で二次切断の反不変格子に働く群を決定した。[定理29.7](papers/sections/compact-deck-height.tex) では十分正な線束を四乗し、十指標に共通の一つの移送で全ての高さの境界交叉を実現した。[系29.8](papers/sections/compact-deck-excess.tex) はこれらの交叉を全て保っても消滅を破れることを示す。
 - **旧部分への制限による判定。** [定理29.9と系29.10](papers/sections/compact-deck-test.tex) で、補正前の球面と始点ごとに一つの旧perfect対象を使う判定と、全700組のFloer次数ごとの次元の必要条件を得た。条件を満たす移送の構成と実際の制限写像の計算は残る。
+- **重み別Euler数と三次差分。** [第30節](papers/sections/compact-shear-section.tex) では境界作用を保つループを用い、[高さ零の45組の交叉を消去](papers/sections/compact-shear-parity.tex) した。[定理30.12](papers/sections/compact-shear-height.tex) により、高さの線束をさらに共通の正冪に替えると、全100組と任意の高さの差について、補正後の二つの重みのEuler数と三次差分を同時に実現できる。同じ指標の間では重み一のEuler数は零となる。この冪は平滑化の基底変更とは別であり、射の消滅とコンパクトHMSへの延長は未解決である。
 - **wrapped対象を使う別の判定。** [主稿第22節](papers/sections/compact-meridian-lifts.tex) は、[固有部分の変形](papers/sections/compact-proper-deformation.tex) を構成し、同変な中心の比較を80個のwrapped対象間の次数二までの条件に帰着する。[鏡側](papers/sections/compact-lift-mirror.tex) ではその条件を満たす層を指定できる。[一円板の幾何的な実現](papers/sections/compact-lift-geometric.tex) と [超平面の一円板の像](papers/sections/compact-thimble-skyscraper.tex) を得たが、式(78)を満たすwrapped対象の同時実現は未証明。
 - **中心の整数群。** [主稿第24節](papers/sections/compact-root-grothendieck.tex) は $G_0(Y_d)$ が階数 $201+50d+5d^3$ の自由アーベル群であること、同変perfect複体の忘却後のEuler対とcocoreによる球面への評価が共通の指数 $d$ を持つことを示す。
 - **各重みを指定した固有対象。** [主稿第19節](papers/sections/compact-meridian.tex) では五次三次元多様体で、[巻数一の作用](papers/sections/compact-meridian-period.tex) による局所化が固有部分による商のHochschild環を与える。滑らかな次数 $d\ge2$ の切断では、[旧wrapped圏の整数基底](papers/sections/compact-meridian-basis.tex) と巡回被覆上の制限から、全ての根線束の旧加群を各重み込みで右proper対象により実現する。二次では一つの持ち上げから得る対象の球面性を次数二までの自己射で判定する。球面での生成は第23節で従う。各候補の射の条件は別に必要である。
@@ -121,6 +122,6 @@ python3 verification/run_checks.py --suite restart
 python3 verification/run_checks.py --suite all
 ```
 
-`new_math` はCY4の厳密多項式・一般偏極復元・有限標数の3本、`restart` は整数巡回・文字格子などの8本、`relative_model` は境界格子・Orlov生成元・切断変形・PBW比較・巡回対称性の5本、`smoothing` は六対象の合成、射影の障害、座標因子での次数条件、対角と生成、絶対圏の順序付き比較、細分と指標、列の形式性と混合射、端点の交叉、根線束、合成の余錐、完全交叉の被覆、旧端点の直交、指標別交叉、持ち上げ、整数生成元、固定点の商、特異圏の整数格子、星状細分、外側の三項複体、二重被覆の高さの検算20本、`all` は計95本である。suite間には重複がある。実行入口はソースと必要な証明書を `build/verification/<suite>/` へ写し、そこで結果と終了コードを生成する。登録数と実際に確認した成功件数は区別し、現在の実行成否は [検証状態](research/verification.md) に記す。
+`new_math` はCY4の厳密多項式・一般偏極復元・有限標数の3本、`restart` は整数巡回・文字格子などの8本、`relative_model` は境界格子・Orlov生成元・切断変形・PBW比較・巡回対称性の5本、`smoothing` は六対象の合成、射影の障害、座標因子での次数条件、対角と生成、絶対圏の順序付き比較、細分と指標、列の形式性と混合射、端点の交叉、根線束、合成の余錐、完全交叉の被覆、旧端点の直交、指標別交叉、持ち上げ、整数生成元、固定点の商、特異圏の整数格子、星状細分、外側の三項複体、二重被覆の高さ、重み別Euler数の検算21本、`all` は計96本である。suite間には重複がある。実行入口はソースと必要な証明書を `build/verification/<suite>/` へ写し、そこで結果と終了コードを生成する。登録数と実際に確認した成功件数は区別し、現在の実行成否は [検証状態](research/verification.md) に記す。
 
 現行資料だけから再開できる構成とし、旧bundleや過去の会話を取得する必要はない。保存・hub更新・並行作業の扱いは [AGENTS.md](AGENTS.md) に従う。

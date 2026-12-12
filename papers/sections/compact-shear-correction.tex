@@ -1,0 +1,173 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.42
+\subsection{補正後の交叉数と高さの移送}
+\label{subsec:shear-correction}
+
+二次切断の分岐二重被覆について、定理\ref{thm:outer-monodromy}の
+$V=H_3(\bar X;\Q)^-$、旧部分$O$、
+$e:L_{\mathrm{sg}}\xrightarrow{\sim}R=O\cap O^\perp$を使う。
+同定理の証明で$R$と書いた線束の作用はここでは$g_H$と書く。
+$Y=Y_H$とし、旧対象$JP$の共通のシートに対する二枚の差を
+$o(P)\in O$と書く。すなわち$\Phi_{H_*}(\operatorname{ch}P)$の
+二枚の差であり、重み一を付けると符号を変える。
+線型化を付けた球面と旧対象から有限直和、shift、重み零の射の
+coneで作る対象$C$には、二枚の差を加法的に延ばして$m(C)$と書く。
+このとき
+\begin{equation}\label{eq:shear-character}
+   \chi_-(C,D):=\chi_0(C,D)-\chi_1(C,D)
+            =\frac{\epsilon_3}{2}\,m(C)\cdot m(D).
+\end{equation}
+実際、球面同士には式\eqref{eq:double-euler}を使う。
+旧perfect対象からの各重みのEuler数は、旧制限$U_jD$へのEuler数であり、
+成分ごとのRiemann--Rochにより第一変数のChern指標で決まる。
+逆向きも重みを保つ三次元双対性を使える
+（定理\ref{thm:outer-monodromy}の証明末尾）。
+従って旧生成球面の類からの線型拡張と三角の加法性で式を得る。
+
+この定義は表示に依存しない。実際、系\ref{cor:character-basis}で
+$g=-1$としたときの$340$個の球面を検査に使える。
+被覆の一枚の類を二枚の差に移すと、交叉行列は
+式\eqref{eq:character-intersection}の二倍になる。
+従ってその差は命題\ref{prop:double-space}の$V$の有理基底であり、
+式\eqref{eq:shear-character}が$m(C)$を決める。
+以下の比較にはその都度、必要な有限個の球面だけを同じ圏に加える。
+
+\begin{lemma}[屋根に依らない補正と移送]\label{lem:shear-correction}
+出発対象を固定し、各重みの旧制限の補正先を有界連接圏で固定する。
+補題\ref{lem:replace-square}の補正後の$m$と、二対象の補正後の
+各重みのEuler数は、特異圏での同型およびそれを表す屋根の選択に依存しない。
+途中で旧対象とのconeを有限回使っても同じである。
+
+定理\ref{thm:star-markings}の高さの移送を$T_D$、旧自己同値を$\Phi$、
+$V$上の符号付き作用を$A$とする。$\Phi$は特異圏で
+$\mathcal H=(-)\otimes H$と同型とする。任意の上記の$C$について
+$T_D C$を旧制限が各重みで$\mathcal H U_jC$になるように補正し、
+その結果を$C^+$と書く。このとき
+\[
+            A'm(C)=m(C^+)\qquad\text{（全ての $C$）}
+\]
+で一意に定まる有理シンプレクティック変換$A'$がある。
+これは$V$内のある全階数の整数格子を保ち、次を満たす。
+\begin{equation}\label{eq:shear-corrected}
+ (A'-A)V\subset O,\qquad A'|_{O^\perp}=A|_{O^\perp},\qquad
+ A'o(P)=o(\mathcal H P),\qquad A'e(x)=e(g_H x).
+\end{equation}
+特に$K_{I,k}=T_D^kK_{I,0}$を所定の$M_{(I,k)},N_{(I,k)}$に補正して
+$v_{I,k}=m(K'_{I,k})$と置けば、任意の$I,J$と$k,l\in\Z$について
+\begin{equation}\label{eq:shear-translation}
+ \begin{aligned}
+     A'v_{I,k}&=v_{I,k+1},\\
+     \chi_1(K'_{I,k},K'_{J,l})
+        &=\chi_1(K'_{I,0},K'_{J,l-k})\\
+        &=\tfrac12\chi_Y(H^{l-k})
+                 -\tfrac{\epsilon_3}{4}\,v_{I,0}\cdot (A')^{l-k}v_{J,0}.
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\paragraph{高い次数での打ち切り.}
+$F=(F_0,F_1),G=(G_0,G_1)$を旧制限の組とし、
+$a\in\Z/2$に対して
+\[
+  c^b_a(F,G)=\sum_{j\in\Z/2}\ \sum_{r\le b}(-1)^r
+                     \dim\Ext^r_Y(F_j,G_{j+a})
+\]
+と置く。下方有界なので各和は有限である。
+$C,D$から旧対象をconeに持つ重み零の射をどちら向きにも有限回たどり、
+$C',D'$を得たとする。十分大きな全ての$b$に対して
+\begin{equation}\label{eq:shear-cut}
+ \chi_a(C',D')-\chi_a(C,D)=
+         c^b_a(UC',UD')-c^b_a(UC,UD).
+\end{equation}
+実際、一方の変数の一つの三角で調べればよい。
+旧対象を一方に持つ射の比較は補題\ref{lem:replace-square}の証明により
+各重みで同型である。旧制限の側でもこの項は両方向とも有界である。
+一方向はperfect性、逆は$Y$がGorensteinであることによる。
+従ってこの項が消えた十分先の次数で、残る二項の間の写像は同型になる。
+長完全列をその次数まで取ると端に補正項はなく、両側の差は同じ
+旧対象を含む項の符号付きEuler数となる。これを有限回加えればよい。
+個々の$c^b_a$が$b$について安定することは使わない。
+式\eqref{eq:shear-cut}の右辺は始点と終点の旧制限だけで決まる。
+特に第二変数を補正しない検査球面に取れば、
+式\eqref{eq:shear-character}から$m(C')$も選択に依存しない。
+
+\paragraph{移送を全空間の交叉形式に移す.}
+式\eqref{eq:pair-loops}から$U_jT_D C\simeq\Phi U_j C$である。
+ここでは旧同値の有界連接圏への延長にも同じ記号を使う。
+従って$\mathcal H\Phi^{-1}$が特異圏で恒等となることから
+補題\ref{lem:replace-square}を適用できる。
+同時に二対象を移すと、任意の$b$について
+\[
+  c^b_a(UC^+,UD^+)
+   =c^b_a(\mathcal H UC,\mathcal H UD)
+   =c^b_a(UC,UD)
+   =c^b_a(\Phi UC,\Phi UD).
+\]
+移送そのものは重みを保つ自己同値なので、
+式\eqref{eq:shear-cut}により$\chi_a(C^+,D^+)=\chi_a(C,D)$となる。
+よって検査球面の像の交叉行列は元と同じであり、像も基底である。
+基底の上で定めた$A'$は交叉形式を保ち、像の基底との交叉を取れば
+全ての$C$について求める式が成り立つ。ここで補正を射の上で
+定義したり、補正後の対象の同型類が一意だと仮定したりする必要はない。
+
+$m(T_DC)=A m(C)$であり、旧対象とのconeだけを使うから
+$(A'-A)V\subset O$である。$A$は$O$を保つので、$z\in O^\perp$なら
+$Az\cdot A'y=Az\cdot Ay=A'z\cdot A'y$が全ての$y$で成り立つ。
+これで直交補上の等式を得る。$C=JP$なら出発、到着の両旧制限が
+perfectなので、零を経由する屋根で$C^+=J\mathcal H P$を取れる。
+$R$への制限には$\sigma_1$の定義と射影公式を使う。
+また全ての球面の二枚の差と全ての$o(P)$で生成する群は
+系\ref{cor:tube-integral}により$H_3(\bar X;\Z)$の自由部分内の
+格子であり、その有理包は$V$である。$A'$はこの群を自身に移し、
+行列式が一なので格子の自己同型を与える。この格子を$L'$とすると、
+ある正整数$d$について$L'\subset V_\Z\subset d^{-1}L'$である。
+ここで$V_\Z$は$H_3(\bar X;\Z)^-$の像とした。
+中間の格子は有限個なので、$A'$のある正の冪は$V_\Z$も保つ。
+
+\paragraph{高さの差.}
+$T_D K'_{I,k}$は$K_{I,k+1}$から旧対象を用いて得られる。
+これをさらに$\mathcal H U K'_{I,k}$に補正した結果と
+$K'_{I,k+1}$は、出発点と最終の旧制限が同じである。
+従って両者の$m$と全ての対の各重みのEuler数は等しい。
+これで同時平行移動の不変性を得る。
+重みの和は定理\ref{thm:star-mixed}の証明中のEuler対の計算で
+$\chi_Y(H^{l-k})$となる。その計算には高さの範囲も正の捻りでの
+消滅も不要である。差に式\eqref{eq:shear-character}を使えば
+式\eqref{eq:shear-translation}を得る。
+\end{proof}
+
+\paragraph{合成と一意性の範囲.}
+補正を続けて行っても、中間の旧対象とのconeは次の移送で
+再び旧対象とのconeになる。従って$T_D^n,\mathcal H^n$に対する
+補正後の作用は$(A')^n$である。逆移送との合成でも同じ議論が使える。
+旧部分と旧制限に恒等に作用する外側の移送の作用を$B$とすると、
+これを左から合成した場合の補正後の作用は$BA'$となる。
+一方、式\eqref{eq:shear-corrected}と十本の列の移動だけでは一意にならない。
+実際、式\eqref{eq:old-height-rank}により$g_H^kf_I$の張る次元は高々$30$で、
+階数$52$の$L_{\mathrm{sg}}$にはこれら全てと直交する$x\ne0$がある。
+式\eqref{eq:outer-monodromy-tube}は補正で変わらないから、
+$z\mapsto z+(z\cdot e(x))e(x)$を左から合成してもこれらの条件は変わらない。
+
+\paragraph{出発対象のshift.}
+屋根の中のshiftの選択と、補正する前の対象自体のshiftを区別する。
+$u(C)=[\overline{U_0C}]-[\overline{U_1C}]\in L_{\mathrm{sg}}$とする。
+$C[2r]$を$C$と同じ旧制限の目標に補正したものを$C'_r$と書けば
+\begin{equation}\label{eq:shear-shift}
+                  m(C'_r)=m(C'_0)+r e(u(C)).
+\end{equation}
+実際、$C[2r]$と$C$のEuler数は同じだが、第一変数を$[2r]$だけ移すと
+打ち切りの上限は$b-2r$となる。従って式\eqref{eq:shear-cut}を
+第二変数$D$を固定して引き、重み零から一を引けば、
+補題\ref{lem:tube-singular-colimit}による高次の二周期性から
+\[
+     \chi_-(C'_r,D)-\chi_-(C'_0,D)=r\,(u(C),u(D))
+                   =\frac{\epsilon_3}{2}\,r\,e(u(C))\cdot m(D).
+\]
+最後の等式は式\eqref{eq:outer-monodromy-tube}の証明で
+$Li^*i_*F$から各旧制限へのEuler数を計算した部分による。
+検査球面を使えば式\eqref{eq:shear-shift}が従う。
+特に$K_{I,k},K_{J,l}$をそれぞれ$[2r],[2s]$だけ移して同じ目標に
+補正し直すと、$u(K_{I,k})=-2g_H^kf_I$なので、
+重み一のEuler数には$2(s-r)(g_H^kf_I,g_H^lf_J)$が加わる。
+これは式\eqref{eq:shear-cut}の交叉する二重みの項からも直接得られる。

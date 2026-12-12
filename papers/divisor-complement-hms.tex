@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.41}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.42}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.41}
+\date{2026年12月12日\quad 研究草稿 v0.42}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -125,6 +125,8 @@ wrapped圏と有界連接圏の同値も誘導する。
 分岐曲線のループを使い、高さを定める線束の四乗について、
 この作用と全ての高さの境界交叉を同時に実現する。
 境界交叉を保ったまま射の消滅を破る移送も構成する。
+三次元の分岐二重被覆の作用を調整し、補正後の球面間で二つの重みの
+Euler数を全ての指標と高さで鏡の値に一致させる。
 超平面では中心に台を持つ複体の射の交代長から因子の原始交叉形式を復元し、
 二次切断では二重被覆上で中間球面の移送の効果を求める。
 
@@ -143,7 +145,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.41）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.42）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -182,7 +184,9 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 星状細分による別の解消を用い、特異圏で各対象を同定する。
 第\ref{sec:outer-section}節で補正後の混合射の比較を有限個の計算に帰着する。
 第\ref{sec:deck-section}節でこの比較に必要な円板からのEuler数を実現する。
-消滅を実現する移送の構成は未解決である。
+第\ref{sec:shear-section}節でさらに球面間の重み別のEuler数を
+全ての高さで合わせる。
+射の消滅を実現する移送の構成は未解決である。
 第\ref{sec:root-windows}節の根のスタックとの同値は鏡側の結果である。
 定理\ref{thm:root-extension}の中心の全忠実関手の存在は仮定である。
 系\ref{cor:proper-hms}では旧比較を保つとき生成の追加仮定を外す。
@@ -645,6 +649,18 @@ Ballard--Favero--Katzarkov\cite{BFKtoric}の壁越えにおける窓を
 系\ref{cor:deck-dim}で、消滅が成り立つ場合の補正前のFloer次数ごとの
 次元を旧中心から求める。
 
+定理\ref{thm:shear-arithmetic}は境界の作用を保つ移送の群に関する結果である。
+交代形式の消滅格子に関するJanssenの定理\cite{Janssen83,EbelingDB}と
+Margulisの正規部分群定理\cite{WitteMorris}を使い、
+旧部分を固定する三次元の被覆の等長変換群の中で有限指数の像を得る。
+補題\ref{lem:shear-correction}では旧対象による補正を含めて高さの作用を定める。
+命題\ref{prop:shear-necessary}で重み別のEuler数と三次差分の必要条件を得る。
+定理\ref{thm:shear-mirror}で鏡の根の側の数値空間を調べ、
+定理\ref{thm:shear-height}では高さの作用を鏡の線束倍と有理数上で共役にする。
+高さ零の四十五個の交叉数は、二つの被覆での交叉を法二で結び、
+定理\ref{thm:shear-parity}で同時に消す。
+これで全ての重み別Euler数と三次差分を鏡側に一致させる。
+
 \subsection{四次元で現れる限界と整数情報}
 
 定理\ref{thm:cy4-hilbert-collision}は、同一の四次元$X$上で
@@ -767,6 +783,18 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-deck-height}
 \input{sections/compact-deck-excess}
 \input{sections/compact-deck-test}
+\input{sections/compact-shear-section}
+\input{sections/compact-shear-radical}
+\input{sections/compact-shear-lattice}
+\input{sections/compact-shear-group}
+\input{sections/compact-shear-correction}
+\input{sections/compact-shear-necessary}
+\input{sections/compact-shear-mirror}
+\input{sections/compact-shear-initial}
+\input{sections/compact-shear-roof}
+\input{sections/compact-shear-modtwo}
+\input{sections/compact-shear-parity}
+\input{sections/compact-shear-height}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
@@ -998,6 +1026,14 @@ Theorem~11.12.
 arXiv:1905.12435v1 (2019), \S\S1--7, especially Theorems~33, 34.
 \url{https://arxiv.org/abs/1905.12435v1}.
 
+\bibitem{Janssen83} W.~A.~M.~Janssen,
+\emph{Skew-symmetric vanishing lattices and their monodromy groups},
+Math. Ann. \textbf{266} (1983), 115--133, \S1, Theorem~(2.9).
+\url{https://gdz.sub.uni-goettingen.de/id/PPN235181684_0266}.
+\bibitem{WitteMorris} D.~Witte Morris,
+\emph{Introduction to Arithmetic Groups},
+arXiv:math/0106063v6 (2015), Theorems~5.1.11, 17.1.1.
+\url{https://arxiv.org/abs/math/0106063v6}.
 \bibitem{DeligneWeilI} P.~Deligne,
 \emph{La conjecture de Weil. I},
 Publ. Math. IH\'ES \textbf{43} (1974), 273--307,

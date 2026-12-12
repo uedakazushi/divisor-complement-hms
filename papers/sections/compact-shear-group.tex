@@ -1,0 +1,104 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.42
+\subsection{二乗で得られる群の有限指数性}
+\label{subsec:shear-group}
+
+$V_\Z$を$H_3(\bar X;\Z)^-$の$V$への像とし、
+$G$を$V$の交叉形式の等長変換で$O$を点ごとに固定するものの群とする。
+$G(\Z)$はこのうち$V_\Z$を保つ群とする。
+$T_x$は補題\ref{lem:shear-radical}と同じ式で任意の$x\in V$にも使う。
+
+\begin{theorem}[旧部分と境界格子を固定する移送]\label{thm:shear-arithmetic}
+$\Gamma_2=\langle T_\delta^2:\delta\in\Delta_3\rangle$は$G(\Z)$において
+有限指数である。その任意の有限個の元は、一つの二次切断を基点に、
+旧領域を点ごとに固定し、$H_2(D;\Z)$上で恒等となるループの作用として
+同時に実現できる。
+\end{theorem}
+\begin{proof}
+幾何的な主張は系\ref{cor:deck-excess}と同様に、各横断小円が
+曲面では鏡映を、三次元では$T_\delta^{\pm1}$を与えることによる。
+小円の語を取り、必要なら同じ道を往復して基点を移せばよい。
+特に$\Gamma_2\subset G(\Z)$である。
+
+\paragraph{非退化な商.}
+$M_0=M/(M\cap R)$を$C_*$内の格子とする。
+$\Delta_3$の像と$M_0$も交代形式の消滅格子である。
+従ってJanssenの定理\cite[Theorem~31(i)]{EbelingDB}により、
+$T_\delta$の像が生成する群$\Gamma_C$は
+$\operatorname{Sp}(M_0)$に有限指数である。
+実際、同定理は双対格子を元の格子で割った群に自明に作用する
+部分群の合同部分群を与え、ここでは判別群が有限である。
+$\Gamma_C$は$\operatorname{Sp}(C_*\otimes\mathbb R)$の格子である。
+交叉形式は有理数上定義されており、
+整数点が格子となる定理\cite[Theorem~5.1.11]{WitteMorris}が使える。
+
+$\Gamma_2$の像は$\Gamma_C$で正規である。
+実際、消滅類の集合が保たれ、変換の共役は移送した類の変換である。
+交叉一の対があるからこの像は無限である。
+実シンプレクティック群は有限中心を持つ連結群で、
+Lie代数は単純、実階数は十六であり、格子は既約である。
+従ってMargulisの正規部分群定理
+\cite[Theorem~17.1.1]{WitteMorris}により、像は$\Gamma_C$に有限指数である。
+$G(\Z)$の像も$(O^\perp\cap V_\Z)/(R\cap V_\Z)$を保つ。
+二つの有理格子の安定化群は通約可能である。
+実際、一方の整数倍とその逆数倍の間に他方を挟むと、
+中間の格子は有限個しかない。これで商上の有限指数性が分かる。
+
+\paragraph{根基に沿う移送.}
+$U$を$G$から$\operatorname{Sp}(C_*)$への準同型の核とする。
+$g\in U$なら$(g-1)V\subset O^\perp,\ (g-1)O^\perp\subset R$であり、
+\[
+ \theta:U\longrightarrow\Hom(C_*,R),\qquad \theta(g)(\bar z)=gz-z
+\]
+は加法群への準同型である。核の元は$O+O^\perp=R^\perp$上で恒等なので、
+$V/R^\perp=R^\vee$から$R$への写像を恒等に足した形となる。
+交叉を保つ条件はこの写像の対称性であり、
+$\ker\theta=\operatorname{Sym}^2 R$と加法群として同一視できる。
+
+$x\in\Delta_3,\ r\in M\cap R$を取る。交叉一の対と一軌道性より
+$x\cdot M=\Z$である。$x\pm 2r$も同じ条件を満たし、法二で$x$に等しい。
+根基を許す$M$自身にJanssenの定理\cite[Theorem~(2.9)]{Janssen83}を使うと、
+$x\pm 2r\in\Delta_3$となる。従って直交する方向の変換の積から
+\begin{equation}\label{eq:shear-square}
+ \begin{aligned}
+  T_{x+2r}^2T_{x-2r}^2T_x^{-4}&=T_r^{16},\\
+  \theta(T_{x+2r}^2 T_x^{-2})(\bar z)&=4(z\cdot x)r .
+ \end{aligned}
+\end{equation}
+第一式は平方を展開し、第二式は$z\in O^\perp$を代入すればよい。
+$r$は$R$を、$\bar x$は$C_*$を張るので、第一式の右辺は
+$r+s$に対する式も使えば$\operatorname{Sym}^2 R$を有理数上で張る。
+第二式の右辺も$\Hom(C_*,R)$を張る。
+いずれの空間でも$G(\Z)$に由来する部分は格子に入る。
+実際、$V_\Z$と各有理部分空間の交わり、およびそれらの商を用いればよい。
+従って両段で$\Gamma_2$から来る部分群は有限指数である。
+商と核についての三回の指数の比較で主張を得る。
+\end{proof}
+
+\begin{corollary}[同じ旧作用の二つの延長]\label{cor:shear-powers}
+$A_1,A_2$を$V$上の有理シンプレクティック変換で、
+$O$を保ち、その上では一致するものとする。
+それぞれがある整数格子を保つとする。するとある$b>0$について
+\begin{equation}\label{eq:shear-powers}
+                A_2^m A_1^{-m}\in\Gamma_2
+                                  \qquad(m\in b\Z)
+\end{equation}
+となる。
+\end{corollary}
+\begin{proof}
+格子の通約可能性により、初めに共通冪を取って
+$A_1,A_2$が$V_\Z$を保つとしてよい。
+群$G(\Z)$はこれらの共役で保たれる。
+ここで$G(\Z)$が有限生成であることも確認する。
+商上の像は有限生成の$\Gamma_C$と通約可能で、
+$\Gamma_C$の有限生成性は補題\ref{lem:shear-radical}による。
+残る二段は有限階数自由アーベル群の部分群である。
+従って固定した有限指数の部分群は有限個しかない。
+実際、有限集合への置換表現は生成元の像で決まる。
+$\Gamma_2$と同じ指数の全部分群の共通部分を$K$とすると、
+$K$は有限指数で、両変換の共役で保たれる。
+$A_2^j A_1^{-j}$は$G(\Z)$に属するので、異なる二つの$j$で
+$G(\Z)/K$における像が一致する。$j\mapsto j+1$はこの有限集合上で
+$g\mapsto A_2 g A_1^{-1}$という全単射を誘導するから、
+原点から周期的であり、主張が従う。
+\end{proof}

@@ -1,0 +1,103 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.42
+\begin{lemma}[二つの屋根と一枚の持ち上げ]\label{lem:shear-roof}
+定理\ref{thm:star-markings}で$a=(I,0)$とし、$K=K_{I,0}$、
+$A_j=A_{a,j}$と書く。旧端点に対応する$\Perf(Y)$の対象も$A_j$と書く。
+$N_j=U_jK$から
+\[
+        N'_0=\mathcal O_{E_{I^c}},\qquad
+        N'_1=\mathcal O_{E_I}(E_I)
+\]
+への特異圏での同型を表す屋根を
+$N_j\xleftarrow{s_j}R_j\xrightarrow{t_j}N'_j$とし、
+$C_j=[\operatorname{Cone}(t_j)]-[\operatorname{Cone}(s_j)]
+ \in K_0(\Perf(Y))$と置く。
+式\eqref{eq:star-corrected}を与える屋根を次のように取れる。
+\begin{equation}\label{eq:shear-roof}
+ [A_0]+C_0+C_1=[\mathcal O_Y]\quad\text{in }K_0(\Perf(Y)),\qquad
+ v_{I,0}=m(K)+o(C_0)-o(C_1).
+\end{equation}
+特に$(v_{I,0}-o(\mathcal O_Y))/2$は$H_3(\bar X;\Z)^-$の像に入る。
+さらに$p:\widetilde U\to U_D$を分岐因子を除いた二重被覆、
+$j:\widetilde U\hookrightarrow\bar X$を包含とすると、
+$\gamma_I\in H_3(\widetilde U;\Z)$で
+\begin{equation}\label{eq:shear-half}
+    j_*\gamma_I=\frac{v_{I,0}-o(\mathcal O_Y)}2,\qquad
+    p_*\gamma_I=\pm\partial_D\operatorname{PD}_D q^+_{(I,0)}
+\end{equation}
+となるものがある。第一式は$V$で読み、第二式は整数係数で、
+符号は全ての$I$に共通である。
+\end{lemma}
+
+\begin{proof}
+補題\ref{lem:replace-push}とその移送後の三角を使い、
+\[
+ N_1\longrightarrow A_0\longrightarrow N_0\xrightarrow{a_0}N_1[1],
+ \qquad
+ N'_1\longrightarrow \mathcal O_Y\longrightarrow N'_0
+                                       \xrightarrow{a'_0}N'_1[1]
+\]
+を取る。定理\ref{thm:replace-one}の証明の通り、
+$\eta_j=\bar t_j\bar s_j^{-1}$を
+$\eta_1[1]\bar a_0=\bar a'_0\eta_0$となるように選ぶ。
+両方の連結射は特異圏で可逆なので、一方の同型から他方を定められる。
+
+ここで二つの屋根を同時に比較できるようにする。
+特異圏での射
+\[
+       (\bar s_1[1])^{-1}\bar a_0\bar s_0
+         =(\bar t_1[1])^{-1}\bar a'_0\bar t_0:
+                     \bar R_0\longrightarrow\bar R_1[1]
+\]
+を補題\ref{lem:tube-singular-colimit}によって
+$R_0\xleftarrow{\kappa^n}R_0[-2n]\xrightarrow{b}R_1[1]$で表す。
+$s_1[1]b-a_0s_0\kappa^n$と$t_1[1]b-a'_0t_0\kappa^n$は商で零なので、
+同じ補題によりさらに共通の$\kappa$の冪を前合成すれば両方とも零となる。
+こうして取り替えた重み零の屋根を同じ記号で書けば、
+有界連接圏で
+\[
+             s_1[1]b=a_0s_0,\qquad t_1[1]b=a'_0t_0
+\]
+となる。前合成した射のconeはperfectであり、八面体公理により
+その類が両方のconeの類に加わるので$C_0$は変わらない。
+
+$P=\operatorname{fib}(b)$は$\bar b$の可逆性からperfectである。
+二つの可換な正方形に増強でホモトピーを一つずつ選び、
+fiberの射$P\to A_0$と$P\to\mathcal O_Y$を取る。
+前者のconeは完全三角
+\[
+    \operatorname{Cone}(s_1)\longrightarrow
+    \operatorname{Cone}(P\to A_0)\longrightarrow
+    \operatorname{Cone}(s_0)\longrightarrow\operatorname{Cone}(s_1)[1]
+\]
+に入る。実際、正方形の横のfiberを先に取って縦のconeを取る操作は、
+縦のconeを先に取って横のfiberを取る操作と可換である。
+後者にも$t_j$で同じ三角があり、全項がperfectなので
+二式を$K_0(\Perf(Y))$で引けば式\eqref{eq:shear-roof}の第一式を得る。
+また補題\ref{lem:replace-square}の二回の操作では各重みで
+$\operatorname{Cone}(s_j)$を引き$\operatorname{Cone}(t_j)$を加える。
+重み一は二枚の差の符号を変えるため第二式が従う。
+補題\ref{lem:shear-correction}によりこの$v_{I,0}$は選択によらない。
+
+旧領域の二枚で$\Phi_{H_*}(\operatorname{ch}C_1)$を持ち上げて差を取ったものを
+$\widetilde o(C_1)\in H_3(\widetilde U;\Z)$と書く。
+系\ref{cor:tube-integral}により整数係数で取れ、
+$j_*\widetilde o(C_1)=o(C_1)$、$p_*\widetilde o(C_1)=0$である。
+旧共通のシートで$A_0^+$を、$K$の線型化で$K^+$を取り、
+\[
+            \gamma_I=[K^+]-[A_0^+]-\widetilde o(C_1)
+\]
+と置く。補題\ref{lem:outer-boundary}の証明の正の半区間の端は
+$A$であり、その移送像が$A_{a,0}$である。従って同証明の符号$\epsilon$で
+$[K]-[A_0]=-\epsilon\,\partial_D\operatorname{PD}_D q^+_{(I,0)}$であり、
+式\eqref{eq:shear-half}の第二式を得る。
+この管の被覆への移送和は、分岐因子の法円周束を二球面の上に取ったもので、
+$\bar X$では法円板束を境界付ける。従って被覆の対合を$\sigma$とすると
+$j_*(1+\sigma_*)\gamma_I=0$が整数係数で成り立つ。
+ゆえに$j_*\gamma_I$は反不変であり、
+\[
+  2j_*\gamma_I=j_*(1-\sigma_*)\gamma_I
+       =m(K)-o(A_0)-2o(C_1)=v_{I,0}-o(\mathcal O_Y)
+\]
+となる。最後に式\eqref{eq:shear-roof}を使った。
+\end{proof}

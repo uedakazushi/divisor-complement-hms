@@ -1,0 +1,94 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.42
+\begin{lemma}[管の持ち上げと分岐面での交叉]\label{lem:shear-modtwo}
+$U_D=X\setminus D$、$p:\widetilde U\to U_D$を二重被覆
+$\bar X\to X$の制限、$j:\widetilde U\hookrightarrow\bar X$を包含とする。
+$h_D=c_1(\mathcal O_D(1))$とし、$a,b\in H_2(D;\Z)$は
+$h_D\cdot a=h_D\cdot b=0$を満たすとする。
+$\tau(a)=\partial_D\operatorname{PD}_D(a)$で管の類を表す。
+$z,w\in H_3(\widetilde U;\Z)$について
+$p_*z=\tau(a),\ p_*w=\tau(b)$が法二のホモロジーで成り立てば
+\begin{equation}\label{eq:shear-modtwo}
+                  j_*z\cdot j_*w\equiv a\cdot b\pmod 2 .
+\end{equation}
+さらに、分岐曲線の一節点の横断小円に対し、同じ道で基点に運んだ
+$D$の消滅二球面と$\bar X$の消滅三球面の類を$\delta_D,\delta_3$とする。
+このとき
+\begin{equation}\label{eq:shear-modtwo-delta}
+                  j_*z\cdot\delta_3\equiv a\cdot\delta_D\pmod 2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\paragraph{持ち上げの取り替え.}
+この証明では鎖と交叉に$\mathbb F_2$係数を使う。
+非分岐被覆の二つの持ち上げの和を$\operatorname{tr}$とすると
+\[
+  0\longrightarrow C_*(U_D)\xrightarrow{\operatorname{tr}}
+      C_*(\widetilde U)\xrightarrow{p_*}C_*(U_D)\longrightarrow0
+\]
+は完全である。実際、各特異単体上で二つの係数の和が零となる条件は
+両係数が等しいことである。従って同じ類を持ち上げる二つの類の差は
+ある$\operatorname{tr}(c)$である。
+コンパクトな鎖の交叉は開部分で計算でき、射影公式により
+\[
+        j_*\operatorname{tr}(c)\cdot j_*w=c\cdot p_*w
+                                      =c\cdot\tau(b)=0 .
+\]
+最後の等号は管を$c$の台より分岐面に近く取れることによる。
+よって両方の持ち上げを別々に選び直してよい。
+
+\paragraph{半円と直径.}
+$a,b$を横断的な向き付き閉曲面で表す。二球面の場合はその代表を使える。
+一般にも、整数係数の双対類を第一Chern類とする線束の横断切断の零点を取り、
+必要なら成分を細い管で結んで連結にできる。
+$a$の代表を$\Sigma$とする。
+分岐面を$D$と同一視すると、$\bar X$での法線束は
+$\mathcal O_D(1)$であり、法方向の被覆は$\zeta\mapsto\zeta^2$である。
+実際、$X$で管状射影と線束の同定を選び、
+$D$の定義切断を法座標とすればよい。
+$h_D\cdot a=0$から$\Sigma$上のこの法線束は自明である。
+小さい一定半径の切断$s$を選び、被覆変換を$\sigma$と書く。
+定理\ref{thm:character-lattice}の証明で
+$H_1(\widetilde U;\Z)=H_2(\widetilde U;\Z)=0$なので、
+$s(\Sigma)$を境界とする三鎖$B$を$\widetilde U$で取れる。
+管の半径方向への収縮により、$B$をこの半径の開管の外に取り、
+境界の近くでは襟を付けてよい。
+
+$s$から$-s$まで法円周の半分をたどる鎖を
+$F=\{e^{\pi\sqrt{-1}t}s(y):y\in\Sigma,\ 0\le t\le1\}$とする。
+$B+\sigma B+F$は三次元サイクルであり、射影すると初めの二項は消え、
+$F$は管を一周する。従ってこれを$z$の代わりに使える。
+$\bar X$では半円を同じ両端を持つ直径で置き換えても類は変わらない。
+各半円と直径が囲む半円板を$\Sigma$上で取ればよい。
+
+$b$についても同じ構成をし、二曲面の各交点で
+二つの直径の方向が異なるように切断を選ぶ。
+管の中の交点は分岐面上の二曲面の交点だけであり、
+接方向でも法方向でも横断的である。襟は互いに交わらない。
+管の外では境界を固定し、二つの三鎖を互いに、また相手の
+$\sigma$像とも横断的にしてから各々の$\sigma$像を加える。
+ここでは有限個の滑らかな単体に相対的一般位置を使えばよい。
+分岐面の外の交点は$\sigma$で二つずつ対をなし、
+式\eqref{eq:shear-modtwo}が従う。
+
+\paragraph{一つの節点での両方の消滅類.}
+定理\ref{thm:double-orbit}の証明の局所模型で、
+分岐因子の方程式にパラメータ付き正則Morse座標を使う。
+小さい正の$t$で、二重被覆を
+\[
+             \zeta^2=x_1^2+x_2^2+x_3^2-t
+\]
+と書ける。分岐面の消滅球面は$x\in\mathbb R^3,\ |x|^2=t$、
+被覆の消滅球面は$x\in\mathbb R^3,\ \zeta=\sqrt{-1}r,\
+|x|^2+r^2=t$である。前者は座標近傍にあるので$h_D$と直交する。
+赤道近くで$x$を$\sqrt t\,x/(\sum x_i^2)^{1/2}$へ射影し、
+$0<c\ll\sqrt t$とする。$r\ge c$の半球を切り詰めた三鎖は
+$\zeta=\sqrt{-1}c$の切断を境界とし、$r\le-c$の部分はその$\sigma$像である。
+残る帯はちょうど二切断を結ぶ直径の族である。
+これを半円の族に戻すと、$\widetilde U$内で$\tau(\delta_D)$を持ち上げ、
+$\bar X$で$\delta_3$を表す法二の類を得る。
+道に沿う移送は包含、被覆の射影、管の写像と可換なので、
+同じ道で共役した小円にもこの構成を運べる。
+式\eqref{eq:shear-modtwo}の証明をこの持ち上げに用いれば
+式\eqref{eq:shear-modtwo-delta}を得る。
+\end{proof}

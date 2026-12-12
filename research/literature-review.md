@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.41
+2026-12-12 / v0.42
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -628,6 +628,12 @@ Remark 1.2(1)(2)、(9.25)、(9.32)、(9.36)、(11.1)、Condition 12.2 と §12.3
 - [Seidel, Graded Lagrangian submanifolds](https://arxiv.org/abs/math/9903049v2) Lemmas 4.15–4.16、[A long exact sequence for symplectic Floer cohomology](https://arxiv.org/abs/math/0105186v2) (1.2), Proposition 1.15、[Homological mirror symmetry for the quartic surface](https://arxiv.org/abs/math/0310414v4) (6.34), Proposition 9.1 を確認した。最後の命題の証明末尾で *Fukaya categories and Picard–Lefschetz theory* (2008), Corollary 17.17 との同値が明記される。書籍の番号はこの相互参照による。閉じたexact球面への三角を使用し、非コンパクトなcocoreへの拡張を文献から仮定しない。
 - [Ganatra–Pardon–Shende, v4](https://arxiv.org/abs/1809.03427v4) Theorem 1.10、(7.7)–(7.9)、§§9.1–9.2、Corollary 9.2、(11.4)–(11.5)、Proposition 11.2 を [命題18.7](../papers/sections/compact-proper-cover.tex) に使用。新しいhandleの外側の商と、安定化後にstopと一回交わる弧を用いて、coneの固有性と両端の次数を別々に調べる。
 - [Abouzaid, v3](https://arxiv.org/abs/1005.0358v3) §6.1 の被覆での弦と積の記述を参照した。今回の標数零の比較では、引き戻したSpin構造と線型化の同定を使う。被覆からの一般のpushforward関手は主張しない。
+
+### 交代形式の消滅格子と二乗の像
+
+[主稿第30節](../papers/sections/compact-shear-group.tex) では二次切断上の鏡映と三次元の二重被覆上の交代形式を区別する。[W. A. M. Janssen, *Skew-symmetric vanishing lattices and their monodromy groups*](https://gdz.sub.uni-goettingen.de/id/PPN235181684_0266), Math. Ann. 266 (1983), 115–133 の §1 と p.118, Theorem (2.9) を確認した。根基を許す消滅格子で、消滅類 $x$ に対し交叉の値が $\mathbb Z$ を生成し法二で $x$ に等しい元も消滅類になることを用いる。特に $x\pm2r$ を根基の任意の整数元 $r$ で使える。交代形式の引数の順序を入れ替えると変換は逆元になる。[W. Ebeling](https://arxiv.org/abs/1905.12435v1) §7, pp.31–34 の Theorem 31(i) を非退化な商で用い、Theorem 33(ii) は境界の平方 $-2$ の元を選ぶ箇所で用いた。
+
+[D. Witte Morris, *Introduction to Arithmetic Groups*](https://arxiv.org/abs/math/0106063v6) の Theorem 5.1.11 (p.88) と Theorem 17.1.1 (p.347) を確認した。実階数16の実シンプレクティック群で整数点から格子を取り、横断小円の二乗で生成される正規部分群が無限であることから有限指数性を得る。根基方向に残る整数変換と、旧作用が一致する二つの変換の共通冪を比べる議論は主稿に記した。Borel–Harish-Chandra と Margulis の原論文は今回照合していない。これらの引用からFloer積の同定や新規性は主張しない。
 
 ### 二次切断の消滅格子と高さの実現
 

@@ -1,0 +1,121 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.42
+\subsection{補正後の三次差分と二つの重みの交叉数}
+\label{subsec:shear-necessary}
+
+$Y=Y_H$とし、$H$は高さを一つ上げる旧線束とする。
+旧perfect対象$F$には補題\ref{lem:shear-correction}と同じく
+$o(F)=m_{JF}$を使う。
+二元集合$I,J$について$S=I\setminus J,\ T=J\setminus I$と書き、
+空な成分和の構造層は零とする。重み一のEuler数の目標値を
+\begin{equation}\label{eq:shear-target}
+ \begin{aligned}
+    \mu_{IJ}(n)
+     &=\chi\big(\mathcal O_{E_S+E_T}(E_T)\otimes H^n\big)\\
+     &=\chi(\mathcal O_{E_S}\otimes H^n)
+                       -\chi(\mathcal O_{E_T}\otimes H^{-n})
+                    \qquad(n\in\Z)
+ \end{aligned}
+\end{equation}
+と置く。実際、第一式の層から$E_T$への制限の核は
+$\mathcal O_{E_S}\otimes H^n$である。$E_T$が空でなければ、
+旧全空間での随伴公式により$\mathcal O_{E_T}(E_T)=\omega_{E_T}$であり、
+三次元のSerre双対性から第二式を得る。
+
+\begin{proposition}[消滅から従う被覆上の等式]\label{prop:shear-necessary}
+定理\ref{thm:star-mixed}の二条件を仮定する。
+補題\ref{lem:shear-correction}の$v_{I,k}=m(K'_{I,k})$と$A'$を使う。
+$H$の一般の三切断の共通零点を$P\subset Y$、$P_I=P\cap E_I$とし、
+$\Delta v_{I,k}=v_{I,k+1}-v_{I,k}$とする。このとき
+\begin{equation}\label{eq:shear-third}
+        \Delta^3 v_{I,k}
+            =o(\mathcal O_{P_{I^c}})-o(\mathcal O_{P_I}),
+       \qquad \Delta^4 v_{I,k}=0 .
+\end{equation}
+特に補正前の$m_I=m_{K_{I,0}}$と実際の高さの移送$A$について
+$(A-1)^3m_I\in O$である。
+
+$a=(I,k),\ b=(J,k+n)$とする。全ての整数$k,n$について
+\begin{equation}\label{eq:shear-pair}
+ \begin{aligned}
+     \frac{\epsilon_3}{2}\,v_{I,k}\cdot v_{J,k+n}
+          &=\chi_Y(H^n)-2\mu_{IJ}(n),\\
+     \chi_1(K'_a,K'_b)&=\mu_{IJ}(n),\qquad
+     \chi_0(K'_a,K'_b)=\chi_Y(H^n)-\mu_{IJ}(n).
+ \end{aligned}
+\end{equation}
+特に高さが等しい十対象の間では両重みのEuler数が個別に零となる。
+\end{proposition}
+\begin{proof}
+\paragraph{旧特異圏への射影.}
+定理\ref{thm:outer-monodromy}の証明で用いた
+$e:L_{\mathrm{sg}}\to O\cap O^\perp$により、$V/O$から
+$L_{\mathrm{sg}}$への射影$\rho_{\mathrm{sg}}$を
+\[
+          (x,\rho_{\mathrm{sg}}(\bar z))=\frac{z\cdot e(x)}{4\epsilon_3}
+                    \qquad(x\in L_{\mathrm{sg}},\ z\in V)
+\]
+で定める。交叉形式と$\chi_{\mathrm{sg}}$の非退化性から全射であり、
+核は$(O+O^\perp)/O\simeq O^\perp/(O\cap O^\perp)$である。
+式\eqref{eq:outer-monodromy-tube}で
+$\rho_{\mathrm{sg}}(\bar m_I)=f_I=[\mathcal O_{E_I}(E_I)]$である。
+高さ$k$では$H^k$倍の類になり、旧対象で補正しても変わらない。
+従って式\eqref{eq:old-height-rank}により
+$(A-1)^3\bar m_I$は消滅条件を課す前からこの三十二次元の核に入る。
+
+\paragraph{同変な三切断の複体.}
+式\eqref{eq:outer-four-koszul}を指標$\mathbf1_I$、初めの高さ零で取る。
+この複体を$R_I$と書く。各微分に使う切断は重み零である。
+実際、式\eqref{eq:outer-four-sections}の同定は重みを保ち、
+同一指標での切断は旧線束の切断である。
+同式の証明で用いた前向きの射の切断と零次への射影を
+重み零の部分で行える。有限群の不変部分を取る操作は完全だからである。
+従って$R_I$を同変に取り、その旧制限も重みを付けたまま
+通常のKoszul複体で計算できる。
+
+系\ref{cor:outer-four}の証明の同型$JUR_I\to R_I$は同変に取れる。
+実際、旧対象からの射の比較は同変な同型であり、
+$UR_I$の恒等射を持ち上げている。
+$P$は滑らかな部分の有限被約集合で、$UR_I$は
+$UK'_{I,3}|_P[-3]$である。式\eqref{eq:star-corrected}から、
+シフトの前の重み零、一の層はそれぞれ
+$\mathcal O_{P_{I^c}},\mathcal O_{P_I}$に同型である。
+実際、各点は旧成分一つだけを通り、点上の線束は自明である。
+従って式\eqref{eq:shear-character}による類の検出と加法性から
+\[
+    \sum_{j=0}^3(-1)^j\binom3j v_{I,j}
+          =-o(\mathcal O_{P_{I^c}})+o(\mathcal O_{P_I}) .
+\]
+左辺は$-\Delta^3v_{I,0}$である。
+式\eqref{eq:shear-corrected}で$A'$の$O$への制限は$H$倍だから、
+右辺の二つの点の集合から来る類を個別に固定する。
+従って$A'$の冪を施して式\eqref{eq:shear-third}を得る。
+$V/O$上では$A'$と$A$が一致し、$v_{I,0}$と$m_I$の差は$O$に入るので、
+補正前の三次差分の消滅もこの商で従う。
+
+\paragraph{重み別のEuler数.}
+まず$k=0,\ 1\le n\le7$では、前向きの射は次数零に集中する。
+式\eqref{eq:outer-four-sections}と系\ref{cor:root-defect-pairs}の証明で、
+その重み一の部分は
+$H^0(\mathcal O_{E_S+E_T}(E_T)\otimes H^n)$である。
+高次コホモロジーが消えるので次元は$\mu_{IJ}(n)$である。
+従って式\eqref{eq:shear-translation}から、この範囲で
+式\eqref{eq:shear-pair}の第一式を得る。
+
+$A'$は交叉形式を保つから、左辺は$k$によらない。
+式\eqref{eq:shear-third}から$n$について次数三以下の多項式であり、
+右辺も三次元の層のHilbert多項式から同じ次数の上界を持つ。
+従って四つの正整数での一致から全整数で第一式が成り立つ。
+式\eqref{eq:shear-translation}と式\eqref{eq:shear-character}で第二式を得る。
+$n=0$では$\chi_Y(\mathcal O_Y)=0$である。
+$I\ne J$なら$S,T$はともに空でない真部分集合で、
+定理\ref{thm:lift-mirror}の証明と同じく両構造層のEuler数は一である。
+$I=J$なら両方が零なので、常に$\mu_{IJ}(0)=0$となる。
+\end{proof}
+
+特に、式\eqref{eq:shear-third}を別に確認した場合、
+式\eqref{eq:shear-pair}の数値の検査は$n=1,2$で全順序対$(I,J)$について行えば足りる。
+実際、$\mu_{IJ}(-n)=-\mu_{JI}(n)$であり、
+Serre双対性で$\chi_Y(H^{-n})=-\chi_Y(H^n)$である。
+従って交代性により四点$-2,-1,1,2$での一致を得る。
+これは交叉数の検査であり、各重みでの射の次数集中は別に必要である。

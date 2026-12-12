@@ -1,0 +1,189 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.42
+\subsection{鏡の二指標の差と旧部分を保つ等長同型}
+\label{subsec:shear-mirror}
+
+補題\ref{lem:star-fan}の旧中心$Y=Y_H$で、定理\ref{thm:star-markings}の
+線束$H$を使う。第\ref{sec:root-grothendieck}節の$d=2$の記法を取り、
+五つの根を独立に取った$\mathfrak V$で
+\[
+ i:W=({\textstyle\prod} z_i=0)\hookrightarrow\mathfrak V,\qquad
+ f:W\to Y,\qquad u=\bigotimes_i N_i,\qquad e_-=(1-u)/2
+\]
+とする。この項の$W$は根の側の商スタックである。
+$u^2=\mathcal O(\sum E_i)$は$t$で自明化され、$u$倍は指標の交換である。
+定理\ref{thm:root-tilting}と命題\ref{prop:character-fixed}の証明による
+$\Perf(W)\simeq\Perf([Y_2/\boldsymbol\mu_2])$を使う。
+以下、有理係数で$\chi_j(P,Q)=\chi_W(P,u^jQ)$、$\chi_-=\chi_0-\chi_1$とし、
+\[
+ \begin{aligned}
+ V_B&=e_-K_0(\Perf(W))_{\Q}/\operatorname{rad}\chi_-,
+ & O_B&=e_-Lf^*K_0(\Perf(Y))_{\Q}\ \subset V_B,\\
+ R_B&=O_B\cap O_B^\perp,& C_B&=O_B^\perp/R_B
+ \end{aligned}
+\]
+と置く。$A_*$は$f^*H$を掛ける等長変換とする。
+
+\begin{theorem}[二指標の差の数値空間]\label{thm:shear-mirror}
+$(V_B,\chi_-)$は非退化な交代空間で
+$\dim(V_B,O_B,R_B,C_B)=(340,256,52,32)$である。
+旧比較から来る$O_B\to O$は、$V$の形式を
+$\epsilon_3 v\cdot w/2$とすると、等長同型$V_B\to V$に延びる。
+$A_*$は$O_B$を保ち、全体で冪単、$C_B$上では長さ二のJordanブロック十六個を持つ。
+
+$a=(I,k),\ b=(J,l)$に対し$P_a=(\bigotimes_{i\in I}N_i)f^*H^k$、
+$x_a=e_-[P_a]$とする。$S=I\setminus J,\ T=J\setminus I,\ n=l-k$なら
+\begin{equation}\label{eq:shear-Euler}
+ \chi_1(P_a,P_b)=\chi\big(\mathcal O_{E_{S\cup T}}(E_T)H^n\big),
+ \qquad
+ \chi_-(x_a,x_b)=\chi_Y(H^n)-2\chi_1(P_a,P_b).
+\end{equation}
+特に$I=J$なら高さによらず$\chi_1(P_a,P_b)=0$である。
+補題\ref{lem:shear-correction}の$A',v_a=m(K'_{I,k})$を取る。
+任意の上記延長$\Psi$について
+$(\Psi A_*\Psi^{-1})|_O=A'|_O$であり、二元集合の指定に対し
+$\Psi x_a-v_a\in O^\perp$である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{旧部分と重み.}
+各根の分岐因子から$\omega_{\mathfrak V}=u$となり、
+随伴公式で$\omega_W=u^2\simeq\mathcal O_W$である。三次元Serre双対性と
+$u^2=1$より$\chi_-$は交代的である。$e_-$上では$\chi_-=2\chi_W$であり、
+両変数を$e_-$で射影しても$\chi_-$は変わらない。
+$e_-K_0(\Perf(W))_{\Q}\to e_-G_0(W)_{\Q}$は全射である。
+実際、$\mathfrak V$は正則で$i_*F$はperfect、
+$[Li^*i_*F]=(1-u)[F]$である。核は交代性から根基に入る。
+
+旧制限の差を$\rho(x)=Rf_*((1-u)x)$とすると
+\[
+       \chi_-(Lf^*P,x)=\chi_Y(P,\rho(x)).
+\]
+補題\ref{lem:meridian-basis}の球面とcocoreの双対性から
+$G_0(Y)_{\Q}$は旧perfect対象で分離されるので、$\rho$は$V_B$上で定まる。
+$h_I:W_I\to W$、$p_I:W_I\to E^{[I]}$を根の閉交叉の写像とする。
+$I=\{j\}$なら$\rho(e_-h_{I*}p_I^*F)$は$F$の$Y$への直像である。
+$u$を掛けた項は$j$番目の慣性群の非自明な指標で消えるからである。
+従って式\eqref{eq:root-g0-closed}により$\rho$は全射で、$\ker\rho=O_B^\perp$である。
+
+式\eqref{eq:root-push}で二つの因子は$-E_S,E_T$である。
+$s$倍の余核を取ると、$P_a^\vee P_b$の重み零、一の直像は順に
+\[
+       \mathcal O_{E_{(S\cup T)^c}}(-E_S)H^n,\qquad
+       \mathcal O_{E_{S\cup T}}(E_T)H^n
+\]
+となる。実際、重み零への写像には$t$倍が入る。
+両者は$\mathcal O_Y(E_T)H^n$の部分と商であり、垂直捻りは平坦性により
+Euler数を変えない。これで式\eqref{eq:shear-Euler}を得た。
+特に$\rho(x_a)=[M_a]-[N_a]$、$\rho(e_-Lf^*P)=[P]$である。
+
+\paragraph{閉交叉ごとの計算.}
+$d_j=\mathcal O(E_j)$、$\tau_j=N_jd_j^{-1/2}$と書く。
+分数冪には有限の二項展開を使える。実際、旧射影スキーム上の線束は
+非常に豊富な二線束の比であり、各々と$1$との差は共通零点のない切断の
+Koszul複体により冪零である。これで$A_*$の冪単性も従う。
+$\tau_j$は双対で逆元に移る可換な対合で、積は$u$である。
+負号の位置を$I$とする同時射影を$e_I$と書くと、これらは互いに直交し、
+$e_-$では$|I|$が奇数の項だけが残る。以下、交叉の添字は$|I|=1,3$に限る。
+$j_I=ih_I$、$D_I=\prod_{j\in I}(1+d_j^{-1/2})$と置いて
+\[
+       t_I(F)=e_I Li^*j_{I*}p_I^*(F/D_I),\qquad F\in K_0(E^{[I]})_{\Q}
+\]
+を取る。$G_0(W)$では$2e_I h_{I*}p_I^*(F/D_I)$である。
+$Lj_I^*j_{I*}$は$\prod_{j\in I}(1-N_j^{-1})$倍なので
+$Lh_I^*t_I(F)=e_Ip_I^*F$となる。
+
+これらは$V_B$を張る。実際、$W$上のperfect複体$P$に対し
+$G_0(W)$で$e_I D_I P=2e_I h_{I*}Lh_I^*P$である。
+これは$\mathfrak V$での$j_I$のKoszul解像を$W$に導来制限して$P$を掛けた式である。
+さらに$e_IG_0(W_I)_{\Q}$は$e_Ip_I^*F$で張られる。
+式\eqref{eq:root-g0-terms}の生成元で根の捻りは射影後に
+$\pm d_j^{1/2}$の冪に替えられる。$J\supset I$で$W_J$からの直像には、
+$E^{[J]}$からの直像を$p_I$で引き戻すと
+$\prod_{j\in J\setminus I}(1+N_j^{-1})$が掛かる。
+これは各$z_j^2=0$の濾過による因子で、$e_I$上では可逆である。
+以上から生成が従い、同じKoszulの式で$P\in\Perf(Y)$について
+$e_I Lf^*P=t_I(P|_{E^{[I]}})$を得る。
+
+随伴と$Lh_I^*$の式により
+\[
+ \chi_-(t_I F,t_I G)=4\chi_{E^{[I]}}\left(F,\,
+     \frac{G}{2^{|I|}D_I}\prod_{j\notin I}\frac{1+d_j^{-1/2}}2\right).
+\]
+実際、第二変数の直像の係数$2$と$\chi_-=2\chi_W$を使い、
+$e_I$を一つにまとめて$p_I$で押す。展開中の$N_j$は$j\in I$なら
+慣性群で消え、$j\notin I$なら根の標準切断で直像が自明になる。
+各$E^{[I]}$は有理で、Lefschetzの$(1,1)$定理とhard Lefschetzにより
+偶数次は代数的である。従ってRiemann--RochとPoincar\'e双対性から
+数値商は各項の偶数次コホモロジーである。余次元$p,q$の対は
+$p+q>\dim E^{[I]}$なら零、等号なら積分の$(-1)^p4^{1-|I|}$倍となる。
+
+\paragraph{次元と等長延長.}
+補題\ref{lem:subdivision-euler}、\ref{lem:subdivision-forms}の証明で
+旧中心の偶数次Betti数は$(1,105,145,5)$、$H^5(Y)=0$で、
+偶数次は各成分上で二重交叉への制限が一致する組に同型である。
+ここで軌道の計算は単模性だけを使い、Clemens--Schmid列で使う
+$H^3_{\lim}$の最大冪零性も双対複体の$H^3$が重み零で特殊化により
+単射となることから従うので、補題\ref{lem:star-fan}の扇でよい。
+特に$H^4$の制限の差は十の二重交叉の$H^4$へ全射である
+（余核は$\Gr_4^W H^5(Y)$）。従って$\sum_i b_4(E_i)=155$となり
+\[
+ V_B\simeq\bigoplus_{|I|=1,3}H^{\mathrm{even}}(E^{[I]};\Q),
+                 \qquad \dim V_B=320+20.
+\]
+この表示で$O_B$は旧Chern指標の各交叉への制限の組である。
+定理\ref{thm:tube-hyperplane}で旧球面の像のChern指標が偶数次を張るから、
+$O_B$は次元$256$である。旧部分上で$\chi_-$は先の$\rho$の式から
+旧Euler形式となり、式\eqref{eq:double-euler}により
+$\Phi_{H_*}$と二枚の差の合成で$O_B\to O$は等長である。
+向きは定理\ref{thm:outer-monodromy}の証明と同じくgradingから取る。
+従って命題\ref{prop:double-space}で$R_B,C_B$の次元も従う。
+根基を含む部分空間の等長写像にもWitt延長を使える。
+実際、根基の非退化な補空間を両側で対応させ、その直交内で根基の基底を
+それぞれ交代形式の標準基底に延ばせばよい。
+この延長は$e_-Lf^*P$を$o(P)$に移すので、式\eqref{eq:shear-corrected}から
+旧部分上で高さの作用が一致する。
+式\eqref{eq:shear-character}、\eqref{eq:star-corrected}により$v_a$と旧部分との対は
+$[M_a]-[N_a]=\rho(x_a)$で決まるので、任意の延長で主張した差は$O^\perp$に入る。
+
+\paragraph{商に残る高さの作用.}
+単成分の余次元$p$、三重交叉の余次元$p-1$を次数$p$とする減少濾過を入れる。
+上の対の最高次の式により次数$p$と$3-p$は完全に対をなす。
+旧類の先頭項は単成分への制限だけなので、随伴次数の次元は
+\[
+ \begin{array}{c|rrrr}
+   p&0&1&2&3\\\hline
+   V_B&5&165&165&5\\
+   O_B&1&105&145&5\\
+   O_B^\perp&0&20&60&4\\
+   R_B&0&4&44&4\\
+   C_B&0&16&16&0
+ \end{array}
+\]
+となる。第三行は第二行の消去空間で、包含と次元から等しい。
+第四行を確かめる。旧対で次数$0,3$の間の階数は一である。
+次数一同士の対は零である。実際、純次数一のChern指標同士では
+中心の交代解像とRiemann--Rochにより対は対称にもなる。
+従って次数$0,3$の一対を除くと、残る階数$204-2$は次数$1,2$の間の
+階数の二倍である。よって随伴次数の旧対の根基は第四行の次元を持つ。
+これは$\Gr R_B$を含み総次元も等しい。
+
+$N=A_*-1$は次数を一以上上げるので$C_B$上で$N^2=0$である。
+$x\in O_B^\perp$の次数一は、三重曲線上の定数$t_{ijk}$と
+$E_i$上の$x_i=\sum_{j\ne i}a_{ij}E_j|_{E_i}$、$a_{ij}=-a_{ji}$で書ける。
+実際、後者は先の$H^4$の制限差の転置である。
+$\Gr^1 R_B$は$a_{ij}=c_j-c_i,\ t_{ijk}=0$に対応する。
+これは$\sum c_i E_i$の制限で、単成分の旧類と消去空間の共通部分に入り、
+その次元四を尽くす。$d_{ijk}=\deg(H|_{E^{[\{i,j,k\}]}})>0$と置くと
+\begin{equation}\label{eq:shear-polarization}
+ \begin{aligned}
+ \chi_-(x,Nx)&=-\sum_i\int_{E_i}c_1(H)x_i^2
+      +\frac1{16}\sum_{i<j<k}d_{ijk}t_{ijk}^2\\
+  &=\sum_{i<j<k}d_{ijk}
+          \left((a_{ij}+a_{jk}+a_{ki})^2+\frac{t_{ijk}^2}{16}\right).
+ \end{aligned}
+\end{equation}
+第二の等号では各辺の二乗項に$E_i+E_j\sim-\sum_{k\ne i,j}E_k$を使った。
+全三角形の和が零なら一頂点を固定して$a_{ij}=c_j-c_i$と書ける。
+従って$\Gr^1 C_B$上で正定値となり、$N$の階数は十六である。
+\end{proof}

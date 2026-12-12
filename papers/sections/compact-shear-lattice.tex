@@ -1,0 +1,115 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.42
+\begin{lemma}[交代格子の整数商と旧管状類]\label{lem:shear-integral}
+$B=H_2(H_*;\Z)$とし、超平面類のPoincar\'e双対を$h\in B$とする。
+補題\ref{lem:shear-radical}の円周積分の双対は同型
+\begin{equation}\label{eq:shear-integral}
+    J_C:H_2(H_*,C;\Z)/\mathrm{tors}\xrightarrow{\sim}M
+\end{equation}
+を誘導する。この同型の下で対の境界写像$d$により
+\[
+  0\longrightarrow B/\Z h\xrightarrow{\ J_C\ }M
+             \xrightarrow{\ d\ }H_1(C;\Z)\longrightarrow0
+\]
+は完全で、左の像は$M\cap R$である。左の射では相対群への射を省いた。
+$M/(M\cap R)$の交代形式は共通の符号を除き曲線の交叉形式に一致し、
+従って階数三十二の単模交代格子である。
+
+式\eqref{eq:outer-monodromy-tube}の$e$に対し、
+$L_{\mathrm{sg},\Z}=K_0(\Dsg(Y_H))\subset L_{\mathrm{sg}}$と置くと
+\begin{equation}\label{eq:shear-integral-tube}
+       \tfrac12 e(L_{\mathrm{sg},\Z})
+               =J_C(h^\perp)\ \subset\ M\cap R
+\end{equation}
+であり、この包含の指数は五である。ここで$h^\perp$は$B$内で取る。
+\end{lemma}
+\begin{proof}
+\paragraph{消滅円板の整数生成.}
+補題\ref{lem:deck-vanishing}の一般のpencilを使い、正則な基点を$C$とする。
+必要な基点の変更には同じ道で対と被覆を運ぶ。
+定理\ref{thm:double-orbit}の証明で使った相対消滅円板の生成を
+整数係数で確認する。軸の二十点を吹き上げた曲面を$\widehat H$、
+無限遠の滑らかなfiberを除いたものを$H'$とし、
+基点のfiberを$\widehat C\simeq C$と書く。
+アフィン直線への固有なLefschetz射影により
+$H_2(H',\widehat C;\Z)$は百三十五個の消滅円板で生成される。
+実際、定理\ref{thm:sphere-span}の証明と同様に、全臨界値を囲む大円の外を
+半径方向に戻し、各臨界値の小円板と基点からの道の和に戻す。
+道の木の上は束で、各小円板は正則な一つのfiberに沿って付く。
+局所対は二変数の二乗和の模型で全空間が可縮、正則fiberが円周に収縮するので、
+相対第二群は消滅円板の生成する$\Z$である。
+
+吹き下ろしによる$H_2(H';\Z)\to B$は全射である。
+実際、$\widehat H$に持ち上げた類に一つの例外曲線の整数倍を加えれば、
+無限遠のfiberとの交叉数を零にできる。
+例外曲線は切断なので交叉数が一だからである。
+Thom同型と対$(\widehat H,H')$の完全列により、その類は$H'$から来る。
+同じ完全列と$H_1(\widehat H;\Z)=0$から$H_1(H';\Z)=0$でもある。
+従って二つの対の完全列と$\widehat C\simeq C$から
+\[
+        H_2(H',\widehat C;\Z)\longrightarrow H_2(H_*,C;\Z)
+\]
+は全射である。消滅円板は臨界点の近くから軸を固定する対の同位で
+運んでよい。よってその吹き下ろしは曲面上の相対消滅円板を与える。
+
+式\eqref{eq:double-local}の円周積分は正の向きの円周を一度積分する。
+その双対は各相対消滅円板を、符号を除いて対応する一つの消滅三球面に送る。
+実際、同式の収縮先で、円板の内部の各点の上には一つの円周を取り、
+境界でだけそれを潰す。$C$から離れた台を持つ代表を使えば、
+この三球面上の積分は円周積分を円板上で積分したものに等しい。
+球面が節点の消滅球面であることは定理\ref{thm:double-orbit}の局所計算による。
+従って補題\ref{lem:shear-radical}の有理同型は、整数相対群の像を
+ちょうど$M$に送る。核は捩れ部分なので式\eqref{eq:shear-integral}を得る。
+
+\paragraph{曲線の交叉形式.}
+$[C]=2h$、$H_1(H_*;\Z)=0$より、対の完全列から
+\[
+       0\longrightarrow B/\Z(2h)\longrightarrow H_2(H_*,C;\Z)
+                    \longrightarrow H_1(C;\Z)\longrightarrow0
+\]
+を得る。$h$は原始的で右端は自由なので、中央の捩れは左端の
+$h$の像が生成する位数二の部分だけである。これで主張の完全列を得る。
+
+消滅円板の境界である曲線の消滅類を$\gamma_j=d\delta_j$と向き付ける。
+$d$は局所系の射であり、全射なので少なくとも一つの$\gamma_j$は非零である。
+補題\ref{lem:shear-radical}の共役性から全て非零となる。
+同じ正の小円に対し、曲線と三次元の被覆に局所Picard--Lefschetz公式
+\cite[(4.1)]{DeligneWeilI}を適用する。各次元の符号を$\varepsilon_1,\varepsilon_3$
+と書くと、$d$との可換性から任意の$v\in M$について
+\[
+       \varepsilon_3(v\cdot\delta_j)\gamma_j
+         =\varepsilon_1(dv\cdot\gamma_j)_C\,\gamma_j
+\]
+である。ここで$(\,\cdot\,)_C$は曲線上の交叉数である。
+$H_1(C;\Z)$は自由なので$\gamma_j$を消去でき、
+$\delta_j$の生成性から形式が共通の符号を除いて一致する。
+従って$\ker d=M\cap R$であり、商の単模性は曲線の整数Poincar\'e双対性による。
+
+\paragraph{正のシート上の管.}
+$b\in B$に対し、$\partial_{H_*} b$を$H_*$の正の法円周を取る管状類とする。
+ここでは式\eqref{eq:sphere-span-sequence}の入力をPoincar\'e双対で読んだ。
+$Y^+\to H_*$を正のシート上の法円周束とし、$b$の上の管を
+$Y^+\subset N$から送った類を$z_b^+\in H_3(N;\Q)$とする。
+被覆の対合を$\sigma$と書く。
+任意の$\alpha\in H^3(N;\Q)^-$に対し、式\eqref{eq:double-local}の
+円周積分を$I$と書けば、
+\[
+ \left\langle\alpha,\tfrac12(z_b^+-\sigma_*z_b^+)\right\rangle
+   =\langle\alpha,z_b^+\rangle
+   =\langle I(\alpha),[b]_{\mathrm{rel}}\rangle .
+\]
+実際、命題\ref{prop:double-space}の証明で、$Y^+$から収縮先への写像は
+$C$上の円周を潰す商写像とホモトピックであった。
+$a/u$が二に近いので、正の法円周は$a$の偏角を正に一周する。
+従って$\alpha|_{Y^+}$の円周積分は$I(\alpha)$を
+$H^2(H_*,C;\Q)$から$H^2(H_*;\Q)$に送ったものであり、最後の等号を得る。
+有理係数の反不変部分で評価対は非退化である。
+よって$\bar X$に送ると、$\partial_{H_*}b$の二枚の差の半分は$J_C(b)$である。
+
+補題\ref{lem:old-sg-integral}と系\ref{cor:tube-integral}により
+$\Phi_{H_*}\sigma_1(L_{\mathrm{sg},\Z})=\partial_{H_*}(h^\perp)$である。
+二枚の差を取れば式\eqref{eq:shear-integral-tube}を得る。
+$B$は単模、$h$は原始的で$h^2=5$なので、
+$(b,h)\bmod5$により$B/(h^\perp+\Z h)\simeq\Z/5$となる。
+これで指数も従う。
+\end{proof}

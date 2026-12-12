@@ -1,0 +1,126 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.42
+\subsection{全ての高さで重み別の交叉を実現する}
+\label{subsec:shear-height}
+
+定理\ref{thm:deck-height}で四乗まで取った線束をここでは$H$とする。
+$\mu_{IJ}$は式\eqref{eq:shear-target}でこの$H$を使った多項式である。
+高さ零での重み一のEuler数を$b_{IJ}$とする。
+これらは$b_{IJ}=-\epsilon_3 B_{IJ}/4$で、$b_{II}=0$となる。
+
+\begin{theorem}[二つの被覆での数値条件の同時実現]\label{thm:shear-height}
+定理\ref{thm:deck-height}の設定で、ある正整数$m$を取り、
+高さ一の線束を$H^m$に変更する。
+高さ零の十本の持ち上げと、高さを上げる一つの共通の持ち上げを選んで、
+次を同時に実現できる。
+\begin{enumerate}
+\item 定理\ref{thm:deck-height}で得た境界作用は高さ零で不変で、
+共通の高さの作用は元の$m$乗である。
+\item 補正後の$v_{I,k}$について式\eqref{eq:shear-third}が
+$H^m$の一般の三切断を用いて成り立つ。
+補正後の作用は旧部分を同定する有理等長同型によって
+鏡の$H^m$倍の作用に共役となる。
+\item 全ての$I,J,k,n$について
+\begin{equation}\label{eq:shear-height}
+ \begin{aligned}
+ \chi_1(K'_{I,k},K'_{J,k+n})&=\mu_{IJ}(mn)+b_{IJ},\\
+ \chi_0(K'_{I,k},K'_{J,k+n})&=\chi_Y(H^{mn})-\mu_{IJ}(mn)-b_{IJ}.
+ \end{aligned}
+\end{equation}
+高さ零の$b_{IJ}$は、当初の実現での値を保つことができる。
+特に全十指標で同じ指標の間の重み一のEuler数は全て零である。
+\end{enumerate}
+特に式\eqref{eq:deck-initial}から出発すれば、同じ範囲のループの変更で
+全ての$b_{IJ}$を零に選べる。このとき式\eqref{eq:shear-pair}が
+高さの差を$mn$に替えて全ての指標対で成り立ち、
+$\Psi x_{I,k m}=v_{I,k}$となる一つの等長同型$\Psi:V_B\to V$がある。
+\end{theorem}
+
+\begin{proof}
+\paragraph{鏡側の十個の固定ベクトル.}
+定理\ref{thm:shear-mirror}の$x_{I,0}$を$x_I$とし、
+$Z\subset O_B^\perp$で次を満たす十次元空間を作る。
+$Z$は全等方で、$A_*$は$Z$上で恒等であり、
+\[
+               Z\longrightarrow\Q^{10},\qquad
+                      z\longmapsto(\chi_-(x_I,z))_I
+\]
+が同型である。単成分または三重交叉$E^{[J]}$上の一点の構造層の
+$t_J$による像を$z_J$とする。線束の制限は一点上で自明であり、
+各交叉の次元は正なので、これらは固定され、互いに直交する。
+辺$e$の補集合を$e^c$とし、
+\[
+                   u_e=16z_{e^c}-\tfrac15\sum_{i=1}^5 z_{\{i\}}
+\]
+を取る。旧対象の階数は全成分で共通であり、
+各点への制限と定理\ref{thm:shear-mirror}の証明のEuler対の係数
+$4^{1-|J|}$を使えば$u_e\in O_B^\perp$である。
+
+一方、$x_I$の$J$成分の階数は$(-1)^{|I\cap J|}$である。
+実際、$e_J$上で各根線束は符号と旧線束の半冪の積となる。
+従って第\ref{subsec:outer-height}項の行列
+$A_{I,e}=\mathbf1_{\{|I\cap e|=1\}}$を使えば
+\begin{equation}\label{eq:shear-points}
+      \chi_-(x_I,u_e)=(-1)^{|I\cap e^c|}-\tfrac15
+                                       =\tfrac45-2 A_{I,e}.
+\end{equation}
+$A$の固有値から、この行列は定数方向に$-4$、その補空間に$-2,4$を持つ。
+従って$u_e$の線型包は求める$Z$である。
+
+\paragraph{十個の初期値を含めた等長同型.}
+命題\ref{prop:shear-initial}で$D=0$を用い、交叉を変えずに
+$v_I$を$O$を法として一次独立に取る。全交叉を零にする場合は
+定理\ref{thm:shear-parity}で初期値を選ぶ。
+定理\ref{thm:shear-mirror}と式\eqref{eq:shear-target}により
+$\chi_-(x_I,x_J)=0$である。各$J$について
+\[
+        z'_J\in Z,\qquad
+               \chi_-(x_I,z'_J)=\tfrac{\epsilon_3}{4}\,v_I\cdot v_J
+                               \quad\text{（全ての $I$）}
+\]
+を取る。$y_I=x_I+z'_I$とすると全ての$v_I\cdot v_J$が零なら$z'_I=0$である。全等方性と交代性から
+$\chi_-(y_I,y_J)=\epsilon_3 v_I\cdot v_J/2$である。
+$y_I$と$O_B$との対は$x_I$と同じであり、
+$Z$との対から$O_B$を法として一次独立である。
+従って$O_B\to O$に$y_I\mapsto v_I$を付け加えても
+部分空間の等長同型となる。定理\ref{thm:shear-mirror}と同じく
+根基の基底を使ってこれを等長同型$\Psi:V_B\to V$に延ばす。
+
+\paragraph{一つの共通のループ.}
+補題\ref{lem:shear-correction}の$A'$と$B_*=\Psi A_*\Psi^{-1}$は
+$O$上で一致する。$B_*$は有理冪単なのである整数格子を保つ。
+実際、有理基底に$B_*-1$の非負冪を施した有限個の元で
+格子を生成すればよい。系\ref{cor:shear-powers}を適用し、
+$B_*^m(A')^{-m}\in\Gamma_2$となる正整数$m$を取る。
+元の高さ一のループを$m$回たどった後に、
+この元を与える一つのループをたどる。
+これは実際の移送$A$と補正後の作用$A'$を区別した構成である。
+補題\ref{lem:shear-correction}直後の合成の規則により、補正後の作用は
+$B_*^m$となり、境界上では定理\ref{thm:shear-arithmetic}により
+元の$m$乗を得る。従って式\eqref{eq:deck-height}と
+式\eqref{eq:deck-euler}は高さの差を$mn$に替えてそのまま使える。
+
+新しい高さで$v_{I,k}=\Psi(A_*^{mk}x_I+z'_I)$となる。
+特に初期の交叉を消した場合には$v_{I,k}=\Psi x_{I,mk}$である。
+$A_*$は$Z$を点ごとに固定するので、交叉数への$z'_I,z'_J$の寄与は
+高さによらず$\epsilon_3 v_I\cdot v_J/2$である。
+式\eqref{eq:shear-Euler}と式\eqref{eq:shear-translation}から
+式\eqref{eq:shear-height}を得る。
+
+\paragraph{三次差分.}
+$H^m$の三切断を命題\ref{prop:shear-necessary}のように選ぶ。
+$A_*^m-1$の三乗を$x_I$に施すと、Koszul解像から
+三切断の共通零点への制限の類を得る。
+各点は一つの成分の滑らかな部分にあり、根の側ではその上に
+$\boldsymbol\mu_2$の分類スタックがある。
+その近傍では$f$はこの群のgerbeで、$P_{(I,0)}$の指標は
+成分が$I$に属すれば非自明、それ以外では自明である。
+$e_-$を施すと非自明な指標は自明な指標の負となる。
+従って三次差分は$e_-Lf^*$による
+$[\mathcal O_{P_{I^c}}]-[\mathcal O_{P_I}]$の像である。
+$\Psi$で移すと式\eqref{eq:shear-third}となる。
+\end{proof}
+
+これで命題\ref{prop:shear-necessary}の二つの必要条件を同時に実現した。
+ここで実現したのはホモロジーの作用とEuler対であり、
+指標が同じときにも$\chi_1=0$から重み一の射の消滅はまだ従わない。

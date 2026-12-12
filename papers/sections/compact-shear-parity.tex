@@ -1,0 +1,68 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.42
+\begin{theorem}[高さ零の全交叉の消去]\label{thm:shear-parity}
+定理\ref{thm:deck-height}の証明で式\eqref{eq:deck-initial}の十元を用いる。
+定理\ref{thm:shear-arithmetic}のループをそれぞれ高さ零の移送に加え、
+境界の全ての類を保ったまま
+\[
+               v_I\cdot v_J=0\quad\text{（全ての $I,J$）}
+\]
+とできる。さらに十元は$O$を法として一次独立に取れる。
+\end{theorem}
+\begin{proof}
+\paragraph{最初の偶奇.}
+$o=o(\mathcal O_Y)$とし、式\eqref{eq:shear-half}の
+$z_I=(v_I-o)/2$を使う。$o\cdot v_I$は$I$によらない。
+実際、式\eqref{eq:shear-character}で旧構造層からの二つのEuler数は
+$\chi(\mathcal O_{E_{I^c}})=1$と
+$\chi(\mathcal O_{E_I}(E_I))=-1$である。
+従って
+\[
+           B_{IJ}=4 z_I\cdot z_J,\qquad
+           z_I\cdot z_J\equiv q_I^+\cdot q_J^+\equiv0\pmod2 .
+\]
+ここで補題\ref{lem:shear-modtwo}と式\eqref{eq:deck-height}を用いた。
+$q_I^+$は超平面類に直交する。実際、旧赤道の類への射影と
+超平面類の引き戻しの関係による。
+こうして系\ref{cor:deck-excess}の直後の偶奇の条件を満たす。
+
+\paragraph{二つの指標だけを検出する小円.}
+異なる二つの指標$I,J$を選ぶ。補題\ref{lem:deck-lattice}の分解で
+式\eqref{eq:deck-initial}の十対の双曲基底の次の対を$u,v$とし、
+同式の$e_I,e_J$を使って
+\[
+                         a=e_I+e_J+u-v\in L
+\]
+と置く。ここで$L=H_2(D;\Z)^-$である。
+$a^2=-2,\ a\cdot u=-1$なので定理\ref{thm:deck-group}の証明で使った
+\cite[Theorem~33(ii)]{EbelingDB}により$a\in\Delta$である。
+従ってある一節点の横断小円を基点に運んでこの消滅類が得られる。
+同じ小円の三次元の消滅類を$\delta\in\Delta_3$とする。
+$q_K^+=(\pi^!\pi_*q_K^++w_K)/2$と式\eqref{eq:deck-initial}から、
+任意の指標$K$で
+\begin{equation}\label{eq:shear-selector}
+             z_K\cdot\delta\equiv q_K^+\cdot a
+                       =\mathbf1_{\{K=I\text{ または }K=J\}}\pmod2 .
+\end{equation}
+最初の合同には補題\ref{lem:shear-modtwo}を使った。
+共役の道を含めて同一の小円を使うことが必要である。
+
+\paragraph{有限回の調整.}
+全ての$z_I\cdot z_J$が$2^a$で割れるとする。ここで$a\ge1$は整数である。
+先の小円の向きを選んで$I$側のみに$T_\delta^{2^a}$を施すと、
+$o$が固定されるので
+\[
+  z_I\longmapsto z_I+2^a(z_I\cdot\delta)\delta,\qquad
+  z_I\cdot z_K\longmapsto
+  z_I\cdot z_K-2^a(z_I\cdot\delta)(z_K\cdot\delta)
+                 \quad(K\ne I)
+\]
+となる。$z_I$は法二で変わらないので、全ての小円で
+式\eqref{eq:shear-selector}の合同は保たれる。
+従って法$2^{a+1}$で変わるのは交代行列の一組$I,J$だけである。
+その桁が非零の組を順に直すと全て$2^{a+1}$で割れるようになる。
+$a=1,2,3$でこれを行えば全ての$z_I\cdot z_J$が十六で割れ、
+$B$は六十四で割れる。
+最後に命題\ref{prop:shear-initial}で$D=-B/64$を使えばよい。
+無限積や完備化は用いていない。
+\end{proof}
