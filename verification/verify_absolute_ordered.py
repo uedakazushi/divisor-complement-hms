@@ -626,6 +626,153 @@ def test_local_generators():
     print(f"local moves: {count} ordered tests of fixed tuples and label transport")
 
 
+def test_copy_retraction():
+    """順序付きコピーの二項複体。法 q で可縮な直和因子を消去する。"""
+    from sympy import Matrix, diag, eye, kronecker_product, zeros
+
+    for d in range(2, 7):
+        # R=Q[q]/q^d の正則表現。微分 D は次数 0 から 1 のみ。
+        q = zeros(d)
+        for i in range(d-1):
+            q[i+1, i] = 1
+        one = eye(d)
+        a, b, c, e = one+q/2, q/3, 2*q, q+q**2
+        differential = a.row_join(b).col_join(c.row_join(e))
+        inv = sum(((-q/2)**j for j in range(d)), zeros(d))
+        assert a*inv == inv*a == one
+        reduced = e-c*inv*b
+        assert reduced[1, 0] == 1 and reduced**d == zeros(d)
+        i0, i1 = (-inv*b).col_join(one), zeros(d).col_join(one)
+        p0, p1 = i1.T, (-c*inv).row_join(one)
+        homotopy = diag(inv, zeros(d))
+        assert p0*i0 == p1*i1 == one
+        assert differential*i0 == i1*reduced and p1*differential == reduced*p0
+        assert homotopy*differential == eye(2*d)-i0*p0
+        assert differential*homotopy == eye(2*d)-i1*p1
+        assert p0*homotopy == zeros(d, 2*d) and homotopy*i1 == zeros(2*d, d)
+
+        # 残った複体の二コピー。F^1=F_0(1+N) の逆を q 進有限和で作る。
+        base = kronecker_product(Matrix([[1, 2], [-1, 1]]), one)
+        error = kronecker_product(Matrix([[2, -3], [1, 4]]), q/3)
+        linear = base*(eye(2*d)+error)
+        inverse = sum(((-error)**j for j in range(d)), zeros(2*d))*base.inv()
+        assert linear*inverse == inverse*linear == eye(2*d)
+        double = diag(reduced, reduced)
+        for f in (linear, inverse):
+            assert f*double == double*f and f*diag(q, q) == diag(q, q)*f
+    print("ordered copies: 5 contractions and chain inverses over Q[q]/q^d, d=2…6")
+
+
+def test_meridian_coordinate():
+    """交点数の剰余と変数変換の両立を原始 d 乗根ごとに厳密に検査。"""
+    from sympy import Poly, Symbol, cyclotomic_poly
+
+    z = Symbol('z')
+    powers = substitutions = 0
+    for d in range(1, 11):
+        limit = 4*d+1
+        phi = Poly(cyclotomic_poly(d, z), z)
+        roots = [Poly(z**k, z).rem(phi) for k in range(limit+1)]
+        # 閉類を加えると交点数は d の倍数だけ変わる。合成では指数を足す。
+        for a, b in product(range(2*d+1), repeat=2):
+            assert roots[a+d] == roots[a]
+            assert (roots[a]*roots[b]).rem(phi) == roots[a+b]
+            powers += 1
+        allowed = [j for j in range(1, limit+1) if roots[j] == roots[1]]
+        assert allowed == list(range(1, limit+1, d)) and allowed[1] == d+1
+
+        def compose(f, g):
+            # 剰余類の制限を課さず、全ての指数で通常の代入を行う。
+            out, power = {}, {0: Fraction(1)}
+            for j in range(1, max(f)+1):
+                nxt = {}
+                for i, a in power.items():
+                    for k, b in g.items():
+                        if i+k <= limit:
+                            nxt[i+k] = nxt.get(i+k, 0)+a*b
+                power = nxt
+                if j in f:
+                    for k, a in power.items():
+                        out[k] = out.get(k, 0)+f[j]*a
+            return {k: a for k, a in out.items() if a}
+
+        identity = {1: Fraction(1)}
+
+        def invert(f):
+            g = identity
+            tail = {k: -a for k, a in f.items() if k > 1}
+            for _ in range(limit):
+                nxt = identity | compose(tail, g)
+                if nxt == g:
+                    break
+                g = nxt
+            assert compose(g, f) == compose(f, g) == identity
+            return g
+
+        f = identity | {d+1: Fraction(2, 3), 2*d+1: Fraction(-1, 2)}
+        g = identity | {d+1: Fraction(-5, 4), 3*d+1: Fraction(1, 7)}
+        composite = compose(f, g)
+        fi, gi, ci = map(invert, (f, g, composite))
+        assert ci == compose(gi, fi)
+        for series in (f, g, composite, fi, gi, ci):
+            assert series[1] == 1 and d+1 in series
+            assert all(roots[k] == roots[1] for k in series)
+            substitutions += 1
+    print(f"meridian: d=1…10, {powers} exponent pairs, {substitutions} equivariant "
+          "series through degree 4d+1, first allowed correction d+1")
+
+
+def test_quintic_divisor():
+    """五次の d 次切断。随伴公式と Hilbert 多項式で中間 Betti 数を照合する。"""
+    from sympy import Symbol, series
+
+    h = Symbol('h')
+    betti = []
+    for d in range(1, 31):
+        c = series((1+h)**5/((1+5*h)*(1+d*h)), h, 0, 3).removeO()
+        top = 5*d*c.coeff(h, 2)
+        # Koszul 解像から χ(O_D) を得る。曲面の K_D^2=5d^3 と Noether の公式。
+        def chi(t):
+            return prod(t+i for i in range(1, 5))//24
+        hol = chi(0)-chi(-5)-chi(-d)+chi(-d-5)
+        assert 12*hol-5*d**3 == top == 50*d+5*d**3
+        assert not betti or top-2 > betti[-1]
+        betti.append(top-2)
+    assert betti[:2] == [53, 138]
+    print("quintic divisors: adjunction and Koszul-Noether, d=1…30, b2=53,138,…")
+
+
+def test_ramified_jet():
+    """最初の積が q^d のときの代入の対数を有限行列で照合する。"""
+    from sympy import eye, zeros
+
+    tests = 0
+    for d in range(2, 9):
+        for n in range(2, 8):
+            m = n+d
+            # q -> q+2q^n+q^(n+1) を q^(n+d) を法として代入する。
+            u = zeros(m)
+            u[0, 0] = 1
+            for j in range(1, m):
+                for i in range(m):
+                    for shift, a in ((1, 1), (n, 2), (n+1, 1)):
+                        if i+shift < m:
+                            u[i+shift, j] += a*u[i, j-1]
+            error = u-eye(m)
+            term = eye(m)
+            log = zeros(m)
+            for k in range(1, m):
+                term = term*error
+                log += (-1)**(k+1)*term/k
+            assert term*error == zeros(m)
+            for j in range(1, m):
+                assert log[:j-1, j] == zeros(j-1, 1)
+                assert log[j-1:, j] == j*log[:m-j+1, 1]
+            assert log[:, d] == 2*d*eye(m)[:, -1]
+            tests += 1
+    print(f"ramified jet: {tests} logarithms, leading degree n+d-1")
+
+
 def test_novikov():
     # §9.10. q^r stands for T^(lambda*r).  Compare coefficients relative
     # to q^r, including negative and nonintegral r, over the rationals.
@@ -685,4 +832,8 @@ if __name__ == "__main__":
     test_curved_twist()
     test_lattice_gauges()
     test_local_generators()
+    test_copy_retraction()
+    test_meridian_coordinate()
+    test_quintic_divisor()
+    test_ramified_jet()
     test_novikov()

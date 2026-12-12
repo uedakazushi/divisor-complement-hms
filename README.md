@@ -1,6 +1,6 @@
 # divisor-complement-hms
 
-2026-12-12 / v0.28
+2026-12-12 / v0.29
 
 **最初に [研究方針：00_research_plan.md](00_research_plan.md) を読む。** 現在の目標、主張の確実性、優先する次の課題をそこにまとめる。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本リポジトリのmainを、因子補空間HMSと圏論的復元に関する現行資料の正本とする。
 
@@ -23,6 +23,8 @@
 - **規格化した変数変換の一意性。** [定理9.11・系9.12](papers/sections/compact-global.tex) では、四例の指定生成系を保つ比較で $\chi(q)=q+O(q^2)$ が一意で、各精度で有限個の関手方程式から決まることを示した。[補題6.5](papers/sections/compact-coordinate.tex) は滑らかな対の変形に沿って有限個のcompact exact braneの小相対圏を全次数で移し、この $\chi$ の不変性に使える。命題9.14により、全精度で使える入力数の上界は五次17、六次20、二重八次26、十次32である。
 - **四例の平滑化座標。** [命題10.4・定理10.5・系10.6](papers/sections/compact-two.tex) では、球面族を選んで、入力数5または8で得る係数 $U$ と特定の一つの積 $P$ から $z=P/U^{h/e}$ を作る。小相対側と絶対側の $z$ の比較で $\chi$ を復元する。指定した極小模型で関手方程式を入力数順に課す場合、二次以上の精度で上記の上界は最小。[命題10.8・定理10.9](papers/sections/compact-two.tex) では $U$ を読む鎖も与え、四例で順に58・64・92・96対象に制限した両模型で変数変換を決定できることを示した。幾何的な演算を用いた二次以降の数値は未計算。
 - **台を保つ比較。** [補題10.10–系10.15](papers/sections/compact-supports.tex) では四例で $q_\mathrm{sm}=\chi(T^\lambda)$ とした後に正付値の解を全て許す。連結な埋め込み型のcompact exact graded spin braneで接続の定数部分が自明なものについて、台ごとの全解の本質像を一つのNovikov体上の同値で同時に保てる。有限族では生成系に制限したYoneda加群も形式的に比較する。個々の解の級数の一致は主張しない。
+- **相対円板の交点数による延長判定。** [主稿第11節](papers/sections/compact-periods.tex) では、各生成元 $L_i$ が埋め込み型有理ホモロジー球面で、$D\cdot\pi_2(X,L_i)\subset d\mathbb Z$、$d\ge2$ のとき、二つの変形を法 $q^d$ で比較する。定理11.4では $b_2(X)=1$、四重点を持つ狭義半安定退化、中心の包含を保つHMS・生成・定理3.18の鎖を仮定し、絶対圏への延長を示す。適合するmeridianの指標があれば $\chi(q)\in q(1+q^d\mathbb C[[q^d]])$。
+- **五次の滑らかな高次切断。** [定理11.8–11.11](papers/sections/compact-periods.tex) は $d\ge2$ について、超平面での256球面を運んだ族が新しい補空間のcompact exact圏を生成しないことを示す。別の二球面の往復の積で一次類を検出し、一般fiberでの生成に256球面を使う。四重点を持つ狭義半安定退化について、指定の包含を保つ中心のHMSと超平面の場合の入力からコンパクトHMSを導く。高次切断での中心のHMS自体は未構成。
 - **六対象による判定。** 合成行列は五次で $5\times8$、二重八次で $6\times13$。余核が $\mathbb C[[q]]/(\psi)$ となるので、一般点で全射なら平滑化へ進める。[検算](verification/verify_fermat_smoothing.py) はB側の全極大小行列式を確認する。相対Floer積自体の計算は残る。[命題3.11](papers/sections/compact-generation-example.tex) は特殊fiberでの生成だけでは足りない理由を示す別のSNC例である。
 - **五次の中心の選別。** 通常のスキームとして五つの座標超平面を合わせただけでは一次変形が少なくとも105方向あり、滑らかな五次と超平面切断に必要な1方向と矛盾する。有限群商・半安定化後の中心は対象外である。
 - **三次元相対HMSの最初の部品。** $Y=\operatorname{Bl}_C\mathbb P^3$、$C=\{x_0=0,x_1+x_2+x_3=0\}$、$D$ は四座標平面のstrict transformの和。境界の整数格子から $H^2(D;\mathbb Z)\simeq\mathbb Z(0)\oplus\mathbb Z(-1)^2$ の分裂を確認し、Hacking–KeatingのTheorems 2.22, 2.52による境界HMSを適用できる。入力となる開部分 $U=Y\setminus D\simeq\{uv=1+x+y\}\subset\mathbb A^2\times\mathbb G_m^2$ の開鏡は既知で、$M=\{(a,b,c,t)\in\mathbb A^3\times\mathbb G_m:abc=1+t\}\simeq\mathbb A^3\setminus\{abc=1\}$。[Gammage, arXiv:2105.12863v2](https://arxiv.org/abs/2105.12863v2), Theorem 1.2のstable polarizationのもとで $\mathcal W(M)\simeq\operatorname{Coh}(U)$ を得る。

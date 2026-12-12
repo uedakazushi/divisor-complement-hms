@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.28}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.29}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.28}
+\date{2026年12月12日\quad 研究草稿 v0.29}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -75,6 +75,11 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 さらに連結な埋め込み型のcompact exact graded spin braneに対し、
 自明な接続からの全ての正付値解を入れると、上の係数変更後に
 台ごとの本質像を同時に保つ体上の同値を取れる。
+別に、生成元上の相対円板の交点数が全て$d\ge2$の倍数であるとき、
+法$q^d$での比較と、四重点を持つ半安定退化からの条件付き延長を示す。
+五次の滑らかな高次切断では、二球面の二項積で一次類を検出する。
+超平面での256球面は新しい中心を生成しないが、一般fiberでは生成に使える。
+これにより高次切断での中心の同値からの延長判定を得る。
 
 一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
 Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
@@ -91,7 +96,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.28）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.29）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -114,6 +119,9 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 四例での変数変換の二次係数の値は未計算である。
 定理\ref{thm:support-all}の台の比較も第\ref{sec:compact-absolute}節の
 解析に依存し、付値環上での大域的な比較は未解決である。
+第\ref{sec:compact-periods}節では中心の同値と生成を仮定する判定を与える。
+五次の高次切断での中心の同値自体は未構成である。
+定理\ref{thm:period-quintic}は超平面での絶対圏の生成にも依存する。
 依存関係・検証範囲は\path{research/verification.md}に記す。
 \end{quote}
 
@@ -334,6 +342,27 @@ exact braneの台ごとに、自明な接続からの全ての正付値解の本
 一つの同値を選ぶ。体の自己同型を許すことと、体に移す前に
 曲率付き模型上で解を選ぶことが重要である。
 
+第\ref{sec:compact-periods}節では、四例の高次積の表示を使わずに
+平滑化後の絶対圏へ進む判定を与える。
+補題\ref{lem:period-finite}は$\HH^1=0$を使い、
+指定した有限個の生成元を保つ自己同値の自然同型類が有限であることを示す。
+命題\ref{prop:period-jet}では相対円板の交点数に条件を置いて、
+標点を忘れた後に自己円板を生じない範囲で全入力数の比較を行う。
+これにより定理\ref{thm:period-compact}では、中心の包含の同定、
+実際のbraneでの生成と定理\ref{thm:relative-cubic}の鎖から、
+必要な基底変更と絶対側での生成までを導く。
+系\ref{cor:period-character}はmeridianの指標により変数変換の指数を制限する。
+命題\ref{prop:period-quintic}では超平面の代わりにその倍数の滑らかな切断を
+使ったときに、同じ球面族から中心の生成を結論できない理由を調べる。
+定理\ref{thm:period-spheres}では実球面とそのグラフを用いて、
+古い球面族からの非生成を新しい中心のHMSを仮定せずに示す。
+この二球面は命題\ref{prop:period-product}で一次類を検出する。
+定理\ref{thm:period-quintic}は、五次の滑らかな高次切断での
+包含を保つ中心のHMSと、超平面での既知入力および本稿の比較から、
+一般fiberの生成を含む延長を導く。
+曲率を保ったまま中心での生成に使う対象を加えるため、
+全ての対象が個々に持ち上がる必要はない。
+
 \subsection{四次元で現れる限界と整数情報}
 
 定理\ref{thm:cy4-hilbert-collision}は、同一の四次元$X$上で
@@ -397,6 +426,7 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-global}
 \input{sections/compact-two}
 \input{sections/compact-supports}
+\input{sections/compact-periods}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
