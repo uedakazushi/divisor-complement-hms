@@ -1,0 +1,177 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.39
+\subsection{窓の移動を特異圏で球面捻りに分解する}
+\label{subsec:star-factor}
+
+定理\ref{thm:star-window}の記号を使い、$F=F_k$、$R=R_k$、
+$C=\operatorname{Cone}(\mathrm{id}\to RF)$とする。
+すなわち$F$は$Z$から$V_-$への関手
+$j_*(L_k|_A\otimes\pi^*(-))$であり、$R$はその右随伴である。
+全空間上の球面対象$S$に対して
+\[
+        T_S(X)=\operatorname{Cone}\big(
+           R\Hom_{V_-}(S,X)\otimes_\C S\longrightarrow X\big)
+\]
+と書く。基底$B$上の関手が特殊fiberの特異圏に誘導する関手を
+上線で表す。ここでは全空間で評価のconeを作ってから特殊fiberへ移す。
+
+\begin{lemma}[固定部分の例外列による分解]\label{lem:star-factor}
+$B$を$t=0$のアフィン開近傍とする。
+$\Perf(Z)$に例外列$E_1,\ldots,E_N$を取り、
+$i<j$で$R\Hom_Z(E_j,E_i)=0$とする。
+次のいずれかを仮定する。
+\begin{enumerate}
+\item $Z\to B$は基点$0$を経由し、例外列は充満である。
+特に$r=4$で$Z=B\Gamma$のときは全指標を取れる。
+\item $r=2,3$で$Z$は$B$上平坦である。特殊fiberの包含を
+$i_Z:Z_0\hookrightarrow Z$と書く。
+各$E_j$は$i_{Z*}D_j$の形で、$D_j\in D^b_{\mathrm{coh}}(Z_0)$の像が
+$\Dsg(Z_0)$をsplit生成する。個々のshiftを許す。
+\end{enumerate}
+
+このとき$S_j=FE_j$は四次の球面対象であり、
+$Y_-=(V_-)_0$の特異圏上で増強関手の自然同型
+\begin{equation}\label{eq:star-factor}
+      \overline{\Phi_{k+1}^{-1}\Phi_k}
+        \ \simeq\ \overline{T_{S_1}}\cdots\overline{T_{S_N}}
+\end{equation}
+がある。右端の捻りを最初に施す。
+第一の場合は全空間上で既にこの分解が成り立つ。
+\end{lemma}
+
+\begin{proof}
+$Z=\varnothing$なら両辺は恒等なので、以下$Z\ne\varnothing$とする。
+\paragraph{双対性と線型構造.}
+$\dim Z=4-r$であり、$E_j$の台は固有である。
+定理\ref{thm:star-window}の$C=(-\otimes\omega_Z)[-r]$と
+固有な台でのSerre双対性から
+\begin{equation}\label{eq:star-factor-dual}
+       R\Hom_Z(E_i,CE_j)\simeq R\Hom_Z(E_j,E_i)^\vee[-4]
+\end{equation}
+を得る。ここで$\vee$は体上の双対である。
+$E_j\to RFE_j\to CE_j$に$R\Hom_Z(E_j,-)$を施すと、
+$R\Hom_{V_-}(S_j,S_j)$は次数零と四に各一次元だけを持つ。
+ここでも以下でも$RF$の直和分解は使わない。
+$S_j$も特殊fiberに台を持ち、全空間の標準束は自明なので、
+任意のperfect対象との間に四次の完全な対がある。
+従って$S_j$は球面対象であり、定理\ref{thm:component-twists}の
+証明の球面条件から自己同値を得る議論を適用できる。
+
+以下の構成は$\Perf(B)$線型な増強関手で行う。
+実際、$\Perf(\C)$に基点$0$への制限で$\Perf(B)$を作用させると、
+$e_j:\Perf(\C)\to\Perf(Z)$、$U\mapsto U\otimes_\C E_j$は
+第一の場合は$Z$自体が基点上にあるため、第二の場合は
+$E_j=i_{Z*}D_j$に対する射影公式により、線型である。
+右随伴$e_j^R=R\Hom_Z(E_j,-)$の値は固有な台によりperfectである。
+右随伴も線型であることは、$B$上のperfect複体の作用を
+その双対の作用に替えて随伴の両辺を移ることで分かる。
+この比較で随伴の単位と余単位は線型な自然変換になる。
+$F,R$にも同じ議論を使える。特に$T_{S_j}$は
+$Fe_j e_j^R R\to\mathrm{id}$のconeとして線型構造を持つ。
+
+\paragraph{右端からの消去.}
+$X\in\Perf(V_-)$に対し$X_N=X,\ A_N=RX,\ \rho_N=1_{RX}$とする。
+$j=N,\ldots,1$の順に$\rho_j:A_j\to RX_j$を用い、
+\[
+    B_j=e_j e_j^R A_j,\qquad
+    A_{j-1}=\operatorname{Cone}(B_j\to A_j),\qquad
+    X_{j-1}=\operatorname{Cone}(FB_j\to X_j)
+\]
+と置く。最初の射は評価で、二つ目の射はその$F$による像に
+$\rho_j$の随伴$FA_j\to X_j$を合成する。
+$\rho_{j-1}$は次の図の左の正方形からconeに誘導される射である。
+\[
+ \begin{matrix}
+ B_j&\longrightarrow&A_j&\longrightarrow&A_{j-1}\\
+ \downarrow\eta_{B_j}&&\downarrow\rho_j&&\downarrow\rho_{j-1}\\
+ RFB_j&\longrightarrow&RX_j&\longrightarrow&RX_{j-1}.
+ \end{matrix}
+\]
+ここで$\eta$は随伴の単位である。随伴の自然性による可換性を使い、
+図式とそのconeを関手の圏で取る。
+$D'_j=\operatorname{Cone}(\rho_j)$とすると
+\[
+            CB_j\longrightarrow D'_j\longrightarrow D'_{j-1}
+                     \longrightarrow CB_j[1]
+\]
+が完全三角となる。$D'_N=0$から出発し、
+式\eqref{eq:star-factor-dual}で$i<j$なら$R\Hom_Z(E_i,CB_j)=0$なので、
+各段階で$i\le j$なら$R\Hom_Z(E_i,\rho_j)$は同型である。
+特に$i=j$を用いると
+\[
+     R\Hom_Z(E_j,A_j)\simeq R\Hom_{V_-}(S_j,X_j)
+\]
+となり、$FB_j\to X_j$はこの同定で評価そのものである。
+よって$X_{j-1}\simeq T_{S_j}X_j$である。
+
+他方、上の図で随伴を戻すと、二つの三角
+$FB_j\to FA_j\to FA_{j-1}$と$FB_j\to X_j\to X_{j-1}$
+の間の射で、第一項は恒等となる。従って
+$\operatorname{Cone}(FA_j\to X_j)$は全段階で自然に同じである。
+最初は$T_F X=\operatorname{Cone}(FRX\to X)$であり、最後の$A_0$は
+\[
+       A_0=\Pi RX,\qquad
+       \Pi=\Pi_1\cdots\Pi_N,\qquad
+       \Pi_j=\operatorname{Cone}(e_j e_j^R\to\mathrm{id})
+\]
+である。以上から全空間で関手の三角
+\begin{equation}\label{eq:star-factor-triangle}
+       F\Pi R\longrightarrow T_{S_1}\cdots T_{S_N}
+                \longrightarrow T_F\longrightarrow (F\Pi R)[1]
+\end{equation}
+を得る。
+
+\paragraph{特殊fiberでの残りの消滅.}
+$\Pi$は例外列の右直交への射影である。
+実際、$\Pi_j$で$E_j$からの射が消え、
+既に消した$E_i$、$i>j$からの射は半直交性により零のままである。
+右直交では全ての段階が恒等である。
+また$E_j$自身には、右から$\Pi_j$より前に作用する全ての因子が
+恒等であり、$\Pi_j E_j=0$となる。
+第一の場合は$\Pi=0$なので式\eqref{eq:star-factor-triangle}が
+全空間で分解を与える。特殊化するのは$V_-$上の自己関手の同型であり、
+$Z$の導来特殊fiberと通常の特殊fiberを同一視する必要はない。
+
+両方の場合で使う基底変更を明記する。
+ここに現れる滑らかな全空間$W,W'$が$B$上平坦で、
+$Q:\Perf(W)\to\Perf(W')$が基底線型なら、
+特殊fiber上の関手$Q_0$はperfect対象を保ち、
+準連接導来圏への延長で
+\[
+                    i_{W'*}Q_0\simeq Q i_{W*}
+\]
+を満たす。実際、これらの商スタックではperfect複体のInd完備化は
+準連接導来圏である。Ind完備化後に基点の構造層を係数とする
+加群対象を取れば、小さい圏の基底変更のInd完備化となる。
+平坦性によりこれは通常の特殊fiberの準連接導来圏であり、
+直像は加群構造の忘却である。基底線型な関手の延長はこの忘却と可換である。
+従って$Q_0$は有界連接複体も保つ。実際、閉埋め込みの直像は有界連接性を
+保ちかつ検出し、全空間では有界連接複体はperfectである。
+この構成は合成と関手の三角を保つ。
+
+第二の場合にこれを$\Pi$に適用すると
+$i_{Z*}\Pi_0 D_j\simeq\Pi E_j=0$なので$\Pi_0D_j=0$である。
+仮定したsplit生成より$\overline\Pi=0$となる。
+$F,R$も上と同じ基底変更で特異圏に作用するから、
+式\eqref{eq:star-factor-triangle}の第一項は特異圏で消える。
+定理\ref{thm:star-window}の$T_F\simeq\Phi_{k+1}^{-1}\Phi_k$と
+合わせて式\eqref{eq:star-factor}を得る。
+
+\paragraph{基底線型構造の比較.}
+以上の各自己同値を同じ全空間上の別の基底線型構造で与えたときも、
+元の五次の商から$V_-$まで基底線型な窓の同値を経た場合には、
+特殊fiberでの結論は変わらない。
+実際、この同値で元の商スタックの
+定理\ref{thm:thimble-skyscraper}の$256$個の$P_{\mathbf i}$を運ぶ。
+これらには全空間への持ち上げがある。同定理の証明の
+射影空間上の外冪の制限に同じ指標とshiftを付け、
+全空間上でも窓の列を施せばよい。
+二つの全空間の自己同値が基底線型構造を忘れて自然同型なら、
+各持ち上げの像は同型である。導来制限と基底変更の可換性により、
+中心で二つの自己同値の比はこの$256$対象を個別に固定する。
+元の比較へ戻して補題\ref{lem:meridian-vertex-rigidity}を用いれば、
+この比はperfect部分でも有界連接圏でも恒等に自然同型である。
+従って特異圏でも同じ作用を得る。
+ここで比較したのは自己同値の誘導する関手であり、
+三角の構成には最初に指定した線型な随伴を使った。
+\end{proof}

@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.38}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.39}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.38}
+\date{2026年12月12日\quad 研究草稿 v0.39}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -118,6 +118,8 @@ wrapped圏と有界連接圏の同値も誘導する。
 中心と形式円板上で構成する。
 二次切断の全指標と全ての高さについては旧特異圏のGrothendieck群で
 両重みの類を一つの比較のもとで実現する。
+さらに星状細分で選んだ五次の解消では、線束を掛ける作用を特異圏で移送により実現する。
+これから二次切断の八十組について、指定された両重みの旧加群を持つ球面対象を構成する。
 超平面では中心に台を持つ複体の射の交代長から因子の原始交叉形式を復元し、
 二次切断では二重被覆上で中間球面の移送の効果を求める。
 
@@ -136,7 +138,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.38）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.39）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -171,7 +173,9 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 特に式\eqref{eq:marked-chain}の比較は定理\ref{thm:cap-total}の第一項と
 上記の解析的比較に依存する。
 第\ref{sec:point-reflections}節で複数の列を同時に扱うのは
-旧特異圏の整数群においてである。各対象の同定と混合射の比較は未解決である。
+旧特異圏の整数群においてである。第\ref{sec:star-section}節では
+星状細分による別の解消を用い、特異圏で各対象を同定する。
+補正後の混合射の比較は未解決である。
 第\ref{sec:root-windows}節の根のスタックとの同値は鏡側の結果である。
 定理\ref{thm:root-extension}の中心の全忠実関手の存在は仮定である。
 系\ref{cor:proper-hms}では旧比較を保つとき生成の追加仮定を外す。
@@ -593,8 +597,18 @@ Euler対の絶対値は高々二である。所定の同一指標の二つの高
 八十組の指定を類として同時に満たせる。
 定理\ref{thm:point-detection}は対象の同型を四次の積の非零性で判定する。
 命題\ref{prop:point-square}では整数作用が恒等の移送が特異圏で対象を変える例を示す。
-八十組でこの非零性を実現し、異なる高さの間の
-式\eqref{eq:lift-test}を示すことが残る。
+
+\paragraph{特異圏での対象の同時実現.}
+補題\ref{lem:star-fan}では、五次の射影的解消を内部、面、辺の順に選ぶ。
+Ballard--Favero--Katzarkov\cite{BFKtoric}の壁越えにおける窓を
+一つずつ動かし、補題\ref{lem:star-factor}では、固定部分の例外列で
+全空間の捻りを分解した後に残る関手が特異圏で消えることを示す。
+定理\ref{thm:star-line-action}では点と曲線の構造層を窓を通して追い、
+トーリック線束を掛ける作用が旧対のループで実現されることを示す。
+従って定理\ref{thm:star-markings}で八十組に対し同時に
+式\eqref{eq:point-detection}の非零性を得て、旧対象による補正ができる。
+さらに定理\ref{thm:star-mixed}で混合射のEuler対を決定し、
+残る条件を旧部分による商での射の消滅に帰着する。
 
 \subsection{四次元で現れる限界と整数情報}
 
@@ -694,6 +708,14 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-point-reflections}
 \input{sections/compact-point-heights}
 \input{sections/compact-point-detection}
+\input{sections/compact-star-section}
+\input{sections/compact-star-window}
+\input{sections/compact-star-factor}
+\input{sections/compact-star-nodes}
+\input{sections/compact-star-fan}
+\input{sections/compact-star-points}
+\input{sections/compact-star-transport}
+\input{sections/compact-star-mixed}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}

@@ -1,0 +1,148 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.39
+\subsection{星状に交わる例外曲線と各節点の特異圏}
+\label{subsec:star-nodes}
+
+\begin{lemma}[例外曲線の和と各節点の生成]\label{lem:star-nodes}
+$0\in B\subset\A^1_t$を開近傍、$Z\to B$を正則曲面からの平坦固有射とする。
+特殊fiberは被約な単純正規交叉曲線
+\[
+       Y=Z_0=C_{\mathrm{str}}+E,\qquad E=C_1+\cdots+C_a,
+                     \qquad 1\le a\le3
+\]
+とする。$C_i$は滑らかな有理曲線で、$C_a$は狭義変換
+$C_{\mathrm{str}}$と一点$p_a$で交わり、
+$C_i$（$i<a$）は$C_a$と一点$p_i$で交わる。
+これらが全ての節点である。このとき
+\begin{equation}\label{eq:star-nodes-list}
+           \mathcal O_E,\quad \mathcal O_{C_1},\ldots,\mathcal O_{C_{a-1}}
+\end{equation}
+は$Z$上で例外列をなす。同じ閉部分の構造層を$Y$上で取ると、
+$\Dsg(Y)$をsplit生成する。より詳しくは、$\mathcal O_E$は$p_a$で、
+$\mathcal O_{C_i}$（$i<a$）は$p_i$でのみ特異圏に非零の像を持ち、
+それぞれその節点の二周期特異圏を生成する。
+\end{lemma}
+
+\begin{proof}
+\paragraph{正則曲面上の射.}
+$A_a=E$、$A_i=C_i$（$i<a$）と置き、$B_i=Y-A_i$とする。
+各$A_i$は有理曲線の連結な木で$B_i$と$p_i$でのみ交わる。
+従って$R\Gamma(\mathcal O_{A_i})=\C$である。
+実際、葉を一枚ずつ外すとき、和の構造層は二つの構造層の直和から
+交点での値の差を取る全射の核である。
+$Y$は$t$の主因子なので
+\[
+       \mathcal O_{A_i}(A_i)=\mathcal O_{A_i}(-p_i),\qquad
+       R\Gamma(\mathcal O_{A_i}(-p_i))=0 .
+\]
+最後の等式は定数の$p_i$での評価が同型であることによる。
+正則曲面では各$A_i$がCartier因子だから、
+$\mathcal O_Z(-A_i)\to\mathcal O_Z$の二項解像を使うと
+\[
+   R\Hom_Z(\mathcal O_{A_i},\mathcal O_{A_i})
+     \simeq R\Gamma(\mathcal O_{A_i})
+                \oplus R\Gamma(\mathcal O_{A_i}(A_i))[-1]\simeq\C .
+\]
+
+異なる葉同士は台が交わらない。$i<a$で$T=E-C_i$と置くと、
+$C_i$の定義切断$s_i$により
+\[
+       0\longrightarrow\mathcal O_T\xrightarrow{s_i}
+       \mathcal O_E(C_i)\longrightarrow\mathcal O_{C_i}(-p_i)
+                         \longrightarrow0
+\]
+が完全である。実際、$E$の中の$C_i$のイデアルは
+$\mathcal O_T(-C_i)$である。従って
+$\mathcal O_E\xrightarrow{s_i}\mathcal O_E(C_i)$は
+導来大域切断で同型になる。実際、この射は$\mathcal O_E\to\mathcal O_T$と
+上の単射の合成である。前者は連結な木から連結な木への定数の制限を誘導し、
+後者の余核は非輪状である。
+これが$R\Hom_Z(\mathcal O_{C_i},\mathcal O_E)=0$を与える。
+逆向きでは$\mathcal O_{C_i}(E)=\mathcal O_{C_i}$なので
+$R\Hom_Z(\mathcal O_E,\mathcal O_{C_i})=\C\oplus\C[-1]$となる。
+以上が式\eqref{eq:star-nodes-list}の例外性である。
+
+\paragraph{節点への制限の完全忠実性.}
+特殊fiberでの対象には最初から$Y$上の構造層を使う。
+$R_i=\widehat{\mathcal O}_{Y,p_i}$と置くと、完備化による関手
+\[
+   \Dsg(Y)\longrightarrow
+                  \bigoplus_{i=1}^a\Dsg(\Spec R_i)
+\]
+は完全忠実である。これを冪等完備化前の商で示す。
+$j:Y\hookrightarrow Z$に対し、$t$による二項解像から来る三角
+\[
+      F[1]\longrightarrow Lj^*j_*F\longrightarrow F
+                            \xrightarrow{\kappa_F} F[2]
+\]
+を使う。これは対角の導来自己交叉の二つのコホモロジー層による
+切断三角を$F$に作用させたもので、$F\in D^b_{\mathrm{coh}}(Y)$に関し自然である。
+中項は$Z$の正則性によりperfectであり、完備局所環でも
+$t$を同じ方程式に使って三角を得る。
+
+実際、補題\ref{lem:tube-singular-colimit}と同じく、
+$F[-2n]\to F$を$\kappa_F$の冪とすると、この射のconeはperfectで、
+任意の整数$l$について
+\[
+      \Hom_{\Dsg(Y)}(F,G[l])
+               =\varinjlim_n\Ext^{l+2n}_Y(F,G)
+\]
+となる。右辺の射をこの冪で割る写像を使う。
+任意のperfect複体$P$について$R\Hom(F,P)$は有界である。
+これは$Y$がGorensteinであり、局所的に$P$が有界な自由複体で
+表されることから従う。従ってconeが$P$となる分母$F'\to F$には
+十分高い冪$F[-2n]\to F$が持ち上がる。
+同じ議論を$F[-2n]$への分母にも使うと、商で零になる射は
+さらに高い冪との合成で零になる。これで極限の式を得る。
+遷移写像は三角の中項から$G$への射の有界性によりやがて同型となる。
+以上は各$R_i$でも成立する。
+
+十分高い次数の層Extは滑らかな部分で零であり、
+有限個の節点に台を持つ。従って局所から大域へのスペクトル系列と
+有限長加群が完備化で変わらないことから、十分大きな$m$で
+\[
+     \Ext^m_Y(F,G)\xrightarrow{\ \sim\ }
+               \bigoplus_i\Ext^m_{R_i}(\widehat F_{p_i},\widehat G_{p_i})
+\]
+となる。ここで完備化とExtの交換には局所の有限階数自由分解と
+完備化の平坦性を使った。$\kappa$との両立から完全忠実性が従う。
+
+\paragraph{節点での生成.}
+$A_i$は$p_i$以外では局所的に$Y$全体か空集合である。
+特に$E$の内部にある二成分の交点でも$\mathcal O_E$は局所自由である。
+従って$\mathcal O_{A_i}$の像は第$i$成分以外で零となり、
+他の節点だけに台を持つ対象との間の射は両方向とも全次数で零である。
+第$i$成分で枝の番号を選んで
+\[
+       R_i=\C[[x,y]]/(xy),\qquad
+       M=R_i/(x)=\widehat{\mathcal O}_{A_i,p_i},\qquad N=R_i/(y)
+\]
+とする。$M$の自由分解は$x,y$の乗法を交互に繰り返す。
+$M$への高次Extは偶数次で$\C$、奇数次で零なので、
+商で$M$は非零である。
+$0\to N\xrightarrow{x}R_i\to M\to0$から$N\simeq M[-1]$となる。
+さらに正規化の完全列
+\[
+          0\longrightarrow R_i\longrightarrow M\oplus N
+               \xrightarrow{\ (f,g)\mapsto f(0)-g(0)\ }\C\longrightarrow0
+\]
+により剰余体は商で$M\oplus M[-1]$に同型である。
+完全忠実性で同型とその逆を持ち上げると、特に
+\[
+     \mathcal O_{p_i}\simeq
+           \mathcal O_{A_i}\oplus\mathcal O_{A_i}[-1]
+                              \qquad\text{in }\Dsg(Y)
+\]
+を得る。
+
+任意の有限生成$R_i$加群$U$について、
+$U\to U\otimes_{R_i}(M\oplus N)$の核と余核は閉点以外で零なので
+有限長である。右辺の各枝の加群は一変数形式冪級数環上で
+長さ一以下の有限自由分解を持つ。従って右辺も核も余核も
+特異圏で$M$から作れ、$U$も同様である。
+有界連接複体にはコホモロジーでの切断を使えばよい。
+以上で各局所圏は対応する一つの像で三角生成される。
+完全忠実な完全関手の像はその中の対象間の射のconeに閉じているので、
+式\eqref{eq:star-nodes-list}は商全体を生成し、冪等完備化しても
+split生成する。
+\end{proof}

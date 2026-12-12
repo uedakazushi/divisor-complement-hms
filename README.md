@@ -1,6 +1,6 @@
 # divisor-complement-hms
 
-2026-12-12 / v0.38
+2026-12-12 / v0.39
 
 **最初に [研究方針：00_research_plan.md](00_research_plan.md) を読む。** 現在の目標、主張の確実性、優先する次の課題をそこにまとめる。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本リポジトリのmainを、因子補空間HMSと圏論的復元に関する現行資料の正本とする。
 
@@ -39,7 +39,8 @@
 - **旧部分と一列の貼り合わせ。** [定理25.14](papers/sections/compact-marked-chain.tex) は五次の任意の $d\ge2$ で、旧部分と指定した $d+1$ 本の線束の一列を、生成球面と一列の球面に対応させる。中心での像は真部分圏である。小相対模型と絶対側の交点数模型をそれぞれ形式円板上で比較し、一般ファイバーで全体を生成する。旧比較は列ごとに選ぶ。
 - **旧消滅円板の像。** [商の固定点と例外因子](papers/sections/compact-point-component.tex) を同定し、[球面捻り](papers/sections/compact-component-twists.tex) により [二次の一つの指定](papers/sections/compact-single-root.tex) を両端と両重み込みで実現した。[節点を回る移送](papers/sections/compact-meridian-action.tex) と [五乗根の回転](papers/sections/compact-rotation-action.tex) を [二次切断に持ち上げ](papers/sections/compact-pair-loops.tex)、一つの旧比較で [固定点に台を持つ21875個の商とその核](papers/sections/compact-point-ideals.tex) を実現した。この有限族の特異圏のEuler対の絶対値は高々二であり、同じ根指標の異なる二つの高さには足りない。
 - **特異圏の整数群での同時実現。** 五次の超平面切断で、旧特異圏の $K_0$ は階数52・行列式5の偶格子となる。[定理26.3](papers/sections/compact-point-reflections.tex) は点の反射の積により平方二の全ての類を一つの軌道として得る。[定理26.5・系26.6](papers/sections/compact-point-heights.tex) では一つのループが線束による捻りと同じ整数作用を持ち、二次切断の十指標と全ての高さで両重みの類が所定の類に一致する。[定理26.8・命題26.9](papers/sections/compact-point-detection.tex) は四次の積による同型判定と、整数類が一致しても特異圏で非同型となる消滅円板の例を与える。
-- **二次切断で残る条件。** [主稿第22節](papers/sections/compact-meridian-lifts.tex) は、[固有部分の変形](papers/sections/compact-proper-deformation.tex) を構成し、同変な中心の比較を80個のwrapped対象間の次数二までの条件に帰着する。[鏡側](papers/sections/compact-lift-mirror.tex) ではその条件を満たす層を指定できる。[一円板の幾何的な実現](papers/sections/compact-lift-geometric.tex) と [超平面の一円板の像](papers/sections/compact-thimble-skyscraper.tex) を得たが、全指定の同時実現は未証明。
+- **二次切断での特異圏の対象の同時実現。** [星状細分](papers/sections/compact-star-fan.tex) で論文IIと異なる解消を選ぶ。[定理27.10・27.12](papers/sections/compact-star-transport.tex) で十指標と八つの高さの全てに対し、同じ旧比較で特異圏の二つの重みを同定する。二回のconeで補正すると有界連接圏で指定した層を得て、自己射は三次元球面のコホモロジーとなる。[定理27.13](papers/sections/compact-star-mixed.tex) では残る条件を旧部分による商での700組の射の消滅に帰着する。前向きには正次数、逆向きには四次以上、隣り合う100組ではさらに逆向きの三次が対象である。これらの条件は未証明。
+- **wrapped対象を使う別の判定。** [主稿第22節](papers/sections/compact-meridian-lifts.tex) は、[固有部分の変形](papers/sections/compact-proper-deformation.tex) を構成し、同変な中心の比較を80個のwrapped対象間の次数二までの条件に帰着する。[鏡側](papers/sections/compact-lift-mirror.tex) ではその条件を満たす層を指定できる。[一円板の幾何的な実現](papers/sections/compact-lift-geometric.tex) と [超平面の一円板の像](papers/sections/compact-thimble-skyscraper.tex) を得たが、式(78)を満たすwrapped対象の同時実現は未証明。
 - **中心の整数群。** [主稿第24節](papers/sections/compact-root-grothendieck.tex) は $G_0(Y_d)$ が階数 $201+50d+5d^3$ の自由アーベル群であること、同変perfect複体の忘却後のEuler対とcocoreによる球面への評価が共通の指数 $d$ を持つことを示す。
 - **各重みを指定した固有対象。** [主稿第19節](papers/sections/compact-meridian.tex) では五次三次元多様体で、[巻数一の作用](papers/sections/compact-meridian-period.tex) による局所化が固有部分による商のHochschild環を与える。滑らかな次数 $d\ge2$ の切断では、[旧wrapped圏の整数基底](papers/sections/compact-meridian-basis.tex) と巡回被覆上の制限から、全ての根線束の旧加群を各重み込みで右proper対象により実現する。二次では一つの持ち上げから得る対象の球面性を次数二までの自己射で判定する。球面での生成は第23節で従う。各候補の射の条件は別に必要である。
 - **特異圏での補正。** [定理20.7・系20.8](papers/sections/compact-singular-replacement.tex) は、二次切断の一列で一方の重みが旧特異圏で一致すれば、旧対象との二回のconeで球面性を保ち旧加群を指定できることを示す。[一つの消滅円板](papers/sections/compact-thimble-branch.tex) と交わる旧球面からもその一列を作れる。一方、[定理20.4](papers/sections/compact-tube-orthogonal.tex) により十枝の木の旧端点を一つの旧比較で所定の線束に移せるのは高々四枝である。
@@ -117,6 +118,6 @@ python3 verification/run_checks.py --suite restart
 python3 verification/run_checks.py --suite all
 ```
 
-`new_math` はCY4の厳密多項式・一般偏極復元・有限標数の3本、`restart` は整数巡回・文字格子などの8本、`relative_model` は境界格子・Orlov生成元・切断変形・PBW比較・巡回対称性の5本、`smoothing` は六対象の合成、射影の障害、座標因子での次数条件、対角と生成、絶対圏の順序付き比較、細分と指標、列の形式性と混合射、端点の交叉、根線束、合成の余錐、完全交叉の被覆、旧端点の直交、指標別交叉、持ち上げ、整数生成元、固定点の商、特異圏の整数格子の検算17本、`all` は計92本である。suite間には重複がある。実行入口はソースと必要な証明書を `build/verification/<suite>/` へ写し、そこで結果と終了コードを生成する。登録数と実際に確認した成功件数は区別し、現在の実行成否は [検証状態](research/verification.md) に記す。
+`new_math` はCY4の厳密多項式・一般偏極復元・有限標数の3本、`restart` は整数巡回・文字格子などの8本、`relative_model` は境界格子・Orlov生成元・切断変形・PBW比較・巡回対称性の5本、`smoothing` は六対象の合成、射影の障害、座標因子での次数条件、対角と生成、絶対圏の順序付き比較、細分と指標、列の形式性と混合射、端点の交叉、根線束、合成の余錐、完全交叉の被覆、旧端点の直交、指標別交叉、持ち上げ、整数生成元、固定点の商、特異圏の整数格子、星状細分の検算18本、`all` は計93本である。suite間には重複がある。実行入口はソースと必要な証明書を `build/verification/<suite>/` へ写し、そこで結果と終了コードを生成する。登録数と実際に確認した成功件数は区別し、現在の実行成否は [検証状態](research/verification.md) に記す。
 
 現行資料だけから再開できる構成とし、旧bundleや過去の会話を取得する必要はない。保存・hub更新・並行作業の扱いは [AGENTS.md](AGENTS.md) に従う。

@@ -1,0 +1,163 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.39
+\subsection{高さの差に対する商の射の判定}
+\label{subsec:star-mixed}
+
+ここからは第\ref{sec:singular-replacement}節の記法に戻り、
+$U$を旧部分への制限、$\mathcal Q=\mathcal A/J\mathcal E$、
+$\mathcal S=\Dsg(Y)$とする。$Y=Y_H,\ V=\Y_H$である。
+$\mathcal A$には定理\ref{thm:star-markings}の球面と旧部分の生成する
+分裂閉包を取る。有限個の球面を追加しても、
+補題\ref{lem:replace-square}の証明の両側bar表示から、
+既にある対象間の$\mathcal Q$の射は変わらない。
+$a=(I,k)$に対し$F_a=M_a\oplus N_a$と書き、重みを忘れる。
+補正前の球面を使って
+\begin{equation}\label{eq:star-test}
+    d^r_{ab}:Q^r_{ab}:=\Hom^r_{\mathcal Q}(\bar K_a,\bar K_b)
+       \longrightarrow\Hom^r_{\mathcal S}(\overline{UK_a},\overline{UK_b})
+\end{equation}
+を$U$の誘導する写像とする。
+
+\begin{theorem}[補正前の商の射による判定]\label{thm:star-mixed}
+定理\ref{thm:star-markings}と系\ref{cor:root-sphere-test}の設定で、
+$H$を十分高い共通冪とする。補正後の八十対象と零指標の$JH^k$に対する
+系\ref{cor:root-sphere-test}の第二条件は、次の二条件に同値である。
+$I,L$は独立に二元集合を走り、$a=(I,0),\ b=(L,n)$とする。
+\begin{enumerate}
+\item $1\le n\le7$に対し、$Q^r_{ab}=0$が$r>0$で、
+$Q^r_{ba}=0$が$r>3$で成り立つ。
+\item $n=1$に対し、さらに$Q^3_{ba}=0$である。
+\end{enumerate}
+第二条件は$d^{-1}_{ab}$が全射かつ$d^0_{ab}$が単射であることに同値である。
+従ってこの二条件が成り立てば、系\ref{cor:proper-hms}の中心の両同値と
+定理\ref{thm:root-extension}の生成を含む非分岐の延長が得られる。
+\end{theorem}
+\begin{proof}
+まず$a=(I,k),\ b=(L,l),\ 0\le k<l\le7$とする。
+$n=l-k$と置く。
+
+\paragraph{全空間での消滅.}
+$D^j_{ab}=\Ext^j_Y(F_a,F_b)$と置く。
+各$i_*F_a$は二つのCartier因子上の線束の直和であり、
+各線束は$V$上から来るので、長さ一の線束による解消を持つ。
+この解消から$i_*F_b$への層の射を取ると、
+有限種類の連接層の$H^n$捻りだけが現れる。
+従ってSerre消滅から$\Ext^j_V(i_*F_a,i_*F_b)=0$が$j\ge2$で成り立つ。
+逆向きには台の次元が三以下なので$j>4$で消える。
+補題\ref{lem:tube-singular-colimit}の三角から
+\[
+ D^{j-2}_{ab}\xrightarrow{\kappa}D^j_{ab}\longrightarrow
+ \Ext^j_V(i_*F_a,i_*F_b)\longrightarrow D^{j-1}_{ab}
+                  \xrightarrow{\kappa}D^{j+1}_{ab}
+\]
+を得る。従って式\eqref{eq:tube-singular-colimit}で
+$D^r_{ab}$から特異圏への射は$r\ge1$で同型、$r=0$で全射であり、
+逆向きには$r>3$で同型、$r=3$で全射である。
+
+\paragraph{引き戻しの完全列.}
+補正の二つのconeは$\mathcal Q$で同型を与えるので、
+式\eqref{eq:star-test}に補正後の対象を使っても写像は同型を除いて同じである。
+補題\ref{lem:replace-square}を$K'_a,K'_b$に適用すると、
+直前の同型と一つ下の次数での全射性から
+\[
+ \Hom^r_{\mathcal A}(K'_a,K'_b)\simeq Q^r_{ab}\quad(r>0),
+ \qquad
+ \Hom^r_{\mathcal A}(K'_b,K'_a)\simeq Q^r_{ba}\quad(r>3)
+\]
+を得る。特に両辺とも十分高い次数で消える。
+三次元双対性により第一条件は前向きの射の次数零への集中に同値である。
+
+$l=k+1$では、$D^{-1}_{ab}=0$なので、同じ完全列から
+\[
+ 0\longrightarrow\coker d^{-1}_{ab}\longrightarrow
+ \ker\big(\Hom^0_{\mathcal A}(K'_a,K'_b)\to D^0_{ab}\big)
+ \longrightarrow\ker d^0_{ab}\longrightarrow0
+\]
+を得る。$F_a\otimes H^{b'}$が大域生成されるように$b'$を取れば、
+$JH^{-b'}$からの射による式\eqref{eq:root-probe}の核が中央の核に一致する。
+実際、層の射が全ての大域切断で零なら、評価の全射と合成して零となる。
+
+\paragraph{逆向きの三次.}
+この核の双対を商だけで表す。$X=K'_a,\ Z=K'_b$と置く。
+補題\ref{lem:replace-square}の両側bar表示で逆向きの三角は
+\[
+ P_{ba}:=R\Hom(Z,J-)\otimes^L_{\mathcal E}R\Hom(J-,X)
+     \xrightarrow{\ \mu\ }R\Hom_{\mathcal A}(Z,X)
+        \longrightarrow R\Hom_{\mathcal Q}(\bar Z,\bar X)
+        \longrightarrow P_{ba}[1]
+\]
+である。$\mu$は合成である。体上の双対を$\vee$で表す。
+弱い三次元Calabi--Yau構造を旧部分の一方の変数に制限し、
+$R\Hom(Z,J-)^\vee[-3]\simeq R\Hom(J-,Z)$を右加群として使うと、
+\[
+ P_{ba}^\vee[-3]\simeq
+ R\Hom_{\mathrm{Mod}\text{-}\mathcal E}(UX,UZ)
+       \simeq R\Hom_{\mathcal D}(F_a,F_b).
+\]
+最初の同型は導来tensor積と内部Homの随伴による。
+両側barの長さについて直和の双対は積を取り、有限長性を仮定しない。
+また$R\Hom_{\mathcal A}(Z,X)^\vee[-3]\simeq R\Hom_{\mathcal A}(X,Z)$
+によって$\mu^\vee[-3]$は制限$U$の射になる。
+実際、双対性の対角双加群同型で合成の双対を移すと、
+$X\to Z$から$R\Hom(J-,X)\to R\Hom(J-,Z)$への後合成となる。
+この同定は双加群の自然性によるのでbarの全ての長さと両立する。
+従って$H^4(P_{ba})^\vee=D^{-1}_{ab}=0$と上の三角から
+\[
+ (Q^3_{ba})^\vee\simeq
+ \ker\big(\Hom^0_{\mathcal A}(K'_a,K'_b)\to D^0_{ab}\big).
+\]
+これで第二条件の二通りの記述と隣接対の判定が一致する。
+
+\paragraph{零指標.}
+零指標を含むときは旧対象から、または旧対象への射なので
+補題\ref{lem:replace-square}の証明により$U$による比較は同型である。
+各$F_a$は極大Cohen--Macaulay層であり、$Y$はGorensteinなので
+$\mathcal O_Y$への高次の層Extはない。従ってこの場合にも正の捻りで
+Serre消滅と上記の大域生成を使え、両条件に対応する主張は自動的に成り立つ。
+\paragraph{Euler対から決まる次元.}
+各$K_a$と同じ移送を一列の旧端点の一方に施し、対応する旧対象を
+$B_a\in\mathcal E$とする。補題\ref{lem:replace-push}の中心の三角と
+式\eqref{eq:pair-loops}により$[UK_a]=[B_a]$が$G_0(Y)$で成り立つ。
+従って$\delta_a=[K_a]-[JB_a]$は全ての旧対象とEuler直交する。
+実際、旧対象からのEuler対は制限加群の類だけに依存し、
+逆向きには三次元双対性を使える。
+
+ここで$K_a,JB_a$はともに幾何的な球面である。
+後者には旧端点の同じ対の移送像を使う。
+式\eqref{eq:tube-cocore}の交点の計算により、これらと$G$の間のEuler対は
+共通の符号を除いて$X$での基本類の交叉数である。
+定理\ref{thm:sphere-span}の証明で$G$は超平面補空間の中間ホモロジーの
+基底を与え、式\eqref{eq:sphere-span-sequence}を超平面で使えば
+その像は$H_3(X;\Q)$を張る。交叉対の非退化性により、$K_a$と$JB_a$は
+$X$で同じ有理基本類を持つ。従って$\delta_a$は全ての$K_b$ともEuler直交する。
+
+補正は旧対象を使うので、ある$R_a\in K_0(\mathcal E)$に対し
+$[K'_a]=\delta_a+J_*([B_a]+R_a)$となる。
+$[B_a]+R_a$の$G_0(Y)$での像は$[F_a]$であり、
+$0\to N_a\to H^k\to M_a\to0$から$[H^k]$に等しい。
+$K_0(\mathcal E)\to G_0(Y)$の核はEuler対の右根基に入り、
+三次元双対性により左根基にも入る。以上から、零指標も含めて
+\[
+ \chi_{\mathcal A}(K'_a,K'_b)=\chi_Y(H^n)
+                  =\operatorname{rank}_R S^{\alpha\beta}_n
+\]
+となる。最後の等号では$a,b$の指標を$\alpha,\beta$とした。
+実際、一般fiberで根の標準切断は可逆なので$M_{\beta-\alpha}$は自明であり、
+第\ref{subsec:root-positive}項の消滅と旧族の平坦性を使える。
+
+\paragraph{共通の高さを引く.}
+定理\ref{thm:star-markings}では高さ一のループに
+補題\ref{lem:pair-loops}を一度だけ適用して持ち上げ$T_D$を固定し、
+全ての$I,k$で$K_{I,k}=T_D^kK_{I,0}$とする。
+この持ち上げの逆を$k$回施す。
+式\eqref{eq:pair-loops}により旧部分を保ち、$U$と旧移送を介して可換なので、
+商の射と式\eqref{eq:star-test}は両端の同型を除いて変わらない。
+これは補正前の球面に対する議論であり、選んだ補正同士を移送で
+対応させる必要はない。よって第一条件は$10^2\cdot7=700$組、
+第二条件はそのうちの$10^2=100$組で調べればよい。
+系\ref{cor:root-sphere-test}と系\ref{cor:proper-hms}を適用して結論を得る。
+\end{proof}
+
+この判定は二つの商を区別している。
+式\eqref{eq:star-markings}で決まるのは式\eqref{eq:star-test}の右辺である。
+残るのは左辺の消滅であり、隣り合う高さでは逆向きの三次も含む。

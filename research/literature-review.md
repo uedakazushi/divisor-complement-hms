@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.38
+2026-12-12 / v0.39
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -628,6 +628,10 @@ Remark 1.2(1)(2)、(9.25)、(9.32)、(9.36)、(11.1)、Condition 12.2 と §12.3
 - [Seidel, Graded Lagrangian submanifolds](https://arxiv.org/abs/math/9903049v2) Lemmas 4.15–4.16、[A long exact sequence for symplectic Floer cohomology](https://arxiv.org/abs/math/0105186v2) (1.2), Proposition 1.15、[Homological mirror symmetry for the quartic surface](https://arxiv.org/abs/math/0310414v4) (6.34), Proposition 9.1 を確認した。最後の命題の証明末尾で *Fukaya categories and Picard–Lefschetz theory* (2008), Corollary 17.17 との同値が明記される。書籍の番号はこの相互参照による。閉じたexact球面への三角を使用し、非コンパクトなcocoreへの拡張を文献から仮定しない。
 - [Ganatra–Pardon–Shende, v4](https://arxiv.org/abs/1809.03427v4) Theorem 1.10、(7.7)–(7.9)、§§9.1–9.2、Corollary 9.2、(11.4)–(11.5)、Proposition 11.2 を [命題18.7](../papers/sections/compact-proper-cover.tex) に使用。新しいhandleの外側の商と、安定化後にstopと一回交わる弧を用いて、coneの固有性と両端の次数を別々に調べる。
 - [Abouzaid, v3](https://arxiv.org/abs/1005.0358v3) §6.1 の被覆での弦と積の記述を参照した。今回の標数零の比較では、引き戻したSpin構造と線型化の同定を使う。被覆からの一般のpushforward関手は主張しない。
+
+### 五次の星状細分で窓を動かす作用
+
+[第27節](../papers/sections/compact-star-section.tex) も下記の Ballard–Favero–Katzarkov の釣り合った壁の状況を扱う。必要なのは窓を一つ動かしたときの自己同値と、特殊fiberの特異圏に誘導する作用である。[定理27.1](../papers/sections/compact-star-window.tex) ではこのトーリックな場合に、窓の制限、随伴の単位の三角、評価のconeを計算する。[補題27.2](../papers/sections/compact-star-factor.tex) では固定部分が平坦な場合、例外列が特殊fiberの特異圏を分裂生成することから、残りの射影が特異圏で零になることを導く。全空間での充満例外列をこの場合の仮定にしていない。さらに[補題27.6–27.7](../papers/sections/compact-star-points.tex) と[補題27.8–定理27.12](../papers/sections/compact-star-transport.tex) ではどの点と曲線の層を元の剰余体から得られるかを追う。一般の窓同値からこの軌道の同定や二次切断での混合射の消滅までは従わない。
 
 ### 五次の点の反射が生成する整数作用
 

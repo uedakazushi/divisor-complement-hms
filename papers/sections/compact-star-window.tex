@@ -1,0 +1,334 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.39
+\subsection{一つの星状細分に対する窓の移動}
+\label{subsec:star-window}
+
+第\ref{sec:point-component}節の五次の商の格子とCox座標を使う。
+粗空間$P$の扇の射影的な単体的crepant細分を取り、
+その一つの錐$\tau=\langle\rho_1,\ldots,\rho_r\rangle$の相対内部に
+高さ一の格子点$v$を加えて星状細分する。$2\le r\le4$とし、
+原始関係を
+\begin{equation}\label{eq:star-relation}
+     m v=\sum_{i=1}^r a_i\rho_i,\qquad
+     a_i>0,\qquad \sum_{i=1}^r a_i=m
+\end{equation}
+と書く。最後の等号は元の錐で高さが線型であることによる。
+例えば高さ一の断面の辺を分ける場合が$r=2$である。
+$\tau$を含む極大錐の全てを一度に細分する。
+
+変更前と変更後のcanonical stackを$\mathfrak P_-,\mathfrak P_+$とし、
+それぞれに$P$上の鏡の方程式$F_t=0$を引き戻した全空間を
+$V_-,V_+$とする。以下、基底は$t=0$のアフィン開近傍に制限してよい。
+$\mathfrak P_-$の$\tau$に対応するトーラス軌道の閉包を$\mathfrak A$とし、
+鏡の全空間での中心を
+\[
+         j:A=(\mathfrak A\times\A^1)\cap V_-\hookrightarrow V_-
+\]
+とする。中心が空の場合、以下の中心からの関手は零とする。
+壁の一径数部分群$\lambda$は、座標
+$x_i=z_{\rho_i}$に重み$a_i$、$z=z_v$に重み$-m$で作用し、
+残る座標には自明に作用する。$\lambda(\boldsymbol\mu_m)$は
+$\mathfrak A$の全点の安定化群に含まれる。
+この部分を取り除く射とその全空間への引き戻しを
+\[
+      \mathfrak A\longrightarrow\mathfrak Z_{\mathrm{fix}},
+            \qquad \pi:A\longrightarrow Z
+\]
+とする。すなわち$\pi$は$\boldsymbol\mu_m$のgerbeである。
+以下の証明でこの商も座標で記述する。
+
+$\lambda$に沿う次数一のCox指標を一つ取り、
+その$k$乗の線束を$L_k$と書く。両側を区別するときは
+$L_{k,-},L_{k,+}$とし、制限にも同じ記号を用いる。
+次数の符号は$z_\rho$倍が$\mathcal O\to\mathcal O(D_\rho)$を与え、
+終域の次数が座標の重みになるように取る。
+窓$[k,k+m-1]$による旧側から新側への同値を全空間に移したものを
+$\Phi_k:\Perf(V_-)\to\Perf(V_+)$と書く。
+
+\begin{theorem}[窓を一つ移す作用]\label{thm:star-window}
+全空間で次の関手を取る。
+\[
+ \begin{aligned}
+    F_k:\Perf(Z)&\longrightarrow\Perf(V_-),&
+              F_k(U)&=j_*(L_k|_A\otimes\pi^*U),\\
+    R_k:\Perf(V_-)&\longrightarrow\Perf(Z),&
+              R_k(Q)&=\pi_*(L_{-k}|_A\otimes j^!Q).
+ \end{aligned}
+\]
+$R_k$は$F_k$の右随伴であり、基底上の増強関手として
+\begin{equation}\label{eq:star-window}
+       \Phi_{k+1}^{-1}\Phi_k
+        \simeq T_{F_k}:=
+          \operatorname{Cone}\big(F_k R_k\xrightarrow{\ \epsilon\ }\mathrm{id}\big)
+\end{equation}
+となる。さらに$F_k$は球面関手である。余捻りを$C_k$とすると、
+全空間上の$\C$線型な増強関手として次の完全三角と同型がある。
+\begin{equation}\label{eq:star-rf}
+ \begin{aligned}
+    \mathrm{id}&\xrightarrow{\ \eta\ }R_kF_k\longrightarrow C_k
+                                         \longrightarrow\mathrm{id}[1],\\
+    C_k&\simeq(-\otimes\omega_Z)[-r].
+ \end{aligned}
+\end{equation}
+式\eqref{eq:star-window}はそのまま中心へ導来基底変更できる。
+新しい側の例外因子を$D_v$と書くと
+\begin{equation}\label{eq:star-line-twist}
+        T_{F_{k+m-1}}\cdots T_{F_k}
+         \simeq \Phi_k^{-1}
+           \big(-\otimes\mathcal O_{V_+}(D_v)\big)\Phi_k .
+\end{equation}
+右辺の線束は$\mathfrak P_+$からの制限である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{壁上の固定部分.}
+補題\ref{lem:point-component}の証明の全座標のトーラス$T$を使う。
+未使用の点の高さを高く取り、$v$の高さだけを$\tau$の支持式の値まで下げ、
+さらに僅かに下げればこの壁を越える。
+壁で新たに等号となるのは$\tau$を含む各極大錐に$v$を加えた集合と
+その面であり、関係は全て式\eqref{eq:star-relation}による。
+実際、凸な高さ関数の一つの支持式が$v$で等号を満たせば、
+正の係数による同式から各$\rho_i$でも等号を満たす。
+$\lambda$は$T$の原始一径数部分群なので、上で使った次数一の指標を取れる。
+
+壁の半安定開を$U_0$とし、$\mathfrak M=[U_0/T]$とする。
+$\mathfrak P_-$は$z\ne0$の開、$\mathfrak P_+$は
+$x_1,\ldots,x_r$が同時には零にならない開である。
+補題\ref{lem:point-component}の窓の証明により、
+$\lambda$次数が$[k,k+m-1]$に入る全指標線束の厚い包絡
+$\mathcal B_k\subset\Perf(\mathfrak M)$から両開への制限は
+$\Perf(P)$線型な同値である。
+
+$U^\lambda=U_0\cap\{x_1=\cdots=x_r=z=0\}$と置く。
+$U_0$で$x_1=\cdots=x_r=0$なら、壁の指標を非零な座標の指標の
+非負結合で書いたとき$z$の係数も零である。
+従ってこの部分は$U^\lambda\times\A^1_z$であり、
+$U^\lambda\times\A^r_x\times\A^1_z$がその開近傍となる。
+次の図を使う。
+\[
+ \mathfrak M
+     \xleftarrow{\ \widetilde j\ }
+       \mathfrak B=[(U^\lambda\times\A^1_z)/T]
+     \xrightarrow{\ p\ }
+       \mathfrak C=[U^\lambda/T]
+     \longrightarrow
+       \mathfrak Z_{\mathrm{fix}}=[U^\lambda/(T/\lambda(\mathbb G_m))].
+\]
+$\widetilde j$は$x_i$による正則閉埋め込み、$p$は線束の射影である。
+全て$P$上の射である。実際、$\mathfrak B\to P$は$\lambda$不変性により
+$z$の値によらず、$z=0$での射は$\mathfrak Z_{\mathrm{fix}}$を経由する。
+
+$z$の指標を$\nu$とすると、$z\ne0$で$z=1$と置くことにより
+$\mathfrak A=[U^\lambda/\ker\nu]$となる。
+$\nu\circ\lambda$は$-m$乗だから、
+$\ker\nu\to T/\lambda(\mathbb G_m)$は全射で、
+核は$\lambda(\boldsymbol\mu_m)$である。これが上記のgerbeである。
+特に$\mathfrak Z_{\mathrm{fix}}$は滑らかなDeligne--Mumfordスタックである。
+$\mathfrak C$上の$\lambda$次数$w$部分は、
+$L_{-w}$を掛けると$\mathfrak Z_{\mathrm{fix}}$からの引き戻しに一致する。
+従って$\mathfrak A$への制限は、この部分と
+$\mathfrak A$上の$\boldsymbol\mu_m$の重み$\bar w$部分との同値である。
+これらの記述は$U^\lambda$全体で成立し、
+隣り合う極大錐の各開で同じ座標の制限となる。
+
+\paragraph{窓を移す余単位.}
+$\mathfrak C$上の$\lambda$次数$k+m$の部分から$\mathfrak M$への関手と
+その右随伴を
+\[
+       \widetilde F=\widetilde j_*p^*,\qquad
+       \widetilde R=(p_*\widetilde j^!(-))_{k+m}
+\]
+と置く。括弧の添字は$\lambda$次数の取り出しである。
+ここで$p_*$自体には準連接複体を許す。
+$\widetilde j^!=L\widetilde j^*(-)\otimes\det N_{\widetilde j}[-r]$
+であり、法束の行列式の次数は$m$である。
+従って次数$w$の指標線束に対し、$p_*\widetilde j^!$の次数は
+\[
+                  w+m+nm,\qquad n\ge0
+\]
+となる。実際、fiber方向の多項式の$n$次部分は、
+座標$z$が重み$-m$の線束の双対の$n$乗である。
+一つの次数の取り出しはperfectであり、指標線束による生成から
+$\widetilde R$は全てのperfect複体で値がperfectになる。
+
+$Q\in\mathcal B_k$に対して
+\[
+        \widetilde T(Q)=
+           \operatorname{Cone}(\widetilde F\widetilde R(Q)\to Q)
+\]
+を取る。これは$\mathcal B_{k+1}$に入る。
+実際、窓内の次数$w$の指標線束では$w=k$のときだけ
+$\widetilde R$に寄与し、このとき$n=0$である。
+その線束を$Q$と書けば、余単位は
+\[
+        \widetilde j_*
+         \big(Q|_{\mathfrak B}\otimes\det N_{\widetilde j}\big)[-r]
+                         \longrightarrow Q
+\]
+という正則埋め込みの余単位である。
+$x_1,\ldots,x_r$のKoszul分解を双対化して$Q$を掛けると、
+この射は複体の先頭の$Q$への射影で表される。
+従ってconeはshiftとconeを使って
+\[
+          Q\Big(\sum_{i\in S}D_{\rho_i}\Big),\qquad
+                  \varnothing\ne S\subset\{1,\ldots,r\}
+\]
+から作れる。それらの次数は$k+1$以上$k+m$以下である。
+これで窓の生成元について示したので、関手の完全性から主張が従う。
+
+新しい側に制限すると$\mathfrak B$の台はなく、
+$\widetilde T(Q)|_{\mathfrak P_+}\simeq Q|_{\mathfrak P_+}$である。
+古い側では、$\mathfrak A\to\mathfrak P_-$を$j_-$、
+$\mathfrak A\to\mathfrak Z_{\mathrm{fix}}$を$\pi_-$、
+$Q|_{\mathfrak P_-}$を$Q_-$と書く。
+$p$の余単位による射
+\[
+     \big(p^*\widetilde R(Q)\big)|_{\mathfrak A}
+             \longrightarrow \big(j_-^! Q_-\big)_{\bar k}
+\]
+は同型である。実際、上の窓の指標線束に対して、
+右辺も$w=k$に限って残り、左辺の$n=0$の項の$z=1$での
+評価は同型である。これは自然な射なので窓全体で同型となる。
+右辺の重み射影は
+$L_k\otimes\pi_-^*\pi_{-*}(L_{-k}\otimes j_-^!Q_-)$である。
+従って$\widetilde F\widetilde R(Q)\to Q$を旧側へ制限した射は、
+この射影の包含に$j_-$の余単位を続けたものとなる。
+これは$j_{-*}(L_k\otimes\pi_-^*(-))$とその右随伴の余単位である。
+以上は全て増強関手の自然な射を用いた比較であり、
+生成元の像だけで関手を決定する必要はない。
+新側を経て次の窓へ入る関手が$\widetilde T$なので、
+式\eqref{eq:star-window}のambient版を得る。
+
+\paragraph{鏡の全空間と中心.}
+上の関手と射は$\Perf(P)$線型である。
+特に次数の取り出しは$P$からの引き戻しが次数零なのでその作用と可換である。
+従って補題\ref{lem:fermat-relative-ambient}と同じく
+$P\times\A^1$上の$F_t=0$による導来基底変更ができる。
+この際に必要な$\mathfrak P_\pm,\mathfrak A,\mathfrak Z_{\mathrm{fix}}$
+との積が通常の積になることを確かめる。
+
+元の扇の各軌道で、零にならない斉次座標の添字集合を$S$とする。
+各細分のトーラス軌道からその像の軌道への射はトーラスの全射から来て、
+標数零で滑らかである。$\mathfrak A$上では少なくとも一つの
+座標が零なので、積の単項式は消える。
+$0\in S$なら$t$の係数が非零であり、
+$0\notin S$なら残る純冪の和は恒等的に零とはならず、
+その零点では軌道方向に微分が非零である。
+実際、非零な座標のうち一つを一にして、残るものの五乗を
+トーラスの座標とする有限エタールな表示で調べればよい。
+従って$\mathfrak A\times\A^1$上の切断は非零因子であり、
+その零点は滑らかである。gerbeを除いた後も同じである。
+$\mathfrak P_\pm$でも$x_0\ne0$では$t$微分、
+$x_0=0$では同じ軌道の計算を使える。よって$V_\pm$は滑らかで、
+$A$は$V_-$内の余次元$r$の正則閉部分である。
+その法束は$\bigoplus_i\mathcal O(D_{\rho_i})|_A$となる。
+各$t$での$F_t$も$\mathfrak P_\pm$上で非零因子なので、
+$V_\pm$は基底上平坦である。
+
+$\mathfrak A$の稠密軌道の像で$S=\{0\}$なら、
+固定部分の全空間は$t=0$上にある。特に$r=4$で中心が空でないときは
+$Z=B\Gamma$であり、$\Gamma$はその点の安定化群を
+$\boldsymbol\mu_m$で割った有限可換群である。
+$S$が正の添字を含むときは、各$t$で$\mathfrak A$上の切断が
+恒等的には零とならないので$A,Z$は基底上平坦である。
+このとき$r=2$では$Z$は滑らかな曲面、$r=3$では滑らかな曲線である
+（いずれも空の場合を除く）。ここまででは$Z_0$の特異点の型を仮定しない。
+
+以上から基底変更後の旧側の関手は$F_k,R_k$である。
+実際、正則埋め込みの直像はこのTor独立な積と可換であり、
+右随伴の式では法束の記述を使える。
+gerbe上の重み零の取り出しも基底変更と可換である。
+随伴の単位、余単位の恒等式も引き戻される。
+これで式\eqref{eq:star-window}を得る。
+さらに$t=0$での変更では、一般には固定部分について導来fiberを使う。
+$Z$が平坦なら$A,Z$の通常のfiberで同じ式を使える。
+実際、$j_0$も正則埋め込みであり、
+$F_k,R_k$の式は有界連接複体とperfect複体をともに保つ。
+従ってその場合は二つの特異圏の間にも関手を誘導する。
+
+\paragraph{球面条件.}
+$\pi$の直像は重み零部分を取るので、$\pi^*$の左右両方の随伴である。
+$F_k$の左随伴を$F_k^{\mathrm L}$と書くと
+\[
+       F_k^{\mathrm L}(Q)=\pi_*(L_{-k}|_A\otimes Lj^*Q).
+\]
+各細分がcrepantで$F_t$は反標準切断なので、
+随伴公式から$\omega_{V_-}\simeq\mathcal O_{V_-}$である。よって
+\[
+             \det N_j\simeq\omega_A\simeq\pi^*\omega_Z .
+\]
+最後の同型は有限エタール群のgerbeであることによる。
+
+ここでは基底線型な構造を忘れ、$\C$上の積で関手の核を調べる。
+スタック$U$の対角について$\mathcal O_{\Delta_U}=(\Delta_U)_*\mathcal O_U$
+と書く。ここで使う分離的なDeligne--Mumfordスタックの対角は有限である。
+$j^!j_*$の核は$L(j\times j)^*\mathcal O_{\Delta_{V_-}}$に
+出力側の$\det N_j[-r]$を掛けたものである。
+その標準濾過に使うコホモロジー層は
+\[
+          (\Delta_A)_*\bigwedge^q N_j \qquad(0\le q\le r)
+\]
+が次数$q$に一つずつである。実際、正則埋め込みの自己交叉の
+Tor層は局所Koszul分解により余法束の外冪であり、
+その同定は次数一の余法束とTorの積で定まるので貼り合う。
+次数零では$j_*\dashv j^!$の単位が同型を誘導する。
+次数$r$では$Lj^*j_*\to\mathrm{id}$に$\det N_j[-r]$を掛けた射が
+同型を誘導する。これらは局所分解で前者が恒等自己射の類、
+後者が次数零のTorへの射影となることから分かる。
+
+$R_kF_k$の核を得るには、入力側の$L_k$と出力側の$L_{-k}$を掛け、
+$\pi\times\pi$で押し出す。対角上では二つの線束は打ち消し合い、
+この直像は有限群の不変部なので完全である。
+従って各コホモロジー層は$(\Delta_Z)_*\pi_*(\bigwedge^q N_j)$となる。
+中間の外冪の各項の$\boldsymbol\mu_m$指標は、
+空でない真部分集合の$a_i$の和で、零と$m$の間に厳密に入る。
+よって残るのは次数零の$\mathcal O_{\Delta_Z}$と
+次数$r$の$(\Delta_Z)_*\omega_Z$だけである。
+単位$\eta$は次数零で同型なので、そのconeが後者の$[-r]$移動となる。
+上記の次数$r$への射はこのconeへの射と一致する。
+実際、$\mathcal O_{\Delta_Z}$およびその$[1]$移動から
+$(\Delta_Z)_*\omega_Z[-r]$への射は負のExtで零なので、
+次数$r$のコホモロジー層での同定で決まる。
+これで式\eqref{eq:star-rf}を得る。濾過の分裂は使っていない。
+
+球面条件の射
+\[
+            R_k\longrightarrow R_kF_k F_k^{\mathrm L}
+                              \longrightarrow C_k F_k^{\mathrm L}
+\]
+も同型である。実際、$P_{\bar k}$を$A$上の重み$\bar k$への射影とする。
+$F_k^{\mathrm L}\dashv F_k$の単位は$Q\to j_*Lj^*Q$に
+$j_*Lj^*Q\to j_*P_{\bar k}Lj^*Q$を続けた射である。
+これに$Lj^*$を施し、上記の$Lj^*j_*\to\mathrm{id}$を続けると、
+余単位の自然性と三角恒等式で$Lj^*Q\to P_{\bar k}Lj^*Q$となる。
+さらに$\det N_j[-r]$と$L_{-k}$を掛けて$\pi_*$を取ると、
+行列式の指標が自明なので、この射影は同型を誘導する。
+これが$R_k\simeq(-\otimes\omega_Z)[-r]F_k^{\mathrm L}$の同定である。
+余捻りの可逆性と球面条件はこのように確認でき、
+捻りの基底線型な可逆性は既に窓で示した。
+
+\paragraph{指標線束と一周期.}
+$\lambda$次数$h$の任意のCox指標線束$L$を掛けると
+$\mathcal B_k$から$\mathcal B_{k+h}$に移るので、
+\[
+          \Phi_{k+h}\simeq
+             (-\otimes L_+)\,\Phi_k\,(-\otimes L_-^{-1})
+\]
+である。$L=\mathcal O(-D_v)$なら$h=m$であり、
+$L_-$は$z$により自明化される。
+従って$\Phi_{k+m}^{-1}\Phi_k$を式\eqref{eq:star-window}の
+積に分ければ式\eqref{eq:star-line-twist}となる。
+なお$L_m|_A$は$\boldsymbol\mu_m$指標が自明なので
+$Z$上の線束から来る。従って$F_{k+m}$は$F_k$に
+その線束のtensor積を前合成したもので、捻り自体は周期$m$を持つ。
+\end{proof}
+
+$Z=B\Gamma$のときは、全指標が$\Perf(Z)$の完全な直交例外列である。
+ここでは$\omega_Z$が自明で$r=4$なので、
+式\eqref{eq:star-rf}から各指標の$F_k$による像は互いに直交し、
+各自己射は次数零と四に各一次元である。
+点に台を持つので固有な台でのSerre双対性が成り立ち、
+これらは四次の球面対象となる。$F_kR_k$の余単位は
+それぞれの評価の直和であり、ある対象で捻っても
+他の球面対象からの射は変わらない。従ってこの場合の
+$T_{F_k}$はこの有限個の通常の球面捻りの積である。

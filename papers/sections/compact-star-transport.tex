@@ -1,0 +1,348 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.39
+\subsection{全空間で移す対象と特異圏で比較する関手}
+\label{subsec:star-transport}
+
+定理\ref{thm:rotation-action}の旧比較を、
+定理\ref{thm:point-ideals}の冒頭と同じく、$\Delta$の像が
+自明指標の剰余体$K_0$になるように規格化する。
+前項の窓を大域的に使い、以下の各壁で基準の窓を$[0,m-1]$とする。
+途中の全空間を$V$、その中心を$Y$とし、ここまでの基準の窓の合成を
+\[
+          U:\Perf(\mathfrak Z)\longrightarrow\Perf(V)
+\]
+と書く。基底は必要に応じて$t=0$の開近傍に制限する。
+$\mathfrak Z_0$と$Y$の閉埋め込みは文脈に応じてともに$i$と書く。
+
+$\Dsg(\mathfrak Z_0)$上で、旧対のループの作用のうち、
+定理\ref{thm:meridian-action}の移送と定理\ref{thm:rotation-action}の
+回転から生成される群を$\mathcal G$とする。
+関手の自然同型類の群を取る。
+$U$によりこれを$\Dsg(Y)$に移した群を$\mathcal G_V$とする。
+全空間で次の対象の集合を考える。
+\begin{equation}\label{eq:star-orbit}
+ \mathcal O(V)=
+ \big\{\,D\,U(i_*K_0)\ :\
+ D\text{ は }\Perf(V)\text{ の基底線型な増強自己同値で }
+                  \overline D\in\mathcal G_V\,\big\}/\simeq .
+\end{equation}
+ここで$\overline D$は特殊fiberの特異圏に誘導された同値である。
+全空間上の対象そのものを追い、移送の作用との比較だけを
+特異圏上で行うのがこの条件の利点である。
+基点での有界連接圏の自己同値が旧移送と一致する必要はない。
+
+\begin{lemma}[窓の選択と線束作用]\label{lem:star-orbit}
+次が成り立つ。
+\begin{enumerate}
+\item $S\in\mathcal O(V)$での全空間の球面捻りは基底線型に取れ、
+特異圏上の作用は$\mathcal G_V$に入る。
+\item ある壁で全ての$k$について
+$\overline{T_{F_k}}\in\mathcal G_{V_-}$なら、どの$\Phi_k$も
+$\mathcal O(V_-)$を$\mathcal O(V_+)$に移す。
+旧側の全てのCox指標線束の作用が特異圏上で$\mathcal G_{V_-}$に入れば、
+新側でも同じ主張が成り立つ。
+\item 元の商と四次元錐の細分を終えた各段階で、
+全てのCox指標線束による作用が特異圏上で$\mathcal G_V$に入る。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+第一項は定理\ref{thm:point-ideals}で使った$i_*K_0$での球面捻りを
+$DU$で共役すればよい。全空間では評価のconeが同値で保たれる。
+補題\ref{lem:star-factor}の証明末尾により、全空間で同じ自己同値に
+別の線型構造を用いた場合も、中心に誘導する関手は自然同型となる。
+
+第二項で、式\eqref{eq:star-window}の反復により
+$\Phi_0^{-1}\Phi_k$が特異圏に誘導する作用は$\mathcal G_{V_-}$に入る。
+新しい標識は$\Phi_0U$なので、式\eqref{eq:star-orbit}に代入すれば
+最初の主張が従う。Cox指標線束$L$の壁の次数を$h$とする。
+窓を$h$だけ移す関係から
+\[
+   \Phi_0^{-1}(-\otimes L_+)\Phi_0
+       \simeq(\Phi_0^{-1}\Phi_h)(-\otimes L_-).
+\]
+新側のCox指標は全座標を使うトーラスの指標から得られるので、
+これで線束の主張も従う。
+
+元の商の指標線束は$\mathcal O(1)$と群の指標で生成される。
+後者は回転に対応する。前者には$x_0$による自然変換を使う。
+そのconeは唯一の特異点$p$の近くで零であり、残る部分は
+滑らかなのでperfectである。従って特異圏で恒等関手と自然同型となる。
+次に四次元錐のうち$x_0=1$のチャートにある四つの中心では、
+補題\ref{lem:star-points}の全指標の剰余体が式\eqref{eq:star-orbit}に入る。
+実際、同補題の軌道の全ての操作は元の商で基底線型に取れ、
+特異圏で$\mathcal G$に入る。各$T_{F_k}$はこれらの剰余体の
+球面捻りの積である。他の四次元錐の内部で行う細分は鏡の全空間と
+交わらない。第一、第二項を順に使えば結論となる。
+\end{proof}
+
+\subsection{辺に現れる全ての例外曲線を移す}
+\label{subsec:star-curves}
+
+$1\le a<b\le4$を固定し、簡単のため$ab$と書く。
+$ab$の辺の細分を始める前には$\rho=e_a,\ \rho'=e_b$とする。
+辺を分けた後は、さらに分ける部分の左端を$\rho$、
+右端を$\rho'=e_b$とする。Cox座標を使い、$J$に対し
+\begin{equation}\label{eq:star-curve}
+        z_\rho=z_{\rho'}=0,\qquad
+                 \prod_{j\in J}z_{v_j}=0
+\end{equation}
+で定まる閉部分を$D_J$と書く。この記号は本項だけで使う。
+$D_J$は$p$の上にあり、鏡の全空間では$t=0$に含まれる。
+補題\ref{lem:star-fixed}により、この辺の壁の直前に必要な
+式\eqref{eq:star-nodes-list}の各層の$\pi$による引き戻しは
+\[
+          J=\{1,\ldots,a\},\qquad J=\{i\}\quad(1\le i<a)
+\]
+についての$\mathcal O_{D_J}$である。すなわち
+$\pi$が除くのは辺の共通の安定化群であり、$v_j$の座標は
+この群の重み零で、対応する曲線は重複度一で引き戻される。
+
+\begin{lemma}[内部の細分後の曲線]\label{lem:star-curves}
+内部の細分を終えたとき、各$ab$と上記の各$J$について
+$\mathcal O_{D_J}\in\mathcal O(V)$である。
+\end{lemma}
+\begin{proof}
+各段階で補題\ref{lem:star-orbit}によりCox指標線束を任意に掛けてよい。
+最初の$v_1$を入れた直後には、補題\ref{lem:star-first-curve}で
+$J=\{1\}$の主張を得る。ここで使う局所の指標は大域的なCox指標に延びる。
+実際、チャート外の座標を一と置くときの群は全座標のトーラスの
+閉部分群であり、対角化可能群の閉埋め込みは指標群の全射に対応する。
+
+\paragraph{中心が曲線の上にある場合.}
+第$j$段で$2\le j\le a$とする。
+前段の式\eqref{eq:star-curve}の第三の単項式の壁の次数を$A$、
+最初の二座標の次数の和を$B'$とする。
+旧側で三つの方程式のKoszul複体を取る。
+新しい変数$z_{v_j}$を掛けずに移すには$A+B'<m$で十分である。
+実際、各項の次数は$[-A-B',0]$に入り、その窓で同じ複体を使える。
+一方、第三の方程式に$z_{v_j}$を掛けて移すには
+$B'<A\le m$で十分である。新しい第三の次数が$A-m$となり、
+全ての項の次数は$[-B',m-A]$に入るからである。
+旧側では新しい座標が可逆なので元の複体と同型である。
+
+これらは全空間上の計算である。実際、いずれの側でも
+$x_0=1$で$t$を消去してトーリック座標で計算できる。
+三つの式は共通零点で異なる変数群を使う正則列であり、
+その外ではKoszul複体は完全である。第三式が単項式のときも同じである。
+ある$v_i$が二つの端点と錐を作らなくなったときは
+その成分に対応する零点がないだけである。
+特に、窓を別々に選んで得た結論を補題\ref{lem:star-orbit}により
+一つの標識で使える。
+
+具体的に$j=2$では$m=10$、$A=5$である。
+$a=2$では$B'=4$、$a=3$では$B'=2$なので、
+$\{1\}$を保つことも$\{1,2\}$に増やすこともできる。
+$a=3$のとき、第$j=3$段では$m=15$、$B'=5$である。
+$\{1\}$と$\{2\}$はそれぞれ$A=5$なので保てる。
+$\{1,2\}$は$A=10$なので$\{1,2,3\}$に増やせる。
+$j>a$の壁では次のように台で議論する。
+$p_j$は$z_{e_a}=0$の外なので、曲線全体の近くで細分は同型であり、
+窓同値はその共通の開では恒等である。
+曲線は$p_j$と交わらず、$p_j$の逆像にも台を持たない。
+後者は$p_j$の近傍に窓同値を制限して零を移せば分かる。
+
+\paragraph{第二の例外曲線から出発する場合.}
+残るのは$ab=34$で、第二の細分直後に$J=\{2\}$を得ることである。
+第二の壁で$\sigma_2$の座標は$v_1,e_2,e_3,e_4$の順に重み$5,3,1,1$で、
+新しい例外因子の中で$z_{e_3}=z_{e_4}=0$と置く。
+ここに壁の次数二の線束を制限する。
+補題\ref{lem:star-first-curve}と同じく窓$[0,9]$の線束からの射を調べると、
+二変数の重みが$5,3$で、調べる次数は$-7$から$2$までである。
+一次の射は負の両指数を必要とし、次数が高々$-8$なので現れない。
+零次の射は定数だけで、窓の中のちょうど一つの指標から来る。
+従って逆像は$p_2$の一つの指標の剰余体である。
+補題\ref{lem:star-points}を使い、先に掛けた線束を外せばよい。
+\end{proof}
+\begin{theorem}[トーリック線束の作用の特異圏での実現]
+\label{thm:star-line-action}
+補題\ref{lem:star-fan}で選んだ五次の旧全空間$V=\Y_H$まで、
+各段階で全てのCox指標線束の作用は特殊fiberの特異圏上で
+$\mathcal G_V$に入る。またどの壁でも窓を任意に選んでよく、
+全ての窓の合成は式\eqref{eq:star-orbit}の集合を次の集合に全単射で送る。
+従って最終段階ではambientの解消から来る任意の線束の作用が、
+一つの固定した旧比較の下で旧対のループで与えられる。
+\end{theorem}
+\begin{proof}
+\paragraph{面の内部と他の辺.}
+内部四点までの主張は補題\ref{lem:star-orbit}で示した。
+$r=3$および$0$を含む辺では補題\ref{lem:star-fixed}から
+$\Dsg(Z_0)=0$である。従って式\eqref{eq:star-window}で
+$\overline{T_{F_k}}$は恒等であり、同補題の帰納を進められる。
+
+後に細分する辺$ab$について、
+補題\ref{lem:star-curves}で得た各構造層も保てることを確認する。
+三角形の内部の細分では、式\eqref{eq:star-curve}の方程式に
+正の重みの座標が高々二つしか入らない。
+別の辺の細分では高々一つである。実際、内部点$v_j$の重みは零であり、
+正の重みを持つ二つの旧頂点がともに使われるのは、辺を分ける段階では
+同じ辺の細分だけである。
+従って、重みの和を$h$とすると$h<m$となる。
+三式のKoszul複体は$[-h,m-1-h]$の窓に入り、
+新しい座標を掛けずにそのまま移る。
+特にこれらの構造層を式\eqref{eq:star-orbit}に保ったまま、
+任意の順に辺を処理できる。
+
+\paragraph{一つの辺を分ける.}
+今の辺$ab$で必要な構造層が式\eqref{eq:star-orbit}に入ると仮定する。
+補題\ref{lem:star-nodes}の例外列に$F_k$を施した対象は、
+式\eqref{eq:star-curve}の構造層に$L_k$を掛けたものである。
+旧側の線束作用に関する帰納法の仮定により、
+この捻りを入れても全て$\mathcal O(V_-)$に属する。
+補題\ref{lem:star-orbit}の第一項と式\eqref{eq:star-factor}から
+全ての$k$で$\overline{T_{F_k}}\in\mathcal G_{V_-}$となる。
+従って線束と窓の主張が新側へ移る。
+
+同じ辺にまだ次の点を加えるときは$m\ge3$で、
+正の二座標$u=z_\rho,\ v=z_{\rho'}$の重みは$m-1,1$である。
+新しい座標を$z$とする。
+式\eqref{eq:star-curve}の三式を旧側で解消する際に、今度は
+\[
+                uz,\qquad v,\qquad\prod_{j\in J}z_{v_j}
+\]
+を使う。次数は$-1,1,0$なので、Koszul複体の各項は$[-1,m-2]$の窓にある。
+旧側の$z$は可逆であり、新側では$v=0$なら$u\ne0$である。
+従って新側での像は$z,v$を二端とする次の部分辺の
+式\eqref{eq:star-curve}の構造層である。
+全ての窓について既に集合の保存を示したので、この窓を使ってよい。
+これで辺の中での帰納も閉じた。
+
+各段階で補題\ref{lem:star-orbit}の第二項の逆向きの主張も
+$\Phi_0^{-1}\Phi_k$の逆を使って従う。最後は滑らかなトーリック多様体で、
+線束は境界の因子の整数結合から来る。実際、稠密トーラスへの制限は自明で、
+その有理切断の因子を取ればよい。
+\end{proof}
+
+\subsection{同じ旧比較による八十組の補正}
+\label{subsec:star-markings}
+
+\begin{lemma}[例外成分の部分和]\label{lem:star-sums}
+空でない$J\subseteq\{1,2,3,4\}$について、
+$E_J=\sum_{j\in J}E_j$の構造層を全空間に押し出した対象は
+$\mathcal O(\Y_H)$に属する。
+\end{lemma}
+\begin{proof}
+$b=\min J$とする。$v_b$を入れる直前の$p_b$の自明指標の
+剰余体は補題\ref{lem:star-points}で式\eqref{eq:star-orbit}に入る。
+補題\ref{lem:point-component}で最初に用いたKoszul複体の変更は、
+一般の重み$a_i$、$\sum a_i=m$でも同じである。
+非空部分集合の項にだけ$\mathcal O(-D_{v_b})$を掛けると、
+次数は$m-\sum_{i\in A}a_i$で窓$[0,m-1]$にある。
+最後の微分にだけ$z_{v_b}$を掛けたこの複体は、
+旧側で元の剰余体、新側で新しい例外因子の構造層を与える。
+
+次の内部点で、既に用いた点の集合を$J'$とする。
+$\prod_{i\in J'}z_{v_i}$の次数$h$は正かつ$m$未満である。
+実際、式\eqref{eq:component-star}で第$j$段なら
+$h=5|J'|<5j$（$j<4$）、$j=4$の段では原始化して$h=|J'|<4$となる。
+二項解像を使い、次の点を加えなければ$[-h,m-1-h]$の窓、
+加えれば$[0,m-1]$の窓で積に新しい座標も掛ける。
+面と辺の内部の細分ではこの積の次数は零である。
+以上の各窓を定理\ref{thm:star-line-action}により使える。
+従って目的の部分和の構造層が得られる。
+\end{proof}
+\begin{theorem}[二次切断で両重みを指定した球面対象の同時実現]
+\label{thm:star-markings}
+補題\ref{lem:star-fan}の解消で、ambientの非常に豊富な線束の
+十分高い共通冪の制限を$H$とする。
+五次三次元多様体の滑らかな二次切断について、
+一つの旧比較を選び、全ての二元集合$I\subset\{1,\ldots,5\}$と
+$0\le k\le7$について同時に次を満たすことができる。
+\begin{enumerate}
+\item 一列の中間球面を旧部分を保つ移送で動かした$K_{I,k}$を取れ、
+$V_G(K_{I,k})=F^0_{I,k}\oplus(F^1_{I,k}\otimes\xi)$に対し
+\begin{equation}\label{eq:star-markings}
+    \overline{F^1_{I,k}}\simeq\overline{H^k(E_I)|_{E_I}},
+      \qquad
+    \overline{F^0_{I,k}}\simeq\overline{H^k|_{E_{I^c}}}
+           \quad\text{in }\Dsg(Y_H)
+\end{equation}
+となる。一つの高さから次への移送を全ての$I$で共通に取れる。
+\item 定理\ref{thm:replace-one}の仮定はこれらの球面で満たされる。
+同定理の旧対象による補正を施した$K'_{I,k}$は、
+\begin{equation}\label{eq:star-corrected}
+ \begin{aligned}
+     V_G(K'_{I,k})&\simeq M_{(I,k)}
+                      \oplus(N_{(I,k)}\otimes\xi),\\
+     \Hom^*(K'_{I,k},K'_{I,k})&\simeq H^*(S^3;\C)
+ \end{aligned}
+\end{equation}
+を満たす。第一式の各重みは$D^b_{\mathrm{coh}}(Y_H)$での同型である。
+\end{enumerate}
+第二項には第\ref{sec:singular-replacement}節の旧変形と
+一列の比較の入力を用いる。
+\end{theorem}
+
+\begin{proof}
+\paragraph{同じ比較での対象の同定.}
+最初の旧比較を基準の窓の合成で移す。
+補題\ref{lem:old-marking}でこの標識に対応する変数を取る。
+全空間上の式\eqref{eq:star-orbit}で
+$DU(i_*K_0)$が$i_*F$という層に同型なら、
+特殊fiberでも$(DU)_0(K_0)$は$F$に同型である。
+実際、$i_* (DU)_0(K_0)\simeq DU(i_*K_0)$であり、
+閉埋め込みの直像は層の圏で完全忠実かつ完全である。
+従って特異圏に移れば、基準の比較での剰余体の像を
+ある一つの旧対のループで$\bar F$に送れる。
+この推論では、基底線型な関手$D$の存在を
+実際の移送関手との特異圏上の一致と組み合わせている。
+
+$5\notin I$なら補題\ref{lem:star-sums}を$J=I$に使い、
+さらに$\mathcal O_V(E_I)$を掛ける。この線束はambientから来るので、
+定理\ref{thm:star-line-action}により
+$\mathcal O_{E_I}(E_I)$が上の$F$に取れる。
+$5\in I$なら同補題を$J=I^c$に使い、
+$\mathcal O_{E_{I^c}}$を得る。完全列
+\[
+       0\longrightarrow\mathcal O_{E_I}(E_I)
+        \longrightarrow\mathcal O_Y\longrightarrow
+           \mathcal O_{E_{I^c}}\longrightarrow0
+\]
+から、後者の$[-1]$が特異圏で求める対象である。
+ここでは$E_I+E_{I^c}=\operatorname{div}(t)$を用いた。
+出発点の剰余体における移送を先に一度行うと
+系\ref{cor:meridian-action-reflection}により$[-3]$だけ動く。
+特異圏の二周期性によりこれで$[-1]$が得られる。
+最後に定理\ref{thm:star-line-action}で$H$の作用を与える
+ループを一つ選び、その$k$乗を施す。
+
+\paragraph{二次切断での旧制限.}
+定理\ref{thm:point-ideals}で$\ell=\mathbf1,\alpha=0$の中間球面を使う。
+その重み一は剰余体であり、重み零は特異圏でその$[-1]$である。
+補題\ref{lem:pair-loops}で上の有限個のループを
+同じ滑らかな二次切断を基点として持ち上げる。
+式\eqref{eq:pair-loops}により両重みが同じ旧関手で運ばれるので、
+上の議論から重み一の同型が得られる。
+$H^k|_{E_{I^c}}$は特異圏で$H^k(E_I)|_{E_I}$の$[1]$なので、
+重み零についても式\eqref{eq:star-markings}を得る。
+この構成は超平面の二重化に近い切断で行い、
+他の滑らかな切断には旧部分とともに対の移送で運ぶ。
+
+\paragraph{二回のcone.}
+補題\ref{lem:pair-loops}の旧部分との可換性により、
+一列の比較を各移送後にも使える。より明示的には、
+旧部分の圏と旧部分による商の図式に自己同値を施すと、
+補題\ref{lem:replace-square}の引き戻しと重み分解も運ばれる。
+補題\ref{lem:replace-push}の全空間の三角は、
+元の対のループの各因子に対応する基底線型な自己同値で運べる。
+実際、出発点の指標捻りと節点の移送には
+定理\ref{thm:rotation-action}と定理\ref{thm:meridian-action}で
+有界連接圏上での同定があり、共役にも基準の窓の全空間の同値を使える。
+ここで線束作用との特異圏上の比較を有界連接圏へ持ち上げる必要はない。
+従って定理\ref{thm:replace-one}に重み一の同型を使える。
+同定理の証明の通り他の重みの同型を選び直し、
+旧部分を経由する二つのconeを取れば式\eqref{eq:star-corrected}を得る。
+旧部分は共通で、補正は各対象ごとに行える。
+\end{proof}
+
+\paragraph{平滑化に残る条件.}
+特に定理\ref{thm:point-detection}で式\eqref{eq:star-markings}の
+重み一の同型を検査すれば、選んだ八十組で式\eqref{eq:point-detection}は非零である。
+これは星状細分から選んだ語についての存在証明であり、
+定理\ref{thm:old-eichler}の整数行列の簡約で得る任意の語に対する主張ではない。
+系\ref{cor:root-sphere-test}の第一条件を得たので、
+系\ref{cor:replace-mixed}では補正前の異なる高さの間の
+$g^r_{ab},c^r_{ab}$に関する二条件が残る。
+ここで使用した$K_{I,k}$の間の射の計算には、
+旧部分による商への移送も必要である。特異圏での線束の作用だけでは
+この商の射を計算できない。
+これらの条件が成立すれば、同系により中心の比較と非分岐の延長が得られる。
