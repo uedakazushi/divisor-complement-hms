@@ -15,8 +15,8 @@
 | 相対模型の厳密計算 | v0.6の `relative_model` 1/1が終了コード0。従来の厳密計算にrim residue、Euler格子の整数合同、point class、16矢印・14関係の全164 pathから84次元商への確認、30反標準単項式の列挙を加えた。 | 原始埋込み・解析的完備性・高次積の同定・Floer解析を有限計算で証明したこと。 |
 | 形式証明器 | 未実施。 | Python・SymPyのassert成功を形式証明として扱わない。 |
 | LuaLaTeX組版 | v0.6相対模型ノート29頁、主稿20頁をLuaLaTeX・latexmkで組版。終了コード0、PDF・SyncTeX生成、最終ログの未解決参照・引用・欠落文字・overfull・LaTeX警告なし。ノート1・10・13・16・24・29頁と主稿2・20頁を表示点検。 | 変更していない幾何模型85頁、論文I 111頁、論文III 125頁、旧来の研究ノート83頁の従来の成功を今回の再実行としない。 |
-| GitHub mainへの反映 | v0.6の統合・検証中。mainへの保存結果確定後にこの欄を置換する。 | ローカル生成を保存済みと扱わない。 |
-| research-hubの更新 | 対象repo保存後に、到達点・確実性・次の一手・再開先を更新する。現在のv0.6はまだ未反映。 | 対象repo保存とhub更新を同一の操作と扱わない。 |
+| GitHub mainへの反映 | v0.6の原稿・ノート・方針・再現資産を [be38943](https://github.com/uedakazushi/divisor-complement-hms/commit/be38943e65e49cfb6a022cd30d8ce1aa084ace0c) に保存。mainのcommit/treeを再取得し、公開repoをfetchしてローカルindexとremote treeの全内容一致、ローカル作業treeのclean状態を確認した。 | ローカル生成を保存済みと扱わない。 |
+| research-hubの更新 | 対象repo保存後に [82070c2](https://github.com/uedakazushi/research-hub/commit/82070c2fe82ac4859c2d584aa67f76b4467501ad) でv0.6の到達点・確実性・directed代数と切断類という次の一手・再開先を反映。保存直前の最新READMEを用いて他研究を保持し、mainのREADME全内容を再取得して一致を確認した。 | 対象repo保存とhub更新を同一の操作と扱わない。 |
 
 ## 三次元の相対HMSへの再開
 
