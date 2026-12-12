@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.24}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.25}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.24}
+\date{2026年12月12日\quad 研究草稿 v0.25}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -68,6 +68,7 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 五次で17、六次で20、二重八次で26、十次で32である。
 四例とも球面族を選ぶと、最初の独立な高次積の類と
 最上位の積の一つの値から変数変換を復元できる。
+両側の形式模型で必要な対象数を順に58、64、92、96まで減らせる。
 
 一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
 Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
@@ -84,7 +85,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.24）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.25）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -296,6 +297,10 @@ Futaki--Ueda\cite{FU11}の消滅球面に対して、命題\ref{prop:two-word}�
 定理\ref{thm:two-readout}ではこの列の高次積と低い方の係数から
 規格化された変数変換を復元し、系\ref{cor:two-sharp}では
 入力数順に関手方程式を課すときの上界の最小性を示す。
+さらに補題\ref{lem:two-cubes}で直線箙の導来traceを相対立方鎖で計算し、
+命題\ref{prop:two-low}で低い方の係数を読む鎖と補正を明示する。
+定理\ref{thm:two-small}では、二項積の基底を比較できる部分圏を取り、
+生成系の一部への制限だけから両係数の比を復元する。
 
 \subsection{四次元で現れる限界と整数情報}
 

@@ -1,6 +1,6 @@
 # divisor-complement-hms
 
-2026-12-12 / v0.24
+2026-12-12 / v0.25
 
 **最初に [研究方針：00_research_plan.md](00_research_plan.md) を読む。** 現在の目標、主張の確実性、優先する次の課題をそこにまとめる。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本リポジトリのmainを、因子補空間HMSと圏論的復元に関する現行資料の正本とする。
 
@@ -19,7 +19,7 @@
 - **六次・十次の平滑化。** [主稿第8節](papers/sections/compact-stack.tex) は有限群商上の対角とHochschild鎖から一般fiberの生成を示す。250個・324個の消滅球面を使い、商の中心で比較してから一般fiberの滑らかな射影的解消に移す。定理8.5は小相対圏と第7節の有限族の絶対圏で非分岐の基底変更を与える。命題8.6では変形分類から中心を選び、十次で指数二を含む場合の別証を与える。絶対側の解析的比較は第7節と同じ精査を要する。
 - **四例での絶対圏の同時実現。** [主稿第9節](papers/sections/compact-global.tex) では生成圏の $HH^1=0$ から補助データによる自己比較の剛性を導く。定理9.8は普遍Novikov体上で全ての許容有限族を一つの圏のfull部分圏として実現し、系9.9は非横断な二対象の射を与える。定理9.10は四例で小相対圏の係数変更、絶対圏、滑らかな一般鏡の分裂閉包での同値を結ぶ。第6–8節の解析的比較に依存する。全対象を共通の付値環上の摂動で構成する問題、任意の相対braneの台を保つ比較、一般の最大退化からの構成は残る。
 - **規格化した変数変換の一意性。** [定理9.11・系9.12](papers/sections/compact-global.tex) では、四例の指定生成系を保つ比較で $\chi(q)=q+O(q^2)$ が一意で、各精度で有限個の関手方程式から決まることを示した。[補題6.5](papers/sections/compact-coordinate.tex) は滑らかな対の変形に沿って有限個のcompact exact braneの小相対圏を全次数で移し、この $\chi$ の不変性に使える。命題9.14により、全精度で使える入力数の上界は五次17、六次20、二重八次26、十次32である。
-- **四例の平滑化座標。** [命題10.4・定理10.5・系10.6](papers/sections/compact-two.tex) では、球面族を選んで、入力数5または8で得る係数 $U$ と特定の一つの積 $P$ から $z=P/U^{h/e}$ を作る。小相対側と絶対側の $z$ の比較で $\chi$ を復元する。指定した極小模型で関手方程式を入力数順に課す場合、二次以上の精度で上記の上界は最小。幾何的な演算を用いた二次以降の数値は未計算。
+- **四例の平滑化座標。** [命題10.4・定理10.5・系10.6](papers/sections/compact-two.tex) では、球面族を選んで、入力数5または8で得る係数 $U$ と特定の一つの積 $P$ から $z=P/U^{h/e}$ を作る。小相対側と絶対側の $z$ の比較で $\chi$ を復元する。指定した極小模型で関手方程式を入力数順に課す場合、二次以上の精度で上記の上界は最小。[命題10.8・定理10.9](papers/sections/compact-two.tex) では $U$ を読む鎖も与え、四例で順に58・64・92・96対象に制限した両模型で変数変換を決定できることを示した。幾何的な演算を用いた二次以降の数値は未計算。
 - **六対象による判定。** 合成行列は五次で $5\times8$、二重八次で $6\times13$。余核が $\mathbb C[[q]]/(\psi)$ となるので、一般点で全射なら平滑化へ進める。[検算](verification/verify_fermat_smoothing.py) はB側の全極大小行列式を確認する。相対Floer積自体の計算は残る。[命題3.11](papers/sections/compact-generation-example.tex) は特殊fiberでの生成だけでは足りない理由を示す別のSNC例である。
 - **五次の中心の選別。** 通常のスキームとして五つの座標超平面を合わせただけでは一次変形が少なくとも105方向あり、滑らかな五次と超平面切断に必要な1方向と矛盾する。有限群商・半安定化後の中心は対象外である。
 - **三次元相対HMSの最初の部品。** $Y=\operatorname{Bl}_C\mathbb P^3$、$C=\{x_0=0,x_1+x_2+x_3=0\}$、$D$ は四座標平面のstrict transformの和。境界の整数格子から $H^2(D;\mathbb Z)\simeq\mathbb Z(0)\oplus\mathbb Z(-1)^2$ の分裂を確認し、Hacking–KeatingのTheorems 2.22, 2.52による境界HMSを適用できる。入力となる開部分 $U=Y\setminus D\simeq\{uv=1+x+y\}\subset\mathbb A^2\times\mathbb G_m^2$ の開鏡は既知で、$M=\{(a,b,c,t)\in\mathbb A^3\times\mathbb G_m:abc=1+t\}\simeq\mathbb A^3\setminus\{abc=1\}$。[Gammage, arXiv:2105.12863v2](https://arxiv.org/abs/2105.12863v2), Theorem 1.2のstable polarizationのもとで $\mathcal W(M)\simeq\operatorname{Coh}(U)$ を得る。

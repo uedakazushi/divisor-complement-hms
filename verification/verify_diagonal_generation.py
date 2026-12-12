@@ -215,6 +215,179 @@ def shuffles(counts):
                 yield (i,)+tail, sign*(-1)**sum(counts[:i])
 
 
+def cube_data(z):
+    """一因子のセルを、M の始点・終点・次の間隔の長さと bar への符号に直す。"""
+    u = tuple((a+1)//2 for a in z)
+    v = tuple(a//2 for a in z)
+    g = tuple(x-y for x, y in zip(u[1:]+u[:1], v))
+    assert sum(g) == sum(a % 2 for a in z)
+    twist = sum(u[j]+(z[j] % 2)*(u[j]-u[0]) for j in range(1, len(z)))
+    return tuple(zip(u, v, g)), (-1)**twist
+
+
+def cube_faces(z):
+    """有効な面だけを、増加する軸番号で向き付けて返す。"""
+    sign = 1
+    for j, a in enumerate(z):
+        if a % 2:
+            for step in (-1, 1):
+                w = z[:j]+(a+step,)+z[j+1:]
+                if all(x//2 <= (y+1)//2 for x, y in zip(w, w[1:]+w[:1])):
+                    yield w, sign*step, j, step
+            sign = -sign
+
+
+def bar_twist(counts):
+    return (-1)**sum(i*n for i, n in enumerate(counts))
+
+
+def check_cube_signs():
+    cells = faces = 0
+    for ell in (2, 3):
+        for n in range(1, 10):
+            for z in product(range(2, 2*n+1), repeat=ell):
+                slots, sign = cube_data(z)
+                gaps = [g for _, _, g in slots]
+                if min(gaps) < 0:
+                    continue
+                cells += 1
+                for w, incidence, j, step in cube_faces(z):
+                    after, next_sign = cube_data(w)
+                    next_gaps = [g for _, _, g in after]
+                    # 下側の面は M の直前、上側は直後の矢を吸収する。
+                    p = (j-(step < 0)) % ell
+                    assert next_gaps == [g-(i == p) for i, g in enumerate(gaps)]
+                    index = (j+sum(gaps[:j])-(step < 0)) % (ell+sum(gaps))
+                    assert sign*bar_twist(gaps)*(-1)**index == (
+                        incidence*next_sign*bar_twist(next_gaps))
+                    faces += 1
+    print(f"一因子のセルから bar への符号 (l=2,3, n=1…9): {cells} セル、{faces} 面")
+
+
+def low_factor(n, ell):
+    if n == 1:
+        assert ell == 3
+        cells = [((2, 2, 2), 1)]
+    elif ell == 2:
+        cells = [((3, 2), 1), ((2, 3), -1)]
+    else:
+        assert ell == 3
+        cells = [((2, 3, 3), 1), ((2, 5, 3), 1), ((3, 2, 3), -1),
+                 ((3, 2, 5), -1), ((3, 3, 2), 1), ((5, 3, 2), 1)]
+    boundary = {}
+    factors = []
+    for z, coefficient in cells:
+        assert all(2 <= a <= 2*n for a in z)
+        slots, sign = cube_data(z)
+        assert all(g >= 0 for _, _, g in slots)
+        for w, incidence, _, _ in cube_faces(z):
+            boundary[w] = boundary.get(w, 0)+coefficient*incidence
+        factors.append((slots, sign*coefficient))
+    assert not any(boundary.values())
+    return factors
+
+
+def check_cube_homology():
+    """一因子で相対立方鎖の行列を作り、有理数上で階数と指定鎖の像を検算。"""
+    from sympy.polys.matrices import DomainMatrix
+
+    tested = 0
+    for ell in (2, 3):
+        for n in range(ell, 10):
+            cells = [[] for _ in range(ell+1)]
+            for z in product(range(2, 2*n+1), repeat=ell):
+                if all(x//2 <= (y+1)//2 for x, y in zip(z, z[1:]+z[:1])):
+                    cells[sum(x % 2 for x in z)].append(z)
+            ranks = [0]
+            for d in range(1, ell+1):
+                row = {z: j for j, z in enumerate(cells[d-1])}
+                matrix = zeros(len(row), len(cells[d]))
+                for col, z in enumerate(cells[d]):
+                    for w, incidence, _, _ in cube_faces(z):
+                        matrix[row[w], col] = incidence
+                if d > 1:
+                    assert (previous*matrix).is_zero_matrix
+                ranks.append(DomainMatrix.from_Matrix(matrix).to_field().rank())
+                previous = matrix
+            ranks.append(0)
+            betti = [len(c)-ranks[i]-ranks[i+1] for i, c in enumerate(cells)]
+            assert betti == [int(i == ell-1) for i in range(ell+1)]
+            cycle = zeros(len(row), 1)
+            for slots, coeff in low_factor(n, ell):
+                z = tuple(x+y for x, y, _ in slots)
+                cycle[row[z], 0] += coeff*cube_data(z)[1]
+            augmented = matrix.row_join(cycle)
+            assert DomainMatrix.from_Matrix(augmented).to_field().rank() == ranks[ell]+1
+            tested += 1
+    print(f"一因子の相対立方鎖 {tested} 組、H_(l-1)=Q、指定鎖の追加で階数が一増加")
+
+
+def check_low_cycle(powers, ell, expected_vertices, expected_words):
+    """各方向で長さ二の道を零とし、低い方の双対鎖の全ての面を加算する。"""
+    d = 3*ell-1
+    factors = [low_factor(a-1, ell) for a in powers]
+    vertices = set()
+    support = set()
+    boundary = {}
+    faces = cyclic = 0
+
+    def path(x, y):
+        return all(1 <= i <= j < a and j-i <= 1 for i, j, a in zip(x, y, powers))
+
+    for tensor in product(*factors):
+        slots, signs = zip(*tensor)
+        # 因子ごとの bar を間隔順に並べる。転置で交差する二つの列の積。
+        swap = sum(g*h for first, second in combinations(slots, 2)
+                   for i, (_, _, g) in enumerate(first) for _, _, h in second[:i])
+        totals = [sum(g for _, _, g in gap) for gap in zip(*slots)]
+        sign = prod(signs)*(-1)**swap*bar_twist(totals)
+        gaps = []
+        for gap in zip(*slots):
+            u, v, counts = zip(*gap)
+            assert path(v, u)
+            choices = []
+            for order, parity in shuffles(counts):
+                x = v
+                letters = [(3, u, v)]
+                for i in order:
+                    y = x[:i]+(x[i]+1,)+x[i+1:]
+                    assert x != y and path(x, y)
+                    letters.append((0, x, y))
+                    x = y
+                choices.append((tuple(letters), parity))
+            gaps.append(choices)
+        for terms in product(*gaps):
+            blocks, parities = zip(*terms)
+            word = sum(blocks, ())
+            coeff = sign*prod(parities)
+            assert len(word) == d+1 and word not in support and abs(coeff) == 1
+            support.add(word)
+            internal = sum(a for a, _, _ in word)
+            assert internal == 3*ell
+            for j, (a, x, y) in enumerate(word):
+                b, z, t = word[(j+1) % (d+1)]
+                vertices.add(x)
+                assert y == z
+                # 双対道と矢では、矢を取り除いた双対道の実在を調べる。
+                if a+b == 6 or not (path(t, x) if a+b else path(x, t)):
+                    continue
+                merged = ((a+b, x, t),)
+                if j == d:
+                    face = merged+word[1:d]
+                    exponent = d+a*(internal-a)
+                    cyclic += 1
+                else:
+                    face = word[:j]+merged+word[j+2:]
+                    exponent = j
+                boundary[face] = boundary.get(face, 0)+coeff*(-1)**exponent
+                faces += 1
+    assert len(vertices) == expected_vertices and len(support) == expected_words
+    assert (faces, cyclic) == {2: (480, 96), 3: (15120, 1890)}[ell]
+    assert faces == 2*len(boundary) and not any(boundary.values())
+    print(f"h={lcm(*powers)}, Q, d={d}, 内部次数={3*ell}, {len(vertices)} 頂点, "
+          f"{len(support)} 語, b_2=0（{faces} 非零項、うち巡回項 {cyclic}）")
+
+
 def check_top_cycle(powers, starts, radical_square_zero, expected):
     """最上位の鎖を実際に展開し、非懸垂の b_2 の各項を整数上で足す。
 
@@ -331,6 +504,67 @@ def check_top_cycle(powers, starts, radical_square_zero, expected):
           f"b_2=0（{faces} 非零項、{len(boundary)} 組の相殺）")
 
 
+def check_detector(powers, starts, order, point, expected):
+    """§10 の高い語の辺を正方形の整数鎖で埋め、部分圏の頂点数を調べる。"""
+    h = lcm(*powers)
+    ell = 2 if h in (5, 6) else 3
+    low = set(product(*(range(1, min(a-1, ell)+1) for a in powers)))
+    assert point in low
+    assert sorted(order) == [i+1 for i, a in enumerate(powers) if a > 2]
+
+    def update(v, j, t):
+        return v[:j]+(t,)+v[j+1:]
+
+    # 双対の逆行は第4座標から分割する。同じ方向は二度使わない。
+    loop = [starts]
+    factors = [factor_cycle(a-1, i, True)*(h//a) for a, i in zip(powers, starts)]
+    for gap in zip(*factors):
+        source, target, counts = zip(*gap)
+        assert source == loop[-1] and sum(bool(k) for k in counts) <= 1
+        for j in reversed(range(4)):
+            if source[j] != target[j]:
+                assert source[j] == target[j]+1
+                loop.append(update(loop[-1], j, target[j]))
+        assert loop[-1] == target
+        for j, count in enumerate(counts):
+            for _ in range(count):
+                loop.append(update(loop[-1], j, loop[-1][j]+1))
+    assert loop[0] == loop[-1] and len(loop) == 4*h+5
+
+    def add_edges(chain, vertices, sign):
+        for v, w in zip(vertices, vertices[1:]):
+            if v != w:
+                assert sum(abs(a-b) for a, b in zip(v, w)) == 1
+                key = min(v, w), max(v, w)
+                chain[key] = chain.get(key, 0)+(sign if v < w else -sign)
+
+    # 正方形の向きを、元の辺を正として記録する。
+    vertices = set(low)
+    residual = {}
+    add_edges(residual, loop, 1)
+    squares = []
+    for label in order:
+        j = label-1
+        t = point[j]
+        for v in loop:
+            vertices.update(update(v, j, k) for k in range(min(v[j], t), max(v[j], t)+1))
+        for v, w in zip(loop, loop[1:]):
+            if v == w or v[j] != w[j]:
+                continue
+            step = 1 if v[j] <= t else -1
+            for k in range(v[j], t, step):
+                square = (update(v, j, k), update(w, j, k),
+                          update(w, j, k+step), update(v, j, k+step))
+                assert len(set(square)) == 4 and set(square) <= vertices
+                squares.append(square)
+                add_edges(residual, square+square[:1], -1)
+        loop = [update(v, j, t) for v in loop]
+    assert set(loop) == {point} and not any(residual.values())
+    assert len(vertices) == expected
+    print(f"h={h}, V0={len(low)}, V={len(vertices)}/{prod(a-1 for a in powers)}, "
+          f"正方形 {len(squares)} 枚の境界を確認")
+
+
 if __name__ == "__main__":
     check_factorization()
     check_residues()
@@ -343,3 +577,13 @@ if __name__ == "__main__":
     check_top_cycle((3, 6, 6, 6), (1, 2, 3, 5), True, 1)
     check_top_cycle((2, 8, 8, 8), (1, 1, 2, 3), True, 1)
     check_top_cycle((2, 5, 10, 10), (1, 1, 2, 3), True, 1)
+    check_cube_signs()
+    check_cube_homology()
+    check_low_cycle((5, 5, 5, 5), 2, 16, 120)
+    check_low_cycle((3, 6, 6, 6), 2, 16, 120)
+    check_low_cycle((2, 8, 8, 8), 3, 27, 2520)
+    check_low_cycle((2, 5, 10, 10), 3, 27, 2520)
+    check_detector((5, 5, 5, 5), (1, 2, 3, 4), (4, 3, 2, 1), (1, 1, 1, 2), 58)
+    check_detector((3, 6, 6, 6), (1, 2, 3, 5), (1, 4, 3, 2), (2, 1, 1, 2), 64)
+    check_detector((2, 8, 8, 8), (1, 1, 2, 3), (4, 3, 2), (1, 1, 1, 2), 92)
+    check_detector((2, 5, 10, 10), (1, 1, 2, 3), (2, 4, 3), (1, 3, 1, 1), 96)
