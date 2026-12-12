@@ -14,8 +14,8 @@
 | 新しいCY4計算 | 現行 `new_math` 3/3が終了コード0。全正multidegree 27,000組（うち原始22,495組）、有限標数の行列階数4,176件、Bocksteinの8例を厳密演算で検算。一般式と無限族の証明は本文にある。 | 有限個の検算から一般定理やFloer比較を証明すること。 |
 | 形式証明器 | 未実施。 | Python・SymPyのassert成功を形式証明として扱わない。 |
 | LuaLaTeX組版 | 現行主稿v0.3をLuaLaTeX・latexmkで再組版し、20頁。最終ログに未解決の参照・引用、欠落文字、overfull、LaTeX警告はない。変更した序論・末尾の2頁と19頁の表示を点検。v0.2の19頁は全頁表示を点検済み。変更していない幾何模型85頁、論文I 111頁、論文III 125頁、研究ノート83頁は統合時の組版成功を保持。 | 変更していない四原稿の再組版・全証明再検証。 |
-| GitHub mainへの反映 | v0.2の研究内容を [6cf10ac](https://github.com/uedakazushi/divisor-complement-hms/commit/6cf10ac92ccf0694ea991d1a38635be52bb05115) に保存し、mainと変更15ファイルのGit blobを取得してローカル内容との一致を確認した。 | ローカルファイルの作成をmainへの保存と扱わない。 |
-| research-hubの更新 | 対象repo保存後に [bfb0cec](https://github.com/uedakazushi/research-hub/commit/bfb0cec7b1dee4420ef5a5746924e98abaf3baf5) で新規登録。到達点・確実性・核心・次の一手・依存・再開先・資料確認日を反映し、mainのREADMEを再取得して一致を確認した。 | 対象repoの保存とhub更新を同じ状態として扱わない。 |
+| GitHub mainへの反映 | v0.3の方針・局所計算・主稿の位置付けを [eccef71](https://github.com/uedakazushi/divisor-complement-hms/commit/eccef713da620635117464f59cf4ec55f7bc5f07) に保存。mainのcommit/treeを取得し、公開repoをfetchして変更5ファイルを含むローカルindexとremote treeの一致を確認した。 | ローカルファイルの作成をmainへの保存と扱わない。 |
+| research-hubの更新 | 対象repo保存後に [5c15346](https://github.com/uedakazushi/research-hub/commit/5c15346050132786345d684d2e675d194d9ac9ad) で相対log CY3 HMS・指定境界関手・貼り合わせを主目標へ反映。既知open鏡、整数split MHS、未解決点、依存・再開先・資料確認日を更新し、mainのREADMEを再取得して一致を確認した。 | 対象repoの保存とhub更新を同じ状態として扱わない。 |
 
 ## 三次元の相対HMSへの再開
 
