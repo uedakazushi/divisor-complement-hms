@@ -1,0 +1,355 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.34
+\section{固有な対象の生成と有界連接圏への拡張}\label{sec:proper-generation}
+
+系\ref{cor:root-all-spheres}で残った直交因子を調べるため、
+一旦、補空間のcompact exact圏を含むもっと大きい固有圏を使う。
+さらに、固有部分を同定した後でwrapped圏に進むための
+有界連接複体の生成判定を与える。係数体は$\C$で、圏には増強を付ける。
+
+\subsection{正次数の自己射からの復元}
+
+$\mathcal W$を冪等完備な三角圏とし、局所的にperfectな対象の充満部分圏を
+\[
+ \mathcal P=\{P\in\mathcal W:
+     \text{全ての }A\in\mathcal W\text{ で }
+                 \textstyle\sum_j\dim\Hom^j(A,P)<\infty\}
+\]
+とする。これは厚い部分圏である。
+次の仮定は一つの有限split生成系$\mathcal K$だけで検査する。
+\begin{enumerate}
+ \item[(a)] 各$K,L\in\mathcal K$について$\Hom^j(L,K)$は各次数有限次元で
+ $j\ll0$では零である。
+ \item[(b)] 各$K\in\mathcal K$に正の整数$m$と射
+ $\varphi_K:K[-m]\to K$があって$\operatorname{Cone}(\varphi_K)\in\mathcal P$
+ である。$m$は$K$に依存してよい。
+\end{enumerate}
+(a)のもとでは(b)は$\varphi_K$による後合成が全ての$L\in\mathcal K$からの射で
+十分大きい次数において同型となることと同値である。
+長完全列と、局所的なperfect性を生成元だけで検査できることによる。
+
+\begin{lemma}[正次数の自己射による塔]\label{lem:proper-tower}
+(a), (b)を仮定する。このとき
+\[
+ \mathcal W^{\mathrm{op}}\to\operatorname{Mod}(\mathcal P^{\mathrm{op}}),
+ \qquad K\mapsto h_K=\operatorname{RHom}_{\mathcal W}(K,-)|_{\mathcal P}
+\]
+は導来加群への全忠実関手であり、制限
+$\HH^*(\mathcal W)\to\HH^*(\mathcal P)$は同型である。
+\end{lemma}
+
+\begin{proof}
+Lekili--Ueda\cite[Proposition~6.5, (6.27)--(6.44)]{LU22}の
+証明のうち、自己射から先の部分を使う。球面捻りの積が圏全体で
+一つのshiftとなることは仮定しない。
+$K\in\mathcal K$を固定し、$\varphi_K$の$i$回の合成で三角
+\[
+     K[-im]\longrightarrow K\xrightarrow{\eta_i}K_i
+                     \longrightarrow K[1-im]
+\]
+を作る。左端に$\varphi_K[-im]$、中央に恒等を使って$K_{i+1}\to K_i$を取る。
+各$K_i$は八面体公理から$\mathcal P$に入る。
+増強で射を固定し、合成とconeの図式を加群の模型で取れば、
+これらを整合的な逆系にできる。
+$P\in\mathcal P$に対して$\Hom^{j+im}(K,P)$は固定した$j$で
+$i\gg0$なら消える。従って
+$\operatorname{hocolim}_i h_{K_i}\to h_K$は各対象上で擬同型である。
+$L\in\mathcal K$についてYonedaにより
+\[
+ \operatorname{RHom}(h_K,h_L)\simeq
+     \operatorname{holim}_i\operatorname{RHom}_{\mathcal W}(L,K_i).
+\]
+右辺へ$\operatorname{RHom}_{\mathcal W}(L,K)$から自然な射がある。
+今度は$\Hom^{j-im}(L,K)$の消滅により各次数で逆系が定常になる。
+ゆえに導来逆極限の一次の項も零で、自然な射は擬同型である。
+この比較はまさに制限した左Yoneda関手によるものである。
+生成と直和因子への拡張で全忠実性が従う。
+命題\ref{prop:gorenstein-hh-restriction}と同じく、
+包含とこの左加群への関手にKeller\cite[Theorem~4.6(b),(c)]{KellerHH}を使う。
+\end{proof}
+
+\begin{corollary}[右加群による復元]\label{cor:proper-right}
+さらに$\mathcal W$はsmoothで逆双対化両側加群が対角の$[-3]$に同型とする。
+このとき$\mathcal P$は弱い三次元Calabi--Yau構造を持ち、
+$\mathcal W\to\operatorname{Mod}(\mathcal P)$への制限右Yoneda関手も全忠実である。
+\end{corollary}
+\begin{proof}
+Brav--Dyckerhoff\cite[Example~2.12, (2.13)]{BDRel}による自然同型は
+$P\in\mathcal P,\ A\in\mathcal W$に対して
+\[
+      \operatorname{RHom}(P,A)[3]\simeq
+                 \operatorname{RHom}(A,P)^\vee
+\]
+を与える。ここで双対は$\C$上で取る。
+この同型は両側加群の随伴から来るので、両変数を$\mathcal P$に制限すれば
+弱いCalabi--Yau構造を得る。各値がperfectな左加群と右加群との間では
+値ごとの双対化が反同値である。従って前補題から右加群の主張が従う。
+\end{proof}
+
+\subsection{特異な中心での生成の一様な上界}
+
+$Y=Y_d,\ V=\Y_d$と置く。以下で必要な幾何的性質は、
+$Y$が射影的で正則全空間の主Cartier因子であることだけである。
+$B=D^b_{\mathrm{coh}}(Y)$において、
+$G$のshiftと有限直和の直和因子を$\langle G\rangle_1$とし、
+$\langle G\rangle_r$と$\langle G\rangle_1$の拡大の直和因子を
+$\langle G\rangle_{r+1}$と書く。
+
+\begin{theorem}[perfect部分だけの上界による連接圏の生成]\label{thm:proper-ghost}
+$G\in B$と正整数$r$について$\Perf(Y)\subset\langle G\rangle_r$ならば
+$B=\langle G\rangle_r$である。
+\end{theorem}
+
+\begin{proof}
+$M\in B$とする。定理\ref{thm:root-admissible}の証明の三角を
+$G$に適用すると、$\kappa_G:G\to G[2]$のconeはperfectである。
+従ってこの射との前合成
+\[
+      \Hom^j(G,M)\longrightarrow\Hom^{j+2}(G,M)
+\]
+は十分大きい$j$で同型となる。実際、perfect複体から有界連接複体への
+全次数の射は有限次元である。$G$からの射も各次数は有限次元、下に有界なので、
+有限個の次数付き射$f_a:G[-j_a]\to M$と$\kappa_G$の冪の前合成が全ての射を張る。
+各次数の有限性には、例えば大域的な上に有界な局所自由解像を使い、
+固定した次数に寄与する有限部分だけで計算すればよい。
+従って三角
+\[
+        \bigoplus_a G[-j_a]\xrightarrow{(f_a)}M\longrightarrow M'
+                     \longrightarrow\bigoplus_a G[1-j_a]
+\]
+で、$M\to M'$は$\Hom^*(G,-)$の上で零になる。
+
+$M=M_0$から始め、同じ選択を繰り返して
+$M_0\to M_1\to\cdots\to M_r$を作る。
+長さ$l$の合成は任意の$P\in\langle G\rangle_l$からの全ての射を零にする。
+実際、$P$が$P'\in\langle G\rangle_{l-1}$と
+$P''\in\langle G\rangle_1$の拡大なら、
+最初の$l-1$射を合成した後は$P'$上で零だから$P''$を経由し、
+最後の一射で零になる。shiftと直和因子でも保たれる。
+よって$f:M\to M_r$は任意のperfect複体からの射との合成で零である。
+
+ここから$f=0$を結論するには、単にperfect複体が対象を検出することだけでは
+足りない。$M$を有限階数ベクトル束の上に有界な複体で表す。
+射影性により各段で負の捻りの有限直和から全射を取れるためである。
+その下端を順に下げる単純切断を$P_i$とすると、
+$M=\operatorname{hocolim}P_i$が$D_{\mathrm{qc}}(Y)$で成立する。
+$\Hom^{-1}(P_i,M_r)$は各々有限次元なので、
+どの固定項でも後続の項の像の降鎖は定常になる。
+従って$\lim^1$は消え、
+\[
+    \Hom(M,M_r)\longrightarrow\lim_i\Hom(P_i,M_r)
+\]
+は単射である。右辺で$f$の像は零である。
+最後に八面体公理で$f$のfiberは$\langle G\rangle_r$に入り、
+$f=0$なので$M$はその直和因子である。
+\end{proof}
+
+\begin{corollary}[滑らかな圏の本質像]\label{cor:proper-essential}
+smoothな冪等完備三角圏$\mathcal C$から$B$への全忠実な増強付き完全関手
+$F$の像が$\Perf(Y)$を含むなら、$F$は同値である。
+\end{corollary}
+\begin{proof}
+$\mathcal C$の対角両側加群は有限個の
+$\mathcal C(-,A_i)\otimes_\C\mathcal C(B_i,-)$から
+有限回の拡大、shift、直和と直和因子で作れる。
+$F(C)$がperfectなら$\mathcal C(B_i,C)$は$\C$上perfectである。
+実際、Gorenstein双対によれば
+$\operatorname{RHom}_Y(FB_i,FC)$は
+$\operatorname{RHom}_Y((FC)^\vee,\mathbb D FB_i)$に同型で、
+第一変数はperfect、第二変数は有界連接である。
+第二変数を$C$に固定して対角の構成を評価すれば、
+$FC$は$G=\bigoplus_i FA_i$から一様な段数$r$で作れる。
+ここで係数複体は体上でコホモロジーの有限直和に分裂するので、
+その次数の幅は$r$に影響しない。前定理により$B=\langle G\rangle_r$である。
+像は全忠実性と冪等完備性で直和因子に閉じているので結論を得る。
+\end{proof}
+
+\subsection{二球面での検出と生成}
+
+再び$X$は五次三次元多様体、$D$は滑らかな次数$d\ge2$の切断、
+$U=X\setminus D$とする。
+$\mathcal W=D^\pi\W(U)$を整数次数付きwrapped圏のsplit閉包とし、
+$\mathcal P$を本節冒頭の通りに取る。
+$\mathcal F=D^\pi\F_{\mathrm{ex}}(U)$を定理\ref{thm:root-extension}の
+compact exact圏とする。従って
+\[
+           \mathcal F\ \subset\ \mathcal P\ \subset\ \mathcal W
+\]
+は充満包含である。最初の包含は、compactな境界条件を一方に置くと
+端での巻き付けによる弦が現れないことから従う。
+
+\begin{proposition}[二球面への制限]\label{prop:proper-meridian}
+命題\ref{prop:period-product}の二球面の充満部分圏を$\mathcal S$とする。
+このとき
+$\HH^2(\mathcal W)\to\HH^2(\mathcal S)$は非零である。
+\end{proposition}
+\begin{proof}
+ここでは第\ref{sec:compact-neck}節の解析的比較を使う。
+$\SH$では自由ホモトピー類を制限しない。
+巻数一のcapの閉弦類を$c$とすると、$\operatorname{CO}(c)$を
+$\mathcal S$に制限したものが共通符号を除いて小相対圏の一次類となることを使う。
+この比較が、中心のHMSや球面による生成を使う前の主張であることを確認する。
+
+まず定理\ref{thm:central-generation-extension}の証明で確認したように、
+$|D|$の基点自由性、面積類の比例、$H^1(D;\mathbb R)=0$と
+$H_2(X,W;\Z)=\Z$により命題\ref{prop:fermat-one-mark}と
+命題\ref{prop:neck-cochain}の証明をこの有限部分圏に使える。
+ここで$W$は標準の凸領域であり、二球面をその内部に取る。
+小相対圏で球面に解を入れる変更は、零入力を含むHochschild複体で
+一次の完全項を加えるだけである。
+これで一次類は$\pm[\Phi_H(d_H)]$となる。
+補題\ref{lem:quadratic-input}の閉弦複体への包含で$d_H$の表す類を$c$とし、
+命題\ref{prop:compact-co-restriction}の証明で二組の境界データを使う。
+混合圏での同じcocycleの二つの制限は、
+$\operatorname{CO}(c)|_{\mathcal S}$と$[\Phi_H(d_H)]$である。
+二組の包含は準同値なので、一方が非零なら他方も非零である。
+同命題の最後で用いたwrapped圏から生成系への制限同型はここでは使わない。
+命題\ref{prop:period-product}により二球面の一次類が非零なので、
+今度はこの非零性からwrapped圏上の類の制限が非零と分かる。
+\end{proof}
+
+\begin{theorem}[固有部分とwrapped圏の同時認識]\label{thm:proper-recognition}
+$\mathcal W$が(a), (b)を満たすとする。
+定理\ref{thm:root-extension}で$\Y'=\Y_d$とし、増強された全忠実関手
+$J:\Perf(Y_d)\to\mathcal F$が旧比較を保つと仮定する。
+このとき
+\[
+ J\Perf(Y_d)=\mathcal F=\mathcal P,\qquad
+       (\mathcal W,\mathcal F)\simeq
+       (D^b_{\mathrm{coh}}(Y_d),\Perf(Y_d)).
+\]
+同値の向きは右への制限Yonedaであり、$J$上の合成は標準の包含である。
+\end{theorem}
+\begin{proof}
+命題\ref{prop:all-field-closed-open}の証明による非退化性と
+Ganatra\cite[Theorems~1.2, 1.3, Corollary~12.1]{Gan13}により、
+$\mathcal W$はsmoothで逆双対化両側加群は対角の$[-3]$である。
+従って系\ref{cor:proper-right}が適用できる。
+また補題\ref{lem:proper-tower}と命題\ref{prop:all-field-closed-open}より
+\[
+        \HH^0(\mathcal P)\simeq\HH^0(\mathcal W)\simeq\SH^0(U)=\C .
+\]
+最後の次数零は定理\ref{thm:subdivision-hh}の級数からも分かる。
+
+系\ref{cor:root-all-spheres}から$\mathcal S$は$J$の像に入る。
+従って前命題の制限を$\mathcal P$、$J\Perf(Y_d)$と順に経由させれば、
+$\HH^2(\mathcal P)\to\HH^2(J\Perf(Y_d))$は非零である。
+ここで像には同型な対象を全て加えておく。
+定理\ref{thm:root-admissible}で$\mathcal A=\mathcal B=\mathcal P$と取る。
+生成部分への制限はMorita不変性で同型なので、同定理の仮定を満たす。
+非零な直交因子が二つあれば、対角の二つの射影が
+$\HH^0(\mathcal P)$の非自明な冪等元となる。
+ゆえに$J\Perf(Y_d)=\mathcal P$であり、その間にある$\mathcal F$もこれに一致する。
+
+最後に系\ref{cor:proper-right}による全忠実関手
+\[
+   A\longmapsto \operatorname{RHom}_{\mathcal W}(J(-),A)
+\]
+の各値は、同系の双対性により全コホモロジーが有限次元である。
+従って系\ref{cor:root-central-eight}と同じ射影空間の対角解像により、
+これは$D^b_{\mathrm{coh}}(Y_d)$への全忠実関手を与える。
+$J$との合成はYonedaにより標準の包含となる。
+ゆえに系\ref{cor:proper-essential}で本質的全射性も従う。
+\end{proof}
+
+\input{sections/compact-proper-cover}
+
+\subsection{中心での生成と平滑化の結論}
+
+\begin{corollary}[旧比較を保つ全忠実性から両方のHMSへ]\label{cor:proper-hms}
+五次の滑らかな次数$d\ge2$の切断について、
+定理\ref{thm:subdivision-compact}の入力と同定を使う。
+次の二条件は同値である。
+\begin{enumerate}
+\item 旧比較の逆を延長する増強された全忠実関手
+$J:\Perf(Y_d)\to\mathcal F$がある。
+\item 旧比較を保ち、包含に整合する同値
+\[
+       (\mathcal W,\mathcal F)\simeq
+       (D^b_{\mathrm{coh}}(Y_d),\Perf(Y_d))
+\]
+がある。
+\end{enumerate}
+第一条件の任意の$J$はそれ自身が同値である。
+いずれの条件からも、$c^d=\psi_H'(0)$と根の選択を用いて
+\[
+ \begin{aligned}
+  \psi_d(q)^d&=\psi_H(q^d),&\quad\psi_d'(0)&=c,\\
+  \chi_d(q)^d&=\chi_H(q^d),&\quad\chi_d'(0)&=1
+ \end{aligned}
+\]
+としたとき、生成を含む非分岐の比較
+\[
+ \begin{aligned}
+  \mathcal M_{\mathrm{sm}}\otimes_{\Lambda,\sigma_{\chi_d}}\Lambda
+       &\simeq D^\pi\F_{\mathrm{abs}}^{\mathrm{all}}(X;\Lambda)\\
+       &\simeq\Perf\left(\Y_d
+         \times_{s\mapsto\psi_d(\chi_d(T^\lambda))}\Spec\Lambda\right)
+ \end{aligned}
+\]
+が得られる。特に系\ref{cor:root-sphere-test}の有限個の候補の条件が
+確認できれば、補空間全体での生成を別に仮定する必要はない。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:proper-cover}と臨界cocoreによる生成から
+定理\ref{thm:proper-recognition}の(a), (b)が成立する。
+よって第一条件は第二条件を与え、$J$は本質的全射である。
+逆は同値の逆を制限すればよい。
+定理\ref{thm:root-extension}により旧部分で基底変更の位数が一と決まり、
+$d$乗の式を得る。ここで$c$は比較が与える根とする。
+一般fiberの生成と$\sigma_{\chi_d}$による絶対圏への移行には
+定理\ref{thm:subdivision-compact}の比較を使う。
+この一般fiberの生成系は引き続き$G$である。
+\end{proof}
+
+この系のうち、一般fiberだけの同値は第\ref{sec:proper-generation}節の
+生成判定より前に既に得られている。ここで追加したのは、
+中心の全忠実な像があればその像自体から補空間の二つの圏を同定できることである。
+高次切断でその像を構成する問題、特に系\ref{cor:root-sphere-test}の
+球面の複体とその指標別の積の実現は残る。
+
+\begin{proposition}[被覆で使う消滅球面の個数]\label{prop:proper-count}
+命題\ref{prop:proper-cover}のaffine摂動で、正の一巡に使う臨界点の個数は
+\[
+     N_d=5d\sum_{j=0}^4 4^j(d-1)^{4-j}
+              =d\bigl(1025+200d+50d^2+5d^4\bigr)
+\]
+である。特に$d=2$では$3410$である。
+\end{proposition}
+\begin{proof}
+摂動した式を$F(z)=0,\ G(z)=u^d$と書く。
+$d=1$では線型項も動くので、以下の無限遠の$D$は近くの滑らかな切断と読む。
+$F=0$の射影閉包$V_F\subset\Pp^5$は滑らかに取れ、
+$z$による五つの偏微分は同時には零とならない。
+実際、アフィン部分では滑らかさから、無限遠では$f_5$の射影的滑らかさから従う。
+従って勾配の張る線により階数四の商束
+\[
+        0\to\mathcal O_{V_F}(-4)\to\mathcal O_{V_F}^5\to Q\to0
+\]
+を得る。$G$の勾配は$Q(d-1)$の切断を定める。
+無限遠の零点では斉次性により$G$の最高次項が零となり、$D$の滑らかさに反する。
+アフィン部分での零点は$G|_{F=0}$の臨界点で、一般の線型項で横断的となる。
+$H$を超平面類とすると$c_j(Q)=4^jH^j$だから、
+最上Chern数は$5\sum_{j=0}^4 4^j(d-1)^{4-j}$である。
+摂動を零にすると臨界点は全て原点に行く。実際、射影閉包の無限遠では
+極限でも零点はなく、原点以外のアフィン部分でも同じ斉次性の議論が使える。
+臨界値は零を避けて小さく取れるので、各点の上で$u$は単位円板内の
+$d$個の値を取る。これで第一式を得る。第二式は展開による。
+
+Euler数でも確認できる。全空間の射影閉包は$\Pp^6$の$(5,d)$型完全交叉で、
+無限遠では$f_5=G_{\mathrm{top}}-u^d=0$が滑らかである。
+実際、$u\ne0$では$u$偏微分、$u=0$では$D$の滑らかさを使う。
+随伴公式で無限遠を差し引くと全空間のEuler数は
+\[
+       5d\,[z^4]\,\frac{(1+z)^6}{(1+5z)(1+dz)}
+\]
+である。$u$をアフィン直線上で動かすときは、各fiberだけを
+$\Pp^5$で閉じれば無限遠は一定の$D$で、そこでは射影が滑らかである。
+従って臨界値を除いて対の固有な滑らかな族である。
+一般のアフィンfiberのEuler数は被覆から
+$d(\chi(X)-\chi(D))=-d(200+50d+5d^3)$であり、
+各節点で三球面が一点に潰れるので特異fiberでは一だけ増す。
+コンパクト台Euler数の加法性から上の係数と一般fiberのEuler数の差は
+$N_d$となる。これは捻りの積に使う個数であり、
+split生成に必要な対象の最小数を与えるものではない。
+\end{proof}

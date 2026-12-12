@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.33}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.34}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.33}
+\date{2026年12月12日\quad 研究草稿 v0.34}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -96,7 +96,9 @@ Hochschild次元が補空間のシンプレクティックコホモロジー次�
 平滑化への基底変更の位数を決める。
 この全忠実性の十分条件を、各指標の八つの捻りについての
 旧部分の四対象からの射、指標、前向きの射と二項積で与える。
-旧比較を保つ全忠実な像は直交直和因子となり、全ての実際の球面を含む。
+五次の高次切断では、旧比較を保つ中心の全忠実関手は同値であり、
+wrapped圏と有界連接圏の同値も誘導する。
+この生成には完全交叉の被覆と各cocore上の次数$2d$の自己射を使う。
 超平面では中心に台を持つ複体の射の交代長から因子の原始交叉形式を復元し、
 二次切断では二重被覆上で中間球面の移送の効果を求める。
 
@@ -115,7 +117,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.33）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.34）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -149,7 +151,8 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 複数の列の全高次積の同時実現は未解決である。
 第\ref{sec:root-windows}節の根のスタックとの同値は鏡側の結果である。
 定理\ref{thm:root-extension}の中心の全忠実関手の存在は仮定である。
-系\ref{cor:root-sphere-test}の条件を満たす複体の構成は残っている。
+系\ref{cor:proper-hms}では旧比較を保つとき生成の追加仮定を外す。
+主体となる系\ref{cor:root-sphere-test}の条件を満たす複体の構成は残っている。
 依存関係・検証範囲は\path{research/verification.md}に記す。
 \end{quote}
 
@@ -466,6 +469,20 @@ compact exact圏のtraceを使い、旧部分での両端の対応から関手�
 Deligneの消滅類の共役性\cite[(4.1), (5.1)--(5.5)]{DeligneWeilI}を使い、
 定理\ref{thm:double-orbit}で一球面の移送による差の張る空間を求める。
 
+第\ref{sec:proper-generation}節でこの直交分解の残る因子を扱う。
+Lekili--Ueda\cite[Proposition~6.5, Lemma~6.6]{LU22}は重み付き斉次超曲面の
+消滅球面の捻りと次数の有界性から制限したYoneda関手の全忠実性を得た。
+ここでは五次の高次切断に対し、完全交叉の被覆に移り、
+各cocoreを閉じてからSeidelの三角\cite[Proposition~9.1]{SeidelQuartic}と
+Ganatra--Pardon--Shende\cite[\S11.1]{GPSsector}の制限を使う。
+このように作った射を、積の計算で被覆から降ろす。
+これによりwrapped圏とその局所的にperfectな部分のHochschild制限が同型となる。
+さらに第\ref{sec:compact-neck}節の比較を二球面上で使い、
+全忠実関手の像がこの部分を尽くすことを示す。
+定理\ref{thm:proper-ghost}はperfect部分の一様な生成段数を有界連接圏に移す。
+系\ref{cor:proper-hms}で、五次の高次切断の中心については
+旧比較を保つ全忠実関手を作るだけで、wrapped圏も含めたHMSが得られる。
+
 \subsection{四次元で現れる限界と整数情報}
 
 定理\ref{thm:cy4-hilbert-collision}は、同一の四次元$X$上で
@@ -542,6 +559,7 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-root-ladder}
 \input{sections/compact-tube-form}
 \input{sections/compact-double-transport}
+\input{sections/compact-proper-generation}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
@@ -653,7 +671,7 @@ Geom. Topol. \textbf{24} (2020), 747--884, Remark~1.26, \S6.
 \bibitem{LU22} Y.~Lekili and K.~Ueda,
 \emph{Homological mirror symmetry for Milnor fibers via moduli of $A_\infty$-structures},
 J. Topol. \textbf{15} (2022), 1058--1106.
-Theorems~1.6--1.7, 4.1--4.2, 6.11, Corollary~3.2,
+Theorems~1.6--1.7, 4.1--4.2, 6.11, Corollary~3.2, Proposition~6.5, Lemma~6.6,
 (3.12)--(3.14), (3.132), (4.11)--(4.12), \S\S5,8.
 \url{https://arxiv.org/abs/1806.04345v5}.
 \bibitem{LU26} Y.~Lekili and K.~Ueda,
@@ -716,7 +734,7 @@ Theorem~2, Lemma~15.
 
 \bibitem{Gan13} S.~Ganatra,
 \emph{Symplectic cohomology and duality for the wrapped Fukaya category},
-arXiv:1304.7312 (2013), Definition~1.1 and Theorem~1.1,
+arXiv:1304.7312 (2013), Definition~1.1, Theorems~1.1--1.3, Corollary~12.1,
 p.~8のConventions、\S3.1の式(3.14)--(3.15).
 \url{https://arxiv.org/abs/1304.7312}.
 \bibitem{CDRGG} B.~Chantraine, G.~Dimitroglou Rizell, P.~Ghiggini and R.~Golovko,
@@ -728,6 +746,24 @@ arXiv:1712.09126v4, Theorems~1.1 and~1.4, Remark~1.3, \S11.4.
 \url{https://arxiv.org/abs/1612.08961v3},
 Propositions~4.12, 5.5, 6.12.
 
+\bibitem{BDRel} C.~Brav and T.~Dyckerhoff,
+\emph{Relative Calabi--Yau structures}, Example~2.12, (2.13).
+\url{https://arxiv.org/abs/1606.00619v1}.
+\bibitem{SeidelPL} P.~Seidel, \emph{Fukaya categories and Picard--Lefschetz theory},
+Zurich Lectures in Advanced Mathematics, EMS, 2008, Corollary~17.17.
+\bibitem{SeidelQuartic} P.~Seidel, \emph{Homological mirror symmetry for the quartic surface},
+(6.34), Proposition~9.1.
+\url{https://arxiv.org/abs/math/0310414v4}.
+\bibitem{SeidelTriangle} P.~Seidel,
+\emph{A long exact sequence for symplectic Floer cohomology},
+Proposition~1.15. \url{https://arxiv.org/abs/math/0105186v2}.
+\bibitem{GPSsector} S.~Ganatra, J.~Pardon and V.~Shende,
+\emph{Sectorial descent for wrapped Fukaya categories},
+Theorem~1.10, Remark~2.30, \S\S9, 11.1, Proposition~11.2.
+\url{https://arxiv.org/abs/1809.03427v4}.
+\bibitem{AbouzaidCover} M.~Abouzaid,
+\emph{Nearby Lagrangians with vanishing Maslov class are homotopy equivalent},
+\S6.1. \url{https://arxiv.org/abs/1005.0358v3}.
 \bibitem{DrinfeldQuot} V.~Drinfeld,
 \emph{DG quotients of DG categories}, Main Theorem~1.6.2,
 \url{https://arxiv.org/abs/math/0210114v7}.

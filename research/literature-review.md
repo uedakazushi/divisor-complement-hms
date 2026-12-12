@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.33
+2026-12-12 / v0.34
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -621,6 +621,13 @@ Remark 1.2(1)(2)、(9.25)、(9.32)、(9.36)、(11.1)、Condition 12.2 と §12.3
 - [V. Drinfeld, DG quotients of DG categories, arXiv:math/0210114v7](https://arxiv.org/abs/math/0210114v7), Main Theorem 1.6.2。三角包絡でのVerdier商と準関手についての普遍性を [補題16.5](../papers/sections/compact-root-ladder.tex) で使う。底が体でないので導来テンソル積による記述を使う。冪のKoszul複体を使って商の射を計算する部分は本文で証明する。
 - [P. Seidel, Graded Lagrangian submanifolds](https://www.numdam.org/item/BSMF_2000__128_1_103_0/), Bull. Soc. Math. France 128 (2000), 103–149, §2.d (i), (ii), (vi), pp.115–116。gradingの変更、Maslov指数と向きの関係を [定理17.1](../papers/sections/compact-tube-form.tex) に使う。絶対符号を要しないよう、横断平面対上での比が共通であることだけを使う。
 - [P. Deligne, La conjecture de Weil. I](https://www.numdam.org/item/PMIHES_1974__43__273_0/) (4.1), (5.1)–(5.5)。超平面で原始部分の非退化性を確認して既約性を使う。[定理17.7](../papers/sections/compact-double-transport.tex) では曲線のpencilでの共役性と、二重被覆の三次元節点のPicard–Lefschetz公式を区別して用いる。直交補の次元と十枝への同時の制約は本文で計算する。
+
+### 局所的にperfectな対象と完全交叉被覆
+
+- [Lekili–Ueda, v5](https://arxiv.org/abs/1806.04345v5) Proposition 6.5 と (6.27)–(6.44) の塔、Lemma 6.6 の周期的な弦の次数を参照した。同論文の斉次超曲面の球面捻りの積の公式を五次の高次切断に直接適用することはできない。[補題18.1](../papers/sections/compact-proper-generation.tex) では有限個の生成元ごとに正次数の射を取って左加群を復元する。Keller の制限判定と、上記のGanatra、Brav–Dyckerhoffの双対性を併用する。
+- [Seidel, Graded Lagrangian submanifolds](https://arxiv.org/abs/math/9903049v2) Lemmas 4.15–4.16、[A long exact sequence for symplectic Floer cohomology](https://arxiv.org/abs/math/0105186v2) (1.2), Proposition 1.15、[Homological mirror symmetry for the quartic surface](https://arxiv.org/abs/math/0310414v4) (6.34), Proposition 9.1 を確認した。最後の命題の証明末尾で *Fukaya categories and Picard–Lefschetz theory* (2008), Corollary 17.17 との同値が明記される。書籍の番号はこの相互参照による。閉じたexact球面への三角を使用し、非コンパクトなcocoreへの拡張を文献から仮定しない。
+- [Ganatra–Pardon–Shende, v4](https://arxiv.org/abs/1809.03427v4) Theorem 1.10、(7.7)–(7.9)、§§9.1–9.2、Corollary 9.2、(11.4)–(11.5)、Proposition 11.2 を [命題18.7](../papers/sections/compact-proper-cover.tex) に使用。新しいhandleの外側の商と、安定化後にstopと一回交わる弧を用いて、coneの固有性と両端の次数を別々に調べる。
+- [Abouzaid, v3](https://arxiv.org/abs/1005.0358v3) §6.1 の被覆での弦と積の記述を参照した。今回の標数零の比較では、引き戻したSpin構造と線型化の同定を使う。被覆からの一般のpushforward関手は主張しない。
 
 ### 変数変換の一意性
 
