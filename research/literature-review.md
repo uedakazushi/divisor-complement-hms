@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.24
+2026-12-12 / v0.26
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -534,6 +534,7 @@ directed代数を $A$ と比較した後には、quotient bimoduleと境界切�
 - [Sheridan–Smith 1709.08937v2](https://arxiv.org/abs/1709.08937v2) §1、Remark 2.2、Lemmas 3.2, 3.7、(3–40), (3–48)–(3–51) から被覆、grading、埋め込み、全座標因子での一次計算を照合した。[Sheridan 1709.07874v2](https://arxiv.org/abs/1709.07874v2) Definitions 3.20, 3.39 の面条件は正象限と絶対類の半直線で確認する。
 - [Ganatra–Hanlon–Hicks–Pomerleano–Sheridan 2312.01949v3](https://arxiv.org/abs/2312.01949v3) §2.4 の全liftとshift、(2–1)、Lemma 3.4、Proposition 3.5、§3.4 の引き戻しを使用。主稿の符号は $y_p$ の記号を経由せず、SS (3–9) から $|r_i|=(2-2d_i,d_i e_i)$ とする。$\Xi$ の $z_0^h$ 成分を取ると一語だけが残る。鏡写像全体と主稿の $\psi$ の一致を引用していない。
 - [Perutz–Sheridan 2203.15482v2](https://arxiv.org/abs/2203.15482v2) Definitions 5.4–5.5 の摂動は標点の切断への割当てに依存しない。主稿命題6.3は同じデータを異なる領域で正則に選ぶ。Lemma 3.10、§4.2、式(15), (23)、Definition 5.8 と Lemma 5.9 を照合した。追加切断に含まれる球面は実際の含有層で数え、円板へのjet条件は元のままとして負次元の補助空間の消滅を示す。これは本稿での議論。§7 は同じ領域での補助データ変更に使い、異なる領域の全構造写像を同定するためには使わない。
+- 補題6.7・命題6.8で同論文の (17)、§5.3、Definitions 5.4–5.5 と脚注8、Lemmas 5.6, 5.9、(23)、Lemmas 5.12, 5.14–5.16 と Corollary 5.13 を使用。内部節点の複数の枝に対する同時延長は本文に補った。Lemma 5.16 の主張は固定したデータの解の閉包についてである。動かしたデータの極限には同補題の接触次数の議論を使い、成分ごとの次元を改めて評価する。非正則な参照データに同補題を直接適用していない。系6.9の可算な多項式系は本稿の議論。
 - 主稿補題6.5と定理8.5では同論文 Definition 1.1 の同一相対類ごとの枚数条件を使う。$D$ と別に四枚の $mD$ 類を取れば、十次で重み一に基点があってもよい。Definitions 2.5–2.11、Theorem 2.12、Proposition 7.1 と §7.6 の二重化を確認した。$q$ 進随伴次数での準同値を確認してから、正付値の $c$-unital な解の圏へ進む。
 - 同論文 Proposition 8.1 は基準複素構造を固定する。補題6.5は四切断を保つ局所同定の後、式(6)–(7)の座標、Lemma 3.2 の襟での面積評価を用いて二つの組を比較する。独立の絶対圏への比較は同論文 Conjecture 1.7 と区別する。
 - [Ganatra 1304.7312](https://arxiv.org/abs/1304.7312) (2.2)–(2.3), Remark 2.1 と Sheridan (A–1) は右・左作用を合わせると同じ挿入符号を与える。入力の記載順を変えるだけでKoszul反転を追加しない。行列式線の交換は別に追跡する。
@@ -558,8 +559,10 @@ Taro Fujisawa, [Polarizations on limiting mixed Hodge structures, arXiv:1305.481
 - 同文献Definitions 9.11–9.14 とPropositions 9.18, 9.20 で安定写像の類、境界分解、仮想摂動を確認した。Definition 9.43 の順序、Remarks 9.53–9.54 の初期段階の固定、Propositions 9.55, 12.10 と (12.27) の擬イソトピーを用いる際、主稿命題7.5ではもとの類に交点数を付ける。各仮想摂動の出力に正値性を課していない。相対側との向きの比較には同文献Theorem 9.26 と (9.28)–(9.33)、[FOOO, arXiv:0907.2122v1](https://arxiv.org/abs/0907.2122v1) Theorem 6.7, (6.13)、[Sheridan, arXiv:1709.07874v2](https://arxiv.org/abs/1709.07874v2) (B–32)–(B–52)、PS §5.2, (26)–(27) を区別する。
 - K. Ono, [Sign Convention for $A_\infty$-Operations in Bott–Morse Case, SIGMA 21, 030 (2025)](https://arxiv.org/abs/2504.20489v1)。Proposition 3.1 の出力を分けた同型、(3.2)–(3.4)、Proposition 4.1 の証明 pp. 9–11 にある並進と境界符号を、AFOOO (21.1)–(21.3) と Sheridan (B–11), (B–32)–(B–38), (B–104) に照合した。横断点での直接の比較は本稿命題7.10の議論である。AFOOO §14.1 (14.1) のCF摂動の積分、Proposition 24.1 の生成と Theorem 1.14 の帰結も区別する。
 - K. Fukaya, [Rationality and Galois symmetries in open-closed Gromov-Witten-Floer theories, arXiv:2612.16486v1](https://arxiv.org/abs/2612.16486v1) §5.4 の Conjecture 5.13 と Remark 5.14 は有理係数の関手とopen–closedの両立を含む。主稿第7節では複素係数の有限生成系に対する零次・一次の比較へ問題を絞り、この予想を引用して結論を得ていない。
-- A. Perrier, [arXiv:1808.01849v1](https://arxiv.org/abs/1808.01849v1) Corollary 1、Propositions 9, 23–26、Remark 4 は実次元6の横断的かつ三重点なしの有限族で参照する。相異なる境界条件と繰り返しを含む条件を区別する。変分の台の制限は追加の議論であり主稿補題7.7で部分的に重なる像を扱う。補題7.8では同文献 Theorem 1、Proposition 11、Corollary 3 を使い、境界評価に内部評価を加える。PS Lemma 5.7 の交点数を用いた同一ラベルのstrip排除も本稿での追加である。命題7.14は同文献の定義5.8の条件を保ち、補助標点を置かない追加因子について命題6.3の層別化を適用する。定理7.15の一次規格化に対応する結論を原典から直接引用してはいない。
+- A. Perrier, [arXiv:1808.01849v1](https://arxiv.org/abs/1808.01849v1) Corollary 1、Propositions 9, 23–26、Remark 4 は実次元6の横断的かつ三重点なしの有限族で参照する。相異なる境界条件と繰り返しを含む条件を区別する。変分の台の制限は追加の議論であり主稿補題7.7で部分的に重なる像を扱う。補題7.8では同文献 Theorem 3、Propositions 3, 4, 6, 11(i)、Corollary 3 を使う。分解片は一般の有境界面としてよい。動く標点を領域座標で固定して境界評価に内部評価を加える。PS (17) の薄い部分の自由度を使い、長い帯のある領域だけに自己対由来の項を局所化する。命題7.14の一因子での近似は通常のPSの正則データで行い、追加因子を保つのは参照データである。定理7.15の一次規格化に対応する結論を原典から直接引用してはいない。
 - [Seidel, arXiv:math/0310414v4](https://arxiv.org/abs/math/0310414v4) §8c、Propositions 9.4–9.5 のprojectiveな議論はCY曲面、[Mak–Wu, arXiv:1509.08028v2](https://arxiv.org/abs/1509.08028v2) Theorem 1.3 はexactnessまたはmonotonicityの条件下である。閉じたCY3の絶対圏における関手の三角をこれらの直接の帰結とはしていない。
+
+小野 Proposition 3.1(2)–(3) と Proposition 4.1 の証明冒頭の交換 $\mathrm{Sw}$ は入力順を与える。逆順に書かれた Anchored (6.13) は閉じた円板の向きの確認に限る。Sheridan (B–46)–(B–48) の貼り合わせと Remark B.7 の共通符号を照合し、主稿補題7.9と命題7.10では交点の基底を合わせた後の一致を用いる。AFOOO §14.1 (14.1) 直後の安定化の向きに従い、絶対側の正則孤立点の局所次数を読む。
 
 AFOOO Remark 9.22 と (18.5) 直後では、内部標点忘却に対するCF摂動の互換性を仮定できない。主稿第7節で内部標点を外す操作は相対側の幾何的な極限写像で行う。絶対側の孤立点では Remark 14.2 の分割の独立性、標準模型では Definition 12.1(10) を用いる。(9.42) は §6.1 に合わせて非負実数内のモノイドで正元への分解を取る。零の加数を許すと最長分解長が無限になる。Perutz–Sheridan Definition 5.5 脚注8の各fiberでの延長に加えて、内部節点近傍での一様性を主稿で指定する。同じ切断での標点の衝突は Lemma 5.16 の局所交点数の議論と照合した。
 

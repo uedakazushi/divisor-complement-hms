@@ -1,5 +1,5 @@
 % !TeX root = ../divisor-complement-hms.tex
-% 2026-12-12 / v0.23
+% 2026-12-12 / v0.26
 \section{有限群商の平滑化と六次・十次の比較}\label{sec:compact-stack}
 
 六次と十次の標準鏡には、同じパラメータのまま狭義半安定な
@@ -399,6 +399,10 @@ $D$を動かす場合は重み一の座標を先に取り直せる。
 式\eqref{eq:coordinate-degree}の各$d_i-2$は非負であり、
 命題\ref{prop:coordinate-word}の不等式はそのまま成立する。
 従って$[e_0]$をたどる長さ$6,10$の語で相対一次類は非零である。
+ここにも命題\ref{prop:finite-face}の別の比較と系\ref{cor:formal-face}が使える。
+実際、各追加切断の絶対類は正の面積類に比例し、$w_0=1$なので弦列と
+第零座標の指数から他の全指数が決まる。一次の検出だけなら
+$N=1$で入力数はそれぞれ$7,11$まででよい。
 この球面と消滅球面の和集合から後者へのHochschild制限は
 命題\ref{prop:weighted-central}によりMorita同型である。
 
@@ -430,6 +434,9 @@ Hamiltonian像とした相異なる$7,11$個の球面を取る。
 $\Z w$であり、$w_0=1$なので重み$0,e_0$だけで必要な二係数が決まる。
 命題\ref{prop:absolute-weights}、補題\ref{lem:ordered-regular}、
 命題\ref{prop:sign-explicit}の議論は固定した有限列と上記の横断的な補助切断に適用する。
+とくに自己弦を固定した補題\ref{lem:fixed-chord-approx}を使う前に、
+同一ラベルの帯の片側を閉じた類は、他の座標の交点数が零なら
+$H$との交点数も零であるから、同じ矛盾で排除できる。
 二つの領域での順序付き比較と補題\ref{lem:ordered-recovery}により、
 消滅球面上で中心の同定と一次類の非消滅を得る。
 既にB側の生成と一次非零性があるので、同じ形式比較と

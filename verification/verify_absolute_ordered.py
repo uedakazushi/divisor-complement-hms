@@ -56,6 +56,77 @@ def test_word(d):
     print(f"h={h}: {len(pairs)} ordered pairs, {tests} degree tests")
 
 
+def test_fixed_chord_faces():
+    """§§6–7 の境界値の延長と、切断面を入れた領域の安定性を検査。"""
+    restrictions = 0
+    for r in range(1, 10):
+        # r 枚の座標面上の交叉制限を共通の記号とする。
+        # 第 j 面へ戻すと I の項は I∪{j} に制限される。
+        for j in range(r):
+            coeffs = [0]*(1 << r)
+            for mask in range(1, 1 << r):
+                coeffs[mask | (1 << j)] += (-1)**(mask.bit_count()+1)
+            assert coeffs == [int(i == 1 << j) for i in range(1 << r)]
+            restrictions += 1
+
+    def stable(corners, marks):
+        # 新しい節点が各側の境界に一つずつ増える。
+        return corners+1+2*marks >= 3
+
+    cuts = same = 0
+    for n in range(2, 12):
+        # 巡回的な n 本の辺。1本の辺で二つの切り口を取る場合も含む。
+        labels = tuple(range(n))
+        for i, count, ell in product(range(n), range(n+1), range(13)):
+            for first in range(ell+1):
+                second = ell-first
+                if not (stable(count, first) and stable(n-count, second)):
+                    continue
+                cuts += 1
+                if labels[i] != labels[(i+count) % n]:
+                    assert 0 < count < n
+                    continue
+                same += 1
+                assert (count == 0 and first > 0) or (count == n and second > 0)
+                assert ell > 0
+    # 反復を許せば無標点でも自己節点が残り得る。
+    repeated = (0, 1, 0, 2)
+    assert repeated[0] == repeated[2] and stable(2, 0)
+    print(f"{restrictions} coordinate face restrictions, {cuts} stable cuts, "
+          f"{same} equal-label cuts, no unmarked equal-label cut")
+
+
+def test_finite_face():
+    """基底の次数が決める指数の復元、内部弦の相殺、各有限範囲の面。"""
+    for d, _, _ in FERMAT_DATA:
+        w = tuple(d[0]//a for a in d)
+        assert w[0] == 1
+
+        def residue(a):
+            return tuple(x-a[0]*v for x, v in zip(a, w))
+
+        def recover(r, q):
+            return tuple(x+q*v for x, v in zip(r, w))
+
+        box = list(product(range(3), repeat=5))
+        assert len({(residue(a), a[0]) for a in box}) == len(box)
+        pairs = face = 0
+        for a, b in product(box, repeat=2):
+            # 同じ内部弦のアンカーを逆向きに用いる。
+            q = a[0]+b[0]
+            r = tuple(x+y for x, y in zip(residue(a), residue(b)))
+            value = recover(r, q)
+            assert value == tuple(x+y for x, y in zip(a, b))
+            assert max(a[0], b[0]) <= q <= 4
+            assert (not any(value[1:])) == (not any(a[1:]+b[1:]))
+            pairs += 1
+            face += int(not any(value[1:]))
+        # 非負性が欠ける場合には面だけへの制限は合成と両立しない。
+        r = (0, 1, 0, 0, 0)
+        assert recover(r, 0)[1] == -recover(tuple(-x for x in r), 0)[1] != 0
+        print(f"h={d[0]}: {pairs} compositions through order 4, {face} on face")
+
+
 def test_weights():
     # 作用補正が、中間に自己射を含む場合も辺ごとに相殺されること。
     for k in range(2, 11):
@@ -372,6 +443,8 @@ if __name__ == "__main__":
     for powers, _, _ in FERMAT_DATA:
         test_word(powers)
         test_normalization(powers[0])
+    test_fixed_chord_faces()
+    test_finite_face()
     test_weights()
     test_orientation()
     test_signs()
