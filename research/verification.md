@@ -1,6 +1,6 @@
 # 現行資料の検証状態
 
-2026-12-12 / v0.16
+2026-12-12 / v0.17
 
 本書は現行の主張について、何がどの方法で確認されたかを示す。作業履歴や過去の成功ログの集積ではない。数学の方針は [研究方針](../00_research_plan.md)、証明の入口は [研究ノート](notes.md)、計算の再現方法は [verification/README.md](../verification/README.md) を参照する。
 
@@ -11,13 +11,17 @@
 | 原稿の存在と内容の統合 | 主稿・三つの独立論文・二つのTeX研究ノートに有効な成果を保持。相対ノートへ二因子保存接続、対称な幾何と正実生成元、固定被覆・巡回trace・条件付きPBW剛性を統合。 | 長い既存原稿の全証明を今回再検証したこと。 |
 | 相対三次元模型の証明 | 新しい完全な二因子保存transport、六thimbleのtorus内配置、正実生成元、C3固定点traceとPBW剛性を作成担当と別担当が独立に点検。既存のK3・格子・B側変形公式を保持。 | 同じdouble-star経路の三Floer比較入力、境界section class、HKとのWeinstein同定、指定stop・生成・相対HMS、初出性の確定。 |
 | 既存不変量の数学的点検 | 全次元結果、CY4の全正multidegreeの整数復元、有限標数・Bockstein・最高モノドロミーについて、下記の仮定と論理の点検を保持した。今回は本文を変更していない。 | 既存の全証明を今回改めて再検証したこと、外部査読、形式証明。 |
-| 全検算 | `all` 79/79が終了コード0。別途、二つの分割証明書を含む `geometry` 22/22と `smoothing` 4/4も成功。 | 数学的証明全体、相対Floer積の決定。 |
+| 全検算 | `all` 80/80が終了コード0。別途、二つの分割証明書を含む `geometry` 22/22と `smoothing` 5/5も成功。 | 数学的証明全体、相対Floer積の決定。 |
 | 相対模型の厳密計算 | 現行 `relative_model` 5/5が終了コード0。既存4入口に巡回対称性・PBW不変量・固定被覆・二因子保存幾何・adapted metricの有限式を追加して全5入口を実行。 | Floer多角形のcount、解析的完備性・Floer traceの形式検証、一般証明を有限計算だけで証明したこと。 |
 | 形式証明器 | 未実施。 | Python・SymPyのassert成功を形式証明として扱わない。 |
-| LuaLaTeX組版 | 主稿63頁を再組版。論文I 111頁、論文III 125頁。六原稿のlatexmk確認に成功。主稿の最終ログに警告なし。 | 論文I・IIIに旧書体命令とサイズ代用、論文IIIにしおり用文字列の警告が残る。既存三原稿の強制再生成、全頁の目視点検、VS Code UI操作は含まない。 |
+| LuaLaTeX組版 | 主稿70頁を再組版。論文I 111頁、論文III 125頁。六原稿のlatexmk確認に成功。主稿の最終ログに警告なし。 | 論文I・IIIに旧書体命令とサイズ代用、論文IIIにしおり用文字列の警告が残る。既存三原稿の強制再生成、全頁の目視点検、VS Code UI操作は含まない。 |
 | 保存の確認 | 本文の正本は本repoのmain。研究一覧の要約はresearch-hubのmain。 | mainのハッシュをそれぞれリモートと照合する。 |
 
 ## 平滑化と相対関手の検証範囲
+
+[主稿第7節](../papers/sections/compact-absolute.tex) はAFOOOの絶対圏での条件付き延長判定。補題7.1で絶対側の生成の出典、定理7.2で一般fiberの滑らかさと生成、補題7.3で可算連立方程式と望遠鏡による復元、補題7.4で自己次数一と前向きの完全項、命題7.5で作用補正と重み、定理7.6で二入力からの帰結を点検した。補題7.7は局所変分、補題7.8は符号の代数的な十分条件である。相異なる球面の多角形での二入力の検証は証明案であり、抽象的な二頂点の向き、台を指定した正則性、標準模型への移送を精査する。絶対圏と小相対圏の同値や変数変換の一致を既証とはしない。
+
+[順序付きコピーの検算](../verification/verify_absolute_ordered.py) は、五次と二重八次の前向きの組15・36組、各頂点のshiftを $-1,0,1$ とした次数判定3645・236196件、面積補正の相殺、アリティ12までの正規化後の二頂点の符号方程式を検算した。幾何学的な向き付けや仮想基本鎖の検証を含まない。
 
 [定理3.14–命題3.19](../papers/sections/compact-diagonal.tex) では、局所Extの消滅範囲と大域filtrationの長さ、留数の境界と対数三次積、双対性のshift、一般fiberの最高次Ext、有限barと基底変更を点検した。中心での一次元性を使う箇所と、幾何側だけで証明できる生成判定を区別した。[命題3.20](../papers/sections/compact-maximal-example.tex) の両chart、直交対象と変形次元の下界、[定理3.21–系3.23](../papers/sections/compact-bar-bound.tex) の長さ短縮、双対因子数ごとの二つのbar、区間表現とtraceの下界を原稿で論証した。
 
@@ -112,20 +116,20 @@ DHKOP §5.2の直交分解表示とB.33の判別形式の不一致は別担当�
 
 ## 計算の実行範囲
 
-現行 `all` 79本を一括実行し、終了コード0を確認した。実行入口は次の構成である。
+現行 `all` 80本を一括実行し、終了コード0を確認した。実行入口は次の構成である。
 
 ```sh
 python3 verification/run_checks.py --suite restart   # 8本
 python3 verification/run_checks.py --suite new_math  # CY4の3本
 python3 verification/run_checks.py --suite relative_model  # 相対模型の5本
-python3 verification/run_checks.py --suite smoothing  # 平滑化の4本
+python3 verification/run_checks.py --suite smoothing  # 平滑化の5本
 python3 verification/run_checks.py --suite geometry   # 幾何22本（部分集合）
-python3 verification/run_checks.py --suite all       # 67+3+5+4の計79本
+python3 verification/run_checks.py --suite all       # 67+3+5+5の計80本
 ```
 
 `relative_model` は境界格子・Cox代数、Orlov生成元、切断の変形、PBW比較、巡回対称性の5本からなる。実行結果は `build/verification/relative_model/summary.json` に生成される。一次重みのbar複体の次元・微分rankは $(24,102,129)$ と $(24,77)$、二次重みでは $(4,18,28)$ と $(4,14)$。二つの変数を保ったPBW結合則は198三入力を全て確認し、二つのcubic関係のみが補正されることも確認した。これらは有限な代数計算であり、実Floer多角形のcountではない。
 
-`integral_hh_compute.py` は共用モジュールであり、数学的Pythonソース80本・実行入口79本となる。必要な六つのfan証明書を保持し、結果JSONは再生成する。
+`integral_hh_compute.py` は共用モジュールであり、数学的Pythonソース81本・実行入口80本となる。必要な六つのfan証明書を保持し、結果JSONは再生成する。
 
 有限範囲の行列計算、整数恒等式、特定の証明書の検査が成功したことは、無限個の未計算例や解析的構成まで機械的に確認したことを意味しない。各検算の実際の射程はソースに記す。
 
@@ -230,4 +234,4 @@ $74k-45\equiv3^{e-1}\pmod{3^e}$ は任意の $e\ge1$ に対して解を持ち、
 
 ## 組版・参照の確認
 
-リポジトリ直下で `latexmk -norc -r .latexmkrc papers/divisor-complement-hms.tex papers/hochschild-polarization.tex papers/integral-mirror.tex` と全原稿の `latexmk -norc -r .latexmkrc` を実行した。PDFとSyncTeX、主稿の命題3.8・定理3.9・命題3.11と第4節の番号をauxで確認した。第5節の追加後には全原稿のコマンドを再実行し、命題3.12・例3.13、補題5.1から定理5.7までの番号、PDFとSyncTeXを照合した。第6節についても全原稿のコマンドを実行し、補題6.1から定理6.6までの番号、六組のPDFとSyncTeXを照合した。第3節の定理3.14から系3.23の追加後にも全原稿のコマンド、主稿の最終ログと番号、六組のPDFとSyncTeXを確認した。変更したMarkdownのローカルファイル参照を検査した。外部URLの網羅的な死活確認は含まない。
+リポジトリ直下で `latexmk -norc -r .latexmkrc papers/divisor-complement-hms.tex papers/hochschild-polarization.tex papers/integral-mirror.tex` と全原稿の `latexmk -norc -r .latexmkrc` を実行した。PDFとSyncTeX、主稿の命題3.8・定理3.9・命題3.11と第4節の番号をauxで確認した。第5節の追加後には全原稿のコマンドを再実行し、命題3.12・例3.13、補題5.1から定理5.7までの番号、PDFとSyncTeXを照合した。第6節についても全原稿のコマンドを実行し、補題6.1から定理6.6までの番号、六組のPDFとSyncTeXを照合した。第3節の定理3.14から系3.23の追加後にも全原稿のコマンド、主稿の最終ログと番号、六組のPDFとSyncTeXを確認した。第7節を加えて全原稿のコマンドを再実行し、補題7.1から7.8の番号と主稿のログ、PDFとSyncTeXを確認した。変更したMarkdownのローカルファイル参照を検査した。外部URLの網羅的な死活確認は含まない。

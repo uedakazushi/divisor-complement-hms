@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.16
+2026-12-12 / v0.17
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -550,6 +550,14 @@ $$N_{S/V_i}\otimes N_{S/V_j}\otimes\mathcal O_S(C)\cong\mathcal O_S$$
 ### 射影的半安定中心の対数モノドロミー
 
 Taro Fujisawa, [Polarizations on limiting mixed Hodge structures, arXiv:1305.4811v2](https://arxiv.org/abs/1305.4811v2) の Theorem 5.9 (5.9.1)–(5.9.6)、Theorem 5.21、Remark 5.22、Theorem 5.29、Corollary 8.12 を使用する。標準log点上のproperなlog deformationで各既約成分がKählerであり、偏極には射影性を使う。[主稿命題3.20](../papers/sections/compact-maximal-example.tex) の中心では交叉の $H^0$ の交代複体が双対複体の複体となる。$H^3$ 上の同文献の $W$ の添字 $-3$ は重み零に対応し、$N_K^3$ は添字 $3$ から $-3$ への同型である。形式族に解析的円板の存在を仮定しない。補題3.15の留数による単元性はこの比較から独立に証明した。相対対角の分解イデアルと有限長の生成判定を同文献の定理として引用していない。これらの初出性は未確認である。
+
+### 独立の絶対圏での生成と有限球面系の比較
+
+- M. Abouzaid, K. Fukaya, Y.-G. Oh, H. Ohta, K. Ono, [Quantum cohomology and split generation in Lagrangian Floer theory, arXiv:2606.12257v1](https://arxiv.org/abs/2606.12257v1)。Theorem 1.1、Remarks 9.24, 9.29、Proposition 12.9、Theorem 12.11 が横断的な有限族の絶対側の入力である。背景とbulkを零にし、CY3の次数付きspin球面を使う。Theorems 20.8, 23.2、Remark 23.6 のCardyとsmoothな部分圏での単射性、Theorems 1.7–1.8 の有限拡大における生成を用いる。p.12 の相対圏との比較は期待として記されている。
+- 同文献Definitions 9.11–9.14 とPropositions 9.18, 9.20 で安定写像の類、境界分解、仮想摂動を確認した。Definition 9.52 とRemark 9.53 の初期段階の固定、Proposition 9.55 の擬イソトピーを用いる際、主稿命題7.5ではもとの類に交点数を付ける。各仮想摂動の出力に正値性を課していない。相対側との向きの比較には同文献Theorem 9.26 と (9.28)–(9.33)、[FOOO, arXiv:0907.2122v1](https://arxiv.org/abs/0907.2122v1) Theorem 6.7, (6.13)、[Sheridan, arXiv:1709.07874v2](https://arxiv.org/abs/1709.07874v2) (B–32)–(B–52)、PS §5.2, (26)–(27) を区別する。
+- K. Fukaya, [Rationality and Galois symmetries in open-closed Gromov-Witten-Floer theories, arXiv:2612.16486v1](https://arxiv.org/abs/2612.16486v1) §5.4 の Conjecture 5.13 と Remark 5.14 は有理係数の関手とopen–closedの両立を含む。主稿第7節では複素係数の有限生成系に対する零次・一次の比較へ問題を絞り、この予想を引用して結論を得ていない。
+- A. Perrier, [arXiv:1808.01849v1](https://arxiv.org/abs/1808.01849v1) Corollary 1、Propositions 9, 23–26、Remark 4 は実次元6の横断的かつ三重点なしの有限族で参照する。相異なる境界条件と繰り返しを含む条件を区別する。変分の台の制限は追加の議論であり主稿補題7.7で部分的に重なる像を扱う。
+- [Seidel, arXiv:math/0310414v4](https://arxiv.org/abs/math/0310414v4) §8c、Propositions 9.4–9.5 のprojectiveな議論はCY曲面、[Mak–Wu, arXiv:1509.08028v2](https://arxiv.org/abs/1509.08028v2) Theorem 1.3 はexactnessまたはmonotonicityの条件下である。閉じたCY3の絶対圏における関手の三角をこれらの直接の帰結とはしていない。
 
 ## 9. 確認範囲と、残している照合事項
 
