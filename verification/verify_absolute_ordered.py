@@ -4,7 +4,7 @@
 """
 from itertools import product
 from fractions import Fraction
-from math import comb
+from math import comb, prod
 
 from verify_coordinate_word import EMPTY, E0, SUBSETS, coefficient, in_lattice
 
@@ -120,6 +120,36 @@ def test_orientation():
     print(f"cap and domain orders: {count} parities, {trees} insertions")
 
 
+def test_normalization(h):
+    # A comparison on a proper subword must be linear by the degrees
+    # checked in test_word. Test all ordered partitions in the h-ary equation.
+    degrees = [int(i < h-2) for i in range(h)]
+    allowed = []
+    for mask in range(1 << (h-1)):
+        cuts = [0]+[j for j in range(1, h) if (mask >> (j-1)) & 1]+[h]
+        possible = True
+        for i, j in zip(cuts, cuts[1:]):
+            target = {1: [degrees[i]], h: [0, 3],
+                      h-1: [3-degrees[-1 if i == 0 else 0]]}
+            if sum(degrees[i:j])+1-(j-i) not in target.get(j-i, []):
+                possible = False
+        if possible:
+            allowed.append(cuts)
+    assert allowed == [list(range(h+1))]
+    x = [Fraction(i+3, i+2) for i in range(h)]
+    y = Fraction(5, 7)
+    for factors in product((Fraction(-2), Fraction(3, 5)), repeat=h+1):
+        new_x = [z*b/a for z, a, b in zip(x, factors, factors[1:])]
+        new_y = y*factors[-1]/factors[0]
+        assert prod(new_x)/new_y == prod(x)/y
+    # Coordinates through order two, keeping the first coefficient fixed.
+    for u, v, wanted in product((-3, 1, 2), range(-3, 4), range(-5, 6)):
+        c = Fraction(wanted-v, u)
+        assert v+c*u == wanted
+    print(f"h={h}: {1 << (h-1)} partitions, {2**(h+1)} object rescalings, "
+          "quadratic coefficient freely adjustable")
+
+
 def test_signs():
     # 一項を正規化した符号について、全ての二頂点木の比が等しい条件を解く。
     for bound in (5, 8, 12):
@@ -139,4 +169,6 @@ if __name__ == "__main__":
     test_word((8, 2, 8, 8, 8))
     test_weights()
     test_orientation()
+    test_normalization(5)
+    test_normalization(8)
     test_signs()

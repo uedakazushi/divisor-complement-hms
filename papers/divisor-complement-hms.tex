@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.18}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.19}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.18}
+\date{2026年12月12日\quad 研究草稿 v0.19}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -53,6 +53,7 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 五次と二重八次について、相異なる球面の列での比較を用いて
 独立に構成された絶対圏にも非分岐の延長を与える。
 ここでの絶対圏は生成系を含む横断的な有限族の分裂閉包である。
+消滅球面上の二つの変形を、一次まで恒等な基底変更で比較する。
 
 一方、$\Pp^1\times\Pp^1\times\Pp^3$内の一つの滑らかな$(2,2,4)$型
 Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
@@ -69,7 +70,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.18）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.19）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -234,6 +235,8 @@ Ganatra--Hanlon--Hicks--Pomerleano--Sheridan \cite{GHHPS}の
 \cite{OnoSigns}の出力を分離した向きと\cite[Appendix~B]{SherVers}の懸垂を比較する。
 定理\ref{thm:absolute-fermat}では二例でこれを適用し、
 系\ref{cor:absolute-base}では小相対変形と絶対変形を可逆な基底変更で結ぶ。
+定理\ref{thm:absolute-tangent}では評価に使う射を追跡して、
+基底変更を一次まで恒等に選べることを示す。
 有限族の意味での絶対圏を使い、一般の最大退化からの局所的な構成は残す。
 
 \subsection{四次元で現れる限界と整数情報}

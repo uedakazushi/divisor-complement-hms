@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.18
+2026-12-12 / v0.19
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -557,7 +557,7 @@ Taro Fujisawa, [Polarizations on limiting mixed Hodge structures, arXiv:1305.481
 - 同文献Definitions 9.11–9.14 とPropositions 9.18, 9.20 で安定写像の類、境界分解、仮想摂動を確認した。Definition 9.43 の順序、Remarks 9.53–9.54 の初期段階の固定、Propositions 9.55, 12.10 と (12.27) の擬イソトピーを用いる際、主稿命題7.5ではもとの類に交点数を付ける。各仮想摂動の出力に正値性を課していない。相対側との向きの比較には同文献Theorem 9.26 と (9.28)–(9.33)、[FOOO, arXiv:0907.2122v1](https://arxiv.org/abs/0907.2122v1) Theorem 6.7, (6.13)、[Sheridan, arXiv:1709.07874v2](https://arxiv.org/abs/1709.07874v2) (B–32)–(B–52)、PS §5.2, (26)–(27) を区別する。
 - K. Ono, [Sign Convention for $A_\infty$-Operations in Bott–Morse Case, SIGMA 21, 030 (2025)](https://arxiv.org/abs/2504.20489v1)。Proposition 3.1 の出力を分けた同型、(3.2)–(3.4)、Proposition 4.1 の証明 pp. 9–11 にある並進と境界符号を、AFOOO (21.1)–(21.3) と Sheridan (B–11), (B–32)–(B–38), (B–104) に照合した。横断点での直接の比較は本稿命題7.10の議論である。AFOOO §14.1 (14.1) のCF摂動の積分、Proposition 24.1 の生成と Theorem 1.14 の帰結も区別する。
 - K. Fukaya, [Rationality and Galois symmetries in open-closed Gromov-Witten-Floer theories, arXiv:2612.16486v1](https://arxiv.org/abs/2612.16486v1) §5.4 の Conjecture 5.13 と Remark 5.14 は有理係数の関手とopen–closedの両立を含む。主稿第7節では複素係数の有限生成系に対する零次・一次の比較へ問題を絞り、この予想を引用して結論を得ていない。
-- A. Perrier, [arXiv:1808.01849v1](https://arxiv.org/abs/1808.01849v1) Corollary 1、Propositions 9, 23–26、Remark 4 は実次元6の横断的かつ三重点なしの有限族で参照する。相異なる境界条件と繰り返しを含む条件を区別する。変分の台の制限は追加の議論であり主稿補題7.7で部分的に重なる像を扱う。補題7.8では同文献 Theorem 1、Proposition 11、Corollary 3 を使い、境界評価に内部評価を加える。PS Lemma 5.7 の交点数を用いた同一ラベルのstrip排除も本稿での追加である。
+- A. Perrier, [arXiv:1808.01849v1](https://arxiv.org/abs/1808.01849v1) Corollary 1、Propositions 9, 23–26、Remark 4 は実次元6の横断的かつ三重点なしの有限族で参照する。相異なる境界条件と繰り返しを含む条件を区別する。変分の台の制限は追加の議論であり主稿補題7.7で部分的に重なる像を扱う。補題7.8では同文献 Theorem 1、Proposition 11、Corollary 3 を使い、境界評価に内部評価を加える。PS Lemma 5.7 の交点数を用いた同一ラベルのstrip排除も本稿での追加である。命題7.14は同文献の定義5.8の条件を保ち、補助標点を置かない追加因子について命題6.3の層別化を適用する。定理7.15の一次規格化に対応する結論を原典から直接引用してはいない。
 - [Seidel, arXiv:math/0310414v4](https://arxiv.org/abs/math/0310414v4) §8c、Propositions 9.4–9.5 のprojectiveな議論はCY曲面、[Mak–Wu, arXiv:1509.08028v2](https://arxiv.org/abs/1509.08028v2) Theorem 1.3 はexactnessまたはmonotonicityの条件下である。閉じたCY3の絶対圏における関手の三角をこれらの直接の帰結とはしていない。
 
 ## 9. 確認範囲と、残している照合事項
