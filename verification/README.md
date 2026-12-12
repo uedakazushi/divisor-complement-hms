@@ -1,6 +1,6 @@
 # 計算と再現
 
-2026-12-12 / v0.1
+2026-12-12 / v0.2
 
 ここには現行四論文・研究ノートの証明を補助する数学的計算ソースを置く。原稿の一般証明、一次資料の適用確認、有限計算、形式証明器による証明は異なる。各プログラムのコメントと出力に検証の射程を明示している。未知のactual係数 $c_5$ を算出したプログラムは含まれていない。
 
@@ -16,7 +16,7 @@ python3 verification/run_checks.py --suite geometry
 python3 verification/run_checks.py --suite all
 ```
 
-`restart` は整数巡回・文字格子・有限bar計算の8本、`new_math` はCY4の1本、`geometry` はfan・Kummer・モノドロミー等の22本、`all` は既存67本とCY4の計68本の入口を順序付きで実行する。これらのsuiteは重複を持つ。別に `integral_hh_compute.py` を共用計算モジュールとして置き、独立の検算数には含めない。
+`restart` は整数巡回・文字格子・有限bar計算の8本、`new_math` はCY4の3本、`geometry` はfan・Kummer・モノドロミー等の22本、`all` は既存67本とCY4の計70本の入口を順序付きで実行する。これらのsuiteは重複を持つ。別に `integral_hh_compute.py` を共用計算モジュールとして置き、独立の検算数には含めない。
 
 入口は必要なソースと証明書を `build/verification/<suite>/` へ写し、その中で実行する。JSONとログと `summary.json` は同じ出力先にでき、現行ソースや入力証明書を上書きしない。結果の再生成にはネットワーク、外部サービス、Libraryの旧ファイルは不要である。依存Pythonパッケージの導入は別途必要となる。
 
@@ -25,6 +25,8 @@ python3 verification/run_checks.py --suite all
 | 分野 | 主な実行入口 | 対応する本文 |
 | --- | --- | --- |
 | CY4・Hilbert・整数torsion | `verify_cy4_collision.py` | 主稿の原始偏極の組、Gysin行列とSmith形 |
+| 全正multidegreeの復元 | `verify_cy4_general_polarization.py` | 主稿の一般Gysin行列、第二determinantal divisor、非原始群の不変因子、逆公式 |
+| 有限標数とBockstein | `verify_cy4_finite_characteristic.py` | 主稿の全標数SH次元、標数三の無限族、Bockstein検出頁の合同式 |
 | 射影fan・格子・Kummer | `verify_quintic_triangulation.py`、`verify_sextic_stack_triangulation.py`、`verify_octic_weight4_fan.py`、`verify_decic_partial_fan.py`、`verify_coordinate_kummer.py` | 幾何模型論文IIの各模型と証明書付録 |
 | 曲面境界・整数BV・偏極 | `verify_boundary_bv_lattice.py`、`verify_connes_reconstruction.py`、`verify_real_hilbert_reconstruction.py` | 論文Iの整数・有理・実復元 |
 | 有限Borel・Thom模型 | `verify_thom_minimal.py`、`verify_one_winding_module_reconstruction.py`、`verify_finite_borel.py` | 論文Iの局所Floer・mixed比較 |
@@ -50,6 +52,6 @@ python3 verification/run_checks.py --suite all
 
 ## 検証状態
 
-2026-12-12に回収した既存67本と `restart` の8本を実際に実行し、すべて成功した。8本は67本の部分集合である。CY4のChow・Hilbert・整数Smith形を含む強化版も `new_math` 1/1で成功し、既存67本と追加1本を確認済みである。68本を一つの `all` 実行で再完走したという報告とは区別する。実行順序と終了コードは `build/verification/<suite>/summary.json` に生成される。
+既存67本と `restart` の8本には2026-12-12の実行成功記録があり、8本は67本の部分集合である。v0.2では変更範囲を対象とする `new_math` 3/3を実行し、全て終了コード0で成功した。一般偏極の検算は記号恒等式と $1\le a,b,c\le30$ の27,000組（原始22,495組）、有限標数の検算は4,176件の独立なmod $p$ 行基本変形と $e=1,\ldots,8$ のBockstein算術例を含む。全称的gcd証明、filtrationの分裂、Floer比較は本文の証明による。70本を一つの `all` 実行で再完走したという報告ではない。実行順序と終了コードは `build/verification/<suite>/summary.json` に生成される。
 
 回収ソースのPython構文と、回収した三論文・研究ノートのラベル・参照・引用キーの整合も点検した。一般証明の全件再検証や形式証明を意味しない。新しい定理の数学的点検、現在の実行成否、五原稿の組版・保存の状態は [research/verification.md](../research/verification.md) を参照する。元資料の過去の成功ログを今回の実行結果として転記していない。

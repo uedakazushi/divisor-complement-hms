@@ -1,6 +1,6 @@
 # 現行資料の検証状態
 
-2026-12-12 / v0.1
+2026-12-12 / v0.2
 
 本書は現行の主張について、何がどの方法で確認されたかを示す。作業履歴や過去の成功ログの集積ではない。数学の方針は [研究方針](../00_research_plan.md)、証明の入口は [研究ノート](notes.md)、計算の再現方法は [verification/README.md](../verification/README.md) を参照する。
 
@@ -9,13 +9,13 @@
 | 対象 | 現在確認した状態 | この確認に含まれないこと |
 | --- | --- | --- |
 | 原稿の存在と内容の統合 | 全次元の主稿、三つの独立論文、一つの研究ノートへ、有効な証明・例・反例・必要な再現資産を整理した。 | 長い既存原稿の全証明を今回再検証したこと。 |
-| 数学的な証明の点検 | 下記の全次元結果、CY4例、モノドロミーの等号条件について、仮定と論理を点検した。担当と独立性の範囲は各節に記す。 | 外部査読、形式証明、先行性の確定。 |
-| 既存計算の実行 | 回収した既存67本と `restart` の8本を実行し、すべて成功した。現在の `all` の登録数は追加CY4を含む68本である。 | 検算が扱わないFloer解析、圏同値、全次数の証明。 |
-| 新しいCY4計算 | 独立な有限Chow環・Hilbert計算が一致し、整数 $SH^6$ のGysin列・Smith形・自由拡大も独立に点検した。Smith検算を含む強化版も `new_math` 1/1の実行成功を確認した。 | $SH$ との比較定理を計算機だけで証明すること。 |
+| 数学的な証明の点検 | 全次元結果、CY4の全正multidegreeの整数復元、任意標数の次元と標数三の非同値、Bockstein、モノドロミーの等号条件について、仮定と論理を点検した。担当と独立性の範囲は各節に記す。 | 外部査読、形式証明、先行性の確定。 |
+| 既存計算の実行 | 現行資料への統合時に既存67本とその部分集合 `restart` の8本の成功を確認済み。今回の数学的拡張では変更しておらず、再実行していない。現在の `all` の登録数はCY4の3本を加えた70本。 | 現在の `all` 70本を一括再実行したという主張。 |
+| 新しいCY4計算 | 現行 `new_math` 3/3が終了コード0。全正multidegree 27,000組（うち原始22,495組）、有限標数の行列階数4,176件、Bocksteinの8例を厳密演算で検算。一般式と無限族の証明は本文にある。 | 有限個の検算から一般定理やFloer比較を証明すること。 |
 | 形式証明器 | 未実施。 | Python・SymPyのassert成功を形式証明として扱わない。 |
-| LuaLaTeX組版 | 五原稿のLuaLaTeX・latexmk組版に成功。主稿13頁、幾何模型85頁、論文I 111頁、論文III 125頁、研究ノート83頁。最終ログに未解決の参照・引用、重複ラベル、欠落文字、overfullはない。 | ソースの存在や参照検査だけを組版成功と扱わない。 |
-| GitHub mainへの反映 | **未確認：最終コミット・pushとリモート内容の確認待ち。** | ローカルファイルの作成をmainへの保存と扱わない。 |
-| research-hubの更新 | **未確認：対象repo保存後の反映確認待ち。** | 対象repoの保存とhub更新を同じ状態として扱わない。 |
+| LuaLaTeX組版 | 現行主稿v0.2をLuaLaTeX・latexmkで再組版し、19頁。最終ログに未解決の参照・引用、重複ラベル、欠落文字、overfull、LaTeX警告はない。全頁の表示を点検。変更していない幾何模型85頁、論文I 111頁、論文III 125頁、研究ノート83頁は統合時の組版成功を保持。 | 変更していない四原稿の再組版・全証明再検証。 |
+| GitHub mainへの反映 | v0.1のmain `9310054d4a007d5425c043a49a4683cdde29efff` を取得確認。**v0.2の反映は保存後のリモート照合待ち。** | ローカルファイルの作成をmainへの保存と扱わない。 |
+| research-hubの更新 | **対象repoのv0.2保存後に新規登録し、内容を確認する。** | 対象repoの保存とhub更新を同じ状態として扱わない。 |
 
 ## 既存資料の根拠と再検証の限界
 
@@ -32,17 +32,17 @@
 
 ## 計算の実行範囲
 
-回収した67本を対象とする検算と、その部分集合の再開用8本を実際に実行し、すべて終了コード0で完了した。現在の実行入口は追加CY4を含めて次の構成である。
+現行資料への統合時に既存67本とその部分集合である再開用8本を実行し、全て終了コード0を確認済みである。今回の数学的拡張ではCY4の3本を実行した。現在の実行入口は次の構成である。
 
 ```sh
 python3 verification/run_checks.py --suite restart   # 8本
-python3 verification/run_checks.py --suite new_math  # CY4の1本
-python3 verification/run_checks.py --suite all       # 既存67本とCY4の計68本
+python3 verification/run_checks.py --suite new_math  # CY4の3本
+python3 verification/run_checks.py --suite all       # 既存67本とCY4の計70本
 ```
 
-`restart` の8本は既存67本の部分集合であり、独立な75種類の検算という意味ではない。CY4のSmith検算を含む強化版は `new_math` 1/1で実行成功した。従って既存67本と新しい1本を確認済みである。現在の登録数68本を一つの `all` 実行で再完走したという報告とは区別する。各suiteの出力は `build/verification/<suite>/summary.json` に生成される。元資料に付属した成功ログの転記ではない。
+`restart` の8本は既存67本の部分集合である。現行 `new_math` は `verify_cy4_collision.py`、`verify_cy4_general_polarization.py`、`verify_cy4_finite_characteristic.py` の3本で、3/3の成功を確認した。現在の登録数70本を一つの `all` 実行で再完走したという報告とは区別する。各suiteの出力は `build/verification/<suite>/summary.json` に生成される。
 
-対象にはfan・格子・Kummer、整数BV・有限Borel、ordinary Hochschild・Connes、文字格子、巡回拡張、有限bar転送の式と証明書が含まれる。回収した68本の数学的ソースのうち `integral_hh_compute.py` は共用計算モジュールであり、実行入口は67本である。新しいCY4の1本はこれとは別に追加した。必要な六つのfan入力証明書を保持し、結果JSONは再生成する。回収ソースのPython構文と、回収した三論文・研究ノートのラベル・参照・引用キーの整合も点検した。新しい主稿と追加節を含む五原稿の最終組版の成否は、上表で別に扱う。
+既存計算はfan・格子・Kummer、整数BV・有限Borel、ordinary Hochschild・Connes、文字格子、巡回拡張、有限bar転送の式と証明書を扱う。`integral_hh_compute.py` は共用計算モジュールであり、実行入口ではない。CY4の3本を含め、数学的Pythonソースは71本、実行入口は70本である。必要な六つのfan入力証明書を保持し、結果JSONは再生成する。主稿のラベル・参照・引用と組版は計算とは別に確認した。
 
 有限範囲の行列計算、整数恒等式、特定の証明書の検査が成功したことは、無限個の未計算例や解析的構成まで機械的に確認したことを意味しない。各検算の実際の射程はソースに記す。
 
@@ -78,7 +78,7 @@ python3 verification/run_checks.py --suite all       # 既存67本とCY4の計68
 - 超曲面の完全列からの独立な周囲空間Hilbert計算。Riemann–Roch表示との一致と、全パラメータでの差 $(62m^4+22m^2)(k-1)/3$ を確認した。
 - Gysin列による補空間・法円周束のBetti数、$h^0$、境界の幾何種数、および $k=2$ の全数値。
 
-[verify_cy4_collision.py](../verification/verify_cy4_collision.py) は厳密多項式恒等式と整数Smith形を扱う。Smith検算を含む強化版全体が `new_math` 1/1で成功し、終了コード0と出力 `build/verification/new_math/cy4_collision_exact.json` のSmith型・例を確認した。独立検算はこのスクリプトの出力の読み替えではなく、別実装の打切りChow計算と直接Hilbert計算による。有限個の $k$ の試行だけを一般式の根拠としていない。
+[verify_cy4_collision.py](../verification/verify_cy4_collision.py) は厳密多項式恒等式と整数Smith形を扱う。Smith検算を含む強化版を含む現行 `new_math` 3/3が成功し、終了コード0と出力 `build/verification/new_math/cy4_collision_exact.json` のSmith型・例を確認した。独立検算はこのスクリプトの出力の読み替えではなく、別実装の打切りChow計算と直接Hilbert計算による。有限個の $k$ の試行だけを一般式の根拠としていない。
 
 等しいと結論するのは標数零における次数付き加法的 $SH$ と、それに対応するHochschild次元である。その部分は全次元退化定理に依存する。
 
@@ -95,7 +95,47 @@ python3 verification/run_checks.py --suite all       # 既存67本とCY4の計68
 
 `cor:cy4-integral-hilbert` の復元式も別々の読み手が代数的に確認した。この $(a,b,1)$ 族では $d=48ab+8(a+b)$、$e=-96ab-264(a+b)-304$ なので $c_2(X)H^2=(11d-10e-1552)/31$ である。$d=|\operatorname{Tors}SH^6|/8-4$ と $e=8-\dim SH^5(U;\mathbb Q)$ を代入すれば、族内のHilbert多項式が決まる。一般の四次元偏極を復元する定理として扱わない。
 
-同節のBorel不変量は指定した法円周作用を用い、混合Hodge不変量は代数的な構造を用いる。Hodge部分の一次資料は数学担当がDeligne『Théorie de Hodge II』Theorem 3.2.5、Corollary 3.2.13を確認した。これらの幾何的不変量を複素wrapped圏から内在的に回収する比較は未構成であり、複素圏の同値・非同値、全cup–BV環による識別を結論していない。
+[cy4-geometric-refinements.tex](../papers/sections/cy4-geometric-refinements.tex) のBorel不変量は指定した法円周作用を用い、混合Hodge不変量は代数的な構造を用いる。Hodge部分の一次資料は数学担当がDeligne『Théorie de Hodge II』Theorem 3.2.5、Corollary 3.2.13を確認した。これらの幾何的不変量を複素wrapped圏から内在的に回収する比較は未構成であり、複素圏の同値・非同値、全cup–BV環による識別を結論していない。
+
+## CY4の全正multidegreeの整数復元
+
+所在は [cy4-general-polarization.tex](../papers/sections/cy4-general-polarization.tex) の `prop:cy4-sh-six-splitting`、`lem:cy4-primitive-second-divisor`、`thm:cy4-general-integral-reconstruction`。$a,b,c>0$ と滑らかな境界を仮定し、$\gcd(a,b,c)=1$ は仮定しない。本文の作成担当とは別の読み手が、以下の論理を確認した。
+
+- $m=\gcd(a,b,c)$ のとき $H^2(S;\mathbb Z)=\mathbb Z^2\oplus\mathbb Z/m$。非原始の場合、次数六のfiltrationの中央の商にはtorsionがあり、自由拡大だけでは分裂を証明できない。
+- 低次数の制限同型 $r^*:H^2(U;\mathbb Z)\simeq H^2(S;\mathbb Z)$ と境界単位の整数lift $s$ により、$\alpha\mapsto\operatorname{PSS}((r^*)^{-1}\alpha)s^2$ が中央の商のsectionとなる。この群準同型はtorsionの関係式も保つ。最後の自由な商を $s^3$ で分裂させ、$G=\operatorname{Tors}SH^6=\operatorname{coker}Q_H\oplus\mathbb Z/m$ を得る。全cup環の分裂は主張しない。
+- 原始化 $H=mH_0$ に対して $Q_H=m^2Q_{H_0}$。原始行列のSmith因子は全て偶数なので、$G$ の非自明な不変因子の数は原始時3、非原始時4である。後者の最小因子が $m$。従って抽象有限群だけから可除度と原始Smith因子が分かる。
+- 原始行列の二次determinantal divisorは、$c_0$ の奇偶・二進位数と $a_0b_0$ の奇偶に応じて $4c_0^2,16c_0^2,32c_0^2,64c_0^2$。小行列式の共通奇素因子が存在しないことと、二進位数の四場合を整数的に証明し、$c_0$ を復元する。
+- $T=|G|/m=\det Q_H$、$c=mc_0$ から $d=H^4=T/(8c^2)-4c^4$ を得る。$e=\chi(D)=8-\dim_{\mathbb Q}SH^5$ と併せて $a+b,ab,c_2(X)H^2$ を求める式を代数的に確認した。
+
+主張は固定した $(2,2,4)$ 型CY4上の全ての正のmultidegreeの数値復元である。二つの $\mathbb P^1$ の順序を忘れた $\{a,b\}$ と $c$ を得る。全ample cone、偏極多様体の同型、整数Hochschildからの復元を結論していない。$G$ の位数だけではなく抽象有限群を用い、別に次数五のrankを用いる。winding filtrationの標識は復元の入力に含めない。
+
+`verify_cy4_general_polarization.py` は行列式・復元式の記号的恒等式と、$1\le a,b,c\le30$ の27,000組、うち原始22,495組について、Smith形と抽象不変因子からの復元を検算した。一般性の根拠は本文の最大公約数とfiltrationの証明であり、この有限走査ではない。
+
+## 有限標数の非同値とBockstein
+
+所在は [cy4-finite-characteristic.tex](../papers/sections/cy4-finite-characteristic.tex) の `lem:cy4-integral-cohomology`、`prop:cy4-characteristic-jump`、`cor:cy4-characteristic-three`、`prop:cy4-delayed-bockstein`。本文の作成担当とは別の読み手が、有限標数の論理とその外部入力の適用を点検した。
+
+### 体係数のclosed–open比較
+
+[Ganatra, arXiv:1304.7312](https://arxiv.org/abs/1304.7312) のp.8 Conventionsは体の標数を任意とする。Definition 1.1、Theorem 1.1、`3.1式(3.14)–(3.15)の向き付け・整数gradingを確認した。[Chantraine–Dimitroglou Rizell–Ghiggini–Golovko, arXiv:1712.09126v4](https://arxiv.org/abs/1712.09126v4) のTheorem 1.1、Remark 1.3、`11.4 Proposition 11.8とその後の議論から、有限Weinstein補空間のcocore生成、open–closedの単位、closed–open同型への適用を確認した。spin・grading付きの整数次数付き圏を用いる。整数係数の同型はこれらの体係数定理から推論していない。
+
+Ganatra–PomerleanoのRemark 5.27にある係数一般化の未解決点も確認した。本稿で使うのは、整数で既に構成されたprimitive unitのclosed liftの係数変更であり、同remarkが保留する一般Gromov–Witten写像の構成ではない。log第一頁は各係数環で直接用いる。
+
+### 整数Gysin列と標数依存性
+
+- 補空間の整数コホモロジーが自由という補題の範囲は $H=aA+bB+C$ に限定した。一般の $c$ に拡張していない。
+- 周囲空間からの $H^4$ の原始性は、整数Lefschetz・相対群と普遍係数定理で確認した。$HA,HB,HC$ の行列には行列式1の小行列があり、境界Gysin像の原始性が従う。
+- 法円周束の整数コホモロジーを全次数で計算し、唯一のtorsion $T=(\mathbb Z/2)^2\oplus\mathbb Z/(8N)$ が $H^4(S;\mathbb Z)$ に現れることを確認した。
+- $U,S$ に普遍係数定理を適用し、log第一頁から直接、標数 $p$ での増分が全 $j\ge5$ で $\tau_p$、$j\le4$ で零となることを証明した。$\tau_2=3$、奇素数 $p\mid N$ なら $\tau_p=1$、他は零。整数 $SH$ の係数変更の仮定は用いない。
+- $N_L=98k-11$、$N_M=222k-135=3(74k-45)$ から、標数三・$k\ge2$・$k\not\equiv1\pmod3$ の全てで、全 $j\ge5$ のHochschild次元の差が1となる。整数次数付き・体線型enhanced Morita同値を排除する。標数零の加法的次元は一致し、複素係数の圏の非同値は未証明である。
+
+`verify_cy4_finite_characteristic.py` は記号的な行列式・小行列式・Poincaré級数の恒等式、$1\le a,b\le12$ と109以下の全素数について4,176件のmod $p$ 階数計算、$k=2$ の特性素数、8個の遅延Bockstein例を確認した。
+
+### 任意に高い検出頁
+
+整数log filtrationでは、全次数でtorsionを持つ項が最初の非零winding項であり、残りの商が自由であることから加法的拡大を分裂させた。三局所化した整数Floer鎖複体の次数五・六には、torsion指数 $3^e$ に対応するPID上の二項複体 $[\mathbb Z_{(3)}\xrightarrow{3^e}\mathbb Z_{(3)}]$ が現れる。これによりBocksteinの唯一の非零微分は第 $e$ 頁でrank 1となる。
+
+$74k-45\equiv3^{e-1}\pmod{3^e}$ は任意の $e\ge1$ に対して解を持ち、$k\ge2$ を取れる。この合同式から $v_3(N_M)=e$、$v_3(N_L)=0$ を直接確認した。これは整数Floer鎖複体の追加構造についての結果である。標数三のwrapped圏だけからBocksteinを内在的に回収する比較は構成していない。
 
 ## 最高モノドロミーの等号条件
 
@@ -107,6 +147,6 @@ python3 verification/run_checks.py --suite all       # 既存67本とCY4の計68
 
 ## 組版・参照の確認
 
-現行の五原稿を、同梱の `.latexmkrc` を指定するLuaLaTeX・latexmkで組版した。この環境では標準TeX LiveにLuaTeX-ja・Harano Ajiと必要なfont mapを補った実行環境を使用した。これらは組版依存であり、リポジトリ固有の非公開入力ではない。PDFとSyncTeXは `build/` に出力される。VS Codeの設定は同じrecipeを指すが、VS Code UIの操作は今回行っていない。
+現行主稿v0.2を、同梱の `.latexmkrc` を指定するLuaLaTeX・latexmkで再組版した。変更していない三つの独立稿とTeX研究ノートは現行資料への統合時の組版成功を保持する。この環境では標準TeX LiveにLuaTeX-ja・Harano Ajiと必要なfont mapを補った実行環境を使用した。これらは組版依存であり、リポジトリ固有の非公開入力ではない。PDFとSyncTeXは `build/` に出力される。VS Codeの設定は同じrecipeを指すが、VS Code UIの操作は行っていない。
 
-五原稿をinput展開した802個のラベルについて、重複と参照切れがなく、189件分の各原稿内引用キーにも欠落がないことを静的に確認した（文献は原稿間で重複する）。主稿13頁の全頁と、別稿・ノートの選択頁を画像化して表示を点検した。表示の確認範囲を、数学的証明の再検証範囲と同一視しない。
+現行五原稿をinput展開した817個のラベルについて、各原稿内の重複・参照切れがなく、引用キーにも欠落がないことを静的に確認した。主稿19頁を全頁画像化し、全頁の配置と新しい定理・式の詳細頁を点検した。最終ログに未解決の参照・引用、重複ラベル、欠落文字、overfull、LaTeX警告はない。表示の確認範囲を、数学的証明の再検証範囲と同一視しない。

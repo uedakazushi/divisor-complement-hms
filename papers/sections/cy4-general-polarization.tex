@@ -1,0 +1,199 @@
+% !TeX root = ../divisor-complement-hms.tex
+% Current mathematical source, 2026-12-12 / v0.2.
+\subsection{全ての正のmultidegreeにおける整数復元}
+\label{subsec:cy4-general-integral-reconstruction}
+
+$X\subset\Pp^1\times\Pp^1\times\Pp^3$は同じ滑らかな$(2,2,4)$型超曲面とし、
+\[
+ H=aA+bB+cC,\qquad a,b,c\in\Z_{>0}
+\]
+と置く。本節では原始性を仮定しない。
+$D\in|H|$を滑らかな因子、$U=X\setminus D$、$S=S(N_{D/X})$とする。
+正の係数を持つこの族を扱うのであり、$X$の全豊富錐を同定する主張はしない。
+
+\begin{proposition}[非原始境界の次数六の整数拡大]
+\label{prop:cy4-sh-six-splitting}
+$m=\gcd(a,b,c)$とすると、加法的な群同型
+\[
+ \SH^6(U;\Z)\simeq H^4(S;\Z)\oplus H^2(S;\Z)\oplus\Z
+\]
+が存在し、従って
+\begin{equation}\label{eq:cy4-general-torsion-group}
+ G:=\operatorname{Tors}\SH^6(U;\Z)
+ \simeq\operatorname{coker}Q_H\oplus\Z/m,
+\end{equation}
+\[
+ Q_H=\begin{pmatrix}
+ 0&4c^2&2c(4b+c)\\
+ 4c^2&0&2c(4a+c)\\
+ 2c(4b+c)&2c(4a+c)&4(2ab+c(a+b))
+ \end{pmatrix}.
+\]
+この分裂の選択自体が内在的であるとは主張しない。
+\end{proposition}
+
+\begin{proof}
+整数弱Lefschetzより$H_1(D;\Z)=0$、$H_2(D;\Z)=\Z^3$であり、
+$H^2(D;\Z)$の基底は$A,B,C$である。
+普遍係数定理より$H^3(D;\Z)$は自由である。
+円周束のGysin列から$H^2(S;\Z)=\Z^2\oplus\Z/m$と
+\[
+ 0\to\operatorname{coker}Q_H\to H^4(S;\Z)\to H^3(D;\Z)\to0
+\]
+を得る。ここで$Q_H$は$h=H|_D$による積の写像
+$H^2(D;\Z)\to H^4(D;\Z)$をPoincar\'e双対基底で表したものである。
+行列の表示は$\int_XH^2\alpha_i\alpha_j$を計算すれば得られる。
+hard Lefschetzにより$Q_H$は有理数上で同型なので、その余核は有限である。
+右端は自由なので$\operatorname{Tors}H^4(S;\Z)=\operatorname{coker}Q_H$となる。
+
+定理\ref{thm:all-dim-log-degeneration}の次数六のfiltrationは
+\[
+ F_0=0,\quad F_1\simeq H^4(S;\Z)t,\quad
+ F_2/F_1\simeq H^2(S;\Z)t^2,\quad F_3/F_2\simeq\Z t^3
+\]
+である。
+$m>1$では中央の商にtorsionがあるため、自由商だけに基づく分裂は使えない。
+代わりに、次数二の境界単位$t$の持上げ$s\in F_1\SH^2(U;\Z)$を選ぶ。
+補題\ref{lem:all-dim-boundary-restriction}より、複素次元四では
+\[
+ r^*:H^2(U;\Z)\xrightarrow{\sim}H^2(S;\Z)
+\]
+である。
+乗法的filtrationとPSSにより
+\[
+ \sigma_2:H^2(S;\Z)\longrightarrow F_2\SH^6(U;\Z),\qquad
+ \alpha\longmapsto\operatorname{PSS}((r^*)^{-1}\alpha)\,s^2
+\]
+を定めると、その先頭項は$\alpha t^2$である。
+従ってこれは$F_2\to F_2/F_1$の群準同型としての切断である。
+PSSと積から定義したため、$\alpha$のtorsion関係も厳密に保持される。
+最後の商は$s^3$によって切断される。
+これで加法的分裂と式\eqref{eq:cy4-general-torsion-group}を得る。
+\end{proof}
+
+\begin{lemma}[原始multidegreeの第二determinantal divisor]
+\label{lem:cy4-primitive-second-divisor}
+この補題だけでは$\gcd(a,b,c)=1$とし、$Q_H$のSmith不変因子を
+$d_1\mid d_2\mid d_3$、$\Delta_2=d_1d_2$と書く。
+このとき
+\begin{equation}\label{eq:cy4-general-second-divisor}
+ \Delta_2=\begin{cases}
+ 4c^2,&c\text{が奇数},\\
+ 16c^2,&v_2(c)=1,\\
+ 32c^2,&4\mid c\text{かつ}ab\text{が奇数},\\
+ 64c^2,&4\mid c\text{かつ}ab\text{が偶数}.
+ \end{cases}
+\end{equation}
+従って$\Delta_2$から$c$が決まる。
+\end{lemma}
+
+\begin{proof}
+$4c^2$を括り出した二次小行列式の最大公約数は
+\[
+ \delta=\gcd\bigl(4c^2,\ 2c(4a+c),\ 2c(4b+c),\
+ (4a+c)^2,\ (4b+c)^2,\ 8ab+c^2\bigr)
+\]
+である。
+奇素数$p$がこの六数を全て割るなら、最初から$p\mid c$であり、
+二つの平方から$p\mid a,b$となる。
+これは原始性に反するので$\delta$は二の冪である。
+$c$が奇数なら平方が奇数なので$\delta=1$となる。
+$v_2(c)=1$なら二つの平方の付値が正確に二であり、
+他の数も四で割り切れるので$\delta=4$となる。
+$4\mid c$かつ$ab$が奇数なら$8ab+c^2$の付値が正確に三であり、
+他の数も八で割り切れるので$\delta=8$となる。
+残る場合は原始性により$a,b$の一方だけが偶数である。
+全ての数は十六で割り切れる。
+$v_2(c)\ge3$なら奇数の方を$x$として$(4x+c)^2$の付値が四、
+$v_2(c)=2$なら偶数の方を$x$として同じ付値が四である。
+従って$\delta=16$となり、式\eqref{eq:cy4-general-second-divisor}を得る。
+
+実際の復元は次の通りである。
+$v=v_2(\Delta_2)$、$q=\sqrt{\Delta_2/2^v}$とすると$q$は奇整数であり、
+\[
+ c=2^rq,\qquad
+ r=\begin{cases}
+ 0,&v=2,\\
+ 1,&v=6,\\
+ (v-5)/2,&v\ge9\text{が奇数},\\
+ (v-6)/2,&v\ge10\text{が偶数}.
+ \end{cases}
+\]
+四つの条件は互いに排他的であり、可能な全ての場合を尽くす。
+\end{proof}
+
+\begin{theorem}[全ての正のmultidegreeの整数復元]
+\label{thm:cy4-general-integral-reconstruction}
+原始性を仮定しない正の整数$a,b,c$について、
+有限群$G=\operatorname{Tors}\SH^6(U;\Z)$と
+$s_5=\dim_{\Q}\SH^5(U;\Q)$から、$c$と非順序対$\{a,b\}$が決まる。
+特にこの族内で偏極Hilbert多項式と偏極の可除度が決まる。
+この復元にはwinding filtrationの標識を必要としない。
+整数Hochschild不変量への移送は、整数closed--open比較を確認した場合に限る。
+\end{theorem}
+
+\begin{proof}
+$m=\gcd(a,b,c)$、$(a_0,b_0,c_0)=(a,b,c)/m$とし、
+$H_0=a_0A+b_0B+c_0C$と置く。
+二次式であることから$Q_H=m^2Q_{H_0}$である。
+$Q_{H_0}$のSmith不変因子を$d_1\mid d_2\mid d_3$とすると、
+その全成分が偶数であるため三つとも非自明である。
+命題\ref{prop:cy4-sh-six-splitting}により、$G$の非自明な不変因子の列は
+\[
+ \begin{cases}
+ (d_1,d_2,d_3),&m=1,\\
+ (m,m^2d_1,m^2d_2,m^2d_3),&m>1.
+ \end{cases}
+\]
+後者では$m\mid m^2d_1$も成り立つので、表示そのものが不変因子分解である。
+従って列の長さが三なら$m=1$、四なら最小不変因子が$m$である。
+これにより$G$だけから$m$と$d_1,d_2,d_3$を回収できる。
+補題\ref{lem:cy4-primitive-second-divisor}を$H_0$に適用して$c_0$、従って$c=mc_0$が決まる。
+
+直接の行列式の計算は
+\[
+ T:=\frac{|G|}{m}=\det Q_H
+ =32c^4\bigl(12ab+2c(a+b)+c^2\bigr)
+ =8c^2\bigl(H^4+4c^4\bigr)
+\]
+を与える。
+従って既存のBetti復元と併せて
+\[
+ d:=H^4=\frac{T}{8c^2}-4c^4,\qquad
+ e:=\chi(D)=8-s_5
+\]
+が得られる。
+$s=a+b$, $p=ab$と置くと交叉公式は
+\[
+ d=48pc^2+8sc^3,\qquad
+ c_2(X)H^2=48p+88sc+48c^2,\qquad
+ c_3(X)H=-168s-256c
+\]
+である。
+$e=c_3(X)H-c_2(X)H^2-d$を使って消去すると
+\begin{align*}
+ s&=-\frac{e+d(1+c^{-2})+48c^2+256c}{80c+168},\\
+ p&=\frac{d-8sc^3}{48c^2}.
+\end{align*}
+従って$a,b$は$z^2-sz+p=0$の二根として順序を除いて復元される。
+また
+\[
+ q_H:=c_2(X)H^2
+ =\frac{21d-10c^3(d+e)-1552c^4}{c^2(10c+21)}
+\]
+となり、偏極Hilbert多項式は
+\[
+ \chi(X,\mathcal O_X(m'H))=\frac{d}{24}(m')^4+\frac{q_H}{24}(m')^2+2
+\]
+によって決まる。
+\end{proof}
+
+\begin{remark}
+$a,b$の入替えを除く数値的なmultidegreeの復元は、固定した一般の$X$が
+二つの$\Pp^1$因子を入れ替える自己同型を持つことを意味しない。
+したがって偏極対そのものの同型類や複素wrapped圏の同値類を
+この定理から復元したとは主張しない。
+また境界単位$s$は証明のために選んだ元であり、
+この元やwinding filtrationを不変量の追加データに含める必要はない。
+\end{remark}
+\par

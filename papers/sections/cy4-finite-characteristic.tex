@@ -1,0 +1,221 @@
+% !TeX root = ../divisor-complement-hms.tex
+% Current mathematical source, 2026-12-12 / v0.2.
+\section{有限標数による圏の識別と高次Bockstein}
+\label{subsec:cy4-finite-characteristic}
+
+整数closed--open比較を仮定しなくても、体上のclosed--open同型を使えば、
+整数torsionを有限標数の圏論的識別に結び付けられる。
+以下では係数体の変更を補空間と法円周束のGysin列から直接計算する。
+
+\begin{lemma}[補空間の整数自由性と法円周束]
+\label{lem:cy4-integral-cohomology}
+$H=aA+bB+C$、$a,b\ge1$、滑らかな$D\in|H|$、$U=X\setminus D$とし、
+$B_D=b_3(D)$、$N=12ab+2a+2b+1$、
+$T_H=(\Z/2)^2\oplus\Z/(8N)$と置く。
+$U$の整数コホモロジーは自由であり、
+\[
+ H^j(U;\Z)=
+ \begin{cases}
+ \Z,&j=0,\\
+ \Z^2,&j=2,\\
+ \Z^{1813+B_D},&j=4,\\
+ 0,&\text{それ以外}
+ \end{cases}
+\]
+である。また$S=S(N_{D/X})$について
+\[
+\begin{array}{c|cccccccc}
+ j&0&1&2&3&4&5&6&7\\\hline
+ H^j(S;\Z)&\Z&0&\Z^2&\Z^{B_D}&\Z^{B_D}\oplus T_H&\Z^2&0&\Z
+\end{array}
+\]
+が成り立つ。表示した分裂には自然性を主張しない。
+\end{lemma}
+
+\begin{proof}
+まず周囲空間$V=\Pp^1\times\Pp^1\times\Pp^3$からの
+$H^4(V;\Z)\to H^4(X;\Z)$の像は原始的である。
+実際、整数弱Lefschetzにより$H_4(V,X;\Z)=0$であるから、
+普遍係数定理により$H^5(V,X;\Z)$は自由である。
+相対コホモロジーの長完全列から、上の余核はこの自由群へ単射に写る。
+$H^4(X;\Z)$自身の自由性も$H_3(X;\Z)=0$と普遍係数定理から従う。
+
+$H^4(V;\Z)$の基底$AB,AC,BC,C^2$で
+$HA,HB,HC$を並べると行列は
+\[
+ \begin{pmatrix}
+ b&a&0\\
+ 1&0&a\\
+ 0&1&b\\
+ 0&0&1
+ \end{pmatrix}
+\]
+となり、下三行の小行列式は一である。
+従って$H\cup H^2(X;\Z)$は$H^4(X;\Z)$の原始部分格子である。
+因子のGysin列の四次部分は
+\[
+ 0\to H^4(X;\Z)/(H\cup H^2(X;\Z))
+ \to H^4(U;\Z)\to H^3(D;\Z)\to0
+\]
+であり、両端は自由なので$H^4(U;\Z)$も自由である。
+$H^2(U;\Z)=\Z^3/\Z(a,b,1)=\Z^2$であり、
+三次の消滅は同じGysin写像の単射性による。
+高次数はSteinのCW次元で消える。
+
+命題\ref{prop:cy4-integral-sh-six}の証明により、
+$H^*(D;\Z)$は全次数で自由であり、そのBetti数は
+$(1,0,3,B_D,3,0,1)$である。
+円周束のGysin写像$h:H^2(D;\Z)\to H^4(D;\Z)$の余核は$T_H$、核は零である。
+さらに$h:H^0(D;\Z)\to H^2(D;\Z)$は原始的な単射、
+$h:H^4(D;\Z)\to H^6(D;\Z)$はその整数双対なので全射である。
+Gysin列の各次数を読むと表を得る。
+\end{proof}
+
+\begin{proposition}[全標数における次元の跳び]
+\label{prop:cy4-characteristic-jump}
+上の設定で、$p$を素数、$\mathbf k$を標数$p$の体とする。
+\[
+ \tau_p(H)=
+ \begin{cases}
+ 3,&p=2,\\
+ 1,&p\ne2\text{ かつ }p\mid N,\\
+ 0,&p\ne2\text{ かつ }p\nmid N
+ \end{cases}
+\]
+と置くと、全次数で
+\begin{equation}\label{eq:cy4-characteristic-jump}
+ \dim_{\mathbf k}\SH^j(U;\mathbf k)
+ -\dim_{\Q}\SH^j(U;\Q)
+ =\begin{cases}0,&j\le4,\\ \tau_p(H),&j\ge5.\end{cases}
+\end{equation}
+同じ式は、各体上のclosed--open同型を通じてwrapped Fukaya圏の
+Hochschildコホモロジーの次元にも成り立つ。
+\end{proposition}
+
+\begin{proof}
+前補題と普遍係数定理により、$U$のBetti数は係数体によらない。
+$S$では$T_H$に由来する次元の増加が三次と四次だけに現れ、
+各増加量は$\dim_{\mathbb F_p}(T_H\otimes\mathbb F_p)=\tau_p(H)$である。
+同じことは整数Gysin行列$Q_H$を直接mod $p$で見ても分かる。
+$p=2$では$Q_H$は零行列である。
+奇素数では左上の二次小行列式$-16$が非零であるため階数は少なくとも二であり、
+$\det Q_H=32N$から核・余核の次元は$p\mid N$のとき一、それ以外は零となる。
+
+各係数体について定理\ref{thm:all-dim-log-degeneration}を適用すると、
+Poincar\'e級数の差は
+\[
+ \frac{z^2}{1-z^2}\tau_p(H)(z^3+z^4)
+ =\tau_p(H)\frac{z^5}{1-z}
+\]
+となる。全次数の係数比較から式\eqref{eq:cy4-characteristic-jump}を得る。
+この計算は整数$\SH$の係数変更やfiltration拡大の分裂を必要としない。
+最後に、Weinsteinのwrapped Fukaya圏に対する体係数の
+closed--open同型（命題\ref{prop:all-field-closed-open}）を用いる。
+\end{proof}
+
+\begin{corollary}[標数三で異なるwrapped圏の無限族]
+\label{cor:cy4-characteristic-three}
+定理\ref{thm:cy4-hilbert-collision}の偏極の組において、
+$k\ge2$、$k\not\equiv1\pmod3$とする。
+標数三の任意の体$\mathbf k$上で、
+\[
+ \dim_{\mathbf k}\HH^j(\W_{\mathbf k}(X\setminus E_k))
+ -\dim_{\mathbf k}\HH^j(\W_{\mathbf k}(X\setminus D_k))
+ =\begin{cases}0,&j\le4,\\1,&j\ge5.\end{cases}
+\]
+従って二つの圏の間に、$\Z$次数と$\mathbf k$線型構造を保つ
+enhanced Morita同値は存在しない。
+他方、標数零では全次数の加法的Hochschild次元は一致する。
+\end{corollary}
+
+\begin{proof}
+二つの整数は
+\[
+ N_L=98k-11,\qquad N_M=222k-135=3(74k-45)
+\]
+である。$N_L\equiv2k+1\pmod3$なので、記載した$k$について
+$\tau_3(L_k)=0$、$\tau_3(M_k)=1$となる。
+前命題と標数零での次元の一致を用いれば公式を得る。
+Hochschildコホモロジーのenhanced Morita不変性から、圏の非同値が従う。
+\end{proof}
+
+\begin{example}
+$k=2$では$B_D=5256$、$N_L=185=5\cdot37$、$N_M=309=3\cdot103$である。
+標数三の$\HH^5$の次元はそれぞれ$5256$、$5257$となる。
+標数五・三十七では$L_2$側、標数三・百三では$M_2$側が一大きく、
+標数二では双方とも有理次元より三大きい。
+これ以外の標数では、この組の全次数の加法的Hochschild次元は一致する。
+有限標数での結論は複素係数の圏の非同値を含意しない。
+\end{example}
+
+\begin{proposition}[全次数の整数加法群]
+\label{prop:cy4-all-integral-groups}
+補題\ref{lem:cy4-integral-cohomology}の記号を用いると
+\[
+ \SH^j(U;\Z)\simeq
+ \begin{cases}
+ \Z,&j=0,\\
+ \Z^3,&j=2,\\
+ \Z^{B_D+1816},&j=4,\\
+ \Z^{B_D},&j=5,\\
+ \Z^{B_D+2},&j=7,\\
+ \Z^{B_D+3},&j\ge9\text{ が奇数},\\
+ \Z^{B_D+3}\oplus T_H,&j\ge6\text{ が偶数},\\
+ 0,&\text{それ以外}
+ \end{cases}
+\]
+である。これは整数次数付き加群の非自然な分裂であり、cup環の分裂ではない。
+\end{proposition}
+
+\begin{proof}
+整数log退化と前補題の表を用いる。
+奇数次数および四次以下では全filtration商が自由なので加法的に分裂する。
+偶数$j\ge6$では、torsionを持つ唯一の商は
+$H^4(S;\Z)t^{(j-4)/2}$であり、これより低いwindingの商は零である。
+これに続く$H^2(S;\Z)t^{(j-2)/2}$と$H^0(S;\Z)t^{j/2}$は自由なので、
+$T_H$を消す拡大は起こらない。
+自由部分の階数は既知のPoincar\'e級数から得る。
+\end{proof}
+
+\begin{proposition}[任意に高い検出頁を持つ三進Bockstein]
+\label{prop:cy4-delayed-bockstein}
+整数Floer複体から定まる係数Bocksteinスペクトル系列を
+$E_1^*=\SH^*(U;\mathbb F_3)$と番号付けする。
+任意の整数$e\ge1$について
+\[
+ 74k-45\equiv3^{e-1}\pmod{3^e},\qquad k\ge2
+\]
+を満たす$k$を選べる。このとき$X\setminus E_k$側の
+次数五から六へのBockstein微分の階数は
+\[
+ \operatorname{rank}(d_r:E_r^5\to E_r^6)
+ =\begin{cases}1,&r=e,\\0,&r\ne e,\end{cases}
+\]
+であり、$X\setminus D_k$側では全て零である。
+\end{proposition}
+
+\begin{proof}
+$74$は三進単元なので指定した合同式は各$e$について解を持つ。
+これにより$v_3(N_M)=e$となる。
+$e=1$なら$k\equiv2\pmod3$、$e\ge2$なら$k\equiv0\pmod3$であり、
+いずれも$3\nmid N_L$である。
+前命題から、三局所化した$\SH^5$は自由で、$\SH^6$のtorsionは
+$E_k$側で$\Z/3^e$、$D_k$側で零である。
+関連する有限次数窓を自由$\Z_{(3)}$複体に置き換え、基本因子分解すると、
+前者のtorsionは次数五・六に置いた二項複体
+\[
+ [\,\Z_{(3)}\xrightarrow{3^e}\Z_{(3)}\,]
+\]
+から生じる。
+そのmod三の二つの類について、第$e$Bocksteinだけが非零であり、
+係数は単元である。自由コホモロジーの成分は全てのBocksteinが零なので結論を得る。
+\end{proof}
+
+\begin{remark}
+最後のBocksteinは整数Floer複体に由来する追加構造である。
+その構成と計算を、標数三の圏だけからの内在的復元、
+または整数Hochschild比較と同一視しない。
+系\ref{cor:cy4-characteristic-three}の圏論的非同値に必要なのは
+第$1$頁の次元差と体係数のclosed--open同型だけである。
+\end{remark}
+\par

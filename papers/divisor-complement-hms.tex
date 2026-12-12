@@ -1,3 +1,4 @@
+\RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \usepackage[margin=23mm,headheight=15pt]{geometry}
 \input{sections/japanese-fonts}
@@ -8,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 再開稿 v0.1}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.2}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -23,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 再開稿 v0.1}
+\date{2026年12月12日\quad 研究草稿 v0.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -41,12 +42,18 @@ $X$の原始中間コホモロジーのベクトル空間に一致し、
 Calabi--Yau四次元多様体上に、全ての標数零symplecticコホモロジー次元が
 一致しながら偏極Hilbert多項式が異なる原始豊富偏極の組を無限個構成する。
 これらの組は整数$\SH^6$のtorsionにより区別される。
-この例は、Betti数の復元、整数情報による識別、Hodge構造を伴う復元の
-違いを具体的に示す。
+さらに、この四次元多様体上の全ての正のmultidegreeの偏極について、
+$\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
+二つの$\Pp^1$方向の交換を除くmultidegreeとHilbert多項式を復元する。
+この結果には偏極の原始性を仮定しない。
+また標数三では、上記の組の無限部分族のHochschild次元が異なるため、
+整数次数付きwrapped Fukaya圏のenhanced Morita非同値が従う。
+対応する整数Floer複体では、任意に高い頁で初めて検出される
+三進Bocksteinも実現する。
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.1）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.2）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -115,8 +122,22 @@ Hilbert多項式と境界の幾何種数は異なる。
 この例を整数symplecticコホモロジーのtorsionで区別できる。
 この識別はwinding filtrationを忘れても有効であるが、
 整数Hochschild理論への移送には整数closed--open比較を別に確認する必要がある。
-さらに系\ref{cor:cy4-integral-hilbert}は、この指定した偏極族の中では
-整数$\SH$の次数別加群から偏極Hilbert多項式を復元できることを示す。
+定理\ref{thm:cy4-general-integral-reconstruction}は、全ての
+$H=aA+bB+cC$、$a,b,c>0$に対し、
+$\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$だけから
+$c$と非順序対$\{a,b\}$、従って偏極Hilbert多項式を復元する。
+非原始偏極ではfiltrationの後続商にもtorsionがあるが、
+境界単位の持上げとPSS積がその加法的拡大の明示的な分裂を与える。
+
+有限標数では整数Hochschild比較を待たずに圏を区別できる。
+系\ref{cor:cy4-characteristic-three}は、標数三の任意の体上で、
+$k\ge2$、$k\not\equiv1\pmod3$なら
+\[
+ \dim\HH^5(\W_{\mathbf k}(X\setminus E_k))
+ -\dim\HH^5(\W_{\mathbf k}(X\setminus D_k))=1
+\]
+を与える。従ってこれらはenhanced Morita同値でない。
+標数零ではHochschild次元の一致が残り、複素係数の圏そのものの比較は未解決である。
 
 \subsection{先行研究との関係と本稿の境界}
 
@@ -138,17 +159,24 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/all-dimensional-log-degeneration}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
+\input{sections/cy4-general-polarization}
+\input{sections/cy4-finite-characteristic}
+\input{sections/cy4-geometric-refinements}
 
 \section{次の復元問題}
 
 本稿により、標数零の次数別次元からの復元はBetti数まで可能であり、
 偏極Hilbert多項式は一般には決まらないことが分かる。
-同じ具体例で整数$\SH^6$は偏極を区別し、境界のHodge構造も異なる。
-次の問題は、これらの追加情報のどこまでを
-圏に内在的な構造として定義し、比較できるかである。
+同じ具体例で整数$\SH^6$は偏極を区別する。
+さらに全ての正のmultidegreeについて整数加法群から数値的な偏極を復元でき、
+標数三ではwrapped圏の非同値も得られた。
+境界のHodge構造も異なるため、残る主な問題は複素係数の圏から
+どの情報を回収できるかである。
 
 第一に、整数closed--open比較を必要な係数・向き付け・生成仮定の下で確認し、
-本稿のtorsion判別を整数線型圏の不変量に移す必要がある。
+本稿の偏極復元と高次Bocksteinを整数線型圏の不変量に移す必要がある。
+有限標数の体上の非同値はこの比較を必要としないが、
+三進Bocksteinの検出頁は、標数三の圏だけからは本稿で復元していない。
 第二に、混合Hodge構造あるいは適切な非可換Hodge実現を持つ圏論的模型を
 定義し、補集合の重み五の部分との比較を構成する必要がある。
 幾何学的なGysin列にHodge構造があることから、圏論的比較は形式的には従わない。
@@ -177,7 +205,8 @@ arXiv:2601.08506v2 (2026年7月16日), Assumption~1, \S6.1.7, Proposition~6.16.
 \url{https://arxiv.org/abs/2601.08506v2}.
 \bibitem{Gan13} S.~Ganatra,
 \emph{Symplectic cohomology and duality for the wrapped Fukaya category},
-arXiv:1304.7312 (2013), Definition~1.1 and Theorem~1.1.
+arXiv:1304.7312 (2013), Definition~1.1 and Theorem~1.1,
+p.~8のConventions、\S3.1の式(3.14)--(3.15).
 \url{https://arxiv.org/abs/1304.7312}.
 \bibitem{CDRGG} B.~Chantraine, G.~Dimitroglou Rizell, P.~Ghiggini and R.~Golovko,
 \emph{Geometric generation of the wrapped Fukaya category of Weinstein manifolds and sectors},

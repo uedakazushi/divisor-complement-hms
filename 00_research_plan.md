@@ -1,12 +1,12 @@
 # 因子補空間のHMS・圏論的復元・整数構造
 
-2026-12-12 / v0.1
+2026-12-12 / v0.2
 
 ## 研究固有の目標
 
 [Lekili–Ueda, arXiv:2111.06541](https://arxiv.org/abs/2111.06541) の高次元化を出発点に、滑らかな豊富因子の補空間のFukaya圏から、コンパクト化・偏極・整数構造・Hodge構造をどこまで回収できるかを調べる。具体的な鏡の退化模型と、模型に依存しない圏論的不変量を相互に検証する。
 
-**当面の公表上の中心は、全次元の復元定理とCY4の整数識別を一つの自己完結した論文にすることである。** 主稿は [papers/divisor-complement-hms.tex](papers/divisor-complement-hms.tex)。既存の長い三次元の相対HMS・高次mixed比較を入力にせず、既知のlogスペクトル系列から短く導けるため、主張と依存関係を明瞭にできる。
+**当面の公表上の中心は、全次元の復元定理、CY4の整数による偏極数値の復元、有限標数の圏の非同値を一つの自己完結した論文にすることである。** 主稿は [papers/divisor-complement-hms.tex](papers/divisor-complement-hms.tex)。既存の長い三次元の相対HMS・高次mixed比較を入力にせず、既知のlogスペクトル系列と体係数closed–open同型を使うため、主張と依存関係を明瞭にできる。整数構造による識別は全正multidegreeの復元へ強まり、有限標数では圏の非同値まで到達した。複素係数の圏からの偏極・Hodge復元を、次の核心として残す。
 
 もとの三次元の目標では、Brieskorn–Pham型のstack HMSに既知の定理がある。既存原稿の追加部分は、有限商への同変化、compact生成、crepantな幾何模型、整数モノドロミーにある。その有効な証明と計算を独立稿に保持する。一般高次元の幾何学的HMS、整数HMS、圏の内在的なHodge実現は未解決である。
 
@@ -23,7 +23,9 @@
 | 全次元のlog退化 | 滑らかな連結射影 $X$、$K_X\simeq\mathcal O_X$、滑らかな豊富因子、$n\ge2$。任意可換係数環。主稿 `thm:all-dim-log-degeneration`。associated graded環を記述し、全cup分裂は主張しない。 |
 | 次元・全Betti数の復元 | 標数零の次数付きHH cup環から次元と $X,D$ の全Betti数を回収。socleは原始中間コホモロジーのベクトル空間。主稿 `thm:all-dim-betti-reconstruction`、`thm:all-dim-socle`、`cor:all-dim-intrinsic-dimension`。 |
 | 整数による識別 | $H_1(X;\mathbb Z)=0$ なら $\operatorname{Tors}SH^2=\mathbb Z/\operatorname{div}[D]$。CY4の $H=aA+bB+C$ では $\operatorname{Tors}SH^6=(\mathbb Z/2)^2\oplus\mathbb Z/(8(12ab+2a+2b+1))$。主稿 `cor:all-dim-integral-divisibility`、`prop:cy4-integral-sh-six`。整数HHへの比較は別途必要。 |
-| CY4の限界と回復 | 同一 $(2,2,4)$ 型CY4上の原始偏極の無限族が全標数零SH次元を共有し、Hilbert多項式は異なる。整数SHは区別し、この指定族内ではHilbert多項式を復元できる。主稿 `thm:cy4-hilbert-collision`、`cor:cy4-integral-hilbert`。幾何的Hodge構造も異なるが圏論的Hodge実現は未構成。 |
+| CY4の全正multidegreeの整数復元 | 同一 $(2,2,4)$ 型CY4上の原始偏極の無限族が全標数零SH次元を共有し、Hilbert多項式は異なる。一方、全ての $a,b,c>0$ に対し $\operatorname{Tors}SH^6$ と $\operatorname{rank}SH^5$ だけから $c,\{a,b\}$ とHilbert多項式を復元。非原始偏極の可除度も同じ群から決まり、PSS積で整数拡大を分裂。主稿 `thm:cy4-hilbert-collision`、`thm:cy4-general-integral-reconstruction`。 |
+| 有限標数の圏の非同値 | $(a,b,1)$ 族の全標数SH次元を決定。$L_k,M_k$ は標数三・$k\not\equiv1\pmod3$ で全 $j\ge5$ のHH次元に差1を持ち、整数次数付きenhanced Morita同値でない。任意体のclosed–open比較はGanatra/CDRGGの一次資料で確認。主稿 `prop:all-field-closed-open`、`prop:cy4-characteristic-jump`、`cor:cy4-characteristic-three`。 |
+| 任意に高いBockstein検出頁 | 同じ族で任意 $e\ge1$ に対し、整数Floer複体の三進Bocksteinが次数5から6で初めて第 $e$ 頁に現れる例を構成。主稿 `prop:cy4-delayed-bockstein`。整数鎖複体の追加構造であり、標数三の圏のみからの復元は未主張。 |
 | 最小モノドロミーの剛性 | 射影strictly semistable退化、$\operatorname{rank}N^n=1$。$\kappa=2$ または奇数 $n$ で $\kappa=n+2$ の最高cycleの支持と整数edge全射性。幾何模型論文 `thm:mr-extremal-support`。全複体の同定には連結閉向き付け可能PL多様体仮定。 |
 | 既存CY3・整数五次鏡 | 三つの別稿に詳細な証明・例・反例・再現資産を保持。既存67検算を再実行したが、長い一般証明の全件再検証はしていない。個別の仮定・依存は本文と検証記録を確認する。 |
 
@@ -31,8 +33,8 @@
 
 ## 優先課題と具体的な着手方法
 
-1. **主稿の公表準備。** 一般の原始豊富境界について先行性を追加照合し、GPのprimitive unit、係数環、closed–openのgrading・強化を原文で確定する。非原始境界の退化はGP既知、射影超曲面の超平面補集合のスペクトル分裂はBlakey既知という比較を維持する。達成基準は、既知部分と追加の帰結が明確で、他の長い三原稿を未検証入力に使わない一篇である。
-2. **整数識別とHodge実現。** まずCY4の例に必要な整数closed–open比較を、向き付け・生成・係数環を含めて確認し、整数線型圏への移送範囲を定める。Hodge側では $\operatorname{Gr}^W_5H^4(U)=H^3(D)(-1)$ の $(4,1)$ 型が $56k-1,84k-29$ に分かれる例を使い、圏論的実現と必要な追加データを定義する。幾何的MHSの存在やnegative cyclic群の加法的一致を比較写像の代用にしない。最初のcup積 $N^2\otimes N^2\to\operatorname{socle}$ は両者で同じため、このrank検査を繰り返さず高次・整数・Hodge情報へ進む。
+1. **主稿の公表準備。** GPのprimitive unitと任意係数への変更、Ganatra/CDRGGの任意標数・spin・gradingの適用は確認済み。一般の原始豊富境界の復元と具体的な整数格子による偏極復元について、先行性の照合を続ける。非原始境界の退化はGP既知、射影超曲面の超平面補集合のスペクトル分裂はBlakey既知という比較を維持する。達成基準は、既知部分と追加の帰結が明確で、他の長い三原稿を未検証入力に使わない一篇である。
+2. **複素係数での識別と整数圏への移送。** 複素wrapped圏が $L_k,M_k$ を区別するかが核心である。Hodge側では $\operatorname{Gr}^W_5H^4(U)=H^3(D)(-1)$ の $(4,1)$ 型が $56k-1,84k-29$ に分かれる例を用い、圏論的実現と必要な追加データを定義する。幾何的MHSやnegative cyclic群の加法的一致を比較写像の代用にしない。最初のcup積 $N^2\otimes N^2\to\operatorname{socle}$ は両者で同じなので、同じrank検査を繰り返さず、全cup・BV・高次演算の比較へ進む。別に、整数closed–open比較の向き付け・生成・係数環を確認し、全multidegree復元とBocksteinを整数線型圏へ移す。Ganatraの体係数定理だけから整数拡張を推論しない。
 3. **三次元の幾何模型。** 既知BP型HMSと有限商への同変化を分け、compact生成の仮定を保って幾何中心への比較を点検する。最小モノドロミーの剛性が五次と二重八次を特徴付ける範囲を明確にする。十次の指定局所模型のcrepant解消射の不存在を、全大域Kulikov模型の不存在へ拡張しない。
 4. **整数五次鏡のactual係数。** 論文III `v21:sec-finite-bar-model`、`v20:sec-finite-windows`、`v21:sec-character-coherence` から、原始markerを保つ有限bar/Koszul SDRで $c_5$ と整数mixed拡張を計算する。通常の二次微分の標的ではmod25を用い、mod5での零を $c_5=0$ の証明にしない。文字作用の一次homotopy補正を保持する。主稿の公表をこの独立課題の完了待ちにしない。
 
@@ -40,12 +42,12 @@
 
 | パス | 役割 |
 | --- | --- |
-| `papers/divisor-complement-hms.tex` | 主公表稿：全次元復元、CY4の限界と整数・Hodge情報。 |
+| `papers/divisor-complement-hms.tex` | 主公表稿：全次元復元、CY4の全正multidegreeの整数復元、有限標数の非同値、Bockstein、Hodge情報。 |
 | `papers/hochschild-polarization.tex` | 論文I：CY3のHH・BV・偏極・曲率変形。 |
 | `papers/fermat-mirror-models.tex` | 論文II：具体的鏡中心・有限商・Kummer・モノドロミー。 |
 | `papers/integral-mirror.tex` | 論文III：整数五次鏡・高次巡回・相対変形と自然座標。 |
 | `research/research-notes.tex` | 論文外の有効な計算・反例・障害・着想と辞書。 |
-| `verification/` | 数学的Pythonソース69本（68実行入口＋共用モジュール）、driver、六つのfan証明書。 |
+| `verification/` | 数学的Pythonソース71本（70実行入口＋共用モジュール）、driver、六つのfan証明書。 |
 
 全五原稿をLuaLaTeX・latexmkで組版する。リポジトリ直下で `latexmk -norc -r .latexmkrc`。LuaTeX-jaとHarano AjiまたはNotoを要し、PDF・SyncTeXは `build/` に出る。Python 3.10以降と `verification/requirements.txt` の依存を用い、`python3 verification/run_checks.py --suite all` で全計算を再実行する。詳細はREADME・検証記録を参照する。依存の導入以外に旧資料・外部サービスは不要。pushとhub更新にはGitHub書込認証が必要。
 
