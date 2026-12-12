@@ -1,0 +1,193 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.35
+\subsection{被覆での指標別交叉形式とその余核}
+\label{subsec:character-lattice}
+
+$U=X\setminus D$とし、命題\ref{prop:proper-cover}の被覆を
+$\widetilde U\to U$と書く。正のmeridianに沿って一周したときの
+シートの移動を$\tau$とする。$g\in\boldsymbol\mu_d$、$g\ne1$を選ぶ。
+$O=\Z[g]$、$A=O/(1-g)$とし、$\tau$に$g$を対応させる
+階数一の局所系を$O_g$と書く。$O$の共役は$g$を$g^{-1}$に送る。
+この節では$g$が原始$d$乗根であることを要求しない。
+
+\begin{theorem}[指標別の整数格子]\label{thm:character-lattice}
+次の$O$加群は階数$e_d=200+50d+5d^3$の有限生成射影加群である。
+\[
+       L_g=H_3(U;O_g)
+       \simeq
+       \left(H_3(\widetilde U;\Z)\otimes_{\Z[\tau]} O\right)
+                   \big/\mathrm{torsion}.
+\]
+右辺では$\tau^d=1$とする。被覆での交叉数から定まる歪Hermite形式
+\begin{equation}\label{eq:character-intersection}
+       B_g(x,y)=\sum_{k=0}^{d-1}g^k\,x\cdot\tau^k y
+\end{equation}
+は第一変数に線型であり、完全列
+\begin{equation}\label{eq:character-cokernel}
+ 0\longrightarrow L_g\xrightarrow{\,B_g\,}
+ \Hom_O(\overline{L_g},O)\longrightarrow A^{e_d-204}\longrightarrow0
+\end{equation}
+を与える。特に$d=2$では$B_{-1}$は整数上で
+$\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$の102個と、
+その二倍の68個の直和に同値である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{低次の群.}
+被覆は$\Pp^5$の完全交叉
+\[
+      X'=\{f_5(z)=0,\ g_d(z)=w^d\}
+\]
+から超平面切断$w=0$を除いたものである。この切断は$D$である。
+$w=0$では$D$の滑らかさ、他では$X$の滑らかさから$X'$は滑らかである。
+整数の弱Lefschetz定理で$H_1(X')=0$、$H_2(X')=\Z$であり、
+後者から$H_0(D)$への交叉写像は同型である。
+$H_1(D)=0$なので対$(X',\widetilde U)$の完全列とThom同型から
+$H_1(\widetilde U)=H_2(\widetilde U)=0$を得る。
+
+被覆の鎖複体で$\tau$を$g$に特殊化する。
+Cartan--Lerayスペクトル系列の第2頁は
+\[
+   \operatorname{Tor}^{\Z[\tau]}_p(H_q(\widetilde U;\Z),O)
+       \Longrightarrow H_{p+q}(U;O_g)
+\]
+である。$q=0$の行には、巡回群の自由解像により
+$g-1$と$1+\cdots+g^{d-1}=0$が交互に現れる。従って
+\[
+    H_0(U;O_g)=A,\qquad H_1(U;O_g)=0,\qquad H_2(U;O_g)=A .
+\]
+また全次数三に寄与するのは$(0,3)$だけで、そこへの微分は
+$(4,0)$の$A$からしか来ない。$U$は実次元三以下の有限CW複体と
+同じホモトピー型を持つので、$L_g$は有限自由加群の部分加群である。
+よって捩れがなく、$O$は円分体の整数環でDedekind環だから射影的である。
+これで主張の同型が従う。Euler数は
+$\chi(U)=\chi(X)-\chi(D)=-200-(50d+5d^3)$なので階数が分かる。
+
+\paragraph{境界の寄与.}
+$U$と同じホモトピー型の多様体を$D$の開管状近傍を除いて取り、
+境界を$M$とする。法円周束$M\to D$の各fiber上では
+局所係数の鎖複体が$O\xrightarrow{g-1}O$なので第零群$A$だけが残る。
+これは$D$上で定数系である。従って
+$H_i(M;O_g)=H_i(D;A)$であり、$H_3(M;O_g)=0$、
+$H_2(M;O_g)=A^{e_d-202}$である。
+ここで$H_2(D;\Z)$は自由で階数$\chi(D)-2$である。
+Poincar\'e--Lefschetz双対性と$H^4(U;O_g)=0$により
+\[
+  0\longrightarrow L_g\longrightarrow H^3(U;O_g)
+   \longrightarrow A^{e_d-202}\longrightarrow A\longrightarrow0 .
+\]
+一方、$O_g$の双対局所系は$O_{g^{-1}}$なので普遍係数定理から
+\[
+ 0\longrightarrow\Ext^1_O(\overline A,O)
+   \longrightarrow H^3(U;O_g)
+   \longrightarrow\Hom_O(\overline{L_g},O)\longrightarrow0 .
+\]
+左項は$A$に同型である。二つの列で$L_g$から右の双対への合成が
+式\eqref{eq:character-intersection}となる。実際、横断交叉点で第一の鎖の
+シートが第二の鎖の$\tau^k$倍なら、局所系の枠の比は$g^k$である。
+これで$B_g(\tau x,y)=gB_g(x,y)$、$B_g(x,\tau y)=g^{-1}B_g(x,y)$
+となり、中間次元が奇数なので$B_g(y,x)=-\overline{B_g(x,y)}$となる。
+
+$g$の位数を$n$とすると、$A=\Z/(\Phi_n(1))$である。
+円分多項式の積の式から、$n=p^a$が素数冪なら$\Phi_n(1)=p$、
+それ以外なら$\Phi_n(1)=1$である。従って$A$は体または零環である。
+$H^3(U;O_g)$の捩れ部分$A$は$L_g$と交わらないから、
+最初の列の余核$A^{e_d-203}$からこの一項を除けば
+式\eqref{eq:character-cokernel}を得る。二次の結論は
+$e_2=340$と整数交代形式の標準形による。
+\end{proof}
+
+\begin{corollary}[素数冪の指標での球面の検査]\label{cor:character-basis}
+$g$の位数が$p$の冪なら、法$(1-g)$での$L_g$の像は
+\[
+   L_g/(1-g)L_g
+    \ \simeq\ \ker\bigl(H_3(U;\mathbb F_p)
+                             \xrightarrow{\ \ell\bmod p\ }\mathbb F_p\bigr)
+\]
+となる。従って定理\ref{thm:sphere-span}の球面から$e_d$個を取り、
+その任意の持ち上げにより局所環$O_{(1-g)}$上の基底を作れる。
+その交叉行列の行列式の$(1-g)$進付値は$e_d-204$である。
+\end{corollary}
+\begin{proof}
+局所系を法$(1-g)$で還元した系は定数系である。
+鎖複体の係数変更で左辺は$H_3(U;\mathbb F_p)$に単射し、
+余核は$H_2(U;O_g)$の$(1-g)$倍の核なので一次元である。
+一方、定理\ref{thm:sphere-span}の球面は全て被覆に持ち上がり、
+整数での像は$\ell$の核を生成する。
+$H_2(U;\Z)=0$は、対$(X,U)$の完全列で
+$H_2(X;\Z)\to H_0(D;\Z)$が$d$倍であることから従う。
+従って整数での像を法$p$に還元すれば右辺を張る。
+両辺の次元は同じだから主張の同型が従う。
+あとは中山の補題と式\eqref{eq:character-cokernel}を使う。
+\end{proof}
+
+一般に$e_d$本の独立な持ち上げが張る部分格子を$L'\subset L_g$とし、
+その交叉行列を$B'$とする。指数イデアル$\mathfrak a$を各素点での
+$L_g/L'$の長さにより定めれば
+\[
+         (\det B')=(1-g)^{e_d-204}\mathfrak a\overline{\mathfrak a}
+\]
+である。実際、$L'\to L_g$、式\eqref{eq:character-cokernel}の写像、
+共役双対への制限の三つを合成すればよい。特に$d=2$では
+$|\operatorname{Pf}(B')|=2^{68}[L_{-1}:L']$となる。
+法二での基底判定だけから整数で指数一とは結論できない。
+
+\paragraph{旧球面族による直和因子.}
+切断を超平面切断の$d$乗に近づけたとき、旧球面族の入る
+定理\ref{thm:sphere-span}の証明中の領域$W$では被覆は自明である。
+実際、二切断の比が一に近く、その$d$乗根を取れる。
+一枚のシートにこの族を持ち上げると、その交叉行列は旧交叉行列に一致する。
+旧球面族は超平面補空間の中間ホモロジーの整数基底であり、
+その$H_3(X;\Z)$への写像は全射である。従って$H_3(X;\Z)$の
+シンプレクティック基底に写る整数結合を選べば、$L_g$に階数204の
+単模な交代形式を係数拡大した直和因子を得る。
+その直交補空間で$B_g$を$1-g$で割ると単模になる。
+実際、$1-g$が単元でなければ、式\eqref{eq:character-cokernel}により
+直交補空間からその共役双対への写像の像は$(1-g)$倍の全体である。
+この主張は対の移送で任意の滑らかな切断に運べる。
+
+\begin{proposition}[根線束と球面の指標別Euler数]\label{prop:character-root-euler}
+根線束には定理\ref{thm:root-tilting}の線型化を入れる。
+$M=\max_i(\alpha_i-\beta_i)$、$m=\min_i(\alpha_i-\beta_i)$とする。
+$M-m\le d$なら中心において
+\begin{equation}\label{eq:character-root-euler}
+ \sum_l(-1)^l\operatorname{Tr}
+   \bigl(g\mid\Ext^l_{Y_d}(T_\alpha|_{Y_d},T_\beta|_{Y_d})\bigr)
+    =g^M-g^m .
+\end{equation}
+一方、埋め込み型compact exact graded spin球面$K,K'$と
+その持ち上げ$\widetilde K,\widetilde K'$に対して、
+系\ref{cor:period-character}の平坦枠を持ち上げで指定する。
+正のmeridianのholonomyを$g$としたときの交点の倍率$r(x)$を用いれば
+\[
+       \sum_{x\in K\cap K'}(-1)^{\deg x}r(x)
+       =\epsilon_3 B_g([\widetilde K],[\widetilde K'])
+\]
+である。交点は横断的に取り、符号は式\eqref{eq:tube-cocore}による。
+\end{proposition}
+\begin{proof}
+$k_j=\lfloor(j-m)/d\rfloor$、$l_j=\lfloor(j-M)/d\rfloor$とすると、
+$D_j^{\alpha\beta}$の係数の最大値と最小値は$k_j,l_j$で、
+その差は高々一である。従って$D_j^{\alpha\beta}=k_j Y_H-E_S$であり、
+$S$は真部分集合である。$S\ne\varnothing$なら$R\Gamma(\mathcal O_{E_S})=\C$なので、
+$\mathcal O(-E_S)\to\mathcal O$は次数零では$t$倍の像を持ち、
+次数三では同型を与える。他の次数はともに零である。
+式\eqref{eq:root-push}で旧空間の次数三の自由生成元を固定すると、
+第$j$成分の次数零と三はそれぞれ
+\[
+       s^jt^{-l_j}\C[[t]],\qquad s^jt^{-k_j}\C[[t]]
+\]
+である。これらを足すと$s^M\C[[s]]$と$s^m\C[[s]]$だから、
+導来制限で各一次元、指標はそれぞれ$g^M,g^m$となる。
+
+球面ではシートが$\tau^k$だけ異なる交点で$r(x)=g^k$である。
+従って式\eqref{eq:tube-cocore}の局所符号を使えば等式が従う。
+因子補空間内のstripで$r(x)$は一定なので、左辺はコホモロジー上でも
+同じ指標別Euler数である。
+\end{proof}
+
+例えば$d=2$では全ての二値の代表に式\eqref{eq:character-root-euler}を使える。
+空集合から空でない真部分集合への値は二であり、異なる二元集合の間では
+零である。従って十個の中間対象を上記の枠を持つ球面で同変に実現するなら、
+それらの持ち上げは$B_{-1}$について互いに直交する。
+球面による実現や、任意の同値が指定した線型化を保つことは主張しない。

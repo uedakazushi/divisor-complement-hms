@@ -1,0 +1,220 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.35
+\section{特異圏での比較と旧対象による補正}\label{sec:singular-replacement}
+
+五次三次元多様体の二次切断を扱う。旧対象からの射を指定するために、
+中間球面を旧対象とのconeで変更する。どの変更でも変わらない量は
+旧中心の特異圏への像である。逆にこの像が一致すれば、以下の一列の
+場合には自己射の次元を保ったまま旧加群を指定できる。
+
+\input{sections/compact-tube-orthogonal}
+
+\subsection{旧部分による商と二つのcone}
+$Y=Y_H,\ V=\Y_H,\ i:Y\hookrightarrow V$とし、
+$\mathcal E=\Perf(Y),\ \mathcal D=D^b\coh(Y),\
+\mathcal S=\mathcal D/\mathcal E$と書く。商にはKaroubi完備化前の
+Verdier商を使う。定理\ref{thm:subdivision-compact}の旧比較を固定し、
+系\ref{cor:root-sphere-test}で許す有限個の球面と$G$の生成する
+中心の分裂閉包を$\mathcal A$とする。旧部分を
+$J:\mathcal E\hookrightarrow\mathcal A$とし、
+\[
+ U:\mathcal A\longrightarrow \mathcal D,\qquad
+ UX(P)=R\Hom_{\mathcal A}(JP,X)
+\]
+を制限Yoneda関手とする。ここでは右辺の局所有限な加群を
+$\mathcal D$と同一視した。実際$\mathcal E$の加群は準連接複体で表され、
+射影空間への閉埋め込みで押し出すと有限個の線束からの射が有界有限次元なので
+押し出しは有界連接である。閉埋め込みによる押し出しは層の圏で完全かつ
+忠実であり、有界性と連接性を反映する。
+
+\begin{lemma}[旧対象による補正]\label{lem:replace-square}
+$\mathcal Q=\mathcal A/J\mathcal E$とし、商関手を上線で表す。
+任意の$X,Z\in\mathcal A$について次はホモトピー引き戻しである。
+\[
+\begin{matrix}
+ R\Hom_{\mathcal A}(X,Z)&\longrightarrow&R\Hom_{\mathcal D}(UX,UZ)\\
+ \downarrow&&\downarrow\\
+ R\Hom_{\mathcal Q}(\bar X,\bar Z)&\longrightarrow&
+ R\Hom_{\mathcal S}(\overline{UX},\overline{UZ}).
+\end{matrix}
+\]
+また$N\in\mathcal D$と同型$\eta:\overline{UX}\to\bar N$があれば、
+旧対象との二回のconeで$X'$を作り、
+$UX'\simeq N,\ \bar X\simeq\bar X'$として、これらが$\mathcal S$で
+$\eta$を与えるようにできる。線型化を付け、各重みで$\eta$を指定してもよい。
+\end{lemma}
+\begin{proof}
+$P\in\mathcal E$に対して$JP$からの射の比較は定義により同型である。
+$JP$への射の比較も同型となる。実際、
+$\mathcal A$の三次元双対性と$Y$のSerre双対性で、両側とも
+$JP$からの射の双対のシフトである。合成後の$JP$上のtraceには
+$U$で対応するものを使える。詳しくは、
+$\mathcal A$の双対性を$\mathcal E$に制限すると対角双加群の
+二つの双対同型の比は$\HH^0(\mathcal E)^\times=\C^\times$に属する。
+$Y$は連結、射影的かつ被約で、次数零は対角層の自己準同型である。
+従って比較射そのものが非退化な対を保つようtraceを規格化できる。
+各縦射のfiberは旧部分を経由する合成の源、すなわち
+\[
+ R\Hom(X,J-)\otimes^L_{\mathcal E}R\Hom(J-,Z)
+\]
+およびその$\mathcal D$版である。実際、dg商\cite{DrinfeldQuot}で各旧対象の恒等射に
+原始元を添加すると、それを一回以上通る語は両側barのシフトとなり、
+長さ一からの微分が合成である。二つのfiberが同型なので主張を得る。
+
+$\eta$を$UX\leftarrow R\to N$で表す。両矢印のconeを順に$P,T$とすれば
+どちらもperfectである。$UX\to P$を$X\to JP$に移してfiberを$X_1$とすると
+$UX_1\simeq R$である。次に$T[-1]\to R$を$JT[-1]\to X_1$に移して
+coneを$X'$とする。商で得られる同型は指定した屋根そのものである。
+旧部分の作用は自明であるから、各重みに対応する指標を$P,T$に付け、
+直和を取ればよい。射の比較は同変で、有限群の平均により不変な射を使える。
+\end{proof}
+
+\subsection{一方の重みだけの比較}
+定理\ref{thm:graph-chain}の$d=2$の一列を取り、中間球面を$K$とする。
+定理\ref{thm:sphere-tree}の一本の枝でもよい。
+端点を順に$A_0,A_1$とし、旧比較で対応する全空間の対象にも同じ記号を使う。
+$UK=N_0\oplus N_1$を重みで分け、始点からの標準射の重みを零とする。
+比較先は二元集合$I\subset\{1,\ldots,5\}$と整数$k$について
+\[
+  A'_0=H^k,\quad A'_1=H^k(E_I),\qquad
+  N'_0=H^k|_{E_{I^c}},\quad N'_1=H^k(E_I)|_{E_I}
+\]
+である。ここで$H$は旧全空間の非常に豊富な線束である。
+$E_I$は成分の和、その上の層は$Y$への押し出しも同じ記号とする。
+
+\begin{lemma}[二つの重みと旧全空間]\label{lem:replace-push}
+$u=q^2$を絶対側の旧変数とし、鏡側の旧座標とは
+$t=\psi_{\mathrm{abs},H}(u)$で同一視する。
+$\{j,l\}=\{0,1\}$に対し、次数零の生成元$x_j:A_j\to A_l$を
+$x_lx_j=u\,1$と取れて
+\[
+    i_*N_j\simeq\operatorname{Cone}(x_l:A_l\longrightarrow A_j),
+    \qquad N_l\longrightarrow Li^*A_j\longrightarrow N_j
+                           \xrightarrow{a_j}N_l[1]
+\]
+となる。後者は$Y$上の完全三角である。プライム付きの組にも同じ式が成り立つ。
+\end{lemma}
+\begin{proof}
+旧比較で$G$の生成する旧変形を$\Perf(V)$と同定する。
+これは定理\ref{thm:subdivision-compact}の絶対側で基底変更前に使う比較である。
+ここで$G$に両端を加えてよいことを確認する。各端点の$G$への制限加群は
+$G$の各対象上で$\C[[u]]$上perfectである。これを準連接複体として
+$V$上で表すと、$V$の射影空間への埋め込みとその有限線束生成系によって
+有界連接となる。$V$は正則なのでperfectである。両端を含む射の比較は
+$u=0$で旧部分での生成により同型なので、導来中山により同型である。
+従って両端の射と積には定理\ref{thm:graph-chain}、
+補題\ref{lem:endpoint-descent}を使える。
+
+第\ref{subsec:chain-mixed}項と命題\ref{prop:double-euler}の直後の計算より、
+$G$から$K$への右加群$C$の総重み$j$の部分は$A_j$で表され、
+$q$倍が$x_j$である。中心の同定にも同じ重みが使える。
+交点数零の比較で被覆上の角のシート変更の和が零になるからである。
+従って$(C/qC)_j$を旧変形上で見ると、$q$倍の単射性から
+$x_l$のconeである。一方、旧変形の対象$P$で評価すると
+$R\Hom_Y(Li^*P,N_j)$であり、随伴により第一式を得る。さらに
+\[
+ 0\longrightarrow(C/qC)_l\xrightarrow{q}(C/q^2C)_j
+                    \longrightarrow (C/qC)_j\longrightarrow0
+\]
+を旧中心上で取ると中項は$Li^*A_j$である。
+鏡側では$x'_0$を標準包含、$x'_1$を$u$倍の有理逆と取る。
+二つの余核の表示と、因子$E_I+E_{I^c}=Y$の制限完全列で同じ結論を得る。
+\end{proof}
+
+\begin{theorem}[特異圏での一つの同型による補正]\label{thm:replace-one}
+$j=0,1$のどちらか一方について
+$\bar N_j\simeq\bar N'_j$が$\mathcal S$で成り立つとする。
+このとき旧対象との二回のconeで線型化された$K'$を構成でき、
+\[
+    (UK')_j\simeq N'_j\quad(j=0,1),\qquad
+    \Hom^*_{\mathcal A}(K',K')\simeq H^*(S^3;\C)
+\]
+となる。逆に旧対象とのconeの有限回の操作でこのような重み別の
+制限を実現できれば、二つの重みの同型が特異圏で必要である。
+\end{theorem}
+\begin{proof}
+$P_j=i_*N_j$と置く。両端の射は全て次数零、三に自由階数一ずつで、
+三次部分は零次部分の双対である。プライム付きでも
+補題\ref{lem:chain-noninterval}と相対双対性によって同じ計算となる。
+$\{j,l\}=\{0,1\}$とすると
+$R\Hom_V(A_j,P_j)$は次数零に$\C$だけ、
+$R\Hom_V(A_l,P_j)$は次数三に$\C$だけを持つ。
+実際、$x_l$の後合成は前者で次数零、三の順に$u,1$、
+後者で$1,u$倍である。第一変数にもconeを使うと、非零の
+$\Ext^r_V(P_a,P_b)$は全て一次元で、その次数は
+\[
+        a=b:\quad 0,4,\qquad a\ne b:\quad 1,3
+\]
+である。$D^r_{ab}=\Ext^r_Y(N_a,N_b)$と置くと、
+補題\ref{lem:tube-singular-colimit}の三角から
+\[
+ D^{r-2}_{ab}\xrightarrow{\kappa}D^r_{ab}
+ \longrightarrow\Ext^r_V(P_a,P_b)\longrightarrow D^{r-1}_{ab}
+ \xrightarrow{\kappa}D^{r+1}_{ab}
+\]
+を得る。十分負の次数から始めると、負次数は零、零次は対角、
+一次は非対角だけが各一次元である。さらに$D^2_{jj}$は
+$\kappa_{N_j}$で生成され、$D^{2n}_{jj}$から次の偶数次数への写像は
+常に単射である。従って補題\ref{lem:tube-singular-colimit}により
+$\bar N_j$は非零である。
+
+補題\ref{lem:replace-push}で$Li^*A_j$はperfectなので、
+$\bar a_j$は同型、従って$a_j$は$D^1_{jl}$の基底である。
+$a_l[1]a_j$は$\kappa_{N_j}$の非零定数倍となる。
+プライム付きにも同じことが成り立つので、指定した一方の同型から
+$\bar a_j,\bar a'_j$で他方の同型を定めると、逆向きの一次の基底も
+非零定数倍を除いて対応する。ここでは$\kappa$の自然性を使った。
+従ってこの同定で次数一以下の全ての自己射について、
+$\mathcal D$から$\mathcal S$への写像の像と核の次元が保たれ、
+像は同じ部分空間となる。
+
+補題\ref{lem:replace-square}によってこの二つの同型から$K'$を作る。
+商$\mathcal Q$の自己射とその$\mathcal S$への写像は同定済みである。
+正方形の長完全列で次数$r$の自己射は、右上と左下の直和から
+右下への差の写像の次数$r$の核と次数$r-1$の余核の拡大である。
+従って$r\le1$では変更の前後で次元が一致する。残りは
+$\mathcal A$の三次元双対性による。単位と次数から積も決まる。
+逆向きは線型化を保つ操作を商で見れば直ちに従う。
+\end{proof}
+
+\begin{corollary}[補正前に調べる混合射]\label{cor:replace-mixed}
+系\ref{cor:root-sphere-test}の二次切断で、非零の十指標と八つの捻りの
+各組に、一列の中間球面と定理\ref{thm:replace-one}の同型が
+同じ旧比較の下で与えられたとする。一列ごとに旧部分を保つ移送も許す。
+零指標では$JH^k$を使う。添字$a=(\alpha,k)$に対する補正前の対象を$K_a$、
+指定した旧加群を$F_a$とし、証明中の同定
+$\overline{UK_a}\simeq\bar F_a$を使う。二つの添字に対し
+\[
+ g^r_{ab}:\Hom^r_{\mathcal Q}(\bar K_a,\bar K_b)\oplus
+      \Ext^r_Y(F_a,F_b)\longrightarrow\Hom^r_{\mathcal S}(\bar F_a,\bar F_b)
+\]
+を二つの自然写像の差とし、
+$c^r_{ab}=\dim\ker g^r_{ab}+\dim\coker g^{r-1}_{ab}$と置く。
+$k<l,\ a=(\alpha,k),\ b=(\beta,l)$に対し以下を仮定する。
+\begin{enumerate}
+\item $r\le1$で$c^r_{ab}=\delta_{r0}\operatorname{rank}_R S^{\alpha\beta}_{l-k}$、
+$c^r_{ba}=0$である。
+\item $l=k+1$なら$g^{-1}_{ab}$は全射であり、
+$g^0_{ab}$の第一直和因子への制限は単射である。
+\end{enumerate}
+このとき系\ref{cor:proper-hms}の中心の両同値と
+定理\ref{thm:root-extension}の平滑化後の同値が成り立つ。
+\end{corollary}
+\begin{proof}
+補題\ref{lem:replace-square}により$c^r_{ab}$は補正後の射の次元である。
+十分負の$r$では補正前の射と$UK_a,UK_b$間の射が消えるので、
+同じ正方形により$\mathcal Q$から$\mathcal S$への写像は同型である。
+$F_a,F_b$は層なのでこの範囲では検査は不要である。第一条件と
+三次元双対性で前向きの全次数を得る。第二条件は完全列により
+補正後の零次の射から$\Hom_Y(F_a,F_b)$への単射性に同値である。
+$b'$を十分大きく取れば$F_a\otimes H^{b'}$は大域生成されるので、
+これは$JH^{-b'}$を使う式\eqref{eq:root-probe}の単射性を与える。
+定理\ref{thm:replace-one}と系\ref{cor:root-sphere-test}を適用し、
+系\ref{cor:proper-hms}を使えばよい。
+\end{proof}
+
+特に一列ごとの旧端点二つの指定を、特異圏での一対象の指定に弱められる。
+この同型はEuler対の一致からは従わない。八十の指定の同時実現と
+混合射の条件はここでは仮定である。
+
+\input{sections/compact-thimble-branch}

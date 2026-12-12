@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.34
+2026-12-12 / v0.35
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -628,6 +628,12 @@ Remark 1.2(1)(2)、(9.25)、(9.32)、(9.36)、(11.1)、Condition 12.2 と §12.3
 - [Seidel, Graded Lagrangian submanifolds](https://arxiv.org/abs/math/9903049v2) Lemmas 4.15–4.16、[A long exact sequence for symplectic Floer cohomology](https://arxiv.org/abs/math/0105186v2) (1.2), Proposition 1.15、[Homological mirror symmetry for the quartic surface](https://arxiv.org/abs/math/0310414v4) (6.34), Proposition 9.1 を確認した。最後の命題の証明末尾で *Fukaya categories and Picard–Lefschetz theory* (2008), Corollary 17.17 との同値が明記される。書籍の番号はこの相互参照による。閉じたexact球面への三角を使用し、非コンパクトなcocoreへの拡張を文献から仮定しない。
 - [Ganatra–Pardon–Shende, v4](https://arxiv.org/abs/1809.03427v4) Theorem 1.10、(7.7)–(7.9)、§§9.1–9.2、Corollary 9.2、(11.4)–(11.5)、Proposition 11.2 を [命題18.7](../papers/sections/compact-proper-cover.tex) に使用。新しいhandleの外側の商と、安定化後にstopと一回交わる弧を用いて、coneの固有性と両端の次数を別々に調べる。
 - [Abouzaid, v3](https://arxiv.org/abs/1005.0358v3) §6.1 の被覆での弦と積の記述を参照した。今回の標数零の比較では、引き戻したSpin構造と線型化の同定を使う。被覆からの一般のpushforward関手は主張しない。
+
+### 旧領域への制限、二周期性と固定部分
+
+[主稿第19節](../papers/sections/compact-meridian.tex) の制限には Ganatra–Pardon–Shende [arXiv:1809.03427v4](https://arxiv.org/abs/1809.03427v4) §11.1 の (11.4)–(11.6)、Proposition 11.2 を用いる。内側と差の両方にWeinstein性が必要で、商はtwisted complexesで述べられる。内側の全ての直和因子を得る点は [補題19.6](../papers/sections/compact-meridian-basis.tex) で別に証明した。Li [arXiv:2104.10050v5](https://arxiv.org/abs/2104.10050v5) §2.1 (16)–(23) と図1直後のmatching球面とcocore、Lekili–Ueda の (6.50) と第8節を使う。整数生成元数の上界は最大退化の有限群商を層別化して計算する。商の対角の完全三角は Drinfeld のdg商の語の表示を使う。巻数一の作用の可逆性には、固有部分へのHochschild制限と次数零での次元評価も必要である。
+
+[第20節の消滅円板](../papers/sections/compact-thimble-branch.tex) は同じ Ganatra–Pardon–Shende の Definition 2.11、Proposition 2.17、Lemma 2.18 と、旧入力だけを持つ多角形の境界積分を用いる。[第21節](../papers/sections/compact-character-fixed.tex) では Ben-Zvi–Francis–Nadler [arXiv:0805.0157v5](https://arxiv.org/abs/0805.0157v5) Propositions 3.21, 3.24、Corollaries 3.22, 4.8, 4.10、Theorem 4.7 を対角と自己同型のgraphの交叉に使う。非恒等元のため基底方向の差が可逆な係数を持ち、固定部分の計算を滑らかな全空間で行える。通常のHochschild環の指標分解とは異なる。
 
 ### 変数変換の一意性
 

@@ -1,0 +1,266 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.35
+\subsection{個別の周期射からmeridianの作用へ}
+\label{subsec:meridian-period}
+
+引き続き$X$は五次三次元多様体、$D$は次数$d$の滑らかな切断、
+$U=X\setminus D$とし、$\C$上で
+$\mathcal W=D^\pi\W(U)$、$\mathcal P\subset\mathcal W$は右properな
+対象の充満部分圏とする。命題\ref{prop:proper-cover}で作った射は
+cocoreごとに次数$2d$のものであった。ここでは商の対角両側加群を使って、
+全対象に自然な次数二の周期射を得る。
+
+\begin{theorem}[meridianによる周期性]\label{thm:meridian-period}
+$d\ge1$とし、非零元
+\[
+       m\in\HH^2(\mathcal W)\simeq\SH^2(U;\C)
+\]
+を取る。この空間は一次元で、巻数一の境界単位の持ち上げが基底となる。
+任意の$A\in\mathcal W$について$m_A:A\to A[2]$のconeは
+$\mathcal P$に属する。従って任意の$A,B$について、十分大きい$j$で
+\[
+   m:\Hom^j_{\mathcal W}(A,B)\longrightarrow\Hom^{j+2}_{\mathcal W}(A,B)
+\]
+は同型となる。さらに$\mathcal P$は有限個の臨界cocore $K$に対する
+$\operatorname{Cone}(m_K)$でsplit生成される。
+\end{theorem}
+
+\begin{proof}
+\paragraph{商の対角.}
+増強を小さいdg模型で表し、
+$q:\mathcal W\to\mathcal Q=(\mathcal W/\mathcal P)^\pi$を
+dg商からその三角包絡と冪等完備化に移る関手とする。
+$\mathcal B$の対角を$\Delta_{\mathcal B}(A,B)=\mathcal B(A,B)$とし、
+両側加群は第一変数に反変、第二変数に共変とする。
+Drinfeld \cite[\S\S1.3.1--1.3.2, (1.3), \S3.6(i)]{DrinfeldQuot}により
+$\mathcal W$の両側加群の三角
+\begin{equation}\label{eq:meridian-quotient}
+ I\longrightarrow\Delta_{\mathcal W}
+       \longrightarrow q^*\Delta_{\mathcal Q}\longrightarrow I[1],
+ \qquad
+ I(A,B)=\mathcal W(-,B)|_{\mathcal P}
+         \otimes^L_{\mathcal P}\mathcal W(A,-)|_{\mathcal P}
+\end{equation}
+がある。初めの射は合成であり、$q^*$は両変数の制限である。
+体上なので同文献の平坦性を満たす。三角包絡と直和因子を加えても
+元の対象対での射は変わらない。
+
+両変数での導来誘導を$q_!$とする。このとき合成による射
+\[
+                       q_!\Delta_{\mathcal W}\longrightarrow\Delta_{\mathcal Q}
+\]
+は同型である。実際、式\eqref{eq:meridian-quotient}で$A$を固定し、
+第二変数$B$について、任意の$V\in\mathcal Q$に対し
+右加群$\mathcal Q(q(-),V)$と$\mathcal W$上で導来テンソルする。
+左項は$\mathcal Q(qP,V)=0$（$P\in\mathcal P$）により消え、
+Yonedaの補題で得られる射
+\[
+   \mathcal Q(qA,V)\longrightarrow
+   \mathcal Q(q(-),V)\otimes_{\mathcal W}^L\mathcal Q(qA,q(-))
+\]
+は合成の逆となる。右辺は$(q_!\Delta_{\mathcal W})(qA,V)$である。
+$qA$がsplit生成するので主張を得る。従って随伴で
+\begin{equation}\label{eq:meridian-adjunction}
+ \HH^j(\mathcal Q)=\HH^j(\mathcal W;q^*\Delta_{\mathcal Q})
+\end{equation}
+となり、$\mathcal W$のsmooth性から$\mathcal Q$もsmoothである。
+実際、$q_!$は表現可能な両側加群を表現可能なものに送る。
+$q_!$で$m$を移した類も$m$と書く。
+式\eqref{eq:meridian-adjunction}のもとでその積は
+$\Delta_{\mathcal W}$上の$m$との前合成である。
+特に$\Delta_{\mathcal W}\to q^*\Delta_{\mathcal Q}$から来る写像は
+$q_!$によるHochschild類の写像であり、$m_{qA}=q(m_A)$となる。
+最後の等式を確認する。右加群の誘導を$\operatorname{Ind}_q$と書けば、
+両側加群$N$に自然な比較
+\[
+ \operatorname{Ind}_q\big(\mathcal W(-,A)\otimes_{\mathcal W}^L N\big)
+ \longrightarrow \mathcal Q(-,qA)\otimes_{\mathcal Q}^L q_!N
+\]
+は、右辺で誘導とテンソル積を結合し直した上で
+$\mathcal W(-,A)\to\mathcal Q(q(-),qA)$を使う射である。
+$N=\Delta_{\mathcal W}$では上の合成同型の下で
+$\mathcal Q(-,qA)$の恒等射になる。よって対角上の$m$についても
+両辺の作用が一致する。
+
+\paragraph{二種類の双対性と次元.}
+定理\ref{thm:proper-recognition}の証明の冒頭と同じく、
+中心のHMSを使わずに、$\mathcal W$のsmooth性と逆双対化両側加群
+$\Delta_{\mathcal W}^!\simeq\Delta_{\mathcal W}[-3]$を得る。
+命題\ref{prop:proper-cover}、補題\ref{lem:proper-tower}、
+系\ref{cor:proper-right}により、$\mathcal P$は弱い三次元Calabi--Yau圏で、
+$\HH^*(\mathcal W)\to\HH^*(\mathcal P)$は同型である。
+これらの議論は$d=1$でも同じである。
+
+$\mathcal B$の両側加群$N$の導来traceを$\operatorname{Tr}_{\mathcal B}N$、
+すなわち両変数を交換した対角と$N$の$\mathcal B^{\mathrm{op}}\otimes\mathcal B$
+上の導来テンソル積とする。鎖の次数は
+$\HH_l(\mathcal B)=H^{-l}\operatorname{Tr}_{\mathcal B}\Delta_{\mathcal B}$
+である。対角がperfectな$\mathcal W$では、両側加群からの導来Homを
+その双対とのテンソル積で計算できるので、
+\[
+ \HH^j(\mathcal W;I)
+   = H^{j-3}\operatorname{Tr}_{\mathcal W}I
+   = \HH_{3-j}(\mathcal P).
+\]
+第二の等号は導来traceの巡回性による。具体的には$I$の両側barで
+内部の対象を$P_0,\ldots,P_r\in\mathcal P$とすると、
+外側の二因子$\mathcal W(P_r,-),\mathcal W(-,P_0)$のtraceは
+Yonedaにより$\mathcal W(P_r,P_0)=\mathcal P(P_r,P_0)$となる。
+内部の$r$本の射はそれぞれ$[1]$を伴う。
+因子の交換には懸垂後の次数で$(-1)^{|a||b|}$を付けるので、
+両端の合成は閉じたbarの二つの端の合成になり、次数のずれはない。
+これは両側barの直和による実現と導来テンソル積が可換なことを使っている。
+
+一方、$\mathcal P$では
+$\Delta_{\mathcal P}\simeq\Delta_{\mathcal P}^{\vee}[-3]$である。
+ここで$\vee$は変数交換を含む体上の双対である。導来テンソル積と
+Homの随伴から
+\[
+  \HH^k(\mathcal P)
+    \simeq H^{k-3}\big((\operatorname{Tr}_{\mathcal P}
+                          \Delta_{\mathcal P})^\vee\big)
+    \simeq \HH_{k-3}(\mathcal P)^\vee .
+\]
+中央は鎖複体を先に双対にしてからコホモロジーを取る。
+従って$a_j=\dim\SH^j(U;\C)$とすると、
+各次数の有限性と命題\ref{prop:all-field-closed-open}から
+\begin{equation}\label{eq:meridian-dim}
+       \dim\HH^j(\mathcal W;I)=a_{6-j}.
+\end{equation}
+特に式\eqref{eq:meridian-quotient}に対する係数の長完全列は
+\begin{equation}\label{eq:meridian-two-bounds}
+ \begin{aligned}
+  \HH^j(\mathcal W)&\xrightarrow{\ \sim\ }\HH^j(\mathcal Q)
+                                                   &&(j\ge7),\\
+  \dim\HH^0(\mathcal Q)&\le a_0+a_5=b_2(D).
+ \end{aligned}
+\end{equation}
+最後の等式は定理\ref{thm:subdivision-hh}の表による。
+同表と系\ref{cor:subdivision-hh-module}により、
+$j\ge7$では$\HH^j(\mathcal Q)$の次元は偶奇ともに$b_2(D)$で、
+$m$倍は同型である。また同表と定理\ref{thm:all-dim-log-degeneration}により
+定理に述べた$m$の選択ができる。
+
+\paragraph{可逆部分と冪零部分.}
+臨界cocore $K$について命題\ref{prop:proper-cover}の射をshiftし、
+$v:K\to K[2d]$とする。$q(v)$は同型である。
+また各$A\in\mathcal W$について
+\[
+    \Hom^j_{\mathcal Q}(qA,qK)=
+       \varinjlim_n\Hom^{j+2dn}_{\mathcal W}(A,K)
+\]
+である。実際、式\eqref{eq:meridian-quotient}の第二変数に
+$K[2dn]$を入れて$v$による導来直極限を取る。
+各$P\in\mathcal P$について$\mathcal W(P,K)$は
+系\ref{cor:proper-right}の双対性から総有限なので、
+導来テンソル積と直極限を交換すると$I$の項が消える。
+商の項の遷移は同型だから上式を得る。
+右辺の遷移も$v$のconeの右proper性からやがて同型である。
+従って$\operatorname{End}^0_{\mathcal Q}(qK)$は有限次元となる。
+
+$L=qK$と置き、次数零の自己射
+$a=q(v)^{-1}m_L^d$を取る。有限次元代数内の最小多項式を
+零根の部分と残りに分けると、$a$の多項式である二つの相補的な
+冪等射を得る。$\mathcal Q$でこれを分裂させる。
+$m$の自然性と偶次数性から$q(v)a=a[2d]q(v)$であり、
+$q(v)$は各因子でも同型となる。従って一方の因子では$m$は可逆で、
+他方では$m$のある冪が零である。可逆性には、$m^d$が可逆なら
+$m^{d-1}$とその逆同型の合成で$m$の逆が得られることを使った。
+可逆な因子と冪零な因子の間の任意の次数の射は、
+$m$の十分高い冪との可換性で両方向とも零となる。
+これらの因子をそれぞれ厚い閉包に移して
+\[
+                \mathcal Q\simeq\mathcal Q_{\mathrm{inv}}\oplus\mathcal Q_{\mathrm{nil}}
+\]
+を得る。実際、両方向の射複体が非輪状なので二圏の直和からの
+関手は全忠実で、像に全ての$qK$が入る。
+従って両側加群の対角も二つに分かれ、両因子はsmoothで、
+Hochschildコホモロジーも直和に分かれる。
+
+可逆な因子では対角上の$m$が同型である。
+実際、各生成対象で同型であることは有限coneと直和因子に延び、
+対角の射の同型性は各対象対で検査できる。
+冪零な因子$\mathcal B=\mathcal Q_{\mathrm{nil}}$では、
+ある一つの$N$で$m^N=0$が$\HH^{2N}(\mathcal B)$で成立する。
+これを確認するため、両側加群に片側から$m$を導来テンソルして
+得られる自然な次数二の射を考える。
+生成対象対から作る表現可能な外積上では、対応する側の
+表現可能加群に$m$を作用させるので冪零である。
+自然な射の冪が零となる対象は厚い部分圏をなす。
+実際、三角$A\to B\to C\to A[1]$の両端で指数が$r,t$なら、
+$B$上の$t$乗は$A[2t]$を経由し、さらに$r$乗すると零になる。
+対角はsmooth性により上の外積の厚い閉包に入るため、
+対角自身への作用、すなわちHochschild類$m$が冪零となる。
+
+式\eqref{eq:meridian-two-bounds}により、冪零な因子のHochschild
+コホモロジーは$j\ge7$で零である。可逆な因子では$m$倍が全次数で
+同型だから、その次数零だけで既に次元$b_2(D)$となる。
+同式の第二の評価により$\HH^0(\mathcal Q_{\mathrm{nil}})=0$である。
+よってその対角の恒等射が零となり、$\mathcal Q_{\mathrm{nil}}=0$を得る。
+
+\paragraph{元の圏での結論.}
+従って$q(m_A)$は全ての$A$で可逆である。
+$\mathcal P$は厚いので$q$の核は$\mathcal P$であり、
+$\operatorname{Cone}(m_A)$は右properである。
+射への主張は長完全列から従う。
+最後に、対角上の$m$のconeとの導来テンソル積は
+$A\mapsto\operatorname{Cone}(m_A)$を与える完全関手である。
+従って全ての$\operatorname{Cone}(m_A)$は
+$\operatorname{Cone}(m_K)$たちの厚い閉包に属する。
+$A\in\mathcal P$では自己射の総有限性から$m_A^r=0$となる$r$がある。
+そのconeは八面体公理により同じ厚い閉包に入り、
+$A[1]$を直和因子に持つ。これで生成も従う。
+\end{proof}
+
+\begin{corollary}[商のHochschild環]\label{cor:meridian-localization}
+商への導来誘導は次数付き環の同型
+\[
+    \SH^*(U;\C)[m^{-1}]\ \xrightarrow{\ \sim\ }\
+            \HH^*((\mathcal W/\mathcal P)^\pi)
+\]
+を誘導する。
+\end{corollary}
+\begin{proof}
+式\eqref{eq:meridian-adjunction}の$q_!$は対角の自己射の合成を保ち、
+前定理の証明により商の対角上で$m$は可逆である。
+従って局所化からの環準同型を得る。各次数$j$で局所化は
+$m$倍による次数$j+2n$の直極限であり、
+式\eqref{eq:meridian-two-bounds}の同型が大きい$n$で使える。
+\end{proof}
+
+\begin{corollary}[固有部分上の加群の表現可能性]\label{cor:meridian-modules}
+$N$を$\mathcal P$上の右加群とし、各値は$\C$上perfectとする。
+$m$を$\mathcal P$に制限した類も$m$と書き、
+その作用を$m_N:N\to N[2]$とする。
+このとき$N$が$\mathcal P$の対象で表現可能であることと、
+ある$r\ge1$で$m_N^r=0$が加群の導来圏で成立することは同値である。
+\end{corollary}
+
+\begin{proof}
+表現可能なら自己射の総有限性から従う。逆を示す。
+$A\in\mathcal W$に対して
+$h_A=\mathcal W(-,A)|_{\mathcal P}$と置く。
+$h_A$への$m$の作用は$m_A$による後合成に一致する。
+実際、定理\ref{thm:root-admissible}の証明と同様、
+包含$i:\mathcal P\to\mathcal W$に対し両側加群$B$に自然な合成
+\[
+   h_A\otimes_{\mathcal P}^L i^*B\longrightarrow B(i(-),A)
+\]
+を$B=\Delta_{\mathcal W}$とそのshiftに適用すれば、両方で同型となる。
+
+$\mathcal W$上の右加群
+$T(A)=\operatorname{RHom}_{\mathcal P}(h_A,N)$を取る。
+定理\ref{thm:meridian-period}と八面体公理から
+$C_A=\operatorname{Cone}(m_A^r)$は$\mathcal P$に属し、
+$T(C_A)=N(C_A)$はperfectである。$T$をこのconeの三角に施すと、
+$T(A)[-2r]\to T(A)$はコホモロジー上で零である。
+実際、$m_{h_A}^r$との前合成は$m_N^r$との後合成に等しい。
+従って長完全列により$T(A)$も総有限である。
+
+$\mathcal W$はsmoothなので各値がperfectな右加群$T$はperfectである。
+実際、$T\otimes_{\mathcal W}^L\Delta_{\mathcal W}$の対角に
+表現可能な外積による有限の構成を用いればよい。
+よって冪等完備な三角圏$\mathcal W$のある対象$B$が$T$を表す。
+各値の総有限性から$B\in\mathcal P$である。
+$T$の$\mathcal P$への制限はYonedaの補題により$N$なので結論を得る。
+\end{proof}

@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.34}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.35}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.34}
+\date{2026年12月12日\quad 研究草稿 v0.35}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -99,6 +99,9 @@ Hochschild次元が補空間のシンプレクティックコホモロジー次�
 五次の高次切断では、旧比較を保つ中心の全忠実関手は同値であり、
 wrapped圏と有界連接圏の同値も誘導する。
 この生成には完全交叉の被覆と各cocore上の次数$2d$の自己射を使う。
+さらに固有部分を除いた商で巻数一の作用が可逆となることを示す。
+旧部分からの射をwrapped圏内で実現し、二次切断では特異圏での一つの同型から
+中間球面の自己射を保ってその旧加群を変更する。
 超平面では中心に台を持つ複体の射の交代長から因子の原始交叉形式を復元し、
 二次切断では二重被覆上で中間球面の移送の効果を求める。
 
@@ -117,7 +120,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.34）。}
+\textbf{主張と検証の状態（2026年12月12日、v0.35）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -483,6 +486,25 @@ Ganatra--Pardon--Shende\cite[\S11.1]{GPSsector}の制限を使う。
 系\ref{cor:proper-hms}で、五次の高次切断の中心については
 旧比較を保つ全忠実関手を作るだけで、wrapped圏も含めたHMSが得られる。
 
+第\ref{sec:meridian}節では、固有部分による商のHochschild環を
+巻数一の類による局所化と同定する。各cocoreでの周期性を自然変換に
+替えるため、商の対角の完全三角から次数零での上界を出し、
+高次数との比較で冪零な直和因子を除く。さらに
+Ganatra--Pardon--Shende\cite[Proposition~11.2]{GPSsector}の制限を
+高次切断の補空間から超平面切断の補空間へ適用し、根線束の旧加群を
+固有部分から実現する。これだけでは球面による実現までは得られない。
+
+第\ref{sec:singular-replacement}節では二次切断に戻る。
+旧部分による商の射と旧加群の射を特異圏上で比較すると、
+一方の重みだけの特異圏での同型から、自己射を保つ二回のconeで
+旧加群を指定できる。他方、十枝の木の旧端点を一つの旧比較で
+所定の線束に対応させられるのは高々四枝である。
+第\ref{sec:character}節では基底の回転で捻った対角の射を
+Ben-Zvi--Francis--Nadler\cite{BFN}の核の記述と固定部分から計算し、
+補空間の巡回被覆では指標別の交叉形式の整数余核を決定する。
+これらは候補を調べるための制約であり、
+全候補の混合射を決定する問題が残る。
+
 \subsection{四次元で現れる限界と整数情報}
 
 定理\ref{thm:cy4-hilbert-collision}は、同一の四次元$X$上で
@@ -560,6 +582,11 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-tube-form}
 \input{sections/compact-double-transport}
 \input{sections/compact-proper-generation}
+\input{sections/compact-meridian}
+\input{sections/compact-singular-replacement}
+\section{巡回被覆と指標ごとの比較}\label{sec:character}
+\input{sections/compact-character-fixed}
+\input{sections/compact-character-lattice}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
@@ -695,7 +722,7 @@ arXiv版Theorem~3.1.
 \bibitem{BFN} D.~Ben-Zvi, J.~Francis and D.~Nadler,
 \emph{Integral transforms and Drinfeld centers in derived algebraic geometry},
 J. Amer. Math. Soc. \textbf{23} (2010), 909--966.
-arXiv版Corollary~3.22, Theorem~4.7.
+arXiv版Propositions~3.21, 3.24, Corollaries~3.22, 4.8, 4.10, Theorem~4.7.
 \url{https://arxiv.org/abs/0805.0157v5}.
 \bibitem{SherBig} N.~Sheridan,
 \emph{Constructing the big relative Fukaya category and its open--closed maps},

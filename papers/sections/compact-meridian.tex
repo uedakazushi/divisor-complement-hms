@@ -1,0 +1,272 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.35
+\section{巻数一の作用と旧部分への制限}\label{sec:meridian}
+
+\input{sections/compact-meridian-period}
+
+\subsection{高次切断から超平面切断への制限}
+$d\ge2$とする。定理\ref{thm:subdivision-compact}のように、
+$D$を滑らかな超平面切断の$d$重化に十分近く取る。一般の滑らかな
+$D$へはこの配置と旧比較を一緒に運ぶ。以下は指標を忘れた圏での主張である。
+
+\begin{proposition}[旧加群を与える商]\label{prop:meridian-restriction}
+$\mathcal E=\Perf(Y_H)$とし、旧包含を$J:\mathcal E\to\mathcal W$とする。
+制限Yoneda関手
+\[
+   V:\mathcal W\longrightarrow D^b_{\mathrm{coh}}(Y_H),\qquad
+   V(A)(P)=R\Hom_{\mathcal W}(JP,A)
+\]
+は冪等完備化までVerdier商であり、全ての$A$について$V(m_A)=0$である。
+\end{proposition}
+\begin{proof}
+超平面切断を$\sigma=0$と書く。内側は$-\log\|\sigma^d\|$の大きな
+正則値の劣位集合で、旧球面を内部に含むものとする。
+その近傍で$\sigma^d$は零点を持たず、$D$の定義切断を近づけると
+二つの対数ポテンシャルの差は任意に小さくなる。襟で切り替えて内側を
+固定しても狭義多重劣調和性と襟での正則性は保たれる。外側には新しい
+ポテンシャルの大きな正則値を使う。境界の近くで臨界点がないことは
+滑らかな因子の法方向の対数項から分かる。襟を避けた小さいMorse摂動で
+内側と差をWeinsteinにできる。内側の形式の定数倍はexact圏に影響しない。
+従って\cite[\S11.1, Proposition~11.2]{GPSsector}の制限は
+外側で加えたcocoreによる商となる。
+
+旧球面はこの制限で内側の同じ球面に移る。実際、
+\cite[(11.2)--(11.5)]{GPSsector}で両水平関手を構成する際に、
+内側の内部にあるcompactな台と共通の安定化の弧との積を取れる。
+台の近傍では積の二つのセクター埋め込みが一致し、弧の端での
+円筒化も同じprimitiveで行える。従ってstopを小さくした後に
+下段の像と一致する。また追加したcocoreと旧球面の間の射は
+両方向とも零である。compactな端を固定して有限部の交点で計算できるからである。
+よって旧球面から任意の対象への射複体は商で変わらない。
+これは商の対角の式\eqref{eq:meridian-quotient}を核の厚い部分圏に使っても分かる。
+
+定理\ref{thm:fermat-relative-disk}により内側は
+$D^b_{\mathrm{coh}}(Y_H)$であり、旧球面の生成部分は$\Perf(Y_H)$である。
+このときperfect部分への制限Yonedaは全忠実で、像は各対象でperfectな
+右加群全体である。実際、準連接複体の圏でのMorita同値と、
+射影空間への閉埋め込みによる有界連接性の判定を使えばよい。
+従って旧比較の取り方も含め、商からこの圏への同値を
+旧部分からの射で定められる。それと商関手の合成が$V$である。
+
+命題\ref{prop:proper-meridian}の証明の巻数一の比較を$G$に適用する。
+同命題で使う閉弦類は非零なので$m$と定数倍しか違わない。
+旧球面上の小相対変形は$q^d$から来るため、$q$の一次類は零である。
+従って$m$の$\HH^2(\mathcal E)$への制限は零となる。
+定理\ref{thm:root-admissible}の証明のgraph両側加群上の作用の比較により、
+この制限が$V(A)$に作用する射は$V(m_A)$である。
+\end{proof}
+
+\begin{theorem}[指標を忘れた旧加群の実現]\label{thm:meridian-image}
+$V(\mathcal P)$の本質像を充満部分圏$\mathcal B$として取ると、
+これは三角部分圏であり、任意の対象はその対象の直和因子である。
+特に任意の$\alpha,k$について
+\[
+ F_{\alpha,k}=
+ \bigoplus_{j=0}^{d-1}
+   \mathcal O_{E_{J_j}}(D_j^{0\alpha})\otimes H^k|_{E_{J_j}}
+                 \ \in\ \mathcal B .
+\]
+ここで$J_j$は系\ref{cor:root-sphere-test}と同じで、空集合の項は零とする。
+\end{theorem}
+\begin{proof}
+$P_1,P_2\in\mathcal P$に対する$V(P_1)\to V(P_2)$を
+$P_1\leftarrow L\to P_2$で表す。左の射のconeを$E$とする。
+$V(E)=0$である。$P_1$の自己射は有界なので$m_{P_1}^r=0$となる
+$r>0$を取れる。自然性から$P_1\to E$は
+$E'=\operatorname{fib}(m_E^r:E\to E[2r])$を経由する。
+定理\ref{thm:meridian-period}と八面体公理により$E'\in\mathcal P$であり、
+$V(E')=0$でもある。従って$L'=\operatorname{fib}(P_1\to E')$は
+$\mathcal P$に属し、$L'\to L$で屋根を引き戻すと同じ射を与える。
+$L'\to P_2$のconeの像が求めるconeである。
+
+任意の対象$M$はある$V(A)$の直和因子である。
+$V(\operatorname{fib}(m_A))\simeq V(A)\oplus V(A)[1]$により
+$\mathcal B$は稠密である。特に$M\oplus M[1]\in\mathcal B$である。
+実際、$M\oplus N\in\mathcal B$上の$0\oplus1_N$のconeを取ればよい。
+また三角$L\to M\to N$と$M\in\mathcal B$に対し、
+$L\oplus L[1]\to M$を第二成分で零としてconeを取れば
+$N\oplus L[2]\in\mathcal B$を得る。これに$L\oplus L[1]$を加え、
+$L[1]\oplus L[2]$を直和因子の包含のconeで消すと、
+$L\oplus N\in\mathcal B$となる。この操作は任意の共通の直和項を残してもよい。
+
+$L_j=\mathcal O_{\Y_H}(D_j^{0\alpha})\otimes H^k$とする。
+式\eqref{eq:root-push}の床関数により
+\[
+   tL_{d-1}\subset L_0\subset L_1\subset\cdots\subset L_{d-1}
+\]
+の各商は順に$F_{\alpha,k}$の各項である。全商は旧perfect対象
+$L_{d-1}|_{Y_H}$であり$\mathcal B$に属する。従って上の三角の
+操作を繰り返して全商を随伴次数付き対象に替えられる。
+\end{proof}
+
+\subsection{被覆上での重みの指定}\label{subsec:meridian-weight}
+定理\ref{thm:meridian-image}では全商のフィルトレーションを分けた。
+各商の重みを一つずつ動かすには、旧wrapped圏で直和因子を外す必要がある。
+
+\input{sections/compact-meridian-basis}
+
+\begin{theorem}[各重みを指定した固有対象]\label{thm:meridian-weight}
+定理\ref{thm:meridian-image}の$F_{\alpha,k}$の第$j$項に重み$j$を付ける。
+このとき巡回被覆による線型化を備えた$P_{\alpha,k}\in\mathcal P$で
+$V(P_{\alpha,k})\simeq F_{\alpha,k}$を同変な同型として満たすものが存在する。
+\end{theorem}
+\begin{proof}
+\paragraph{被覆と商.}
+命題\ref{prop:proper-cover}の被覆を使う。弦の持ち上げの終点のずれを
+$\Z/d$の重みとし、各臨界cocoreに一枚ずつシートを選ぶ。
+旧compact球面には内側の共通のシートを使う。これで
+$\boldsymbol\mu_d$が重みに応じてスカラーで作用する。
+実際、任意の入力数の円板で角ごとのシート変更は出力の変更に加算される。
+被覆上の各持ち上げは下で線型化に各指標を掛けた対象に対応する。
+それらの射は下の不変な射に、全ての演算込みで同定される。
+円板の持ち上げの一意性と向きには命題\ref{prop:proper-cover}の
+積の降下と同じ議論を使う。従って被覆のwrapped圏の分裂閉包は
+下の同変圏に同値である。上では持ち上げたcocoreが生成し、
+下の同変圏では忘却後の対象に正則表現による誘導を施すと元の対象が
+直和因子になるからである。ここで有限群の平均と正則表現の分解を使った。
+同変対象の固有性は忘却後の固有性と同値である。
+実際、下の射の全重みは始点の全ての指標倍からの不変な射の直和である。
+
+内側では被覆は自明である。実際、定義切断と$\sigma^d$との比は
+一の近傍にあり、共通の対数を取れる。被覆上の内側の$d$個のコピーへの
+同時制限を$V_G$と書く。命題\ref{prop:meridian-restriction}の議論を
+持ち上げれば、これは$V$を重み別に取った関手である。
+行き先は$D^b_{\mathrm{coh}}(Y_H)$の$d$個の直和である。
+さらに$V_G$は直和因子を取る前からこの行き先を尽くす。
+実際、\cite[Proposition~11.2]{GPSsector}はtwisted complexの段階で商を与え、
+各コピーでは補題\ref{lem:meridian-basis}によりその段階で既に全対象が得られる。
+
+\paragraph{一段ずつの変更.}
+$m$の重みは$1$または$-1$である。
+実際、巻数一の閉弦類にはmeridianの自由ホモトピー類の代表を使える。
+closed--openの円板で内部の端を一周したときのシートのずれは一であり、
+他の端の出力と入力のずれの差に符号を除いて一致する。
+従ってある基本指標$\xi$に対し、$m$は同変な射
+$A\to A[2]\otimes\xi$を与える。ここでは重みを打ち消す側を$\xi$とした。
+射の同変性はコホモロジーで十分であり、平均により代表を取れる。
+この射のfiberは忘却後に固有で、その像は
+\[
+       V_G(A)\oplus (V_G(A)\otimes\xi)[1]
+\]
+である。実際、忘却後に射が零であることは
+命題\ref{prop:meridian-restriction}による。
+
+固有対象の$V_G$による本質像を$\mathcal B_G$とする。
+これは再び三角部分圏である。定理\ref{thm:meridian-image}の屋根の証明で
+$m^r$を$m^{dr}$にすると指標の変化がなく、$V_G$の核内で全く同じ分解ができる。
+各$M$が$V_G(A)$となるため$M\oplus (M\otimes\xi)[1]\in\mathcal B_G$であり、
+従って$\mathcal B_G$は稠密である。旧perfect対象には任意の一定の重みを
+付けられる。先のフィルトレーションの三角を使うと、まず全項の重みを零にした
+$F_{\alpha,k}$が$\mathcal B_G$に属する。
+
+最後に$M\oplus T\in\mathcal B_G$なら、$M$で恒等、他で零の射
+\[
+     M\oplus T\longrightarrow M\oplus(M\otimes\xi)[1]
+\]
+のfiberを取れる。これで$(M\otimes\xi)\oplus T\in\mathcal B_G$となる。
+各項にこの操作を繰り返せば全ての重みを指定できる。
+\end{proof}
+
+この実現で得た対象はwrapped圏で右properである。ここから
+compact exact球面による構成、自己射および異なる対象間の射の同定はまだ従わない。
+
+\subsection{一つの持ち上げの低次数と球面性}
+$d=2$とし、$I$を二元集合とする。
+$P=JH^k$、$M=H^k|_{E_{I^c}}$、$N=H^k(E_I)|_{E_I}$と書く。
+$\xi$は非自明な指標である。
+定理\ref{thm:meridian-weight}の証明から、$V_G(L)=M$を重み零で
+満たす同変wrapped対象$L$を取れる。この持ち上げは一意とは限らない。
+\[
+  C=\operatorname{fib}(m_L:L\longrightarrow L[2]\otimes\xi),\qquad
+  K=\operatorname{fib}(f:P\longrightarrow C)
+\]
+と置く。$V_G(C)=M\oplus (M\otimes\xi)[1]$の第一成分へ標準商、
+第二成分へ零を与える射を$f$に取る。これは$V$の定義で持ち上がる。
+
+\begin{proposition}[二次切断で球面性を与える必要十分条件]\label{prop:meridian-low}
+$K$は右properであり、$V_G(K)\simeq N\oplus(M\otimes\xi)$である。
+従って$K\otimes\xi$が指定の旧加群を持つ。
+線型化を忘れた$E^r=\Hom^r_{\mathcal W}(L,L)$について、
+$K$の自己射が$H^*(S^3;\C)$と同型となることと、次の条件は同値である。
+\begin{equation}\label{eq:meridian-low}
+  E^{<0}=0,\qquad E^0=\C\,1,\qquad E^1=0,\qquad
+  \C\xrightarrow{\ 1\mapsto m_L\ } E^2\ \text{が同型}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+定理\ref{thm:meridian-period}と$P$の固有性から$K$も固有である。
+$H^k|_{Y_H}\to M$の核は$H^k(-E_{I^c})|_{E_I}\simeq N$であり、
+第二成分では零射のfiberを取るので旧加群の表示を得る。以下では重みを忘れる。
+
+$B=C[-1]=\operatorname{Cone}(m_L:L[-2]\to L)$、
+$T^r=\Hom^r(L,B)$、$D^r=\Hom^r(B,B)=\Hom^r(C,C)$とする。
+三角から二つの完全列
+\[
+ \begin{aligned}
+ E^{r-2}&\xrightarrow{m} E^r\longrightarrow T^r
+                 \longrightarrow E^{r-1}\xrightarrow{m} E^{r+1},\\
+ T^{r-1}&\xrightarrow{m}T^{r+1}\longrightarrow D^r
+                  \longrightarrow T^r\xrightarrow{m}T^{r+2}
+ \end{aligned}
+\]
+がある。第二列の$m$は前合成を表す。
+
+また$\Hom^*(P,C)$は次数$-1,0$に一次元ずつであり、
+零次は$f$で生成される。実際、$R\Gamma(\mathcal O_{E_{I^c}})=\C$である。
+これは旧全空間で$\mathcal O(-E_{I^c})\to\mathcal O$のconeを取り、
+定理\ref{thm:chain-comparison}の両端の次数零と三での合成を使えば分かる。
+具体的に次数零の写像は旧変数倍、三次の写像は同型である。
+$P$の自己射は零次と三次に一次元ずつなので、
+$\Hom^*(P,K)$も同じ次元となる。三次元双対性から
+$\Hom^{\le2}(C,P)=0$であり、$r\le2$で$\Hom^r(C,K)=D^{r-1}$となる。
+従って$r\le1$で次が完全である。
+\[
+ D^{r-1}\longrightarrow\Hom^r(P,K)\longrightarrow\Hom^r(K,K)
+       \longrightarrow D^r\longrightarrow\Hom^{r+1}(P,K).
+\]
+
+ここで$D^{-1}\to\Hom^0(P,K)=\Hom^{-1}(P,C)$は$f$との合成であり全射である。
+実際、$L[1]\to C\to L$を用いた
+$C\to L\to C[-1]$と$f$の合成を$V$で見ると、
+$M$からもう一つの$M$への恒等射に標準商を合成している。
+よって双対性も使えば、求める球面性は
+\[
+      D^{<-1}=0,\quad \dim D^{-1}=\dim D^0=1,\quad D^1=0
+\]
+と同値である。
+
+$E^*$は命題\ref{prop:proper-cover}により下に有界である。
+最小の非零次数を$n$とすれば、二つの完全列から
+$T^*$の最小次数は$n$、$D^*$の最小次数は$n-1$で、
+$E^n=T^n=D^{n-1}$である。従って必要条件は$n=0$かつ$E^0=\C$である。
+このもとで$T^0\to T^2$は零となる。実際、$T^0$は$L\to B$で生成され、
+$m_L$との合成が零になる。従って$\dim D^0=1+\dim T^1$である。
+$T^1=0$のとき$D^1=T^2$である。第一列より$T^1=T^2=0$は
+$E^1=0$かつ$m:E^0\to E^2$が同型であることと同値なので証明を終える。
+\end{proof}
+
+\begin{example}[鏡側での持ち上げの選択]\label{ex:meridian-low}
+$i:Y_2\hookrightarrow\Y_2$とし、
+$T=\sum_{v_I=0}D_v$の構造層を$Y_2$上の層と見て
+$L=\mathcal O_T\otimes\pi^*H^k$を取る。
+鏡側では$m$に$\kappa$を用いる。
+$\mathcal O(-T)=\mathcal L_{I,1}(-Y_2)$なので、
+定理\ref{thm:root-tilting}より$\pi$によるこの線束の高次直像は消える。
+$\pi_*\mathcal O_{\Y_2}=\mathcal O_{\Y_H}\oplus s\mathcal O_{\Y_H}$の中で
+$\mathcal O(-T)$の直像は$\mathcal O(-E_{I^c})\oplus s\mathcal O$である。
+実際、$s$の項は常に$T$で消え、不変項には$E_{I^c}$上での消滅が必要十分である。
+従って$L$の旧中心への直像は重み零の$M$である。
+$\operatorname{fib}(\kappa_L)=Li^*i_*L$であり、全空間での商射を
+導来制限して$f$とすると、そのfiberは
+$\pi^*H^k(-T)|_{Y_2}$である。従って指標を忘れれば$K$はまさに
+$\mathcal L_{I,1}\otimes\pi^*H^k$の制限である。
+
+条件\eqref{eq:meridian-low}も直接分かる。
+$R\Hom_{\Y_2}(i_*L,i_*L)$は
+$\mathcal O(-T)\to\mathcal O$のconeの自己射で、
+定理\ref{thm:chain-comparison}の隣接二対象の積から
+次数零と四に一次元ずつである。実際、補正に使う
+定理\ref{thm:replace-one}の証明のconeの計算で、$u$を$s$に替えればよい。
+従って$Li^*i_*L\to L\to L[2]$の完全列から条件を得る。
+ここでは鏡側だけで計算しており、補空間での$L$の選択には使っていない。
+\end{example}

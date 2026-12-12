@@ -1,0 +1,289 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-12 / v0.35
+\subsection{特異圏のEuler対と共通の始点を持つ枝の上限}
+\label{subsec:tube-orthogonal}
+
+定理\ref{thm:sphere-tree}の十枝の木では、超平面を横切る十個の二球面が
+互いに素である。これを旧中心での線束の差に対する直交条件に移す。
+最初に、式\eqref{eq:tube-length}の対を中心の圏だけで記述する。
+
+\begin{lemma}[特異圏の射の極限]\label{lem:tube-singular-colimit}
+$d\ge1$で$Y=Y_d,\ i=i_d:Y\hookrightarrow\Y_d$とし、
+$\Dsg(Y)=D^b_{\mathrm{coh}}(Y)/\Perf(Y)$を冪等完備化前のVerdier商とする。
+$\kappa$をこの族の対角の二拡大の類とする。
+$F,G\in D^b_{\mathrm{coh}}(Y)$と$j\in\Z$に対し、自然に
+\begin{equation}\label{eq:tube-singular-colimit}
+ \varinjlim_{n\ge0}\Ext^{j+2n}_Y(F,G)
+           \xrightarrow{\ \sim\ }\Hom_{\Dsg(Y)}(F,G[j])
+\end{equation}
+となる。遷移写像は$F[-2n-2]\to F[-2n]$を与える$\kappa_F$との前合成であり、
+十分大きな$n$から同型である。
+\end{lemma}
+
+\begin{proof}
+定理\ref{thm:root-admissible}の証明の三角
+\[
+       F[1]\longrightarrow Li^*i_*F\longrightarrow F
+                         \xrightarrow{\kappa_F} F[2]
+\]
+で、中項は全空間の正則性によりperfectである。
+従って$\kappa_F$の冪$p_n:F[-2n]\to F$のconeは八面体公理によりperfectであり、
+商で$p_n$は可逆となる。左辺の元$f:F[-2n]\to G[j]$を
+$fp_n^{-1}$に送る。三角に$R\Hom_Y(-,G)$を適用すれば、中項からの射が
+有界なので遷移写像はやがて同型である。
+
+一方、任意のperfect対象$P$に対し$R\Hom_Y(F,P)$も有界である。
+実際、$Y$はGorensteinなので$R\mathcal H om_Y(F,\mathcal O_Y)$は
+有界連接であり、これに$P$を掛けて導来大域切断を取ればよい。
+従って商での射を$F\leftarrow L\to G[j]$と表し、
+左の矢のconeを$P$とすれば、$n$が大きいと$\Hom_Y(F[-2n],P)=0$である。
+よって$p_n$は$L$を経由し、全射性を得る。
+また$f$が商で零なら、coneがperfectなある射$L'\to F[-2n]$との
+前合成で既に零になる。この射にも同じ議論を使えば
+$m\gg n$で$F[-2m]\to F[-2n]$との前合成が零となる。従って単射でもある。
+\end{proof}
+
+\begin{proposition}[支持付きの類と特異圏の数値群]\label{prop:tube-singular-euler}
+$Z_{d,\Z}^{\mathrm{supp}}$を式\eqref{eq:tube-length}の
+$z_d(P)$全体のなす加法群とする。全射
+\[
+  \sigma_d:K_0(\Dsg(Y_d))\longrightarrow Z_{d,\Z}^{\mathrm{supp}},
+       \qquad [F]\longmapsto\operatorname{ch}(Li_d^*i_{d*}F)
+\]
+があり、$Y=Y_d$に対し
+\begin{equation}\label{eq:tube-singular-euler}
+ \begin{aligned}
+ b_d(\sigma_d[F],\sigma_d[G])
+   &=\chi_{\mathrm{sg}}(F,G)\\
+   &:=\dim_\C\Hom_{\Dsg(Y)}(F,G)
+                     -\dim_\C\Hom_{\Dsg(Y)}(F,G[1])
+ \end{aligned}
+\end{equation}
+となる。特に$d=1$では、$\chi_{\mathrm{sg}}$の根基で割った整数群は
+$\sigma_1$を通じて$Z_{1,\Z}^{\mathrm{supp}}$と等長同型である。
+\end{proposition}
+
+\begin{proof}
+$i=i_d$とする。$F$がperfectなら前補題の三角は全てperfect対象の間にあり、
+$[Li^*i_*F]=0$が$K_0(\Perf(Y))$で成立する。
+従ってVerdier商の$K_0$上に写像が定まる。
+中心に台を持つperfect複体の各コホモロジー層を$s$の冪によって濾過すれば、
+各商は中心の連接層の直像である。全空間は正則なのでこれらも全空間上で
+perfectであり、加法性から全射性が従う。
+
+$a_j=\dim_\C\Ext_Y^j(F,G)$と書く。$R\Hom_Y(Li^*i_*F,G)$は
+$R\Hom_{\Y_d}(i_*F,i_*G)$に等しく、そのコホモロジーは$s$倍で零となる。
+従って長さは$\C$上の次元である。前補題の三角からこの複体は
+\[
+    R\Hom_Y(F,G)[-2]\xrightarrow{\ \kappa_F^*\ }R\Hom_Y(F,G)
+\]
+のconeである。次数$2n+1$まで長完全列の交代和を取ると、
+$n$が十分大きければ次の次数での$\kappa_F^*$は単射であるから、
+そのEuler数は
+\[
+     \sum_{j\le2n+1}(-1)^j(a_j-a_{j-2})=a_{2n}-a_{2n+1}
+\]
+となる。補題\ref{lem:tube-singular-colimit}よりこれが右辺の二周期のEuler数である。
+$d=1$では定理\ref{thm:tube-hyperplane}から$b_1$が非退化なので
+$\ker\sigma_1$はちょうど根基である。系\ref{cor:tube-integral}と合わせれば、
+数値群は超平面上の原始整数格子に負の交叉形式を入れたものとなる。
+\end{proof}
+
+\paragraph{旧同値の取り替え.}
+$\Perf(Y_H)$の任意の$\C$線型な増強自己同値$\Psi$に対し、
+式\eqref{eq:tube-singular-euler}は次の意味で不変である。
+$\Psi$は加群に作用し、各perfect対象からの射が全次数で有限次元となる
+加群を保つ。これらは$D^b_{\mathrm{coh}}(Y_H)$の対象に一致する。
+実際、系\ref{cor:root-central-eight}の証明と同じく、射影空間への直像に
+対角解像を使えば、全ての捻りの導来大域切断の有界有限性から有界連接性が従う。
+従って$\Psi$は有界連接圏の自己同値$\widetilde\Psi$を与え、
+さらに特異圏にも作用する。
+
+定理\ref{thm:subdivision-hh}より$\HH^2(\Perf(Y_H))$は一次元である。
+従って$\Psi$は$\kappa$をその非零スカラー倍に送る。
+Hochschild類の加群への作用は、対角両側加群の射との導来テンソル積なので、
+この自己同値による移送と可換である。
+補題\ref{lem:tube-singular-colimit}の三角で
+$Li^*i_*F\simeq\operatorname{Cone}(\kappa_F)[-1]$を使うと、
+\begin{equation}\label{eq:tube-endpoint-equivariance}
+   \operatorname{ch}\big(\Psi(Li^*i_*F)\big)
+                          =\sigma_1[\widetilde\Psi F] .
+\end{equation}
+ここで$i=i_1$である。従ってこの形の二つのperfect対象のChern指標の対は、
+双方に$\Psi$を施しても変わらない。
+自己同値の全空間への延長は使っていない。
+
+\paragraph{線束の差.}
+旧成分の番号を補題\ref{lem:endpoint-ext-bound}の通りに取る。
+$[5]=\{1,\ldots,5\}$と書く。空でない真部分集合$I\subset[5]$に対し
+\[
+     D_I=\mathcal O_{\Y_H}(E_I)|_{Y_H},\qquad
+     F_I=\mathcal O_{E_I}(E_I),\qquad v_I=\operatorname{ch}(D_I)-1
+\]
+と置き、$F_I$は旧中心への直像ともみなす。
+全空間上の因子完全列から
+\[
+             v_I=\sigma_1[F_I],\qquad
+             [F_I]=-[\mathcal O_{E_{I^c}}]\quad\text{in }K_0(\Dsg(Y_H)).
+\]
+第二式は$\mathcal O_{Y_H}\to\mathcal O_{E_{I^c}}$の核が
+$\mathcal O_{E_I}(-E_{I^c})\simeq F_I$であることによる。
+ここで$D_I$自体はperfectなので特異圏では零である。
+$K_0(\Perf(Y_H))$の差$[D_I]-[\mathcal O_{Y_H}]$は、
+$F_I$を一旦全空間へ押し出して中心に導来制限した類である。
+
+\begin{lemma}[二つの終点の対称形式]\label{lem:tube-endpoint-pairing}
+$B=I\setminus J,\ C=J\setminus I$とする。交叉数を旧全空間で取ると
+\begin{equation}\label{eq:tube-endpoint-pairing}
+ b_1(v_I,v_J)=
+ \begin{cases}
+  2 & I=J,\\
+  1 & I\subsetneq J\text{ または }J\subsetneq I,\\
+  \tfrac12 E_B^2 E_C^2-1-\mathbf1_{\{B\cup C=[5]\}} & B,C\ne\varnothing .
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+どの空でない真部分集合$L$についても
+$R\Gamma(E_L,\mathcal O)=\C$であり、随伴公式から
+$\omega_{E_L}=\mathcal O_{E_L}(E_L)$である。
+$i_*F_I$を二つの線束で解像し、$E_J$上でSerre双対性を使うと
+\[
+ \begin{aligned}
+  b_1(v_I,v_J)
+    &=\chi(E_J,\omega_{E_J}(-E_I))-\chi(E_J,\omega_{E_J})\\
+    &=1-\chi(E_J,\mathcal O_{E_J}(E_I)).
+ \end{aligned}
+\]
+$I=J$では$\chi(\omega_{E_I})=-1$である。
+$I\subsetneq J$では完全列
+\[
+    0\to\mathcal O_{E_{J\setminus I}}\to
+        \mathcal O_{E_J}(E_I)\to\omega_{E_I}\to0
+\]
+から右辺の最後のEuler数は$1-1=0$である。逆の包含では対称性を使う。
+
+$B,C$がともに空でないとし、$W=I\cap J$と置く。
+$W$が空でなければ完全列
+\[
+    0\to\mathcal O_{E_C}(E_B)\to
+         \mathcal O_{E_J}(E_I)\to\omega_{E_W}(E_B)\to0
+\]
+がある。最後の項のEuler数は$-\chi(E_W,\mathcal O_{E_W}(-E_B))=0$である。
+実際、$\mathcal O_{E_I}\to\mathcal O_{E_B}$は構造層のコホモロジーで
+同型を誘導し、その核が$\mathcal O_{E_W}(-E_B)$である。
+従って$W$が空の場合も含めて
+$\chi(E_J,\mathcal O_{E_J}(E_I))=P(1)$、
+$P(m)=\chi(E_C,\mathcal O_{E_C}(mE_B))$となる。
+
+補題\ref{lem:endpoint-ext-bound}のRiemann--Roch計算により
+$P(1)+P(-1)-2P(0)=-E_B^2E_C^2/2$である。
+この二次係数の計算には$B\cup C$が真部分集合という条件は要らない。
+$P(0)=1$であり、$B\cup C\ne[5]$なら同補題と同じ完全列で$P(-1)=0$である。
+一方、$B\cup C=[5]$なら$\mathcal O_{E_C}(-E_B)=\omega_{E_C}$だから
+$P(-1)=-1$となる。これが最後の補正を与える。
+\end{proof}
+
+\begin{theorem}[共通の始点から同時に対応できる旧終点の上限]
+\label{thm:tube-orthogonal}
+定理\ref{thm:sphere-tree}の旧超平面$H_*$に対する球面を
+$A=A(t_*),\ B_j=B_j(t_*)$と書く。
+任意の一つの$\C$線型な増強同値
+\[
+      J:\Perf(Y_H)\xrightarrow{\ \sim\ }D^\pi\F_{\mathrm{ex}}(X\setminus H_*)
+\]
+が$\mathcal O_{Y_H}$を$A$に送り、いくつかの枝について$D_{I_j}$を
+$B_j$に送るとする。各$I_j$は任意の空でない真部分集合でよい。
+このときその枝の数は高々四である。共通の線束で全対象を捻っても同じである。
+二元集合に限ると、四枝が対応するためには添字は$15,25,35,45$に限られる。
+\end{theorem}
+
+\begin{proof}
+\paragraph{互いに素な二球面.}
+同定理の実球面の上で、グラフを与える関数を
+$h+2\tau g_j$（$0\le\tau\le1$）とし、係数$t_*$を十分小さく取る。
+この軌跡を$H_*=(w=0)$と交わらせる。
+$\operatorname{Re} w=0$の部分は、各$Q_k$の襟で
+$[0,1]\times Q_k$の上のグラフとなる。そこで$t_*^{-1}\operatorname{Im}w$は
+\[
+       -1+2\tau\langle\nabla f,\nabla g_j\rangle|_{Q_k}
+\]
+に$C^1$で近い。$k\ne j$なら内積の絶対値が$1/100$未満であり、
+$k=j$なら一である。従って交叉は横断的で、$Q_j$の上の一枚だけである。
+その$H_*$内での像は$Q_j$に十分近く、同じホモロジー類を符号を除き与える。
+実際、小さな管状近傍で$Q_j$への射影が恒等に近い。
+軌跡から交叉の管状近傍を除けば、定理\ref{thm:tube-hyperplane}の証明と同じく
+\[
+      [B_j]-[A]=\partial_{H_*}\delta_j,\qquad
+      (\delta_j,\delta_k)_{H_*}=-2\,\mathbf1_{\{j=k\}} .
+\]
+ここで$\delta_j$は$Q_j$の双対類に適切な符号を付けたものである。
+各$Q_j$は実部のLagrange二球面で、実球面内の球を境界付けるので原始部分にある。
+異なる$Q_j$は互いに素である。一般位置への微小移動でもこれらの類は変わらない。
+
+$\Psi=J_H^{-1}J$とする。各$j$で
+$\operatorname{ch}(\Psi(D_{I_j}))-\operatorname{ch}(\Psi(\mathcal O_{Y_H}))$
+は式\eqref{eq:tube-endpoint-equivariance}により
+$\sigma_1[\widetilde\Psi F_{I_j}]$である。
+定理\ref{thm:tube-hyperplane}で$\Phi_H$を施すと、
+これは上の$[B_j]-[A]$に移る。
+式\eqref{eq:tube-singular-euler}の右辺は特異圏の同値で不変だから、
+\[
+             b_1(v_{I_j},v_{I_k})=2\,\mathbf1_{\{j=k\}}
+\]
+が必要である。共通の線束による捻りは$J$に吸収できる。
+
+\paragraph{直交する部分集合の上限.}
+相異なる二つの添字集合$I,J$が直交するなら、
+補題\ref{lem:tube-endpoint-pairing}からどちらも他方を含まない。
+$B=I\setminus J,\ C=J\setminus I$を必要なら交換して$|B|\le|C|$とする。
+五つの成分の番号を固定したまま、空でない互いに素な二集合の
+順序を除く全90組について次の表を得る。
+\[
+\begin{array}{c|c|r|l}
+ 5\in B\cup C & (|B|,|C|)&\text{組数}& E_B^2E_C^2\text{ の値}\\ \hline
+ \text{否}&(1,1)&6&2\\
+          &(1,2)&12&2,4\\
+          &(1,3)&4&0,2,4\\
+          &(2,2)&3&4,6,10\\ \hline
+ \text{是}&(1,1)&4&-4\\
+          &(1,2)&18&-6,-4\\
+          &(1,3)&16&-10,-8,-6,-4\\
+          &(1,4)&5&-16,-10,-8,-4\\
+          &(2,2)&12&-8,-6,-4\\
+          &(2,3)&10&-8,-6,-4,-2,0,2
+\end{array}
+\]
+計算は補題\ref{lem:endpoint-ext-bound}と同じ整数漸化式による。
+$5$を含む方は反対符号の補集合の和に替え、平方なので符号を落とす。
+展開した各四重積で、重複するrayを一つ減らしてその座標の主因子関係を使えば、
+支持のray数が増え、異なる四本の錐の有無に帰着する。
+同梱の\texttt{verification/verify\_tube\_orthogonal.py}ではこの表の全行と、
+30個の添字集合の間の435対について式\eqref{eq:tube-endpoint-pairing}から
+得られる直交関係を検算する。
+
+表の下半分では$B\cup C\ne[5]$なら交叉数が負であり、
+$B\cup C=[5]$でも四にはならない。従って直交する族では$5$を含むかどうかが
+全て同一である。$5$を無視して四元集合の部分集合の族としてよい。
+この族は包含関係のない反鎖である。空集合または全体を含めば一つしか取れない。
+一元集合を含むとき、他の集合は残る三元集合の反鎖なので高々三つである。
+実際、三元集合の全順序六通りのうち各部分集合が先頭に現れるものは
+少なくとも二通りで、反鎖の異なる元が同じ順序の先頭に現れることはない。
+三元の部分集合を含むときも、全ての補集合を取って反鎖の個数を評価できる。
+残る場合は全て二元集合であり、表の上半分の$(2,2)$の行から
+互いに素な二元集合を同時には使えない。
+相補的な三組から一つずつで高々三つである。
+これで上限四が従う。もとの添字を二元集合に限れば、
+四つ取れるのは全て$5$を含む場合だけであり、
+この四つは実際に式\eqref{eq:tube-endpoint-pairing}では互いに直交する。
+\end{proof}
+
+この上限は一つの同値で同時に指定する旧終点に対するものであり、
+四つの同時実現も一つの枝の実現も証明していない。
+二次の中間線束の代表を相補集合に取り替える自由を許しても、
+旧始点と旧終点をこの形で対応させる限り同じ上限がある。
+特に始点の零指標とこの四枝までの中間指標だけでは、
+系\ref{cor:root-cover}で一つの四重点に必要な八指標に届かない。
+中間対象だけを指定する場合や、枝を個別に移送して二球面の直交が失われる場合は
+この議論の範囲外である。
