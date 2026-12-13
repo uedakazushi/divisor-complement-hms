@@ -1,0 +1,90 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-13 / v0.44
+\subsection{共通の始点を使った二つの余錐の直交}
+\label{subsec:window-pair}
+
+高さ零で指標$I$に対応する補正前の球面を$K_I$とし、
+$Y=Y_H$、$P=J_{\mathrm{old}}\mathcal O_Y$、
+$M_I=\mathcal O_{E_{I^c}}$、$N_I=\mathcal O_{E_I}(E_I)$とする。
+ここでは
+\[
+        UK_I=M_I\oplus N_I,\qquad
+        0\longrightarrow N_I\longrightarrow\mathcal O_Y
+                 \longrightarrow M_I\longrightarrow0
+\]
+を有界連接圏と層の圏で使う。$U$は旧制限である。
+式\eqref{eq:outer-two-restrictions}で包含と商をそれぞれ
+$p_I:K_I\to P$、$q_I:P\to K_I$に持ち上げ、
+$C_I=\operatorname{Cone}(p_I)$と置く。線型化は忘れる。
+
+\begin{proposition}[高さ零の直交判定]\label{prop:window-pair}
+定理\ref{thm:window-sphere}で得る上記の球面の相異なる二指標$I,J$について、
+次の三条件は同値である。
+\begin{enumerate}
+\item 両向きで式\eqref{eq:chow-zero}が成立する。
+\item $\sum_r\dim HF^r(K_I,K_J)=2$である。
+\item $\Hom^*(C_I,C_J)=0$である。
+\end{enumerate}
+さらに$I,J$がともに$5$を含まないとき、定理\ref{thm:lift-geometric}の
+外側の完成円板を同じ移送で運んだものを$L_I,L_J$とすると、
+これらは次の二条件のそれぞれとも同値である。
+\begin{enumerate}[start=4]
+\item $HW^*(L_I,L_J)=0$である。
+\item 両向きで$HW^r(L_I,L_J)=0$（$r\le2$）である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\paragraph{次数零の積.}
+$R\Gamma(M_I)=\C$、$R\Gamma(N_I)=\C[-3]$である。
+実際、空でない真部分和の構造層とその双対化層の計算を使う。
+従って$P$から$K_I$への射と逆向きの射は次数零と三に各一次元である。
+ここでは式\eqref{eq:outer-two-restrictions}と三次元双対性を用いた。
+$q_J p_I$の旧制限は$N_I\to\mathcal O_Y\to M_J$である。
+$I\setminus J$の一成分の一般点で非零なので、
+$q_J p_I$は零次の非零な射である。逆向きにも同様であり、
+双対性により三次の射も非零である。これで第一条件と第二条件が同値になる。
+一方$p_I q_I=0$である。旧制限で零となり、$P$は旧対象だからである。
+
+\paragraph{余錐への射.}
+三角$K_J\to P\to C_J$に$P$からの射を取る。
+$p_J$による後合成は零次で零、三次では同型である。
+後者は双対が単位元を$p_J$に送るためである。従って
+$\Hom^*(P,C_J)$は次数$-1,0$に各一次元だけであり、
+基底はそれぞれ境界で$q_J$に移る元と$P\to C_J$である。
+第三条件は、全ての$r$で
+\[
+   \Hom^r(P,C_J)\xrightarrow{\,(-)p_I\,}\Hom^r(K_I,C_J)
+\]
+が同型となることに同値である。
+
+第二条件の下で$\Hom^*(K_I,K_J)\to\Hom^*(K_I,P)$は
+零次で零、三次で同型となる。実際、零次は$p_J q_J p_I=0$、
+三次は双対が$q_I$を$q_I p_J\ne0$に送ることによる。
+従って$\Hom^*(K_I,C_J)$も次数$-1,0$に各一次元であり、
+上の比較は境界での$q_J p_I$と零次の$p_I$により両次数で同型である。
+逆に第三条件の下で$\Hom^0(K_I,P)\to\Hom^0(K_I,C_J)$は同型となる。
+$K_I$から三角$K_J\to P\to C_J$への射の完全列を読めば、
+$\Hom^*(K_I,K_J)$は零次と三次に各一次元だけである。
+
+\paragraph{完成円板.}
+$5\notin I$では一列の始点が$P$であり、
+定理\ref{thm:lift-geometric}の三角の最初の射は非零定数倍を除いて
+$p_I$である。従って$C_I\simeq C_{L_I}$であり、$J$についても同様である。
+式\eqref{eq:lift-double}を使う。
+第三条件は全ての$T^r$の消滅と同値であり、
+これは$m:HW^r(L_I,L_J)\to HW^{r+2}(L_I,L_J)$が
+全ての次数で同型となることに同値である。
+命題\ref{prop:proper-cover}の下からの有界性により第四条件を得る。
+逆は明らかである。第三条件は固有対象の三次元双対性で左右対称なので、
+第四条件から第五条件も従う。
+第五条件なら両向きで$T^{\le2}=0$、従って両向きで
+$\Hom^{\le1}(C_I,C_J)=0$となり、同じ双対性で第三条件を得る。
+\end{proof}
+
+特に$12,34$で式\eqref{eq:chow-zero}を調べるには、
+二つの球面対象間の総次元の上界二を示すか、完成円板間の直交を示せばよい。
+式\eqref{eq:chow-short}の下で式\eqref{eq:chow-zero}を全指標対について示せば、
+系\ref{cor:chow-disk}と命題\ref{prop:chow-table}から
+円板から三項複体への射についての二次十三次元という結論が従う。
+円板どうしの直交と、円板から三項複体への射の消滅は別の条件である。
+ここでは直交を満たす二次切断への持ち上げの存在は示していない。

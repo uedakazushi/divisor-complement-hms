@@ -1,0 +1,103 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-13 / v0.44
+\subsection{内部四点の窓と高さ零の十球面}
+\label{subsec:window-sphere}
+
+定理\ref{thm:point-ideals}の出発点で旧比較を固定する。
+従って商スタック上で終点$B$は$\mathcal O$、内側の円板の像$F_1$は
+自明指標の剰余体$K_0$であり、$F_0$は標準商$\mathcal O\to K_0$の核である。
+補題\ref{lem:star-fan}の全ての壁で窓$[0,m-1]$を使い、
+この比較を旧解消へ移す。
+
+\begin{lemma}[自明線束を保って次の固定点へ移す]\label{lem:window-point}
+補題\ref{lem:star-points}の第$j$壁の直前で、基準の窓で運んだ
+$i_*K_0$を$K_{j,0}$に移し、同時に全空間の$\mathcal O$を保つ
+基底線型な自己同値がある。その中心への制限は有界連接圏上で
+旧対のループにより実現される。
+\end{lemma}
+\begin{proof}
+元の商で指標捻り、全指標の剰余体での球面捻りとその逆を使い、
+各段ではここまでの基準の窓で共役した語を使う。
+定理\ref{thm:point-ideals}の証明によりこれらの語は中心上で実現される。
+語で得た対象での捻りにも共役を使える。
+
+$j=1$では恒等を使う。$j<4$で次の点の自明指標を戻すと、
+補題\ref{lem:star-points}の記号で
+\[
+ b=\lfloor(m-1)/s_j\rfloor,\qquad
+ \gamma=b\omega_{e_j},\qquad \alpha=b\eta,\qquad L=b+1
+\]
+として$Q_{b+1}$となる。実際、$\gamma$は次の点で自明で、
+壁の次数は$m-s_j$以上$m$未満である。同補題の拡大の最後の一段は
+\[
+ 0\to K_{j,0}\to Q_{b+1}\to Q_b\to0,\qquad
+ R\Hom(Q_b,K_{j,0})=\C[-1]
+\]
+であり非分裂だから、$T_{Q_b}(K_{j,0})\simeq Q_{b+1}$である。
+$Q_b$も同補題の帰納の途中で得た軌道の対象なのでこの捻りを使える。
+さらに$Q_b$の単項式の指標は$\eta,2\eta,\ldots,b\eta$で、
+$0<bs_j<m$より全て$\boldsymbol\mu_m$上で非自明である。
+従って$R\Hom(\mathcal O,Q_b)=0$であり、固有な台の双対性で
+$R\Hom(Q_b,\mathcal O)=0$でもある。よってこの捻りは$\mathcal O$を保つ。
+基準の窓も$\mathcal O$を保つので帰納が閉じる。
+\end{proof}
+
+\begin{theorem}[高さ零の旧制限を補正なしで指定する]\label{thm:window-sphere}
+$Y=Y_H$とする。一つの旧比較と一つの滑らかな二次切断のもとで、全ての二元集合$I\subset[5]$に
+対して移送した埋め込み型中間球面$K_{I,0}$に線型化を選び、
+\[
+ V_G(K_{I,0})\simeq
+       \mathcal O_{E_{I^c}}\oplus(\mathcal O_{E_I}(E_I)\otimes\xi)
+\]
+を旧中心$Y_H$の有界連接圏で同時に実現できる。
+重み零、一の順に並べた旧端点は$\mathcal O_Y,\mathcal O_Y(E_I)$に対応する。
+$5\notin I$では定理\ref{thm:lift-geometric}の完成円板の移送像も
+旧制限が$\mathcal O_{E_{I^c}}$となる。
+\end{theorem}
+\begin{proof}
+\paragraph{有界連接圏で使える窓の変更.}
+$x_0=1$での内部四点の各壁では、式\eqref{eq:star-window}の
+$T_{F_k}$は全空間で該当する指標の剰余体での捻りの積である。
+実際、固定部分が有限群の分類スタックなので補題\ref{lem:star-factor}の
+例外列が全体を生成する場合を使える。補題\ref{lem:star-points}により
+各剰余体は先の語の軌道に入る。基底線型構造についても
+補題\ref{lem:star-factor}の証明末尾の比較が有界連接圏で成り立つ。
+従って$\Phi_0^{-1}\Phi_k$は中心で旧移送により実現される。
+また式\eqref{eq:star-line-twist}で新例外因子の線束倍も実現される。
+その後の壁で既存の例外因子のCox指標線束を$L$、壁の次数を$h$とすれば
+\[
+       \Phi_0^{-1}(-\otimes L_+)\Phi_0
+               \simeq(\Phi_0^{-1}\Phi_h)(-\otimes L_-)
+\]
+である。面と辺の壁では$h=0$であり、他の四次元錐の内部の壁は
+全空間に影響しない。よって最終段階でも$E_1,\ldots,E_4$の各線束倍を使える。
+
+\paragraph{標準商を同時に運ぶ.}
+空でない$J\subseteq[4]$について、$j=\min J$の直前で
+補題\ref{lem:window-point}を使う。次に補題\ref{lem:star-sums}の証明の窓を使う。
+最初は$[0,m-1]$、後続の内部点では加える場合に同じ窓、
+加えない場合に$[-h,m-1-h]$で$0<h<m$である。
+従って全ての窓が次数零を含み、構造層を保つ。
+これで全空間上の組$(\mathcal O,i_*K_0)$が
+$(\mathcal O,i_*\mathcal O_{E_J})$に移る。
+窓の相違は上で実現した語に吸収でき、基準の旧比較は変えない。
+中心でも閉埋め込みへの直像との可換性から同じ層の同定を得る。
+元の商射は非零であり、$E_J$は連結被約かつ固有なので
+その像は標準商の非零定数倍である。従って移送後には
+\[
+ (A,B)=(\mathcal O_Y(-E_J),\mathcal O_Y),\qquad
+ (F_0,F_1)=(\mathcal O_{E_{J^c}}(-E_J),\mathcal O_{E_J})
+\]
+となる。ここで$A$の同定には系\ref{cor:thimble-cap}の全空間での
+標準商のfiberを使った。実際、出発時の$B$の持ち上げは自明線束で、
+剰余体への非零射は定数倍を除いて一意である。
+
+$5\notin I$なら$J=I$としてさらに$\mathcal O(E_I)$を掛ける。
+$5\in I$なら$J=I^c$とし、$-E_J\sim E_I$を使う。
+この場合には中間球面の線型化を$\xi$倍して二つの重みを交換する。
+式\eqref{eq:thimble-factor}の端点の順も$B,A$に替わる。
+補題\ref{lem:pair-loops}で各語を共通の二次切断を基点として持ち上げれば、
+式\eqref{eq:thimble-restriction}により主張を得る。
+外側の完成円板は移送前の重み零の側を追うため、
+その指定には線型化を交換しない六本だけを用いた。
+\end{proof}

@@ -1,6 +1,6 @@
 # divisor-complement-hms
 
-2026-12-13 / v0.43
+2026-12-13 / v0.44
 
 **最初に [研究方針：00_research_plan.md](00_research_plan.md) を読む。** 現在の目標、主張の確実性、優先する次の課題をそこにまとめる。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。本リポジトリのmainを、因子補空間HMSと圏論的復元に関する現行資料の正本とする。
 
@@ -45,6 +45,7 @@
 - **旧部分への制限による判定。** [定理29.9と系29.10](papers/sections/compact-deck-test.tex) で、補正前の球面と始点ごとに一つの旧perfect対象を使う判定と、全700組のFloer次数ごとの次元の必要条件を得た。条件を満たす移送の構成と実際の制限写像の計算は残る。
 - **重み別Euler数と三次差分。** [第30節](papers/sections/compact-shear-section.tex) では境界作用を保つループを用い、[高さ零の45組の交叉を消去](papers/sections/compact-shear-parity.tex) した。[定理30.12](papers/sections/compact-shear-height.tex) により、高さの線束をさらに共通の正冪に替えると、全100組と任意の高さの差について、補正後の二つの重みのEuler数と三次差分を同時に実現できる。同じ指標の間では重み一のEuler数は零となる。この冪は平滑化の基底変更とは別であり、射の消滅とコンパクトHMSへの延長は未解決である。
 - **混合射の判定を210組に絞る。** 高さ零の十対象を固定し、式(191)を満たす十分高い冪を選ぶ。[定理31.4](papers/sections/compact-chow-test.tex) では新しい高さの差が一と二の全指標対、三の同一指標で、円板から三項複体への射が零次に集中すれば足りる。証明は [三切断の族の行列式](papers/sections/compact-chow-family.tex) による。高さ零には [別の必要条件](papers/sections/compact-chow-disk.tex) があり、[命題31.7](papers/sections/compact-chow-table.tex) で全90組の予測値を決めた。指標 $12$ から $34$ では二次だけに13次元、逆向きには零次だけに13次元が必要である。210組の集中を満たす移送はまだ構成できていない。
+- **補正を使わない高さ零の十球面。** [定理31.10](papers/sections/compact-window-sphere.tex) で旧部分への制限と旧端点を指定した。[命題31.11](papers/sections/compact-window-pair.tex) により高さ零の式(192)は、異なる二球面間のFloer群の総次元が2であることと同値である。指標 $12,34$ では対応する完成円板どうしの直交と同値であり、実際に直交を満たす持ち上げの存在は未解決である。
 - **wrapped対象を使う別の判定。** [主稿第22節](papers/sections/compact-meridian-lifts.tex) は、[固有部分の変形](papers/sections/compact-proper-deformation.tex) を構成し、同変な中心の比較を80個のwrapped対象間の次数二までの条件に帰着する。[鏡側](papers/sections/compact-lift-mirror.tex) ではその条件を満たす層を指定できる。[一円板の幾何的な実現](papers/sections/compact-lift-geometric.tex) と [超平面の一円板の像](papers/sections/compact-thimble-skyscraper.tex) を得たが、式(78)を満たすwrapped対象の同時実現は未証明。
 - **中心の整数群。** [主稿第24節](papers/sections/compact-root-grothendieck.tex) は $G_0(Y_d)$ が階数 $201+50d+5d^3$ の自由アーベル群であること、同変perfect複体の忘却後のEuler対とcocoreによる球面への評価が共通の指数 $d$ を持つことを示す。
 - **各重みを指定した固有対象。** [主稿第19節](papers/sections/compact-meridian.tex) では五次三次元多様体で、[巻数一の作用](papers/sections/compact-meridian-period.tex) による局所化が固有部分による商のHochschild環を与える。滑らかな次数 $d\ge2$ の切断では、[旧wrapped圏の整数基底](papers/sections/compact-meridian-basis.tex) と巡回被覆上の制限から、全ての根線束の旧加群を各重み込みで右proper対象により実現する。二次では一つの持ち上げから得る対象の球面性を次数二までの自己射で判定する。球面での生成は第23節で従う。各候補の射の条件は別に必要である。

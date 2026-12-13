@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.43}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.44}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月13日\quad 研究草稿 v0.43}
+\date{2026年12月13日\quad 研究草稿 v0.44}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -147,7 +147,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月13日、v0.43）。}
+\textbf{主張と検証の状態（2026年12月13日、v0.44）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -676,6 +676,9 @@ Margulisの正規部分群定理\cite{WitteMorris}を使い、
 移送の最初の選択だけで調べられる必要条件も得る。
 命題\ref{prop:chow-table}では同じ高さの異なる指標について、
 円板からの射に必要な次数ごとの次元を求める。
+定理\ref{thm:window-sphere}では高さ零の十球面の旧制限を補正なしで指定する。
+命題\ref{prop:window-pair}はその高さでの必要条件を二球面間の
+Floer群の総次元二と同値にする。
 
 \subsection{四次元で現れる限界と整数情報}
 
@@ -818,6 +821,8 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-chow-test}
 \input{sections/compact-chow-disk}
 \input{sections/compact-chow-table}
+\input{sections/compact-window-sphere}
+\input{sections/compact-window-pair}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
