@@ -1,0 +1,153 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-13 / v0.43
+\subsection{負次数の次元に対する可除性}
+\label{subsec:chow-family}
+
+定理\ref{thm:outer-test}と同じく、定理\ref{thm:star-markings}の移送を使う。
+$H=H_{\mathrm{b}}^{\otimes d}$とし、従来の十分な正値性を仮定する。
+ここで$d$は高さのための冪指数であり、切断は二次のままである。
+系\ref{cor:outer-four}の証明の記号$X_{\alpha,i}$を使い、
+$\alpha,\beta$は二元集合の指示ベクトルを走る。
+次の条件を考える。
+\begin{equation}\label{eq:chow-short}
+ P^r_{ab}=0\quad(r\ne0),\qquad
+ a=(I,0),\quad b=(J,n),\qquad
+ \begin{cases}
+   n=1,2 &\text{全ての }I,J,\\
+   n=3   & I=J .
+ \end{cases}
+\end{equation}
+$P^r_{ab}$は定理\ref{thm:outer-bounds}の円板からの射である。
+
+\begin{proposition}[高さ零と三を比較する次元式]\label{prop:chow-family}
+式\eqref{eq:chow-short}を仮定する。
+$\alpha\ne\beta$として
+\[
+ X=X_{\alpha,0},\qquad Y_j=X_{\beta,j},\qquad
+ E^r=\Hom^r(X,Y_0),\qquad D^r=\Hom^r(X,Y_3)
+\]
+と書く。$U$は旧部分への制限とし、$e$を
+$E^0\to\Hom^0_Y(UX,UY_0)$の階数とする。
+このとき$e\le1$であり、
+\begin{equation}\label{eq:chow-size}
+ \dim D^{r-2}=
+  \begin{cases}
+    \dim E^r &r<0,\\
+    \dim E^0-e &r=0,\\
+    \dim E^1+1-e &r=1 .
+  \end{cases}
+\end{equation}
+さらに全ての$r\le1$で、これらの次元は
+$g(H)=\gcd_{i<j}\int_{E_i\cap E_j}c_1(H)^2$で割り切れ、
+特に$d^2$で割り切れる。
+\end{proposition}
+
+\begin{proof}
+\paragraph{使える短い差.}
+定理\ref{thm:outer-bounds}で、指定した組の商の射の上端は
+順方向で零以下、逆方向で二以下である。
+定理\ref{thm:star-mixed}の証明の共通の高さの移動と引き戻しの完全列により、
+対応する全ての補正後の射について、前向きの零次への集中と
+隣接対での旧制限の単射性を得る。
+従って系\ref{cor:outer-four}の証明中「短い範囲の積」を使える。
+実際、差二の積には差一の二つの積だけを使い、差三で同じ指標のときは
+同じ指標のまま差一、二を合成すればよい。
+従って$Y_0,\ldots,Y_3$の厳密に前向きの射は線束の切断であり、
+$X$から$Y_j$への射も$j=1,2$では
+\[
+           S_j=H^0(Y,L H^j),\qquad L=\bar M_{\beta-\alpha}
+\]
+の次数零だけである。いずれも積と旧制限は式\eqref{eq:outer-four-sections}で
+同定する。$S_j$の記号は$j=0,3$にも使うが、
+この二つで圏の射との同定はまだない。
+
+\paragraph{三切断の族.}
+補題\ref{lem:chow-open}の$\Omega_{\mathrm{fin}}$上で考える。
+以下、固定したベクトル空間に対応する自明束も同じ記号で表す。
+普遍切断を用いた式\eqref{eq:outer-four-koszul}は、次数$j$の項が
+$Y_j\otimes\bigwedge^j W$となる。これを$\mathcal R$、
+最後の項を落としたものを$\mathcal B$、
+その次数一と二からなる部分を$\mathcal B_+$とする。
+$X$からこれらへの射の複体を取り、そのコホモロジー層を
+$\mathcal H^r_X(-)$と書く。
+
+ここでの族は有限個のベクトル束と射で作れる。
+実際、有限個の対象で厳密単位的な極小模型を取り、
+前向きの同一指標の射には次数から三入力以上の積がない。
+従って通常の外積による行列がそのままtwisted complexを与える。
+$X$からの射への微分には高次積も含める。
+各成分は普遍切断について多項式であり、外積冪の間の写像となる。
+これにより、有界な有限階数の複体を得る。
+項のフィルトレーションから得る短完全列は各点でも完全である。
+
+各点で$\mathcal R$は旧対象に同型で、
+$X$からそこへの射は次数三に集中する。
+これは系\ref{cor:outer-four}の証明中「三切断による旧対象」の議論で、
+点の数を共通零点スキームの長さに替えればよい。
+実際、共通零点では正則列であり、
+各$UY_j$と$UX$はその近くで線束である。
+旧制限のKoszul複体のコホモロジーは最後の項だけで、
+その長さはこのスキームの長さである。
+$Y_j$からの射の二行の計算でも同じ長さを得るため、
+旧対象の直和補因子を除いたものは零になる。
+従って$\mathcal H_X^r(\mathcal R)=0$（$r\ne3$）である。
+ここでは被約な底の上の有界なベクトル束の複体で各点のコホモロジー次元が一定なら、
+両端から微分の階数が一定となり、コホモロジーは局所自由で
+各点への制限と可換なことを用いた。長さは$\int_Y c_1(H)^3$で一定である。
+
+最後の項を分けた完全列から、ベクトル束として
+\begin{equation}\label{eq:chow-det}
+             \mathcal H_X^r(\mathcal B)
+                \simeq D^{r-2}\otimes\det W\qquad(r\le1)
+\end{equation}
+となる。これと別に最初の項を分けて左辺を計算する。
+
+\paragraph{最初の二つの境界射.}
+$\mathcal B_+$への射は二項
+\[
+             S_1\otimes W\longrightarrow S_2\otimes\bigwedge^2W
+\]
+で計算できる。補題\ref{lem:chow-sections}で
+$\mathcal H_X^1(\mathcal B_+)=S_0$となり、
+$\mathcal H_X^2(\mathcal B_+)$は最後のKoszul微分により
+$S_3\otimes\det W$に入る。これらは各点で完全な列から得た
+ベクトル束の射である。
+
+$\mathcal B_+\to\mathcal B\to Y_0$に対する境界射を考える。
+最初の射$E^0\to S_0$は一定であり、階数は$e$である。
+実際、$S_1\otimes W$に入れると三切断との後合成となる。
+旧制限で見れば、$U$による元の射に三切断を掛けたものなので、
+式\eqref{eq:root-defect-map}で$S_0$を旧側に送った像は元の射の旧制限に等しい。
+この最後の主張には、三切断を掛けた後の等式から掛ける前の等式が従うことを使った。
+命題\ref{prop:root-defect-image}により、内部Homは純三次元の成分和上の
+線束の直和であり、有限個の点だけに台を持つ切断はない。
+$S_0$からの射も単射なので主張が従い、$\dim S_0=1$より$e\le1$である。
+
+次の境界射$E^1\to\mathcal H_X^2(\mathcal B_+)$は零である。
+実際、最後の項を付け戻す境界射
+$\mathcal B\to Y_3\otimes\det W[-2]$を$\mathcal B_+$に制限する。
+$X$からの二次の射に施すと
+\[
+          \mathcal H_X^2(\mathcal B_+)\longrightarrow D^0\otimes\det W
+\]
+となり、これは最後の微分との後合成である。
+二次の類は次数二の項への零次の射で代表できるため、
+ここに高次積による項は入らない。
+この射は単射である。実際、旧制限を続けると
+$S_3\otimes\det W$への上記の単射に、式\eqref{eq:root-defect-map}の
+単射を続けたものになる。ところがこの射は
+$\mathcal H_X^2(\mathcal B)$を経由するので、完全性から
+$E^1$の境界像を零にする。ここでは$D^0$全体での旧制限の単射性は使わない。
+
+\paragraph{行列式.}
+従って$r<0$なら$\mathcal H_X^r(\mathcal B)=E^r$であり、
+次数零では一定写像$E^0\to S_0$の核、次数一では
+\[
+ 0\longrightarrow\coker(E^0\to S_0)\longrightarrow
+ \mathcal H_X^1(\mathcal B)\longrightarrow E^1\longrightarrow0
+\]
+を得る。いずれも行列式は自明である。
+式\eqref{eq:chow-det}から式\eqref{eq:chow-size}が従い、
+$(\det W)^{\otimes\dim D^{r-2}}$は自明となる。
+補題\ref{lem:chow-open}で可除性が従う。
+\end{proof}

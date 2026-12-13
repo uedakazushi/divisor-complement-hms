@@ -9,7 +9,7 @@
 \setlist{itemsep=3pt,topsep=5pt}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.42}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 因子補空間の圏論的復元と整数不変量}\fancyhead[R]{\small 研究草稿 v0.43}\fancyfoot[C]{\thepage}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命題}
 \newtheorem{lemma}[theorem]{補題}
@@ -24,7 +24,7 @@
 \newcommand{\HH}{\operatorname{HH}}\newcommand{\SH}{\operatorname{SH}}
 \title{Calabi--Yau因子補空間の圏論的復元と整数不変量\\全次元のBetti数と四次元の偏極の識別}
 \author{}
-\date{2026年12月12日\quad 研究草稿 v0.42}
+\date{2026年12月13日\quad 研究草稿 v0.43}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -127,6 +127,8 @@ wrapped圏と有界連接圏の同値も誘導する。
 境界交叉を保ったまま射の消滅を破る移送も構成する。
 三次元の分岐二重被覆の作用を調整し、補正後の球面間で二つの重みの
 Euler数を全ての指標と高さで鏡の値に一致させる。
+高さ零の対象を先に固定し、線束の冪を十分高く取れば、
+三切断の族の行列式により、混合射の判定を二百十組に減らせる。
 超平面では中心に台を持つ複体の射の交代長から因子の原始交叉形式を復元し、
 二次切断では二重被覆上で中間球面の移送の効果を求める。
 
@@ -145,7 +147,7 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 \end{abstract}
 
 \begin{quote}\small
-\textbf{主張と検証の状態（2026年12月12日、v0.42）。}
+\textbf{主張と検証の状態（2026年12月13日、v0.43）。}
 本稿の証明は現在の研究内容として書き下し、主要な論理と
 四次元の交叉・Hilbert・整数行列の計算を個別に点検した。
 形式証明器による検証および外部査読は行っていない。
@@ -185,7 +187,8 @@ $\operatorname{Tors}\SH^6$と$\operatorname{rank}\SH^5$から、
 第\ref{sec:outer-section}節で補正後の混合射の比較を有限個の計算に帰着する。
 第\ref{sec:deck-section}節でこの比較に必要な円板からのEuler数を実現する。
 第\ref{sec:shear-section}節でさらに球面間の重み別のEuler数を
-全ての高さで合わせる。
+全ての高さで合わせる。第\ref{sec:chow-section}節で
+十分高い冪の下で混合射の判定をさらに二百十組に絞る。
 射の消滅を実現する移送の構成は未解決である。
 第\ref{sec:root-windows}節の根のスタックとの同値は鏡側の結果である。
 定理\ref{thm:root-extension}の中心の全忠実関手の存在は仮定である。
@@ -661,6 +664,19 @@ Margulisの正規部分群定理\cite{WitteMorris}を使い、
 定理\ref{thm:shear-parity}で同時に消す。
 これで全ての重み別Euler数と三次差分を鏡側に一致させる。
 
+第\ref{sec:chow-section}節では、高さ零の対象を固定し、
+十分高い冪を高さの線束に使うと、定理\ref{thm:outer-test}のうち
+九十組の低次数の消滅が他の二百十組の集中から従うことを示す。
+三切断を動かし、その共通零点が特異部分を避ける開集合上で
+混合射の複体の行列式を二通りに計算する。
+命題\ref{prop:chow-family}で、負次数の射の次元に対し
+高さ零の射による上界と、線束の冪指数の二乗による可除性を得る。
+定理\ref{thm:chow-test}は、この両者を使った十分条件である。
+系\ref{cor:chow-zero}と系\ref{cor:chow-disk}では、
+移送の最初の選択だけで調べられる必要条件も得る。
+命題\ref{prop:chow-table}では同じ高さの異なる指標について、
+円板からの射に必要な次数ごとの次元を求める。
+
 \subsection{四次元で現れる限界と整数情報}
 
 定理\ref{thm:cy4-hilbert-collision}は、同一の四次元$X$上で
@@ -795,6 +811,13 @@ Blakey \cite[Proposition~6.16]{Blakey26}は、次数二以上の滑らかな射�
 \input{sections/compact-shear-modtwo}
 \input{sections/compact-shear-parity}
 \input{sections/compact-shear-height}
+\input{sections/compact-chow-section}
+\input{sections/compact-chow-open}
+\input{sections/compact-chow-sections}
+\input{sections/compact-chow-family}
+\input{sections/compact-chow-test}
+\input{sections/compact-chow-disk}
+\input{sections/compact-chow-table}
 \input{sections/cy4-hilbert-obstruction}
 \input{sections/cy4-enriched-detectors}
 \input{sections/cy4-general-polarization}
@@ -1058,19 +1081,19 @@ Publ. Math. IH\'ES \textbf{40} (1971), 5--57,
 \url{https://doi.org/10.1007/BF02684692}.
 \bibitem{CompanionI}
 \emph{Calabi--Yau三次元補集合のHochschild理論：偏極復元と曲率変形},
-本研究の論文I, 2026年12月12日, 再開稿 v0.2.
+本研究の論文I, 2026年12月13日, 再開稿 v0.2.
 \path{papers/hochschild-polarization.tex}.
 \bibitem{CompanionII}
 \emph{重み付きFermat三次元多様体の因子補集合と鏡のKummer模型・整数モノドロミー},
-本研究の論文II, 2026年12月12日, 再開稿 v0.1.
+本研究の論文II, 2026年12月13日, 再開稿 v0.1.
 \path{papers/fermat-mirror-models.tex}.
 \bibitem{CompanionIII}
 \emph{五次鏡の整数生成と相対HMS：分岐変形・高次巡回作用・自然座標},
-本研究の論文III, 2026年12月12日, 再開稿 v0.2.
+本研究の論文III, 2026年12月13日, 再開稿 v0.2.
 \path{papers/integral-mirror.tex}.
 \bibitem{RelativeModel}
 \emph{最初の三次元相対鏡模型：exact Lefschetz構造・相対dg模型・directed積の有限判定},
-本研究の研究ノート, 2026年12月12日, v0.10.
+本研究の研究ノート, 2026年12月13日, v0.10.
 \path{research/relative-threefold-model.tex}.
 \end{thebibliography}
 \end{document}

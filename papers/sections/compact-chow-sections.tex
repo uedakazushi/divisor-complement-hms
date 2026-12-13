@@ -1,0 +1,71 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-13 / v0.43
+\begin{lemma}[異なる二指標の切断と三切断の関係式]\label{lem:chow-sections}
+系\ref{cor:outer-four}の記法で、相異なる二元集合$I,J$の指示ベクトルを
+$\alpha,\beta$とし、$Y=Y_H$、$L=\bar M_{\beta-\alpha}$と置く。このとき
+\[
+   H^0(Y,L)\simeq H^3(Y,L)\simeq\C,\qquad
+   H^1(Y,L)=H^2(Y,L)=0 .
+\]
+$H$は第\ref{subsec:root-positive}項の通りに取る。
+$H$の三切断の共通零スキーム$P$が有限で$Y$の滑らかな部分に含まれるなら、
+三切断との外積を微分とする列
+\begin{equation}\label{eq:chow-sections}
+  0\longrightarrow H^0(Y,L)\longrightarrow H^0(Y,LH)^{\oplus3}
+   \longrightarrow H^0(Y,LH^2)^{\oplus3}
+   \longrightarrow H^0(Y,LH^3)
+\end{equation}
+は最後の項を除いて完全である。また層の射の核
+$\mathcal K=\ker((LH^2)^{\oplus3}\to LH^3)$について$H^1(Y,\mathcal K)=0$である。
+ここで$P$の被約性は要らない。
+\end{lemma}
+\begin{proof}
+$R=(I\cup J)^c,\ S=I\setminus J,\ T=J\setminus I,\ U=I\cap J$と置く。
+$S,T$はともに空でない。定理\ref{thm:root-algebra}と
+式\eqref{eq:root-defect-image}の左辺により、重み零と一の順に
+\[
+        L=L_0\oplus L_1,\qquad
+        L_0=\mathcal O_{E_R+E_U}(-E_S),\qquad
+        L_1=\mathcal O_{E_S+E_T}(E_T)
+\]
+となる。実際、$D_0^{\alpha\beta}=-E_S$、$D_1^{\alpha\beta}=E_T$で、
+二指標が一致する成分が重み零、異なる成分が重み一に現れる。
+
+空でない真部分集合$A\subset\{1,\ldots,5\}$について
+$R\Gamma(\mathcal O_{E_A})=\C$である。旧成分の非空な閉交叉は
+滑らかな射影有理多様体であり、構造層の交代解像に大域切断を取ると、
+頂点集合$A$の単体のコチェイン複体となるからである。
+因子の和の制限完全列を用いると
+\[
+ \begin{aligned}
+  0&\longrightarrow L_0\longrightarrow\mathcal O_{E_{T^c}}
+                     \longrightarrow\mathcal O_{E_S}\longrightarrow0,\\
+  0&\longrightarrow\mathcal O_{E_S}\longrightarrow L_1
+                     \longrightarrow\mathcal O_{E_T}(E_T)\longrightarrow0 .
+ \end{aligned}
+\]
+第一列の制限は定数を保つので$R\Gamma(L_0)=0$である。
+第二列の右端は、旧全空間での随伴公式により三次元のGorensteinスキーム
+$E_T$の双対化層である。従ってSerre双対性でその大域コホモロジーは
+三次の$\C$だけとなり、$L$の主張を得る。
+
+式\eqref{eq:chow-sections}に対応する層のKoszul複体を次数零から三に置く。
+$P$の外では一つの切断が可逆であり、$P$の各点では$L$は局所自由階数一で、
+三切断は正則局所環のパラメータ系をなす。よって層の複体のコホモロジーは
+三次の$(LH^3)|_P$だけである。特に
+\[
+          0\longrightarrow L\longrightarrow (LH)^{\oplus3}
+                         \longrightarrow\mathcal K\longrightarrow0
+\]
+が完全である。$H^1(Y,L)=0$から中央の項の大域切断は$H^0(Y,\mathcal K)$に全射し、
+これで式\eqref{eq:chow-sections}の前三項の完全性を得る。
+また$H^1(Y,LH)=H^2(Y,L)=0$から$H^1(Y,\mathcal K)=0$となる。
+超コホモロジーのスペクトル系列でも、正の捻りの高次消滅により
+零行の外には$(0,3)$しか残らない。ここからの$d_3$の行き先$(3,1)$は零で、
+$d_4$の行き先は列の範囲外である。従って最後の項の余核には
+\[
+  0\longrightarrow\coker\big(H^0(Y,LH^2)^{\oplus3}\to H^0(Y,LH^3)\big)
+    \longrightarrow H^0(P,(LH^3)|_P)\longrightarrow H^3(Y,L)\longrightarrow0
+\]
+が成り立つ。
+\end{proof}

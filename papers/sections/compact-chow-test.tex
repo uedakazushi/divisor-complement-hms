@@ -1,0 +1,76 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-13 / v0.43
+\subsection{二百十組の判定と高さ零の条件}
+\label{subsec:chow-test}
+
+\begin{theorem}[十分高い冪での二百十組の判定]\label{thm:chow-test}
+定理\ref{thm:outer-test}の設定で、高さ零の十対象とその補正を固定する。
+$H=H_{\mathrm{b}}^{\otimes d}$とし、十分な正値性に加え
+\begin{equation}\label{eq:chow-cut}
+ g(H)>1+\max_{\alpha\ne\beta}
+       \sum_{r\le1}\dim\Hom^r(X_{\alpha,0},X_{\beta,0})
+\end{equation}
+とする。このとき次の三条件は同値である。
+\begin{enumerate}
+\item 定理\ref{thm:star-mixed}の商の射についての二条件が成り立つ。
+\item 式\eqref{eq:chow-short}の二百十組の射が次数零に集中する。
+\item 同じ二百十組で、補正前の球面間の射の旧部分への制限は、
+定理\ref{thm:deck-test}の意味で前向きに次数零、
+逆向きに次数二までの条件を満たす。
+\end{enumerate}
+従ってこの範囲で第二または第三の条件を満たせば、
+系\ref{cor:proper-hms}と定理\ref{thm:root-extension}による
+中心の比較と生成を含む非分岐の延長が得られる。
+\end{theorem}
+\begin{proof}
+第一条件から第二条件は定理\ref{thm:outer-test}による。
+第二条件と第三条件は定理\ref{thm:outer-bounds}で両端を読み、
+式\eqref{eq:deck-defect}で商の射を制限に戻せば同値である。
+
+第二条件を仮定する。式\eqref{eq:chow-size}の右辺は全て
+式\eqref{eq:chow-cut}の右辺以下なので、
+命題\ref{prop:chow-family}から$D^{<0}=0$となる。
+これは異なる指標で高さ零から三への主張である。
+三次元双対性で逆向きの三より大きい次数が消える。
+定理\ref{thm:star-mixed}の証明中「引き戻しの完全列」により、
+この範囲で補正後の射と補正前の商の射は同型である。
+従って残り九十組でも系\ref{cor:outer-third}が要求する
+$Q^{>3}_{ba}=0$が成り立つ。共通の高さを引く操作はこの商で行える。
+系\ref{cor:outer-third}により第一条件を得る。
+
+右辺の和は固有性で有限である。高さ零の補正は
+式\eqref{eq:star-markings}で$H^0$を使い、一度選べば固定できる。
+他の高さの球面を加えても既存の射の空間は変わらない。
+従って右辺は$d$を増やす前に固定できる。
+$g(H)=d^2g(H_{\mathrm{b}})\ge d^2$なので左辺は任意に大きくできる。
+定理\ref{thm:shear-height}で得た数値条件も保ちたければ、
+同定理で得た線束と一つの高さの移送をともにさらに同じ回数だけ
+冪乗してよい。実際、高さの整数倍への制限で式\eqref{eq:shear-height}は保たれ、
+三次差分では点の類が冪指数の三乗倍になる。
+ここでは式\eqref{eq:chow-short}を冪乗の前から後に移してはいない。
+\end{proof}
+
+\begin{corollary}[高さ零での必要条件と代替判定]\label{cor:chow-zero}
+式\eqref{eq:chow-cut}を仮定せず、従来の十分な正値性だけを課す。
+定理\ref{thm:star-mixed}の二条件は、式\eqref{eq:chow-short}と、
+全ての相異なる$\alpha,\beta$に対する次の条件の組に同値である。
+\begin{equation}\label{eq:chow-zero}
+ E^r=
+ \begin{cases}
+   \C&r=0,3,\\
+   0&\text{その他}
+ \end{cases}
+ \quad\text{（同型を除く）},\qquad
+ E^0\longrightarrow\Hom^0_Y(UX,UY_0)\ \text{は非零}.
+\end{equation}
+特に十分大きい$d$で式\eqref{eq:chow-short}を目指す際にも、
+この高さ零の条件を満たさない初期値は除外できる。
+\end{corollary}
+\begin{proof}
+商の条件が満たされると、前向きの次数集中により
+$D^{<0}=0$である。式\eqref{eq:chow-size}から
+$E^{<0}=0,\ \dim E^0=e,\ \dim E^1+1=e\le1$となる。
+両方の順序でこれを適用し、三次元双対性で残りの次数を得る。
+逆に式\eqref{eq:chow-zero}と式\eqref{eq:chow-short}から
+同じ次元式で$D^{<0}=0$を得るので、定理\ref{thm:chow-test}の証明を使える。
+\end{proof}

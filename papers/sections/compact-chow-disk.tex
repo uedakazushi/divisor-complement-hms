@@ -1,0 +1,63 @@
+% !TeX root = ../divisor-complement-hms.tex
+% 2026-12-13 / v0.43
+\begin{corollary}[同じ高さで円板から見える三つの次元]\label{cor:chow-disk}
+定理\ref{thm:star-mixed}の二条件を仮定する。
+$I\ne J$、$a=(I,0)$、$b=(J,0)$とし、
+$C_{IJ}=\mathcal O_{E_{I\setminus J}\cap E_{J\setminus I}}(E_{J\setminus I})$
+を式\eqref{eq:outer-rank}の層とする。このとき補正前のデータから
+\begin{equation}\label{eq:chow-disk}
+             \dim P^r_{ab}=h^r(Y,C_{IJ})\qquad(r\in\Z)
+\end{equation}
+を得る。この式の右辺は、ここで使っている星状細分で計算する。
+\end{corollary}
+\begin{proof}
+補正後の二対象$X=X_{\alpha,0},Y_0=X_{\beta,0}$に対し、
+式\eqref{eq:deck-defect}の証明の双対性を使う。
+商では補正の前後で同型であり、旧対象を用いた有限個のconeを取っても
+弱い三次元双対性は保たれる。
+$\Hom_Y^j(UX,UY_0)=0$（$j<0$）と式\eqref{eq:chow-zero}の
+零次の単射性、一次の消滅から
+\[
+          Q^{>2}_{ba}=0,\qquad
+          \dim Q^2_{ba}=\dim\Hom^0_Y(UX,UY_0)-1
+\]
+となる。順序を替えても同様である。
+
+補題\ref{lem:chow-sections}の$S,T,R,U$の添字を使う。
+系\ref{cor:root-defect-pairs}の証明の二つの制限写像で、
+重み零の通常の内部Homの大域切断は零である。
+実際、$E_R,E_U$の空でない各々を$E_A$とすると、
+$\mathcal O_{E_A}(-E_S)$は
+$\mathcal O_{E_A+E_S}\to\mathcal O_{E_S}$の核であり、
+両辺の定数の制限は同型である。
+重み一では$\mathcal O_{E_T}(E_T)$の大域切断が双対性で消え、
+残りの項は
+\[
+       0\longrightarrow\mathcal O_{E_S}\longrightarrow
+       \mathcal O_{E_S}(E_T)\longrightarrow C_{IJ}\longrightarrow0
+\]
+から次元$1+h^0(Y,C_{IJ})$を持つ。
+従って$\dim Q^2_{ba}=h^0(Y,C_{IJ})$を得る。
+
+定理\ref{thm:outer-bounds}で$P^*_{ab},P^*_{ba}$は次数零から二にあり、
+同証明の記号$D^r_{ab}=\Hom^r(K_a,Z_b)$、
+$B^r_{ab}=\Hom^r(Z_a,Z_b)$を使えば
+\[
+ Q^2_{ba}\simeq D^2_{ba}\simeq P^2_{ba},\qquad
+ B^4_{ba}\simeq D^2_{ba},\qquad
+ B^{-1}_{ab}\simeq D^{-1}_{ab}\simeq P^0_{ab}.
+\]
+実際、これらは式\eqref{eq:outer-cone}と式\eqref{eq:outer-meridian}の
+完全列の両端であり、該当する空間が零でも成り立つ。
+三次元双対性で$\dim P^0_{ab}=h^0(Y,C_{IJ})$である。
+また$E_S\cap E_T$は旧全空間の二次元完全交叉であり、
+随伴公式で双対化層は$\mathcal O(E_S+E_T)$の制限である。
+よって$\dim P^2_{ab}=h^0(Y,C_{JI})=h^2(Y,C_{IJ})$となる。
+
+最後に定理\ref{thm:outer-height}の$n=0$と補題\ref{lem:outer-boundary}から
+$\chi(P^*_{ab})=\chi(B_{IJ})+\chi(C_{IJ})$である。
+定理\ref{thm:lift-mirror}の証明で$B_{IJ}$は非輪状なので、
+一次の次元も決まる。
+\end{proof}
+
+この系では、正の高さの差での零次への集中から高さ零での次元を予測する。

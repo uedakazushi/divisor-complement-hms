@@ -1,6 +1,6 @@
 # 三次元の因子補空間HMS：先行研究と具体的な残存課題
 
-2026-12-12 / v0.42
+2026-12-13 / v0.43
 
 本書はlog Calabi–Yau三次元対の相対HMS、最大NC曲面境界、全strataの貼り合わせ、指定した滑らかな豊富因子補空間との同定に関する現行の文献比較である。[研究方針](../00_research_plan.md)を入口とし、具体例の証明は[研究ノート](notes.md#三次元の相対hmsと貼り合わせ)に置く。本書は独立したCY4不変量論文の初出性全体を認証するものではない。
 
@@ -628,6 +628,12 @@ Remark 1.2(1)(2)、(9.25)、(9.32)、(9.36)、(11.1)、Condition 12.2 と §12.3
 - [Seidel, Graded Lagrangian submanifolds](https://arxiv.org/abs/math/9903049v2) Lemmas 4.15–4.16、[A long exact sequence for symplectic Floer cohomology](https://arxiv.org/abs/math/0105186v2) (1.2), Proposition 1.15、[Homological mirror symmetry for the quartic surface](https://arxiv.org/abs/math/0310414v4) (6.34), Proposition 9.1 を確認した。最後の命題の証明末尾で *Fukaya categories and Picard–Lefschetz theory* (2008), Corollary 17.17 との同値が明記される。書籍の番号はこの相互参照による。閉じたexact球面への三角を使用し、非コンパクトなcocoreへの拡張を文献から仮定しない。
 - [Ganatra–Pardon–Shende, v4](https://arxiv.org/abs/1809.03427v4) Theorem 1.10、(7.7)–(7.9)、§§9.1–9.2、Corollary 9.2、(11.4)–(11.5)、Proposition 11.2 を [命題18.7](../papers/sections/compact-proper-cover.tex) に使用。新しいhandleの外側の商と、安定化後にstopと一回交わる弧を用いて、coneの固有性と両端の次数を別々に調べる。
 - [Abouzaid, v3](https://arxiv.org/abs/1005.0358v3) §6.1 の被覆での弦と積の記述を参照した。今回の標数零の比較では、引き戻したSpin構造と線型化の同定を使う。被覆からの一般のpushforward関手は主張しない。
+
+### 三切断の族による判定と解消の選択
+
+[主稿第31節](../papers/sections/compact-chow-section.tex) の可除性には、三切断の共通零点があるという曲面のChow形式の多重次数だけを使った。[補題31.1](../papers/sections/compact-chow-open.tex) は最初の二切断を一般にして第三の切断に対する超平面の個数と重複度を求め、有限零点条件の余次元と合わせて証明する。Chow形式の一般定理やUlrich束の存在定理を仮定していない。Koszul複体を旧部分に移す入力は第28節の系28.1の証明による。
+
+[次数表](../papers/sections/compact-chow-table.tex) は [第27節で選んだ扇](../papers/sections/compact-star-fan.tex) に対する値である。第27節より前の [三つの旧端点の例](../papers/sections/compact-endpoint-obstruction.tex) では、成分の交叉数に別の扇を用いた。Riemann–Rochによる式は共通に使え、交叉表の値は個別に求め直す必要がある。今回の追加分の初出性の確認や、既存の解析的比較の外部検証は行っていない。
 
 ### 交代形式の消滅格子と二乗の像
 
